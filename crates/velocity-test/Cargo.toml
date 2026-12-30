@@ -1,0 +1,19 @@
+[package]
+name = "velocity-test"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Test support for Velocity applications: generated contract suites, replay bindings and deterministic streams."
+rust-version.workspace = true
+authors.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+velocity = { path = "../velocity", version = "0.1.0" }
+serde.workspace = true
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt", "macros"] }

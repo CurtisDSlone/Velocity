@@ -1,0 +1,69 @@
+# What this application's own code may not do directly. Each of these reaches the outside
+# world, so it belongs in a binding, called through a port from inside a transition. The `lint`
+# check in Velocity.toml fails on any use elsewhere.
+#
+# A binding needs no exemption: `#[binding]` carries its own. `cargo velocity check` fails on an
+# `allow` of these lists anywhere else, unless a person has declared the file under
+# `[[outside]]` in Velocity.toml. Removing a line here loosens a rule, and check says so.
+#
+# Clippy matches whole paths, with no wildcards. When you add a crate that reaches the outside
+# world (an HTTP client, a database driver), list the functions and types that open it, such as
+# { path = "reqwest::Client::new", reason = "..." }. Clippy sees only this application's code:
+# what a dependency does inside itself is not covered.
+
+disallowed-methods = [
+  { path = "std::fs::read", reason = "read files through a port, inside a transition" },
+  { path = "std::fs::read_to_string", reason = "read files through a port, inside a transition" },
+  { path = "std::fs::read_dir", reason = "list files through a port, inside a transition" },
+  { path = "std::fs::read_link", reason = "read files through a port, inside a transition" },
+  { path = "std::fs::metadata", reason = "inspect files through a port, inside a transition" },
+  { path = "std::fs::symlink_metadata", reason = "inspect files through a port, inside a transition" },
+  { path = "std::fs::canonicalize", reason = "inspect files through a port, inside a transition" },
+  { path = "std::fs::exists", reason = "inspect files through a port, inside a transition" },
+  { path = "std::fs::write", reason = "write files through a port, inside a transition" },
+  { path = "std::fs::copy", reason = "write files through a port, inside a transition" },
+  { path = "std::fs::rename", reason = "write files through a port, inside a transition" },
+  { path = "std::fs::hard_link", reason = "write files through a port, inside a transition" },
+  { path = "std::fs::create_dir", reason = "write files through a port, inside a transition" },
+  { path = "std::fs::create_dir_all", reason = "write files through a port, inside a transition" },
+  { path = "std::fs::remove_file", reason = "delete files through a port, inside a transition" },
+  { path = "std::fs::remove_dir", reason = "delete files through a port, inside a transition" },
+  { path = "std::fs::remove_dir_all", reason = "delete files through a port, inside a transition" },
+  { path = "std::fs::set_permissions", reason = "write files through a port, inside a transition" },
+  { path = "std::path::Path::exists", reason = "inspect files through a port, inside a transition" },
+  { path = "std::path::Path::try_exists", reason = "inspect files through a port, inside a transition" },
+  { path = "std::path::Path::is_file", reason = "inspect files through a port, inside a transition" },
+  { path = "std::path::Path::is_dir", reason = "inspect files through a port, inside a transition" },
+  { path = "std::path::Path::is_symlink", reason = "inspect files through a port, inside a transition" },
+  { path = "std::path::Path::metadata", reason = "inspect files through a port, inside a transition" },
+  { path = "std::path::Path::symlink_metadata", reason = "inspect files through a port, inside a transition" },
+  { path = "std::path::Path::canonicalize", reason = "inspect files through a port, inside a transition" },
+  { path = "std::path::Path::read_dir", reason = "list files through a port, inside a transition" },
+  { path = "std::path::Path::read_link", reason = "read files through a port, inside a transition" },
+  { path = "std::time::Instant::now", reason = "read the clock through a port, so a test can set it" },
+  { path = "std::time::SystemTime::now", reason = "read the clock through a port, so a test can set it" },
+  { path = "tokio::fs::read", reason = "read files through a port, inside a transition", allow-invalid = true },
+  { path = "tokio::fs::read_to_string", reason = "read files through a port, inside a transition", allow-invalid = true },
+  { path = "tokio::fs::write", reason = "write files through a port, inside a transition", allow-invalid = true },
+  { path = "tokio::fs::create_dir_all", reason = "write files through a port, inside a transition", allow-invalid = true },
+  { path = "tokio::fs::remove_file", reason = "delete files through a port, inside a transition", allow-invalid = true },
+  { path = "tokio::time::Instant::now", reason = "read the clock through a port, so a test can set it", allow-invalid = true },
+]
+
+disallowed-types = [
+  { path = "std::fs::File", reason = "open files through a port, inside a transition" },
+  { path = "std::fs::OpenOptions", reason = "open files through a port, inside a transition" },
+  { path = "std::process::Command", reason = "run programs through a port, inside a transition" },
+  { path = "std::net::TcpStream", reason = "use the network through a port, inside a transition" },
+  { path = "std::net::TcpListener", reason = "use the network through a port, inside a transition" },
+  { path = "std::net::UdpSocket", reason = "use the network through a port, inside a transition" },
+  { path = "tokio::fs::File", reason = "open files through a port, inside a transition", allow-invalid = true },
+  { path = "tokio::process::Command", reason = "run programs through a port, inside a transition", allow-invalid = true },
+  { path = "tokio::net::TcpStream", reason = "use the network through a port, inside a transition", allow-invalid = true },
+  { path = "tokio::net::TcpListener", reason = "use the network through a port, inside a transition", allow-invalid = true },
+  { path = "tokio::net::UdpSocket", reason = "use the network through a port, inside a transition", allow-invalid = true },
+]
+
+# Macros that reach the outside world. `println!` and its kin write to the terminal; list them
+# here when the terminal is one of this application's ports.
+disallowed-macros = []

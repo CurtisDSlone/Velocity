@@ -1,0 +1,30 @@
+# Cargo build output
+target/
+
+# Velocity stores: local evidence, approvals and ref history
+.velocity-store/
+
+# Software bills of materials: generated for a release, attached to it, never committed
+*.cdx.json
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Claude Code local settings (the skill in .claude/skills is tracked)
+.claude/settings.local.json
+
+# Editors and operating systems
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Rust leftovers
+**/*.rs.bk
+*.pdb

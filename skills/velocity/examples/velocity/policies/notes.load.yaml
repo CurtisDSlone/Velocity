@@ -1,0 +1,4 @@
+# The short form: the id and the capability default to `notes.load`. No approval, no limit.
+version: v1
+policies:
+  - transition: notes.load.v1

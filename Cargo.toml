@@ -1,0 +1,37 @@
+[workspace]
+members = [
+    "crates/velocity-contract",
+    "crates/velocity-core",
+    "crates/velocity-store",
+    "crates/velocity",
+    "crates/velocity-test",
+    "crates/velocity-macros",
+    "crates/cargo-velocity",
+    "skills/velocity/examples",
+]
+resolver = "2"
+
+[workspace.package]
+edition = "2024"
+license = "MIT"
+version = "0.1.0"
+# The toolchain everything here is built and tested on. Nothing older has been tried.
+rust-version = "1.92"
+authors = ["Curtis Slone"]
+# `cargo velocity new` writes a git dependency on this URL at the tag `v<version>`, so each
+# release is tagged that way.
+repository = "https://github.com/CurtisDSlone/Velocity"
+readme = "README.md"
+keywords = ["agents", "framework", "testing", "state-machine", "policy"]
+categories = ["development-tools", "development-tools::testing"]
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ed25519-dalek = "2"
+quote = "1"
+proc-macro2 = "1"
+syn = { version = "2", features = ["full", "visit", "visit-mut"] }
+serde_yaml = "0.9"
+toml = "0.8"
+sha2 = "0.10"

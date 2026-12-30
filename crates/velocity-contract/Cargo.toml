@@ -1,0 +1,15 @@
+[package]
+name = "velocity-contract"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Finite state contracts for Velocity components, and the exploration that checks invariants and guards over them."
+rust-version.workspace = true
+authors.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+serde.workspace = true

@@ -1,0 +1,30 @@
+# The function marked #[velocity::composition] in src/composition.rs describes the app.
+[composition]
+package = "velocity-skill-examples"
+
+# Policies are every YAML file in velocity/policies/. Nothing lists them here.
+
+# One entry per group of tests. `cargo velocity check` runs `cargo test -p <package>` and
+# reuses the result until the package's sources change.
+[[tests]]
+id = "examples"
+transition = "mail.send.v1"
+binding = "Mailer.mail.out"
+package = "velocity-skill-examples"
+
+# What must hold on every path through a task, stated apart from the transitions themselves.
+[[invariants]]
+id = "fresh_verification"
+component = "Task"
+assertion = { kind = "requires", transition = "task.complete.v1", prerequisite = "task.verify.v1", invalidated_by = ["task.edit.v1"] }
+
+[[invariants]]
+id = "can_finish"
+component = "Task"
+assertion = { kind = "can_finish" }
+
+# Across components: the guard in src/composition.rs lets mail go out only for verified work.
+[[invariants]]
+id = "mail_needs_verification"
+components = ["Task", "Mailer"]
+assertion = { kind = "requires", transition = "mail.send.v1", prerequisite = "task.verify.v1", invalidated_by = ["task.edit.v1"] }

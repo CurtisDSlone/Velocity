@@ -1,0 +1,20 @@
+[package]
+name = "velocity"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "A Rust framework for building applications with coding agents: every outside effect is a transition through a monitor that decides whether it may run and records what happened."
+rust-version.workspace = true
+authors.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+velocity-core = { path = "../velocity-core", version = "0.1.0" }
+velocity-macros = { path = "../velocity-macros", version = "0.1.0" }
+
+[dev-dependencies]
+serde_json.workspace = true
+serde.workspace = true

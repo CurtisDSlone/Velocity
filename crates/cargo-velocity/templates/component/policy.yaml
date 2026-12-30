@@ -1,0 +1,20 @@
+version: v1
+policies:
+# velocity:if named
+  - id: {{policy}}
+    transition: {{transition}}
+    capabilities: [{{capability}}]
+# velocity:end named
+# velocity:if unnamed
+  - transition: {{transition}}
+# velocity:end unnamed
+# velocity:if approval
+    requires:
+      approvals: [{{approvals}}]
+# velocity:end approval
+# velocity:if budget
+    budgets:
+      requests:
+        limit: {{limit}}
+        window: run
+# velocity:end budget

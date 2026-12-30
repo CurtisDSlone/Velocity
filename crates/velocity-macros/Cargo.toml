@@ -1,0 +1,20 @@
+[package]
+name = "velocity-macros"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "The attributes of Velocity: #[component], #[transition], #[binding], #[state], #[fake], #[test] and #[composition]."
+rust-version.workspace = true
+authors.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[lib]
+proc-macro = true
+
+[dependencies]
+quote.workspace = true
+proc-macro2.workspace = true
+syn.workspace = true

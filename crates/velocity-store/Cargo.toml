@@ -1,0 +1,16 @@
+[package]
+name = "velocity-store"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Content-addressed objects and atomic refs: the store Velocity keeps its ledgers, traces and approvals in."
+rust-version.workspace = true
+authors.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+serde.workspace = true
+sha2.workspace = true

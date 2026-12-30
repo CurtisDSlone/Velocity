@@ -1,0 +1,97 @@
+# Everything a change has to pass: format, lint, tests, the skill's examples, and a new
+# project scaffolded outside this repository. Run on the oldest toolchain the manifests name
+# and on the newest stable.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Once a week with nothing changed, because the advisory database changes on its own.
+  schedule:
+    - cron: "17 6 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    name: check (${{ matrix.toolchain }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # Keep the first in step with `rust-version` in Cargo.toml.
+        toolchain: ["1.92", stable]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust ${{ matrix.toolchain }}
+        run: |
+          rustup toolchain install ${{ matrix.toolchain }} --profile minimal --component rustfmt,clippy
+          rustup default ${{ matrix.toolchain }}
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: cargo-${{ matrix.toolchain }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: cargo-${{ matrix.toolchain }}-
+
+      - name: Format
+        run: cargo fmt --all --check
+
+      - name: Lint
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+
+      - name: Test
+        run: cargo test --workspace --locked
+
+      - name: Install cargo-velocity
+        run: cargo install --locked --path crates/cargo-velocity
+
+      # The programs the agent skill points at. A store is not in git, so the check starts
+      # from an empty one: every test runs, and the exit code is the verdict.
+      - name: Check the skill's examples
+        run: cargo velocity check --config=skills/velocity/examples/Velocity.toml
+
+      # What a newcomer does first, outside this workspace. A project passes its check as
+      # generated; `add component` is left out because its last steps are edits by hand.
+      - name: Scaffold and check a new project
+        run: |
+          cd "$RUNNER_TEMP"
+          cargo velocity new mailroom --velocity="$GITHUB_WORKSPACE/crates/velocity"
+          cd mailroom
+          cargo fmt
+          cargo velocity check
+
+  # The repository's own gate: the root Velocity.toml holds only `[[checks]]`, which run
+  # `cargo deny` for licences, banned crates, sources and known vulnerabilities.
+  supply-chain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-deny
+
+      - name: Install cargo-velocity
+        run: cargo install --locked --path crates/cargo-velocity
+
+      - name: Check
+        run: cargo velocity check

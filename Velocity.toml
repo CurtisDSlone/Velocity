@@ -1,0 +1,18 @@
+# The release gate for the Velocity workspace itself. It has no application of its own, so
+# there is no composition and no test here: only commands that must pass. Each example has its
+# own Velocity.toml.
+#
+#   cargo velocity check
+
+# Licences, banned crates and where crates come from. All three follow from the lock file and
+# the policy, so a pass is reused until one of them changes.
+[[checks]]
+id = "supply-chain"
+command = ["cargo", "deny", "check", "bans", "licenses", "sources"]
+inputs = ["Cargo.lock", "deny.toml"]
+
+# Known vulnerabilities. The advisory database changes while the lock file does not, so this
+# names no inputs and runs every time.
+[[checks]]
+id = "advisories"
+command = ["cargo", "deny", "check", "advisories"]

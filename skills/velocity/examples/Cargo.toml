@@ -1,0 +1,12 @@
+# The programs the skill points at. A workspace member so that `cargo test --workspace` and
+# `cargo velocity check --config=skills/velocity/examples/Velocity.toml` keep them passing.
+[package]
+name = "velocity-skill-examples"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+velocity = { path = "../../../crates/velocity" }
+serde_json.workspace = true

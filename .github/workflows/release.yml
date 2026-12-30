@@ -1,0 +1,61 @@
+# Pushing a tag `v<version>` makes a release: the gate runs, a CycloneDX bill of materials is
+# generated for each crate under crates/, and both are published as a GitHub release.
+#
+# `cargo velocity new` writes a dependency on this repository at the tag of the version it was
+# built as, so a version nobody tagged cannot be scaffolded from.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-deny,cargo-cyclonedx
+
+      - name: The tag is the workspace's version
+        run: |
+          version=$(cargo metadata --format-version 1 --no-deps \
+            | python3 -c "import json,sys; print(next(p['version'] for p in json.load(sys.stdin)['packages'] if p['name'] == 'velocity'))")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::the tag is $GITHUB_REF_NAME and the velocity crate is at $version"
+            exit 1
+          fi
+
+      - name: Test
+        run: cargo test --workspace --locked
+
+      - name: Licences, sources and known vulnerabilities
+        run: |
+          cargo install --locked --path crates/cargo-velocity
+          cargo velocity check
+
+      - name: Bills of materials
+        run: |
+          cargo cyclonedx --format json --all
+          mkdir sbom
+          cp crates/*/*.cdx.json sbom/
+          ls -l sbom
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" sbom/*.cdx.json \
+            --title "Velocity $GITHUB_REF_NAME" \
+            --notes "See CHANGELOG.md. Each attached file is the CycloneDX bill of materials of one crate." \
+            --prerelease

@@ -1,0 +1,13 @@
+# A policy that tests the input: saving under `drafts/` needs nobody, anything else needs an
+# editor, and a name that climbs out of the notes is refused whoever approves.
+version: v1
+policies:
+  - transition: notes.save.v1
+    requires:
+      approvals: [editor]
+      unless:
+        - input: name
+          starts_with: drafts/
+    denies:
+      - input: name
+        starts_with: ../

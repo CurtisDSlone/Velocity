@@ -1,0 +1,19 @@
+# The function marked #[velocity::composition] in src/composition.rs describes the app.
+[composition]
+package = "{{name}}"
+
+# Policies are every YAML file in velocity/policies/. Nothing lists them here.
+
+# One entry per group of tests. `cargo velocity check` runs `cargo test -p <package>` and
+# reuses the result until the package's sources change.
+[[tests]]
+id = "{{name}}"
+transition = "{{transition}}"
+binding = "{{Component}}.{{port}}"
+package = "{{name}}"
+
+# Commands that are not tests but must pass. A pass is reused until the package's sources
+# change. Remove this one if clippy is not installed (`rustup component add clippy`).
+[[checks]]
+id = "lint"
+command = ["cargo", "clippy", "-q", "-p", "{{name}}", "--all-targets", "--", "-D", "warnings"]

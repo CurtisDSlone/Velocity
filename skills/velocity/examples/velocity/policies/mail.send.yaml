@@ -1,0 +1,12 @@
+# Written out in full: the id, the capability, an approval and a limit.
+version: v1
+policies:
+  - id: mail.send
+    transition: mail.send.v1
+    capabilities: [mail.send]
+    requires:
+      approvals: [editor]
+    budgets:
+      requests:
+        limit: 2
+        window: run
