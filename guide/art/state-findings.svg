@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 352" role="img" aria-label="A contract with three mistakes: a state nothing reaches, a state with no way out, and a state that can move but never end">
+<style data-kit>
+svg{--bg:#04110a;--lift:#0a2115;--ink:#8be8ab;--hot:#d4ffe0;--dim:#58a877;--line:#235a3a;--glow:#3dff8855;--bad:#ff9a7a;background:var(--bg)}
+/* The drawing kit: the classes every SVG in a guide's art/ may use. */
+.art text,svg text{font-family:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:15px;fill:var(--ink)}
+svg .h{fill:var(--hot);font-weight:700}
+svg .big{font-size:20px}
+svg .d{fill:var(--dim)}
+svg .s{font-size:13px}
+svg .x{fill:var(--bad)}
+svg .m{text-anchor:middle}
+svg .e{text-anchor:end}
+svg .inv{fill:var(--bg);font-weight:700}
+svg .box{fill:var(--lift);stroke:var(--line);stroke-width:1.5}
+svg .hot{stroke:var(--ink);stroke-width:2;filter:drop-shadow(0 0 5px var(--glow))}
+svg .bad{stroke:var(--bad)}
+svg .fill{fill:var(--ink);stroke:none}
+svg .fillbad{fill:var(--bad);stroke:none}
+svg .dash{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:6 6}
+svg .l{fill:none;stroke:var(--dim);stroke-width:2}
+svg .lh{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg .lx{fill:none;stroke:var(--bad);stroke-width:2}
+svg .tip{fill:var(--dim)}
+svg .tiph{fill:var(--ink)}
+svg .tipx{fill:var(--bad)}
+svg .dot{fill:var(--hot);filter:drop-shadow(0 0 6px var(--ink))}
+svg .flow{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 10;stroke-linecap:round;animation:flow 1.2s linear infinite}
+svg .blink{animation:blink 1.6s steps(1) infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){svg .flow,svg .blink{animation:none}}
+</style>
+<path class="l" d="M165 90H253"/>
+<path class="tip" d="M265.0 90.0L253.0 96.5L253.0 83.5z"/>
+<text class="s m" x="213" y="80">edit</text>
+<path class="l" d="M395 90H493"/>
+<path class="tip" d="M505.0 90.0L493.0 96.5L493.0 83.5z"/>
+<text class="s m" x="448" y="80">verify</text>
+<path class="l" d="M635 90H733"/>
+<path class="tip" d="M745.0 90.0L733.0 96.5L733.0 83.5z"/>
+<text class="s m" x="688" y="80">complete</text>
+<path class="lx" d="M300 112C280 170 200 170 175 207"/>
+<path class="tipx" d="M168.0 218.0L167.9 204.4L179.4 210.5z"/>
+<text class="s e x" x="168" y="176">abandon</text>
+<path class="lx" d="M345 112C350 160 400 170 426 207"/>
+<path class="tipx" d="M434.0 218.0L422.1 211.3L433.2 204.4z"/>
+<text class="s x" x="416" y="166">park</text>
+<path class="lx" d="M500 226C548 204 548 268 511 254"/>
+<path class="tipx" d="M500.0 250.0L513.5 248.0L509.1 260.2z"/>
+<text class="s x" x="546" y="244">poke</text>
+<rect class="box" x="35" y="68" width="130" height="44" rx="10"/>
+<text class="h m" x="100" y="95">Ready</text>
+<rect class="box" x="265" y="68" width="130" height="44" rx="10"/>
+<text class="h m" x="330" y="95">Modified</text>
+<rect class="box" x="505" y="68" width="130" height="44" rx="10"/>
+<text class="h m" x="570" y="95">Verified</text>
+<rect class="box" x="745" y="68" width="130" height="44" rx="10"/>
+<rect fill="none" stroke="var(--dim)" x="750" y="73" width="120" height="34" rx="6"/>
+<text class="h m" x="810" y="95">Completed</text>
+<rect class="box bad" x="80" y="218" width="130" height="44" rx="10"/>
+<text class="x m" x="145" y="245">Abandoned</text>
+<rect class="box bad" x="370" y="218" width="130" height="44" rx="10"/>
+<text class="x m" x="435" y="245">Parked</text>
+<rect class="dash" x="745" y="218" width="130" height="44" rx="10"/>
+<text class="d m" x="810" y="245">Archived</text>
+<text class="h s m" x="145" y="292">dead_ends</text>
+<text class="s m" x="145" y="312">no way out, and</text>
+<text class="s m" x="145" y="329">not terminal</text>
+<text class="h s m" x="435" y="292">cannot_finish</text>
+<text class="s m" x="435" y="312">it can move, but no</text>
+<text class="s m" x="435" y="329">move ends the work</text>
+<text class="h s m" x="810" y="292">unreachable</text>
+<text class="s m" x="810" y="312">declared, and no</text>
+<text class="s m" x="810" y="329">edge leads to it</text>
+</svg>

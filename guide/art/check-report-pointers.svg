@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 700" role="img" aria-label="A real check report, cut down. The verdict is on top, each diagnostic points with a path to the place further down that proves it.">
+<style data-kit>
+svg{--bg:#04110a;--lift:#0a2115;--ink:#8be8ab;--hot:#d4ffe0;--dim:#58a877;--line:#235a3a;--glow:#3dff8855;--bad:#ff9a7a;background:var(--bg)}
+/* The drawing kit: the classes every SVG in a guide's art/ may use. */
+.art text,svg text{font-family:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:15px;fill:var(--ink)}
+svg .h{fill:var(--hot);font-weight:700}
+svg .big{font-size:20px}
+svg .d{fill:var(--dim)}
+svg .s{font-size:13px}
+svg .x{fill:var(--bad)}
+svg .m{text-anchor:middle}
+svg .e{text-anchor:end}
+svg .inv{fill:var(--bg);font-weight:700}
+svg .box{fill:var(--lift);stroke:var(--line);stroke-width:1.5}
+svg .hot{stroke:var(--ink);stroke-width:2;filter:drop-shadow(0 0 5px var(--glow))}
+svg .bad{stroke:var(--bad)}
+svg .fill{fill:var(--ink);stroke:none}
+svg .fillbad{fill:var(--bad);stroke:none}
+svg .dash{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:6 6}
+svg .l{fill:none;stroke:var(--dim);stroke-width:2}
+svg .lh{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg .lx{fill:none;stroke:var(--bad);stroke-width:2}
+svg .tip{fill:var(--dim)}
+svg .tiph{fill:var(--ink)}
+svg .tipx{fill:var(--bad)}
+svg .dot{fill:var(--hot);filter:drop-shadow(0 0 6px var(--ink))}
+svg .flow{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 10;stroke-linecap:round;animation:flow 1.2s linear infinite}
+svg .blink{animation:blink 1.6s steps(1) infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){svg .flow,svg .blink{animation:none}}
+</style>
+<rect class="box" x="30" y="24" width="560" height="652"/>
+<path class="l" d="M30 54H590"/>
+<text class="d" x="46" y="45" xml:space="preserve">$ cargo velocity check --json</text>
+<text x="46" y="82" xml:space="preserve">{</text>
+<text class="x" x="46" y="106" xml:space="preserve"> "ok": false,</text>
+<text x="46" y="130" xml:space="preserve"> "verification": "failed",</text>
+<text x="46" y="154" xml:space="preserve"> "review": "available",</text>
+<text class="h" x="46" y="178" xml:space="preserve"> "next": [ "repair",</text>
+<text x="46" y="202" xml:space="preserve">   "fix what the check lint reports ...",</text>
+<text x="46" y="226" xml:space="preserve">   "code reaches the outside world ..." ],</text>
+<text x="46" y="250" xml:space="preserve"> "diagnostics": [</text>
+<text x="46" y="274" xml:space="preserve">  {"code": "failed_check", "severity": "error",</text>
+<text class="h" x="46" y="298" xml:space="preserve">   "evidence": "/checks/0"},</text>
+<text x="46" y="322" xml:space="preserve">  {"code": "trace_drift", "severity": "review",</text>
+<text class="h" x="46" y="346" xml:space="preserve">   "evidence": "/tests/0/traces/1"},</text>
+<text x="46" y="370" xml:space="preserve">  {"code": "effects_without_port", ...</text>
+<text class="h" x="46" y="394" xml:space="preserve">   "evidence": "/effects_without_port/0"} ],</text>
+<text x="46" y="418" xml:space="preserve"> "checks": [</text>
+<text x="46" y="442" xml:space="preserve">  {"id": "lint", "status": "failed",</text>
+<text x="46" y="466" xml:space="preserve">   "output": "error: use of a disallowed ..."} ],</text>
+<text x="46" y="490" xml:space="preserve"> "tests": [ {"id": "mailroom", "ok": true,</text>
+<text x="46" y="514" xml:space="preserve">   "traces": [ {...},</text>
+<text x="46" y="538" xml:space="preserve">    {"verdict": "changed", "approver": "ada",</text>
+<text x="46" y="562" xml:space="preserve">     "diff": [ "- out \"fake:hello\"",</text>
+<text x="46" y="586" xml:space="preserve">               "+ out \"fake:hello!\"" ]} ]} ],</text>
+<text x="46" y="610" xml:space="preserve"> "effects_without_port":</text>
+<text x="46" y="634" xml:space="preserve">  ["./src/mailer.rs:42 std::fs::read_to_string"]</text>
+<text x="46" y="658" xml:space="preserve">}</text>
+<path class="lh" d="M320 293H520V437H382"/>
+<path class="tiph" d="M388 430l-13 7 13 7z"/>
+<path class="l" d="M392 341H540V533H458"/>
+<path class="tip" d="M464 526l-13 7 13 7z"/>
+<path class="lh" d="M455 389H560V629H492"/>
+<path class="tiph" d="M498 622l-13 7 13 7z"/>
+<path class="l" d="M596 101H628"/>
+<circle class="fill" cx="596" cy="101" r="4"/>
+<text class="h" x="640" y="102" xml:space="preserve">1  Read the verdict</text>
+<text class="s d" x="640" y="121" xml:space="preserve">exit 1 goes with ok: false</text>
+<path class="l" d="M596 173H628"/>
+<circle class="fill" cx="596" cy="173" r="4"/>
+<text class="h" x="640" y="174" xml:space="preserve">2  Read next</text>
+<text class="s d" x="640" y="193" xml:space="preserve">in order. The first word is</text>
+<text class="s d" x="640" y="210" xml:space="preserve">repair or continue</text>
+<path class="l" d="M596 293H628"/>
+<circle class="fill" cx="596" cy="293" r="4"/>
+<text class="h" x="640" y="294" xml:space="preserve">3  Follow the pointer</text>
+<text class="s d" x="640" y="313" xml:space="preserve">a path into this same report:</text>
+<text class="s d" x="640" y="330" xml:space="preserve">/checks/0 is checks[0]</text>
+<path class="l" d="M596 437H628"/>
+<circle class="fill" cx="596" cy="437" r="4"/>
+<text class="h" x="640" y="438" xml:space="preserve">The evidence itself</text>
+<text class="s d" x="640" y="457" xml:space="preserve">clippy's own words</text>
+<path class="l" d="M596 533H628"/>
+<circle class="fill" cx="596" cy="533" r="4"/>
+<text class="h" x="640" y="534" xml:space="preserve">4  review is not error</text>
+<text class="s d" x="640" y="553" xml:space="preserve">a trace moved and the run is not</text>
+<text class="s d" x="640" y="570" xml:space="preserve">failed by it. You decide why</text>
+<path class="l" d="M596 629H628"/>
+<circle class="fill" cx="596" cy="629" r="4"/>
+<text class="h" x="640" y="630" xml:space="preserve">The line to change</text>
+<text class="s d" x="640" y="649" xml:space="preserve">file:line, and what it uses</text>
+</svg>

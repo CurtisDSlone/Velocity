@@ -27,6 +27,7 @@ The body becomes the closure the monitor runs once it has checked, in order: the
 
 - Get every invocation from a `Session`. It supplies a fresh request ID and the state version the monitor expects; a hand-built one is usually refused as a state conflict or treated as a retry.
 - Parameters must be plain `name: Type` with serializable types that own their data, because they are recorded as the transition's input. The return type must be `Result<Output, Error>` written out in full.
+- A transition of seven parameters or fewer as written, `self` included, does not trip Clippy's `too_many_arguments` once the monitor and the invocation are woven in. One over the limit as written is still reported: group the inputs in a struct, do not add an `allow`.
 - A component struct may have fields that are not ports, such as configuration. Only fields marked `#[port(..)]` are ports. A transition names exactly one port: a step that needs two capabilities is two transitions, and the caller carries the first one's output into the second.
 - A budget counts calls the monitor let through, including ones whose body then failed. `window: run` means the life of the monitor's ledger: a `LocalTransitionMonitor` starts fresh each time, but a `StoreTransitionMonitor` keeps its counts in the store across restarts, so a limit of 1 there means once per store. Give each real run its own store directory when a limit is per run.
 - A body that decides not to act returns `Err`, which is recorded as `rejected`, the same as a failure, and has used budget. Only the monitor produces `denied`. Start such reasons with a fixed prefix if callers must tell them apart.
@@ -36,7 +37,7 @@ The body becomes the closure the monitor runs once it has checked, in order: the
 
 A transition may be `async fn`. Await it with the same monitor and invocation. Use `async fn` for guarded binding implementations too, so access is checked on each poll. Keep port work inside the transition future.
 
-Dropping a pending authorized transition records `Unknown` and blocks the component, so a cancelled call should settle: signal cancellation, have the body return what it has as an applied result, and let the caller take the next transition. A pending transition holds `&mut monitor`; pin it and `select!` on it with your other events in the same task, since nothing else needs the monitor until it settles.
+Dropping a pending authorized transition records `Unknown`, and blocks a component that has a state contract, so a cancelled call should settle: signal cancellation, have the body return what it has as an applied result, and let the caller take the next transition. A pending transition holds `&mut monitor`; pin it and `select!` on it with your other events in the same task, since nothing else needs the monitor until it settles.
 
 ## Names and policies
 

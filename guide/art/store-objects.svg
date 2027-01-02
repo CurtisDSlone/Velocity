@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-label="Three test results of one project. Each names nine traces. Eight never changed and are stored once; the ninth has three versions. The ref moved from the first result to the third and its log keeps all three">
+<style data-kit>
+svg{--bg:#04110a;--lift:#0a2115;--ink:#8be8ab;--hot:#d4ffe0;--dim:#58a877;--line:#235a3a;--glow:#3dff8855;--bad:#ff9a7a;background:var(--bg)}
+/* The drawing kit: the classes every SVG in a guide's art/ may use. */
+.art text,svg text{font-family:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:15px;fill:var(--ink)}
+svg .h{fill:var(--hot);font-weight:700}
+svg .big{font-size:20px}
+svg .d{fill:var(--dim)}
+svg .s{font-size:13px}
+svg .x{fill:var(--bad)}
+svg .m{text-anchor:middle}
+svg .e{text-anchor:end}
+svg .inv{fill:var(--bg);font-weight:700}
+svg .box{fill:var(--lift);stroke:var(--line);stroke-width:1.5}
+svg .hot{stroke:var(--ink);stroke-width:2;filter:drop-shadow(0 0 5px var(--glow))}
+svg .bad{stroke:var(--bad)}
+svg .fill{fill:var(--ink);stroke:none}
+svg .fillbad{fill:var(--bad);stroke:none}
+svg .dash{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:6 6}
+svg .l{fill:none;stroke:var(--dim);stroke-width:2}
+svg .lh{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg .lx{fill:none;stroke:var(--bad);stroke-width:2}
+svg .tip{fill:var(--dim)}
+svg .tiph{fill:var(--ink)}
+svg .tipx{fill:var(--bad)}
+svg .dot{fill:var(--hot);filter:drop-shadow(0 0 6px var(--ink))}
+svg .flow{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 10;stroke-linecap:round;animation:flow 1.2s linear infinite}
+svg .blink{animation:blink 1.6s steps(1) infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){svg .flow,svg .blink{animation:none}}
+</style>
+<text class="h" x="30" y="40">refs/verification/examples</text>
+<text class="d s" x="30" y="62">the one name that moves</text>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;.4;.6;.8"/>
+<path class="lh" d="M190 76V108"/>
+<path class="tiph" d="M190.0 120.0L183.5 108.0L196.5 108.0z"/>
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;0;1;0" keyTimes="0;.4;.6;.8"/>
+<path class="lh" d="M282 36H430Q490 36 490 108"/>
+<path class="tiph" d="M490.0 120.0L483.5 108.0L496.5 108.0z"/>
+</g>
+<g opacity="1"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="1;0;0;1" keyTimes="0;.4;.6;.8"/>
+<path class="lh" d="M282 36H730Q790 36 790 108"/>
+<path class="tiph" d="M790.0 120.0L783.5 108.0L796.5 108.0z"/>
+</g>
+<rect class="box" x="80" y="120" width="220" height="62" rx="4"/>
+<text class="h" x="92" y="145">a30251990e81…</text>
+<text class="s" x="92" y="168">result: passed, 9 traces</text>
+<text class="d e" x="288" y="145">~2</text>
+<rect class="box" x="380" y="120" width="220" height="62" rx="4"/>
+<text class="h" x="392" y="145">db41bd5c9088…</text>
+<text class="s x" x="392" y="168">result: failed, 9 traces</text>
+<text class="d e" x="588" y="145">~1</text>
+<rect class="box" x="680" y="120" width="220" height="62" rx="4"/>
+<text class="h" x="692" y="145">6aeca524804f…</text>
+<text class="s" x="692" y="168">result: passed, 9 traces</text>
+<text class="d e" x="888" y="145">~0</text>
+<path class="l" d="M190 182V240"/>
+<path class="tip" d="M190.0 252.0L183.5 240.0L196.5 240.0z"/>
+<rect class="box" x="80" y="252" width="220" height="70" rx="4"/>
+<text class="s" x="92" y="274">b79ae2d77942…</text>
+<text class="s h" x="92" y="294">#3 denied: Budget</text>
+<text class="s d" x="92" y="312">two fit, a third does not</text>
+<path class="dash" d="M80 160C44 220 44 330 68 372"/>
+<path class="tip" d="M73.0 384.0L61.6 376.5L73.1 370.4z"/>
+<path class="l" d="M490 182V240"/>
+<path class="tip" d="M490.0 252.0L483.5 240.0L496.5 240.0z"/>
+<rect class="box" x="380" y="252" width="220" height="70" rx="4"/>
+<text class="s" x="392" y="274">31292b4ce0f5…</text>
+<text class="s h" x="392" y="294">#3 applied</text>
+<text class="s d" x="392" y="312">the limit is now 3</text>
+<path class="dash" d="M380 160C344 220 344 330 368 372"/>
+<path class="tip" d="M373.0 384.0L361.6 376.5L373.1 370.4z"/>
+<path class="l" d="M790 182V240"/>
+<path class="tip" d="M790.0 252.0L783.5 240.0L796.5 240.0z"/>
+<rect class="box" x="680" y="252" width="220" height="70" rx="4"/>
+<text class="s" x="692" y="274">e7ed83489435…</text>
+<text class="s h" x="692" y="294">#4 denied: Budget</text>
+<text class="s d" x="692" y="312">and the test sends four</text>
+<path class="dash" d="M680 160C644 220 644 330 668 372"/>
+<path class="tip" d="M673.0 384.0L661.6 376.5L673.1 370.4z"/>
+<rect class="box" x="30" y="384" width="900" height="62" rx="4"/>
+<rect x="48" y="402" width="20" height="26" fill="var(--dim)" opacity=".7"/>
+<rect x="78" y="402" width="20" height="26" fill="var(--dim)" opacity=".7"/>
+<rect x="108" y="402" width="20" height="26" fill="var(--dim)" opacity=".7"/>
+<rect x="138" y="402" width="20" height="26" fill="var(--dim)" opacity=".7"/>
+<rect x="168" y="402" width="20" height="26" fill="var(--dim)" opacity=".7"/>
+<rect x="198" y="402" width="20" height="26" fill="var(--dim)" opacity=".7"/>
+<rect x="228" y="402" width="20" height="26" fill="var(--dim)" opacity=".7"/>
+<rect x="258" y="402" width="20" height="26" fill="var(--dim)" opacity=".7"/>
+<text class="s" x="310" y="412">eight traces that no check changed: stored once, named by all three</text>
+<text class="s h" x="310" y="432">27 traces named, 11 written</text>
+</svg>

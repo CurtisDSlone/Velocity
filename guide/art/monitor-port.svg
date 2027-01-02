@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 372" role="img" aria-label="A timing diagram. The port is closed, opens when the monitor has decided and the body runs, and closes again. Calls from elsewhere panic at any time.">
+<style data-kit>
+svg{--bg:#04110a;--lift:#0a2115;--ink:#8be8ab;--hot:#d4ffe0;--dim:#58a877;--line:#235a3a;--glow:#3dff8855;--bad:#ff9a7a;background:var(--bg)}
+/* The drawing kit: the classes every SVG in a guide's art/ may use. */
+.art text,svg text{font-family:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:15px;fill:var(--ink)}
+svg .h{fill:var(--hot);font-weight:700}
+svg .big{font-size:20px}
+svg .d{fill:var(--dim)}
+svg .s{font-size:13px}
+svg .x{fill:var(--bad)}
+svg .m{text-anchor:middle}
+svg .e{text-anchor:end}
+svg .inv{fill:var(--bg);font-weight:700}
+svg .box{fill:var(--lift);stroke:var(--line);stroke-width:1.5}
+svg .hot{stroke:var(--ink);stroke-width:2;filter:drop-shadow(0 0 5px var(--glow))}
+svg .bad{stroke:var(--bad)}
+svg .fill{fill:var(--ink);stroke:none}
+svg .fillbad{fill:var(--bad);stroke:none}
+svg .dash{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:6 6}
+svg .l{fill:none;stroke:var(--dim);stroke-width:2}
+svg .lh{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg .lx{fill:none;stroke:var(--bad);stroke-width:2}
+svg .tip{fill:var(--dim)}
+svg .tiph{fill:var(--ink)}
+svg .tipx{fill:var(--bad)}
+svg .dot{fill:var(--hot);filter:drop-shadow(0 0 6px var(--ink))}
+svg .flow{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 10;stroke-linecap:round;animation:flow 1.2s linear infinite}
+svg .blink{animation:blink 1.6s steps(1) infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){svg .flow,svg .blink{animation:none}}
+</style>
+<text class="h" x="30" y="74" xml:space="preserve">monitor</text>
+<text class="h" x="30" y="150" xml:space="preserve">port mail.out</text>
+<text class="h" x="30" y="214" xml:space="preserve">your body</text>
+<text class="s d" x="30" y="232" xml:space="preserve">on this thread</text>
+<text class="h" x="30" y="292" xml:space="preserve">anyone else</text>
+<rect class="box" x="220" y="48" width="170" height="40"/>
+<text class="m s" x="305" y="73" xml:space="preserve">decides</text>
+<rect class="box" x="650" y="48" width="170" height="40"/>
+<text class="m s" x="735" y="73" xml:space="preserve">records, settles</text>
+<path class="dash" d="M390 68H650"/>
+<path class="lh" d="M200 164H400V126H640V164H930"/>
+<text class="h m" x="520" y="150" xml:space="preserve">open</text>
+<text class="s d m" x="240" y="154" xml:space="preserve">closed</text>
+<text class="s d m" x="880" y="154" xml:space="preserve">closed</text>
+<rect class="box hot" x="412" y="194" width="150" height="38"/>
+<text class="s m" x="487" y="218" xml:space="preserve">mail.send(..)</text>
+<path class="dash" d="M400 48V324"/>
+<path class="dash" d="M640 48V324"/>
+<path class="lx" d="M300 304V178"/>
+<path class="lx" d="M293 157l14 14M307 157l-14 14" style="stroke-width:3"/>
+<path class="lx" d="M602 304V164"/>
+<path class="lx" d="M595 143l14 14M609 143l-14 14" style="stroke-width:3"/>
+<path class="lx" d="M790 304V178"/>
+<path class="lx" d="M783 157l14 14M797 157l-14 14" style="stroke-width:3"/>
+<text class="s x m" x="300" y="322" xml:space="preserve">before: panic</text>
+<text class="s x m" x="520" y="322" xml:space="preserve">another thread: panic</text>
+<text class="s x m" x="790" y="322" xml:space="preserve">after: panic</text>
+<path class="l" d="M200 350H914"/>
+<path class="tip" d="M916 342l14 8-14 8z"/>
+<text class="s d" x="30" y="355" xml:space="preserve">time</text>
+<circle class="dot" r="6"><animateMotion dur="2.6s" repeatCount="indefinite" path="M412 184H562"/></circle>
+</svg>

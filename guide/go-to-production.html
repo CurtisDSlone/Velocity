@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Go to production - Velocity user guide</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="guide.css">
+<script>try{const t=localStorage.getItem('guide-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<div class="themes" role="radiogroup" aria-label="Theme" hidden><input type="radio" name="theme" value="amber" aria-label="amber" data-name="amber" style="--is:#ffa62b"><input type="radio" name="theme" value="green" aria-label="green" data-name="green" style="--is:#3ddc7f" checked><input type="radio" name="theme" value="ice" aria-label="ice" data-name="ice" style="--is:#3dc8ff"><input type="radio" name="theme" value="plasma" aria-label="plasma" data-name="plasma" style="--is:#ff5a2a"><input type="radio" name="theme" value="mono" aria-label="mono" data-name="mono" style="--is:#d3d7de"><input type="radio" name="theme" value="dracula" aria-label="dracula" data-name="dracula" style="--is:#ff79c6"><input type="radio" name="theme" value="nord" aria-label="nord" data-name="nord" style="--is:#88c0d0"><input type="radio" name="theme" value="gruvbox" aria-label="gruvbox" data-name="gruvbox" style="--is:#fabd2f"><input type="radio" name="theme" value="tokyo-night" aria-label="tokyo-night" data-name="tokyo-night" style="--is:#7aa2f7"><input type="radio" name="theme" value="catppuccin" aria-label="catppuccin" data-name="catppuccin" style="--is:#cba6f7"><input type="radio" name="theme" value="paper" aria-label="paper" data-name="paper" style="--is:#f7f4ea"><input type="radio" name="theme" value="solarized-light" aria-label="solarized-light" data-name="solarized-light" style="--is:#eee8d5"></div>
+<div class="wrap">
+<header id="top">
+<a class="home" href="index.html" aria-label="Velocity user guide"><svg viewBox="0 0 740 120" shape-rendering="crispEdges" aria-hidden="true"><path style="fill:color-mix(in srgb,var(--line) 25%,var(--bg))" d="M10 0h20v10h-20zM60 10h10v10h-10zM20 20h20v10h-20zM40 40h10v10h-10zM20 60h20v10h-20zM70 70h10v10h-10zM30 80h20v10h-20zM70 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 50%,var(--bg))" d="M30 0h20v10h-20zM70 10h10v10h-10zM40 20h10v10h-10zM50 40h10v10h-10zM70 50h10v10h-10zM40 60h20v10h-20zM80 70h10v10h-10zM50 80h20v10h-20zM80 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 75%,var(--bg))" d="M50 0h10v10h-10zM50 20h20v10h-20zM90 30h10v10h-10zM60 40h20v10h-20zM80 50h10v10h-10zM60 60h10v10h-10zM70 80h10v10h-10zM90 90h10v10h-10z"/>
+<path style="fill:var(--line)" d="M60 0h20v10h-20zM80 10h10v10h-10zM70 20h10v10h-10zM80 40h10v10h-10zM90 50h10v10h-10zM70 60h20v10h-20zM90 70h10v10h-10zM80 80h20v10h-20zM100 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 25%,var(--line))" d="M80 0h20v10h-20zM90 10h10v10h-10zM80 20h20v10h-20zM90 40h10v10h-10zM90 60h20v10h-20zM100 70h10v10h-10zM100 80h20v10h-20zM110 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 50%,var(--line))" d="M100 0h10v10h-10zM100 10h10v10h-10zM100 20h10v10h-10zM100 30h10v10h-10zM100 40h10v10h-10zM100 50h10v10h-10zM110 60h10v10h-10zM110 70h10v10h-10zM120 80h10v10h-10zM120 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 50%,var(--dim))" d="M110 0h20v10h-20zM170 0h10v10h-10zM110 10h20v10h-20zM170 10h10v10h-10zM110 20h20v10h-20zM170 20h10v10h-10zM110 30h20v10h-20zM170 30h10v10h-10zM110 40h20v10h-20zM170 40h10v10h-10zM110 50h20v10h-20zM170 50h10v10h-10zM120 60h20v10h-20zM160 60h20v10h-20zM120 70h20v10h-20zM160 70h20v10h-20zM130 80h40v10h-40zM130 90h40v10h-40z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 75%,var(--dim))" d="M180 0h10v10h-10zM200 0h70v10h-70zM280 0h20v10h-20zM180 10h10v10h-10zM200 10h70v10h-70zM280 10h20v10h-20zM180 20h10v10h-10zM200 20h20v10h-20zM280 20h20v10h-20zM180 30h10v10h-10zM200 30h20v10h-20zM280 30h20v10h-20zM180 40h10v10h-10zM200 40h50v10h-50zM280 40h20v10h-20zM180 50h10v10h-10zM200 50h50v10h-50zM280 50h20v10h-20zM200 60h20v10h-20zM280 60h20v10h-20zM200 70h20v10h-20zM280 70h20v10h-20zM200 80h70v10h-70zM280 80h20v10h-20zM200 90h70v10h-70zM280 90h20v10h-20z"/>
+<path style="fill:var(--ink)" d="M370 0h60v10h-60zM370 10h60v10h-60zM360 20h20v10h-20zM420 20h10v10h-10zM360 30h20v10h-20zM420 30h10v10h-10zM360 40h20v10h-20zM420 40h10v10h-10zM360 50h20v10h-20zM420 50h10v10h-10zM360 60h20v10h-20zM420 60h10v10h-10zM360 70h20v10h-20zM420 70h10v10h-10zM300 80h50v10h-50zM370 80h60v10h-60zM300 90h50v10h-50zM370 90h60v10h-60z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 33%,var(--ink))" d="M460 0h60v10h-60zM530 0h20v10h-20zM460 10h60v10h-60zM530 10h20v10h-20zM430 20h10v10h-10zM450 20h20v10h-20zM530 20h20v10h-20zM430 30h10v10h-10zM450 30h20v10h-20zM530 30h20v10h-20zM430 40h10v10h-10zM450 40h20v10h-20zM530 40h20v10h-20zM430 50h10v10h-10zM450 50h20v10h-20zM530 50h20v10h-20zM430 60h10v10h-10zM450 60h20v10h-20zM530 60h20v10h-20zM430 70h10v10h-10zM450 70h20v10h-20zM530 70h20v10h-20zM460 80h60v10h-60zM530 80h20v10h-20zM460 90h60v10h-60zM530 90h20v10h-20z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 67%,var(--ink))" d="M560 0h80v10h-80zM650 0h20v10h-20zM560 10h80v10h-80zM650 10h20v10h-20zM590 20h20v10h-20zM660 20h20v10h-20zM590 30h20v10h-20zM660 30h20v10h-20zM590 40h20v10h-20zM670 40h10v10h-10zM590 50h20v10h-20zM670 50h10v10h-10zM590 60h20v10h-20zM590 70h20v10h-20zM590 80h20v10h-20zM590 90h20v10h-20z"/>
+<path style="fill:var(--hot)" d="M710 0h20v10h-20zM710 10h20v10h-20zM700 20h20v10h-20zM700 30h20v10h-20zM680 40h30v10h-30zM680 50h30v10h-30zM680 60h20v10h-20zM680 70h20v10h-20zM680 80h20v10h-20zM680 90h20v10h-20z"/>
+<path style="fill:none;stroke:color-mix(in srgb,var(--dim) 25%,var(--line));stroke-width:1.5" d="M130 6H137V20M130 14H133V20M190 6H197V20M190 14H193V20M270 6H277V20M270 14H273V20M300 6H307V20M300 14H303V20M430 6H437V20M430 14H433V20M520 6H527V20M520 14H523V20M550 6H557V20M550 14H553V20M640 6H647V20M640 14H643V20M670 6H677V20M670 14H673V20M730 6H737V20M730 14H733V20M133 20v20M137 20v20M193 20v20M197 20v20M230 26H223V40M230 34H227V40M230 26h10M230 34h10M240 26h10M240 34h10M250 26h10M250 34h10M260 26h10M260 34h10M270 34H277V20M270 26H273V20M303 20v20M307 20v20M390 26H383V40M390 34H387V40M390 26h10M390 34h10M400 26h10M400 34h10M410 26h10M410 34h10M440 26H447V40M440 34H443V40M480 26H473V40M480 34H477V40M480 26h10M480 34h10M490 26h10M490 34h10M500 26h10M500 34h10M510 26h10M510 34h10M520 34H527V20M520 26H523V20M553 20v20M557 20v20M570 34H563V20M570 26H567V20M570 26h10M570 34h10M580 26h10M580 34h10M620 26H613V40M620 34H617V40M620 26h10M620 34h10M630 26h10M630 34h10M640 34H647V20M640 26H643V20M660 34H653V20M660 26H657V20M680 26H687V40M680 34H683V40M730 26H723V40M730 34H727V40M730 34H737V20M730 26H733V20M133 40v20M137 40v20M193 40v20M197 40v20M250 46H257V60M250 54H253V60M303 40v20M307 40v20M383 40v20M387 40v20M443 40v20M447 40v20M473 40v20M477 40v20M553 40v20M557 40v20M613 40v20M617 40v20M670 54H663V40M670 46H667V40M720 46H713V60M720 54H717V60M720 54H727V40M720 46H723V40M140 66H147V80M140 74H143V80M190 66H183V80M190 74H187V80M190 74H197V60M190 66H193V60M230 66H223V80M230 74H227V80M230 66h10M230 74h10M240 66h10M240 74h10M250 74H257V60M250 66H253V60M303 60v20M307 60v20M383 60v20M387 60v20M443 60v20M447 60v20M473 60v20M477 60v20M553 60v20M557 60v20M613 60v20M617 60v20M680 74H673V60M680 66H677V60M710 66H703V80M710 74H707V80M710 74H717V60M710 66H713V60M180 86H173V100M180 94H177V100M180 94H187V80M180 86H183V80M270 86H277V100M270 94H273V100M350 86H357V100M350 94H353V100M370 94H363V80M370 86H367V80M440 86H433V100M440 94H437V100M440 94H447V80M440 86H443V80M460 94H453V80M460 86H457V80M520 86H527V100M520 94H523V100M553 80v20M557 80v20M613 80v20M617 80v20M703 80v20M707 80v20M140 114H133V100M140 106H137V100M140 106h10M140 114h10M150 106h10M150 114h10M160 106h10M160 114h10M170 114H177V100M170 106H173V100M210 114H203V100M210 106H207V100M210 106h10M210 114h10M220 106h10M220 114h10M230 106h10M230 114h10M240 106h10M240 114h10M250 106h10M250 114h10M260 106h10M260 114h10M270 114H277V100M270 106H273V100M290 114H283V100M290 106H287V100M290 106h10M290 114h10M300 106h10M300 114h10M310 106h10M310 114h10M320 106h10M320 114h10M330 106h10M330 114h10M340 106h10M340 114h10M350 114H357V100M350 106H353V100M380 114H373V100M380 106H377V100M380 106h10M380 114h10M390 106h10M390 114h10M400 106h10M400 114h10M410 106h10M410 114h10M420 106h10M420 114h10M430 114H437V100M430 106H433V100M470 114H463V100M470 106H467V100M470 106h10M470 114h10M480 106h10M480 114h10M490 106h10M490 114h10M500 106h10M500 114h10M510 106h10M510 114h10M520 114H527V100M520 106H523V100M540 114H533V100M540 106H537V100M540 106h10M540 114h10M550 114H557V100M550 106H553V100M600 114H593V100M600 106H597V100M600 106h10M600 114h10M610 114H617V100M610 106H613V100M690 114H683V100M690 106H687V100M690 106h10M690 114h10M700 114H707V100M700 106H703V100"/></svg></a><p class="part">How to</p><h1>Go to production<i></i></h1>
+<p>The tests pass against a fake, and the record of every run is gone when the program ends. Before a program runs where it matters, two things have to change: the real binding has to have worked at least once under your eyes, and the record has to outlive the run. After this page both are done, a second run cannot repeat the first, and you can read later what the program did.</p>
+<p>The steps continue the <code class=nb>notices</code> program of <a href="first-program.html">Your first program</a>, which already has two compositions: <code class=nb>composition()</code> with the fake, for tests, and <code class=nb>production()</code> with <code class=nb>FileNotices</code>, for real. Work on a branch, <code>git switch -c ledger</code>, and delete a <code class=nb>board.txt</code> left from an earlier run.</p>
+</header>
+<div class="cols">
+<nav aria-label="Guide"><label>Search<input type="search" placeholder="type / to search" autocomplete="off"></label><div class="found" hidden></div><div class="tree"><h3>Start</h3><ol><li><a href="index.html">Velocity user guide</a></li><li><a href="install.html">Install and create a project</a></li><li><a href="first-program.html">Your first program</a></li><li><a href="change-and-accept.html">Change it, and accept what it does</a></li><li><a href="with-an-agent.html">Work with an agent</a></li><li><a href="walkthrough.html">Walk through a real app</a></li></ol><h3>Ideas</h3><ol><li><a href="monitor.html">The monitor</a></li><li><a href="pieces.html">Pieces</a></li><li><a href="policies.html">Policies</a></li><li><a href="traces.html">Traces</a></li><li><a href="checking.html">Checking</a></li><li><a href="state.html">State contracts</a></li><li><a href="rules-between-components.html">Rules between components</a></li><li><a href="store.html">The store</a></li><li><a href="modules.html">Module boundaries</a></li><li><a href="specs.html">Specs</a></li></ol><h3>How to</h3><ol><li><a href="use-a-crate.html">Use a crate</a></li><li><a href="test-it.html">Test it</a></li><li><a href="keep-state.html">Keep state in a component</a></li><li><a href="stream-and-cancel.html">Stream and cancel</a></li><li><a href="investigate.html">Investigate</a></li><li><a href="review-and-approve.html">Review and approve</a></li><li><a href="recover.html">Recover</a></li><li><a href="go-to-production.html" aria-current=page>Go to production</a><ol><li><a href="#1-exercise-the-real-binding">1. Exercise the real binding</a></li><li><a href="#2-give-it-a-ledger">2. Give it a ledger</a></li><li><a href="#3-one-ledger-or-one-for-each-run">3. One ledger, or one for each run</a></li><li><a href="#4-decide-what-happens-when-the-rules-change">4. Decide what happens when the rules change</a></li><li><a href="#5-keep-private-values-out-of-the-record">5. Keep private values out of the record</a></li><li><a href="#6-read-what-it-did">6. Read what it did</a></li><li><a href="#before-you-call-it-ready">Before you call it ready</a></li><li><a href="#when-it-goes-wrong">When it goes wrong</a></li></ol></li><li><a href="write-a-spec.html">Write a spec</a></li><li><a href="release.html">Release</a></li></ol><h3>Look up</h3><ol><li><a href="commands.html">Commands</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="policy-files.html">Policy files</a></li><li><a href="attributes.html">Attributes</a></li><li><a href="check-report.html">Check report</a></li><li><a href="refusals.html">Refusals</a></li><li><a href="glossary.html">Glossary</a></li></ol></div></nav>
+<main>
+<section id="1-exercise-the-real-binding">
+<h2>1. Exercise the real binding</h2>
+<p>No test so far has run <code class=nb>FileNotices</code>. A passing check says nothing about it: not that the path is right, nor that the second notice lands after the first.</p>
+<figure><div class="art" tabindex="0" role="group" aria-label="Everything up to the port has been tested, with a fake in it. The real binding has not run, and a test of the binding alone reaches it"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 336" role="img" aria-label="The program as a chain: a call, the monitor, the component, the port. All of it has been tested with a fake in the port. The real binding in the same port has not run yet, and a test of the binding alone reaches it from the other side.">
+<path class="dash" d="M14 40H946V116H612V152H14Z"/><text class="d s" x="28" y="30">what your tests have run</text>
+<rect class="box" x="34" y="78" width="110" height="56"/><text class="m" x="89" y="111">a call</text>
+<path class="lh" d="M144 106H166"/><path class="tiph" d="M164 99l12 7-12 7z"/>
+<rect class="box hot" x="178" y="78" width="140" height="56"/><text class="h m" x="248" y="102">monitor</text><text class="s d m" x="248" y="121">and the rules</text>
+<path class="lh" d="M318 106H338"/><path class="tiph" d="M336 99l12 7-12 7z"/>
+<rect class="box" x="350" y="78" width="130" height="56"/><text class="m" x="415" y="102">Notifier</text><text class="s d m" x="415" y="121">your code</text>
+<path class="lh" d="M480 106H548"/><text class="s m" x="548" y="66">port notice.out</text>
+<path class="lx" d="M548 106L628 188" stroke-dasharray="6 6"/><text class="s x e" x="590" y="192">cargo run</text>
+<path class="lh" d="M548 106L628 74" style="stroke-width:5"/><circle class="tiph" cx="548" cy="106" r="8"/>
+<circle class="tiph" cx="628" cy="74" r="6"/><path class="lh" d="M628 74H690"/><path class="tiph" d="M688 67l12 7-12 7z"/>
+<rect class="box hot" x="702" y="50" width="230" height="52"/><text class="h" x="718" y="72">FakeNotices</text><text class="s d" x="718" y="91">in every test</text>
+<circle cx="628" cy="188" r="6" fill="var(--bg)" stroke="var(--bad)" stroke-width="2"/><path class="lx" d="M634 188H690" stroke-dasharray="6 6"/><path class="tipx" d="M688 181l12 7-12 7z"/>
+<rect class="box bad" x="702" y="168" width="230" height="58"/><text class="x" x="718" y="192">FileNotices</text><text class="s x" x="718" y="212">no test has run it</text>
+<path class="l" d="M817 226V250"/><path class="tip" d="M810 248l7 12 7-12z"/>
+<path class="box" d="M744 262H874L890 278V318H744Z"/><path class="l" d="M874 262V278H890" style="stroke-width:1.5"/><text class="m" x="817" y="302">board.txt</text>
+<rect class="box hot" x="34" y="226" width="388" height="62"/><text class="h" x="50" y="252">a test of the binding itself</text><text class="s" x="50" y="273">velocity::outside_monitor(PORT, || ...)</text>
+<path class="flow" d="M424 257H600V212H690"/><path class="tiph" d="M688 205l12 7-12 7z"/><text class="s d" x="440" y="278">the binding alone</text>
+</svg></div><figcaption>The same call, monitor and component, and one piece nobody has tried.</figcaption></figure>
+<p>Two ways to find out. The first is a test of the binding on its own, against something real but yours, here a file in the temporary directory. Add it in <code>mod tests</code> of <code>src/notifier.rs</code>:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>    #[test]
+    fn the_file_board_keeps_every_notice() {
+        let path = std::env::temp_dir().join(format!(<span class="s">"notices-{}"</span>, std::process::id()));
+        velocity::outside_monitor(PORT, || {
+            let board = FileNotices { path: path.clone() };
+            assert_eq!(board.post(<span class="s">"Lunch is at noon"</span>), Ok(1));
+            assert_eq!(board.post(<span class="s">"Bring a chair"</span>), Ok(2));
+            let nowhere = FileNotices {
+                path: path.join(<span class="s">"below/a/file"</span>),
+            };
+            assert!(nowhere.post(<span class="s">"lost"</span>).is_err());
+        });
+        assert_eq!(
+            std::fs::read_to_string(&amp;path).expect(<span class="s">"the board"</span>),
+            <span class="s">"Lunch is at noon\nBring a chair\n"</span>
+        );
+        std::fs::remove_file(path).expect(<span class="s">"clean up"</span>);
+    }</code></pre></div>
+<p><code>velocity::outside_monitor</code> lets a binding be called with no monitor in front of it. That is right for a test of the binding and for nothing else. In the program itself the check reports each use.</p>
+<p>The second way is a rehearsal: run the program once against a test account, a local server or a spare directory, and look at the result with your own eyes. For a service that costs money or cannot be undone, this is the only way. <a href="use-a-crate.html#7-try-the-real-one">Use a crate</a> has an example.</p>
+</section>
+<section id="2-give-it-a-ledger">
+<h2>2. Give it a ledger</h2>
+<p><code>LocalTransitionMonitor</code> keeps its record in memory. <code>StoreTransitionMonitor</code> keeps it in a directory, in the same form as the check's <a href="store.html">store</a>. That directory is the program's <b>ledger</b>. Add the crate that opens it:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo add velocity-store --path=<span class="s">"$checkout/crates/velocity-store"</span></code></pre></div>
+<p><code class=nb>$checkout</code> is your copy of the Velocity repository. In <code class=nb>src/main.rs</code>, replace everything from <code>mod composition;</code> down:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>mod composition;
+mod notifier;
+
+use notifier::{FakeNotices, FileNotices, Notices, Notifier};
+use velocity::{
+    Acceptance, LocalTransitionMonitor, Session, StoreTransitionMonitor, TransitionMonitor,
+};
+use velocity_store::Store;
+
+<span class="c">/// Posts each text through the monitor it is given, and returns how many were not posted.</span>
+fn post&lt;N: Notices&gt;(
+    monitor: &amp;mut impl TransitionMonitor,
+    run: &amp;str,
+    notices: N,
+    texts: &amp;[String],
+) -&gt; usize {
+    let mut session = Session::new(run, <span class="s">"notices@0.1.0"</span>);
+    let notifier = Notifier { notices };
+    let mut refused = 0;
+    for text in texts {
+        <span class="c">// Whoever runs this program is the editor. A real one would find out who is asking.</span>
+        let call = session.invocation(monitor, <span class="s">"notice"</span>).approved_by(<span class="s">"editor"</span>);
+        match notifier.notice_post(monitor, &amp;call, text.clone()) {
+            Ok(receipt) =&gt; println!(<span class="s">"posted {text:?}. On the board: {}"</span>, receipt.output),
+            Err(error) =&gt; {
+                refused += 1;
+                println!(<span class="s">"not posted {text:?}: {error}"</span>);
+            }
+        }
+    }
+    refused
+}
+
+<span class="c">/// The ledger in this directory. The first run makes it.</span>
+fn open(ledger: &amp;str) -&gt; Result&lt;StoreTransitionMonitor, String&gt; {
+    let store = Store::open(ledger).map_err(|error| error.to_string())?;
+    let selected = store.read_ref(<span class="s">"composition/current"</span>);
+    if selected.map_err(|error| error.to_string())?.is_none() {
+        composition::production().select(&amp;store, None)?;
+    }
+    if let Some(change) = StoreTransitionMonitor::pending_change(ledger, composition::policies())? {
+        return Err(format!(
+            <span class="s">"the rules changed since {ledger} was written:\n{change}"</span>
+        ));
+    }
+    StoreTransitionMonitor::open(ledger, composition::policies())
+}
+
+<span class="c">/// A person accepts that this ledger goes on under the rules as they are now.</span>
+fn accept(ledger: &amp;str, by: &amp;str) -&gt; Result&lt;usize, String&gt; {
+    let acceptance = Acceptance {
+        by: by.into(),
+        reason: <span class="s">"accepted at the command line"</span>.into(),
+        ..Acceptance::default()
+    };
+    StoreTransitionMonitor::carry_forward(ledger, composition::policies(), &amp;acceptance)?;
+    Ok(0)
+}
+
+fn setting(name: &amp;str) -&gt; Result&lt;String, String&gt; {
+    std::env::var(name).map_err(|_| format!(<span class="s">"set {name}"</span>))
+}
+
+fn run() -&gt; Result&lt;usize, String&gt; {
+    let texts: Vec&lt;String&gt; = std::env::args().skip(1).collect();
+    match texts.first().map(String::as_str) {
+        Some(<span class="s">"--dry-run"</span>) =&gt; {
+            let mut monitor =
+                LocalTransitionMonitor::new(&amp;composition::composition(), composition::policies())?;
+            Ok(post(&amp;mut monitor, <span class="s">"dry"</span>, FakeNotices, &amp;texts[1..]))
+        }
+        Some(<span class="s">"--accept-rules"</span>) =&gt; accept(&amp;setting(<span class="s">"NOTICES_LEDGER"</span>)?, &amp;setting(<span class="s">"USER"</span>)?),
+        _ =&gt; {
+            let mut monitor = open(&amp;setting(<span class="s">"NOTICES_LEDGER"</span>)?)?;
+            let board = FileNotices {
+                path: <span class="s">"board.txt"</span>.into(),
+            };
+            Ok(post(&amp;mut monitor, &amp;setting(<span class="s">"NOTICES_RUN"</span>)?, board, &amp;texts))
+        }
+    }
+}
+
+fn main() {
+    match run() {
+        Ok(0) =&gt; {}
+        Ok(_) =&gt; std::process::exit(1),
+        Err(error) =&gt; {
+            eprintln!(<span class="s">"notices: {error}"</span>);
+            std::process::exit(2);
+        }
+    }
+}</code></pre></div>
+<p>What is new:</p>
+<ul><li><b><code class=nb>post</code> takes any monitor.</b> <code>impl TransitionMonitor</code> is either kind, so a dry run and a real run go through the same code.</li><li><b><code class=nb>open</code> selects the composition once.</b> A ledger has to know which composition it records, and a new one is told <code class=nb>production()</code>.</li><li><b>Each run has a name.</b> The caller gives it, in <code class=nb>NOTICES_RUN</code>. It begins every request ID, such as <code>monday/notice-1</code>.</li></ul>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo fmt
+cargo velocity check
+export NOTICES_LEDGER=ledger
+NOTICES_RUN=monday cargo run -q -- <span class="s">"Lunch is at noon"</span>
+NOTICES_RUN=monday cargo run -q -- <span class="s">"Lunch is at noon"</span></code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">posted "Lunch is at noon". On the board: 1
+</span><span class="w">not posted "Lunch is at noon": transition <span class="no">denied:</span> IdempotencyConflict</span></code></pre></div>
+<p>The second command is what happens when a scheduler retries a job it thought had failed. The ledger knows the request, and there is one notice on the board. So the name must be the same for a retry and different for new work: a date, a job number, never a random value.</p>
+<p>Keep ledgers out of Git: add <code class=nb>ledger*</code> to <code class=nb>.gitignore</code>.</p>
+</section>
+<section id="3-one-ledger-or-one-for-each-run">
+<h2>3. One ledger, or one for each run</h2>
+<p>Carry on with the same ledger, one notice a day:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>NOTICES_RUN=tuesday cargo run -q -- <span class="s">"Bring a chair"</span>
+NOTICES_RUN=wednesday cargo run -q -- <span class="s">"And a hat"</span></code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">posted "Bring a chair". On the board: 2
+</span><span class="w">not posted "And a hat": transition <span class="no">denied:</span> Budget</span></code></pre></div>
+<p>The limit is 2, and a budget belongs to the ledger. <code>window: run</code> in the policy means the life of a ledger, and not a day or a start of the program. With a ledger for each run, as in <code>NOTICES_LEDGER=ledgers/wednesday</code>, all three are posted.</p>
+<figure><div class="art" tabindex="0" role="group" aria-label="Three runs into one ledger, where the third is refused, and the same three each with a ledger of its own"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-label="Three runs with a limit of two. With one shared ledger the third run is refused, because the first two used the budget up. With a ledger for each run, every run starts with a full budget and all three post, but none knows of the others.">
+<style>
+.prl-run{animation:prl-in 6s ease-in-out infinite}
+@keyframes prl-in{0%,8%{transform:translateX(0);opacity:1}30%,80%{transform:translateX(126px);opacity:1}90%,100%{transform:translateX(126px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.prl-run{animation:none;opacity:0}}
+</style>
+<text class="h" x="24" y="34">one ledger for every run</text><text class="s d" x="268" y="34">the limit is for all of them together</text>
+<text x="40" y="84">monday</text><text x="40" y="134">tuesday</text><text class="x" x="40" y="184">wednesday</text>
+<path class="lh" d="M150 79H296"/><path class="tiph" d="M294 72l14 7-14 7z"/>
+<path class="lh" d="M150 129H296"/><path class="tiph" d="M294 122l14 7-14 7z"/>
+<path class="lx" d="M150 179H296M289 169v20"/>
+<rect class="box hot" x="312" y="54" width="324" height="150"/><text class="h" x="330" y="82">ledger</text>
+<text class="s d" x="330" y="110">used of 2</text><rect class="fill" x="420" y="97" width="90" height="16"/><rect class="fill" x="516" y="97" width="90" height="16"/>
+<text class="s" x="330" y="142">#1 applied  monday</text><text class="s" x="330" y="163">#2 applied  tuesday</text><text class="s x" x="330" y="184">#3 denied: Budget</text>
+<text class="s" x="662" y="96">knows every request ever made,</text><text class="s" x="662" y="115">so none is done twice</text><text class="s d" x="662" y="149">a limit is never given back</text><text class="s d" x="662" y="168">new rules wait for a person</text>
+<path class="dash" d="M24 232H936"/>
+<text class="h" x="24" y="268">a ledger for each run</text><text class="s d" x="240" y="268">the limit starts again every time</text>
+<text x="40" y="312">monday</text><text x="40" y="362">tuesday</text><text x="40" y="412">wednesday</text>
+<path class="lh" d="M150 307H296M150 357H296M150 407H296"/><path class="tiph" d="M294 300l14 7-14 7zM294 350l14 7-14 7zM294 400l14 7-14 7z"/>
+<g><rect class="box hot" x="312" y="286" width="324" height="42"/><text class="s" x="330" y="312">1 of 2</text><rect class="fill" x="420" y="299" width="90" height="16"/><rect class="dash" x="516" y="299" width="90" height="16"/></g>
+<g><rect class="box hot" x="312" y="336" width="324" height="42"/><text class="s" x="330" y="362">1 of 2</text><rect class="fill" x="420" y="349" width="90" height="16"/><rect class="dash" x="516" y="349" width="90" height="16"/></g>
+<g><rect class="box hot" x="312" y="386" width="324" height="42"/><text class="s" x="330" y="412">1 of 2</text><rect class="fill" x="420" y="399" width="90" height="16"/><rect class="dash" x="516" y="399" width="90" height="16"/></g>
+<text class="s" x="662" y="312">new rules apply to the next run</text><text class="s" x="662" y="331">with no question asked</text><text class="s d" x="662" y="365">knows nothing of the run before:</text><text class="s d" x="662" y="384">a repeat in a new ledger</text><text class="s d" x="662" y="403">is done again</text>
+<circle class="dot prl-run" cx="160" cy="79" r="5"/><circle class="dot prl-run" style="animation-delay:.5s" cx="160" cy="129" r="5"/><circle class="dot prl-run" cx="160" cy="307" r="5"/><circle class="dot prl-run" style="animation-delay:.5s" cx="160" cy="357" r="5"/><circle class="dot prl-run" style="animation-delay:1s" cx="160" cy="407" r="5"/>
+</svg></div><figcaption>Neither is the right one. They promise different things.</figcaption></figure>
+<table><thead><tr><th scope="col">Choose</th><th scope="col">When</th></tr></thead><tbody><tr><td data-l="Choose">one ledger for each run</td><td data-l="When">each run is a job of its own, and a limit should hold for one job. The name of the run can be the name of the directory, and then a retry finds its own ledger</td></tr><tr><td data-l="Choose">one shared ledger</td><td data-l="When">a limit or a <a href="state.html">state</a> must hold from one run to the next: one payment for each order, a task that must be verified before it is finished</td></tr></tbody></table>
+<p>Either way, one program at a time writes to a ledger. When another is in the middle of a call, or has written since this one opened the ledger, a call is refused before it does anything, with <code>monitor failure: the call did not run</code>.</p>
+</section>
+<section id="4-decide-what-happens-when-the-rules-change">
+<h2>4. Decide what happens when the rules change</h2>
+<p>A ledger is a history under certain rules. Raise the limit in <code>velocity/policies/notice.post.yaml</code> from 2 to 5, and run again with the shared ledger:</p>
+<div class="code"><div class="bar"><span>yaml</span><button type="button">Copy</button></div><pre tabindex=0><code>        limit: 5</code></pre></div>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>NOTICES_RUN=wednesday cargo run -q -- <span class="s">"And a hat"</span></code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">notices: the rules changed since ledger was written:
+</span><span class="w">policy changed: notice.post.v1</span></code></pre></div>
+<p>Nothing ran. The new rule came with the new program, and whoever started the program may not know of it. That is what <code class=nb>--accept-rules</code> in the code above is for. The person who runs it says yes, and the ledger records who did:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo run -q -- --accept-rules
+NOTICES_RUN=wednesday cargo run -q -- <span class="s">"And a hat"</span></code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">posted "And a hat". On the board: 3</span></code></pre></div>
+<p>The two used calls still count, so two of the five are left. Ask in the same place where your program asks people other things, and do not call <code class=nb>carry_forward</code> only to get past the refusal.</p>
+<p>With a ledger for each run the question never comes up, since each is made under the rules of its day.</p>
+</section>
+<section id="5-keep-private-values-out-of-the-record">
+<h2>5. Keep private values out of the record</h2>
+<p>A record is read by people, and copied into reports. Know what is in it:</p>
+<table><thead><tr><th scope="col"></th><th scope="col">Input</th><th scope="col">Output</th><th scope="col">Error text</th></tr></thead><tbody><tr><td data-l="">a test's trace</td><td data-l="Input">in full</td><td data-l="Output">in full</td><td data-l="Error text">in full</td></tr><tr><td data-l="">a test's trace, with <code>trace: hashes</code></td><td data-l="Input">a hash</td><td data-l="Output">a hash</td><td data-l="Error text">a hash</td></tr><tr><td data-l="">a ledger</td><td data-l="Input">a hash, always</td><td data-l="Output">in full, always</td><td data-l="Error text">in full</td></tr></tbody></table>
+<p><code>trace: hashes</code> is one line in the policy:</p>
+<div class="code"><div class="bar"><span>yaml</span><button type="button">Copy</button></div><pre tabindex=0><code>    trace: hashes</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">#1 notice.post.v1 on Notifier.notice.out [FakeNotices Fake] capability=notice.post approval=editor -&gt; applied
+</span><span class="w" style="--n:4">    in  sha256:861e7e2668ca
+</span><span class="w" style="--n:4">    out sha256:6b86b273ff34</span></code></pre></div>
+<p>Adding the line is itself a change of rules, so a shared ledger asks again, as in step 4. Three things the line does not do:</p>
+<ul><li><b>A ledger keeps error text.</b> So does whoever gets the error. No binding puts a password, a token or a customer's name in one.</li><li><b>A hash does not hide what can be guessed.</b> Whoever has a list of likely values can hash them all. That is fine for a letter and useless for a four-digit code.</li><li><b>A ledger keeps outputs.</b> It must, to answer a repeated request. Do not return a secret from a transition. Return a name for it, and let the next binding look it up.</li></ul>
+<p>A secret the binding itself needs, such as an API key, belongs in the binding's own field, as <code class=nb>path</code> does in <code class=nb>FileNotices</code>. It is never an input, so it is never recorded.</p>
+</section>
+<section id="6-read-what-it-did">
+<h2>6. Read what it did</h2>
+<p><code class=nb>log</code>, <code class=nb>diff</code>, <code class=nb>inspect</code> and <code class=nb>report</code> read a ledger as they read a check's store:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity inspect ledger
+cargo velocity log ledger monitor-head
+cargo velocity report ledger --out=ledger.html</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">composition=notices
+</span><span class="w">components=1
+</span><span class="w">bindings=1
+</span><span class="w">binding Notifier.notice.out -&gt; FileNotices [notices@0.1.0 Production]
+</span><span class="w">...</span></code></pre></div>
+<p><code class=nb>Production</code> in the first is worth a look each time: a ledger that says <code class=nb>Fake</code> belongs to a program that only pretended. The report shows used budgets and each call with its ending, which a check's store cannot know. <a href="investigate.html">Investigate</a> has the rest. To go back to the program as other pages know it, commit this, <code>git switch -</code>, and delete <code class=nb>ledger</code> and <code class=nb>ledger.html</code>, which that branch does not ignore.</p>
+</section>
+<section id="before-you-call-it-ready">
+<h2>Before you call it ready</h2>
+<ul><li>Each <code>mode = "production"</code> binding has run at least once against something real.</li><li>Each has its own limits: how long, how much, how often to try again.</li><li>Each failure that might have happened anyway comes back as <code>PortFailure::Unknown</code>, as in <a href="use-a-crate.html#2-ask-what-each-failure-means">Use a crate</a>.</li><li><code class=nb>main</code> builds the monitor from the composition that names the binding it passes.</li><li><code class=nb>approved_by</code> comes from somebody who was asked. In this example it is a constant, and that is the first thing to replace.</li><li>The name of a run is the same when it is retried.</li><li>Ledgers are backed up like other data, while nothing writes to them.</li><li><a href="review-and-approve.html#6-accept-a-changed-composition"><code>cargo velocity verify .velocity-store <span class="nb">--f</span>ull</code></a> and <a href="release.html"><code>cargo velocity secure</code></a> pass.</li></ul>
+</section>
+<section id="when-it-goes-wrong">
+<h2>When it goes wrong</h2>
+<table><thead><tr><th scope="col">You see</th><th scope="col">It means</th></tr></thead><tbody><tr><td data-l="You see"><code>outside the monitor: ./src/main.rs:69 opens a port with no monitor in front of it</code></td><td data-l="It means">the program uses <code>outside_monitor</code>. The check passes and tells you. Call the transition</td></tr><tr><td data-l="You see"><code>transition denied: IdempotencyConflict</code> on new work</td><td data-l="It means">the run has the name of an earlier one</td></tr><tr><td data-l="You see"><code>transition denied: Budget</code> on the first call</td><td data-l="It means">the ledger is shared and its limit is spent. See step 3</td></tr><tr><td data-l="You see"><code>active policy object differs from requested policy. Carry the ledger forward to accept the change</code></td><td data-l="It means">the rules changed, and the program opens the ledger without asking <code class=nb>pending_change</code> first</td></tr><tr><td data-l="You see"><code>monitor failure: the call did not run: another program is in the middle of a call on this ledger</code></td><td data-l="It means">nothing has happened. Try again when the other is done</td></tr><tr><td data-l="You see"><code>monitor failure: the call did not run: another program has written to this ledger</code></td><td data-l="It means">nothing has happened. Open the ledger again, which reads what the other wrote, and repeat the call</td></tr><tr><td data-l="You see">it was killed, and the ledger ends with <code class=nb>interrupted</code></td><td data-l="It means">the call had begun and nobody saw it end. <code>monitor.interrupted()</code> gives it after <code class=nb>open</code>. Look outside before you repeat it</td></tr><tr><td data-l="You see">the power failed, and the ledger has no line for the last call</td><td data-l="It means">the same, and the note of the call was lost too. Look outside before you repeat it</td></tr><tr><td data-l="You see">the ledger says <code class=nb>Fake</code></td><td data-l="It means">the component was built with the fake binding</td></tr></tbody></table>
+<p class=more><em>More: <a href="monitor.html">The monitor</a>, <a href="store.html">The store</a>, <a href="policies.html">Policies</a>.</em></p>
+</section>
+<div class="turn"><a rel="prev" href="recover.html"><small>Before</small>Recover</a><a rel="next" href="write-a-spec.html"><small>Next</small>Write a spec</a></div>
+</main>
+</div>
+</div>
+<div class="glass"></div>
+<footer><span id="at">Go to production</span><span id="pc"></span><a href="#top">Top</a></footer>
+<script src="search.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

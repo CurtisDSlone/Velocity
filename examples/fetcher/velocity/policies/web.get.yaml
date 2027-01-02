@@ -1,0 +1,11 @@
+version: v1
+policies:
+  - id: web.get
+    transition: web.get.v1
+    capabilities: [web.get]
+    requires:
+      approvals: []
+    budgets:
+      requests:
+        limit: 10
+        window: run

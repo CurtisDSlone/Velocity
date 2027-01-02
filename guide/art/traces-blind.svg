@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 372" role="img" aria-label="A cut through a transition with a recorder at its entrance and one at its exit. Between them, in the dark, the body added a line to the letter before the port. The trace did not change.">
+<style data-kit>
+svg{--bg:#04110a;--lift:#0a2115;--ink:#8be8ab;--hot:#d4ffe0;--dim:#58a877;--line:#235a3a;--glow:#3dff8855;--bad:#ff9a7a;background:var(--bg)}
+/* The drawing kit: the classes every SVG in a guide's art/ may use. */
+.art text,svg text{font-family:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:15px;fill:var(--ink)}
+svg .h{fill:var(--hot);font-weight:700}
+svg .big{font-size:20px}
+svg .d{fill:var(--dim)}
+svg .s{font-size:13px}
+svg .x{fill:var(--bad)}
+svg .m{text-anchor:middle}
+svg .e{text-anchor:end}
+svg .inv{fill:var(--bg);font-weight:700}
+svg .box{fill:var(--lift);stroke:var(--line);stroke-width:1.5}
+svg .hot{stroke:var(--ink);stroke-width:2;filter:drop-shadow(0 0 5px var(--glow))}
+svg .bad{stroke:var(--bad)}
+svg .fill{fill:var(--ink);stroke:none}
+svg .fillbad{fill:var(--bad);stroke:none}
+svg .dash{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:6 6}
+svg .l{fill:none;stroke:var(--dim);stroke-width:2}
+svg .lh{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg .lx{fill:none;stroke:var(--bad);stroke-width:2}
+svg .tip{fill:var(--dim)}
+svg .tiph{fill:var(--ink)}
+svg .tipx{fill:var(--bad)}
+svg .dot{fill:var(--hot);filter:drop-shadow(0 0 6px var(--ink))}
+svg .flow{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 10;stroke-linecap:round;animation:flow 1.2s linear infinite}
+svg .blink{animation:blink 1.6s steps(1) infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){svg .flow,svg .blink{animation:none}}
+</style>
+<rect class="box hot" x="150" y="60" width="520" height="200"/>
+<text class="h" x="170" y="90" xml:space="preserve">mail.send.v1</text>
+<text class="s d e" x="650" y="90" xml:space="preserve">inside: not recorded</text>
+<circle cx="150" cy="170" r="24" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/><circle class="blink" cx="150" cy="170" r="9" fill="var(--hot)"/>
+<text class="m h" x="122" y="128" xml:space="preserve">in</text>
+<circle cx="670" cy="170" r="24" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/><circle class="blink" cx="670" cy="170" r="9" fill="var(--hot)"/>
+<text class="m h" x="704" y="128" xml:space="preserve">out</text>
+<path class="flow" d="M30 170H112"/>
+<path class="tiph" d="M110 162l14 8-14 8z"/>
+<path class="flow" d="M696 170H752"/>
+<path class="tiph" d="M750 162l14 8-14 8z"/>
+<text class="s" x="30" y="156" xml:space="preserve">"Hello"</text>
+<rect class="box" x="206" y="136" width="214" height="68"/>
+<text class="s" x="220" y="162" xml:space="preserve">the body adds a line</text>
+<text class="s x" x="220" y="186" xml:space="preserve">"Hello\n-- mailroom"</text>
+<path class="l" d="M176 170H196"/>
+<path class="lx" d="M422 170H462"/>
+<path class="tipx" d="M462 162l14 8-14 8z"/>
+<rect class="box" x="478" y="136" width="130" height="68"/>
+<text class="m h" x="543" y="162" xml:space="preserve">FakeMail</text>
+<text class="s m d" x="543" y="186" xml:space="preserve">ignores text</text>
+<path class="l" d="M610 170H644"/>
+<text class="s" x="776" y="166" xml:space="preserve">"queued for</text>
+<text class="s" x="776" y="184" xml:space="preserve"> ada@example.test"</text>
+<text class="s x" x="170" y="238" xml:space="preserve">What the port was handed differs. Nobody wrote that down.</text>
+<path class="l" d="M150 196V296"/>
+<path class="l" d="M670 196V296"/>
+<rect class="box" x="30" y="298" width="900" height="54"/>
+<text class="s" x="46" y="330" xml:space="preserve">in  {"text":"Hello","to":"ada@example.test"}</text>
+<text class="s" x="560" y="330" xml:space="preserve">out "queued for ada@example.test"</text>
+<text class="s e h" x="914" y="330" xml:space="preserve">unchanged</text>
+</svg>

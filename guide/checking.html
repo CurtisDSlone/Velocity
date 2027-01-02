@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Checking - Velocity user guide</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="guide.css">
+<script>try{const t=localStorage.getItem('guide-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<div class="themes" role="radiogroup" aria-label="Theme" hidden><input type="radio" name="theme" value="amber" aria-label="amber" data-name="amber" style="--is:#ffa62b"><input type="radio" name="theme" value="green" aria-label="green" data-name="green" style="--is:#3ddc7f" checked><input type="radio" name="theme" value="ice" aria-label="ice" data-name="ice" style="--is:#3dc8ff"><input type="radio" name="theme" value="plasma" aria-label="plasma" data-name="plasma" style="--is:#ff5a2a"><input type="radio" name="theme" value="mono" aria-label="mono" data-name="mono" style="--is:#d3d7de"><input type="radio" name="theme" value="dracula" aria-label="dracula" data-name="dracula" style="--is:#ff79c6"><input type="radio" name="theme" value="nord" aria-label="nord" data-name="nord" style="--is:#88c0d0"><input type="radio" name="theme" value="gruvbox" aria-label="gruvbox" data-name="gruvbox" style="--is:#fabd2f"><input type="radio" name="theme" value="tokyo-night" aria-label="tokyo-night" data-name="tokyo-night" style="--is:#7aa2f7"><input type="radio" name="theme" value="catppuccin" aria-label="catppuccin" data-name="catppuccin" style="--is:#cba6f7"><input type="radio" name="theme" value="paper" aria-label="paper" data-name="paper" style="--is:#f7f4ea"><input type="radio" name="theme" value="solarized-light" aria-label="solarized-light" data-name="solarized-light" style="--is:#eee8d5"></div>
+<div class="wrap">
+<header id="top">
+<a class="home" href="index.html" aria-label="Velocity user guide"><svg viewBox="0 0 740 120" shape-rendering="crispEdges" aria-hidden="true"><path style="fill:color-mix(in srgb,var(--line) 25%,var(--bg))" d="M10 0h20v10h-20zM60 10h10v10h-10zM20 20h20v10h-20zM40 40h10v10h-10zM20 60h20v10h-20zM70 70h10v10h-10zM30 80h20v10h-20zM70 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 50%,var(--bg))" d="M30 0h20v10h-20zM70 10h10v10h-10zM40 20h10v10h-10zM50 40h10v10h-10zM70 50h10v10h-10zM40 60h20v10h-20zM80 70h10v10h-10zM50 80h20v10h-20zM80 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 75%,var(--bg))" d="M50 0h10v10h-10zM50 20h20v10h-20zM90 30h10v10h-10zM60 40h20v10h-20zM80 50h10v10h-10zM60 60h10v10h-10zM70 80h10v10h-10zM90 90h10v10h-10z"/>
+<path style="fill:var(--line)" d="M60 0h20v10h-20zM80 10h10v10h-10zM70 20h10v10h-10zM80 40h10v10h-10zM90 50h10v10h-10zM70 60h20v10h-20zM90 70h10v10h-10zM80 80h20v10h-20zM100 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 25%,var(--line))" d="M80 0h20v10h-20zM90 10h10v10h-10zM80 20h20v10h-20zM90 40h10v10h-10zM90 60h20v10h-20zM100 70h10v10h-10zM100 80h20v10h-20zM110 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 50%,var(--line))" d="M100 0h10v10h-10zM100 10h10v10h-10zM100 20h10v10h-10zM100 30h10v10h-10zM100 40h10v10h-10zM100 50h10v10h-10zM110 60h10v10h-10zM110 70h10v10h-10zM120 80h10v10h-10zM120 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 50%,var(--dim))" d="M110 0h20v10h-20zM170 0h10v10h-10zM110 10h20v10h-20zM170 10h10v10h-10zM110 20h20v10h-20zM170 20h10v10h-10zM110 30h20v10h-20zM170 30h10v10h-10zM110 40h20v10h-20zM170 40h10v10h-10zM110 50h20v10h-20zM170 50h10v10h-10zM120 60h20v10h-20zM160 60h20v10h-20zM120 70h20v10h-20zM160 70h20v10h-20zM130 80h40v10h-40zM130 90h40v10h-40z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 75%,var(--dim))" d="M180 0h10v10h-10zM200 0h70v10h-70zM280 0h20v10h-20zM180 10h10v10h-10zM200 10h70v10h-70zM280 10h20v10h-20zM180 20h10v10h-10zM200 20h20v10h-20zM280 20h20v10h-20zM180 30h10v10h-10zM200 30h20v10h-20zM280 30h20v10h-20zM180 40h10v10h-10zM200 40h50v10h-50zM280 40h20v10h-20zM180 50h10v10h-10zM200 50h50v10h-50zM280 50h20v10h-20zM200 60h20v10h-20zM280 60h20v10h-20zM200 70h20v10h-20zM280 70h20v10h-20zM200 80h70v10h-70zM280 80h20v10h-20zM200 90h70v10h-70zM280 90h20v10h-20z"/>
+<path style="fill:var(--ink)" d="M370 0h60v10h-60zM370 10h60v10h-60zM360 20h20v10h-20zM420 20h10v10h-10zM360 30h20v10h-20zM420 30h10v10h-10zM360 40h20v10h-20zM420 40h10v10h-10zM360 50h20v10h-20zM420 50h10v10h-10zM360 60h20v10h-20zM420 60h10v10h-10zM360 70h20v10h-20zM420 70h10v10h-10zM300 80h50v10h-50zM370 80h60v10h-60zM300 90h50v10h-50zM370 90h60v10h-60z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 33%,var(--ink))" d="M460 0h60v10h-60zM530 0h20v10h-20zM460 10h60v10h-60zM530 10h20v10h-20zM430 20h10v10h-10zM450 20h20v10h-20zM530 20h20v10h-20zM430 30h10v10h-10zM450 30h20v10h-20zM530 30h20v10h-20zM430 40h10v10h-10zM450 40h20v10h-20zM530 40h20v10h-20zM430 50h10v10h-10zM450 50h20v10h-20zM530 50h20v10h-20zM430 60h10v10h-10zM450 60h20v10h-20zM530 60h20v10h-20zM430 70h10v10h-10zM450 70h20v10h-20zM530 70h20v10h-20zM460 80h60v10h-60zM530 80h20v10h-20zM460 90h60v10h-60zM530 90h20v10h-20z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 67%,var(--ink))" d="M560 0h80v10h-80zM650 0h20v10h-20zM560 10h80v10h-80zM650 10h20v10h-20zM590 20h20v10h-20zM660 20h20v10h-20zM590 30h20v10h-20zM660 30h20v10h-20zM590 40h20v10h-20zM670 40h10v10h-10zM590 50h20v10h-20zM670 50h10v10h-10zM590 60h20v10h-20zM590 70h20v10h-20zM590 80h20v10h-20zM590 90h20v10h-20z"/>
+<path style="fill:var(--hot)" d="M710 0h20v10h-20zM710 10h20v10h-20zM700 20h20v10h-20zM700 30h20v10h-20zM680 40h30v10h-30zM680 50h30v10h-30zM680 60h20v10h-20zM680 70h20v10h-20zM680 80h20v10h-20zM680 90h20v10h-20z"/>
+<path style="fill:none;stroke:color-mix(in srgb,var(--dim) 25%,var(--line));stroke-width:1.5" d="M130 6H137V20M130 14H133V20M190 6H197V20M190 14H193V20M270 6H277V20M270 14H273V20M300 6H307V20M300 14H303V20M430 6H437V20M430 14H433V20M520 6H527V20M520 14H523V20M550 6H557V20M550 14H553V20M640 6H647V20M640 14H643V20M670 6H677V20M670 14H673V20M730 6H737V20M730 14H733V20M133 20v20M137 20v20M193 20v20M197 20v20M230 26H223V40M230 34H227V40M230 26h10M230 34h10M240 26h10M240 34h10M250 26h10M250 34h10M260 26h10M260 34h10M270 34H277V20M270 26H273V20M303 20v20M307 20v20M390 26H383V40M390 34H387V40M390 26h10M390 34h10M400 26h10M400 34h10M410 26h10M410 34h10M440 26H447V40M440 34H443V40M480 26H473V40M480 34H477V40M480 26h10M480 34h10M490 26h10M490 34h10M500 26h10M500 34h10M510 26h10M510 34h10M520 34H527V20M520 26H523V20M553 20v20M557 20v20M570 34H563V20M570 26H567V20M570 26h10M570 34h10M580 26h10M580 34h10M620 26H613V40M620 34H617V40M620 26h10M620 34h10M630 26h10M630 34h10M640 34H647V20M640 26H643V20M660 34H653V20M660 26H657V20M680 26H687V40M680 34H683V40M730 26H723V40M730 34H727V40M730 34H737V20M730 26H733V20M133 40v20M137 40v20M193 40v20M197 40v20M250 46H257V60M250 54H253V60M303 40v20M307 40v20M383 40v20M387 40v20M443 40v20M447 40v20M473 40v20M477 40v20M553 40v20M557 40v20M613 40v20M617 40v20M670 54H663V40M670 46H667V40M720 46H713V60M720 54H717V60M720 54H727V40M720 46H723V40M140 66H147V80M140 74H143V80M190 66H183V80M190 74H187V80M190 74H197V60M190 66H193V60M230 66H223V80M230 74H227V80M230 66h10M230 74h10M240 66h10M240 74h10M250 74H257V60M250 66H253V60M303 60v20M307 60v20M383 60v20M387 60v20M443 60v20M447 60v20M473 60v20M477 60v20M553 60v20M557 60v20M613 60v20M617 60v20M680 74H673V60M680 66H677V60M710 66H703V80M710 74H707V80M710 74H717V60M710 66H713V60M180 86H173V100M180 94H177V100M180 94H187V80M180 86H183V80M270 86H277V100M270 94H273V100M350 86H357V100M350 94H353V100M370 94H363V80M370 86H367V80M440 86H433V100M440 94H437V100M440 94H447V80M440 86H443V80M460 94H453V80M460 86H457V80M520 86H527V100M520 94H523V100M553 80v20M557 80v20M613 80v20M617 80v20M703 80v20M707 80v20M140 114H133V100M140 106H137V100M140 106h10M140 114h10M150 106h10M150 114h10M160 106h10M160 114h10M170 114H177V100M170 106H173V100M210 114H203V100M210 106H207V100M210 106h10M210 114h10M220 106h10M220 114h10M230 106h10M230 114h10M240 106h10M240 114h10M250 106h10M250 114h10M260 106h10M260 114h10M270 114H277V100M270 106H273V100M290 114H283V100M290 106H287V100M290 106h10M290 114h10M300 106h10M300 114h10M310 106h10M310 114h10M320 106h10M320 114h10M330 106h10M330 114h10M340 106h10M340 114h10M350 114H357V100M350 106H353V100M380 114H373V100M380 106H377V100M380 106h10M380 114h10M390 106h10M390 114h10M400 106h10M400 114h10M410 106h10M410 114h10M420 106h10M420 114h10M430 114H437V100M430 106H433V100M470 114H463V100M470 106H467V100M470 106h10M470 114h10M480 106h10M480 114h10M490 106h10M490 114h10M500 106h10M500 114h10M510 106h10M510 114h10M520 114H527V100M520 106H523V100M540 114H533V100M540 106H537V100M540 106h10M540 114h10M550 114H557V100M550 106H553V100M600 114H593V100M600 106H597V100M600 106h10M600 114h10M610 114H617V100M610 106H613V100M690 114H683V100M690 106H687V100M690 106h10M690 114h10M700 114H707V100M700 106H703V100"/></svg></a><p class="part">Ideas</p><h1>Checking<i></i></h1>
+<p><code>cargo velocity check</code> is the one command you run after an edit. It builds, tests, compares what the program did with what it did before, looks for ways around the rules and says what to do next. This page explains what it does in between, why it is often finished at once, and what a pass is worth.</p>
+</header>
+<div class="cols">
+<nav aria-label="Guide"><label>Search<input type="search" placeholder="type / to search" autocomplete="off"></label><div class="found" hidden></div><div class="tree"><h3>Start</h3><ol><li><a href="index.html">Velocity user guide</a></li><li><a href="install.html">Install and create a project</a></li><li><a href="first-program.html">Your first program</a></li><li><a href="change-and-accept.html">Change it, and accept what it does</a></li><li><a href="with-an-agent.html">Work with an agent</a></li><li><a href="walkthrough.html">Walk through a real app</a></li></ol><h3>Ideas</h3><ol><li><a href="monitor.html">The monitor</a></li><li><a href="pieces.html">Pieces</a></li><li><a href="policies.html">Policies</a></li><li><a href="traces.html">Traces</a></li><li><a href="checking.html" aria-current=page>Checking</a><ol><li><a href="#the-loop">The loop</a></li><li><a href="#what-happens-in-one-check">What happens in one check</a></li><li><a href="#what-a-failure-looks-like">What a failure looks like</a></li><li><a href="#why-only-some-tests-run">Why only some tests run</a></li><li><a href="#when-a-stored-pass-is-wrong">When a stored pass is wrong</a></li><li><a href="#what-a-pass-does-not-show">What a pass does not show</a></li></ol></li><li><a href="state.html">State contracts</a></li><li><a href="rules-between-components.html">Rules between components</a></li><li><a href="store.html">The store</a></li><li><a href="modules.html">Module boundaries</a></li><li><a href="specs.html">Specs</a></li></ol><h3>How to</h3><ol><li><a href="use-a-crate.html">Use a crate</a></li><li><a href="test-it.html">Test it</a></li><li><a href="keep-state.html">Keep state in a component</a></li><li><a href="stream-and-cancel.html">Stream and cancel</a></li><li><a href="investigate.html">Investigate</a></li><li><a href="review-and-approve.html">Review and approve</a></li><li><a href="recover.html">Recover</a></li><li><a href="go-to-production.html">Go to production</a></li><li><a href="write-a-spec.html">Write a spec</a></li><li><a href="release.html">Release</a></li></ol><h3>Look up</h3><ol><li><a href="commands.html">Commands</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="policy-files.html">Policy files</a></li><li><a href="attributes.html">Attributes</a></li><li><a href="check-report.html">Check report</a></li><li><a href="refusals.html">Refusals</a></li><li><a href="glossary.html">Glossary</a></li></ol></div></nav>
+<main>
+<section id="the-loop">
+<h2>The loop</h2>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity check</code></pre></div>
+<figure><div class="art" tabindex="0" role="group" aria-label="Edit, check, record, read, and edit again. A person outside the loop accepts a record, and every later check is compared with it"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-label="Edit, check, record, read and edit again, in a circle. A person outside the circle accepts a record, and later checks compare with it">
+<path class="lh" id="loop-ring" d="M180 100H580V320H180Z"/>
+<path class="tiph" d="M396 92l14 8-14 8z"/><path class="tiph" d="M572 214l8 14 8-14z"/><path class="tiph" d="M364 312l-14 8 14 8z"/><path class="tiph" d="M172 226l8-14 8 14z"/>
+<circle class="dot" r="7"><animateMotion dur="8s" repeatCount="indefinite" path="M180 100H580V320H180Z"/></circle>
+<text class="h m big" x="380" y="196">THE LOOP</text><text class="s m" x="380" y="222">you, or an agent, go round it</text><text class="s m" x="380" y="242">after every edit</text>
+<rect class="box" x="24" y="30" width="312" height="140"/>
+<text class="h" x="42" y="60">1 EDIT</text><text class="s d" x="42" y="82">ordinary Rust, any crate</text>
+<text class="s" x="42" y="112">pub fn notice_post(&amp;self, ..)</text><text class="s" x="58" y="132">self.notices.post(&amp;text)</text><text class="s h blink" x="58" y="154">_</text>
+<rect class="box" x="424" y="30" width="312" height="140"/>
+<text class="h" x="442" y="60">2 CHECK</text><text class="s d" x="442" y="82">builds, and runs what changed</text>
+<text class="s" x="442" y="112">$ cargo velocity check</text><text class="s" x="442" y="134">verification=passed</text><text class="s" x="442" y="154">ran=1 reused=0 failed=0</text>
+<rect class="box hot" x="424" y="252" width="312" height="150"/>
+<text class="h" x="442" y="282">3 THE MONITOR RECORDS</text><text class="s d" x="442" y="304">every call, run or refused</text>
+<text class="s" x="442" y="334">approval=editor -> applied</text><text class="s x" x="442" y="356">approval=none -> denied: Approval</text><text class="s" x="458" y="378">in {"text":"Free lunch"}</text>
+<rect class="box" x="24" y="252" width="312" height="150"/>
+<text class="h" x="42" y="282">4 READ WHAT CHANGED</text><text class="s d" x="42" y="304">only the lines that differ</text>
+<text class="s x" x="42" y="334">- approval=none -> denied</text><text class="s" x="42" y="356">+ approval=none -> applied</text><text class="s h" x="42" y="382">next: repair</text>
+<rect class="box" x="790" y="196" width="150" height="116"/>
+<text class="h m" x="865" y="224">A PERSON</text><text class="s d m" x="865" y="246">when it is right</text><text class="s m" x="865" y="274">cargo velocity</text><text class="s m" x="865" y="292">approve</text>
+<path class="dash" d="M736 340H762V256H776"/><path class="tip" d="M776 249l12 7-12 7z"/>
+<path class="dash" d="M865 312V456H180V418"/><path class="tip" d="M173 418l7-12 7 12z"/>
+<text class="s h" x="230" y="446">the accepted record</text><text class="s d" x="230" y="476">every later check is compared with it, however many edits lie between</text>
+</svg></div><figcaption>The loop is for whoever writes the code. Accepting what it does is for a person.</figcaption></figure>
+<p>Edit, check, do what <code class=nb>next</code> says, and check again. The last lines are the answer. This is a check of the mail program from <a href="pieces.html">Pieces</a>, after its policy and its tests grew:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">...
+</span><span class="w">check lint: passed
+</span><span class="w">Mailer needs mail.out
+</span><span class="w">verification=passed review=available
+</span><span class="w">no evidence: transition letter.edit.v1 is not crossed by any test
+</span><span class="w">ran=1 reused=0 failed=0
+</span><span class="w">next: continue
+</span><span class="w">next: Review new behavior with `cargo velocity show .velocity-store mailroom`. No approval is needed to continue development.
+</span><span class="w">next: add a test that crosses transition letter.edit.v1</span></code></pre></div>
+<table><thead><tr><th scope="col">Line</th><th scope="col">Says</th></tr></thead><tbody><tr><td data-l="Line"><code class=nb>verification=</code></td><td data-l="Says">whether the run stands. The exit code says the same: 0 or 1</td></tr><tr><td data-l="Line"><code class=nb>review=</code></td><td data-l="Says"><code class=nb>available</code> when this run brought something worth a person's look. It never stops you</td></tr><tr><td data-l="Line"><code>no evidence:</code></td><td data-l="Says">an action no test calls, so nobody has seen it run</td></tr><tr><td data-l="Line"><code>ran= reused= failed=</code></td><td data-l="Says">how many test groups ran, were answered from the store, and failed</td></tr><tr><td data-l="Line"><code class=nb>next:</code></td><td data-l="Says"><code class=nb>continue</code> or <code class=nb>repair</code>, then what to do, most pressing first</td></tr></tbody></table>
+<p>With <code class=nb>--json</code> the same comes as one document for a program to read, which is what a coding agent uses. <a href="check-report.html">Check report</a> lists every field.</p>
+<p>The point of the loop is that you do not judge a change by reading it again. You run it, and read what the <a href="monitor.html">monitor</a> recorded.</p>
+</section>
+<section id="what-happens-in-one-check">
+<h2>What happens in one check</h2>
+<figure><div class="art" tabindex="0" role="group" aria-label="Four lanes over time: your lint command, cargo and your tests, the check itself, and the store"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 512" role="img" aria-label="One check as four lanes over time. Lint starts first and runs beside everything else. The test binary is built once, asked for the composition and then run if its inputs changed. Traces are compared, the source is read, and the verdict is written to the store.">
+<path class="dash" d="M30 118H930"/>
+<path class="dash" d="M30 238H930"/>
+<path class="dash" d="M30 376H930"/>
+<text class="d" x="52" y="40" xml:space="preserve">your [[checks]]</text>
+<rect class="box" x="52" y="54" width="648" height="44"/>
+<text class="s" x="70" y="81" xml:space="preserve">cargo clippy .. -D warnings</text>
+<text class="s d e" x="682" y="81" xml:space="preserve">runs beside all the rest</text>
+<text class="d" x="716" y="172" xml:space="preserve">cargo and</text>
+<text class="d" x="716" y="192" xml:space="preserve">your tests</text>
+<rect class="box" x="152" y="146" width="124" height="64"/>
+<text class="s m" x="214" y="173" xml:space="preserve">build the test</text>
+<text class="s m" x="214" y="193" xml:space="preserve">binary, once</text>
+<rect class="box" x="296" y="146" width="124" height="64"/>
+<text class="s m" x="358" y="173" xml:space="preserve">it prints the</text>
+<text class="s m" x="358" y="193" xml:space="preserve">composition</text>
+<rect class="box hot" x="560" y="146" width="134" height="64"/>
+<text class="s m" x="627" y="173" xml:space="preserve">run the tests</text>
+<text class="s m d" x="627" y="193" xml:space="preserve">5 passed</text>
+<text class="d" x="154" y="272" xml:space="preserve">cargo velocity</text>
+<text class="d" x="154" y="292" xml:space="preserve">check</text>
+<rect class="box" x="52" y="262" width="88" height="88"/>
+<text class="s h" x="62" y="288" xml:space="preserve">1 read</text>
+<text class="s" x="62" y="312" xml:space="preserve">Velocity</text>
+<text class="s" x="62" y="331" xml:space="preserve">.toml</text>
+<rect class="box" x="296" y="262" width="124" height="88"/>
+<text class="s h" x="306" y="288" xml:space="preserve">2 wiring</text>
+<text class="s" x="306" y="312" xml:space="preserve">do policies</text>
+<text class="s" x="306" y="331" xml:space="preserve">fit actions?</text>
+<rect class="box" x="440" y="262" width="112" height="88"/>
+<text class="s h" x="450" y="288" xml:space="preserve">3 same</text>
+<text class="s" x="450" y="312" xml:space="preserve">inputs as</text>
+<text class="s" x="450" y="331" xml:space="preserve">last time?</text>
+<rect class="box" x="576" y="262" width="116" height="88"/>
+<text class="s h" x="586" y="288" xml:space="preserve">4 compare</text>
+<text class="s" x="586" y="312" xml:space="preserve">each trace</text>
+<text class="s" x="586" y="331" xml:space="preserve">to its base</text>
+<rect class="box" x="706" y="262" width="100" height="88"/>
+<text class="s h" x="716" y="288" xml:space="preserve">5 read</text>
+<text class="s" x="716" y="312" xml:space="preserve">the source</text>
+<text class="s" x="716" y="331" xml:space="preserve">for effects</text>
+<rect class="box hot" x="820" y="262" width="110" height="88"/>
+<text class="s h" x="830" y="288" xml:space="preserve">6 verdict</text>
+<text class="s" x="830" y="312" xml:space="preserve">passed?</text>
+<text class="s" x="830" y="331" xml:space="preserve">what next?</text>
+<path class="l" d="M80 260V114"/>
+<path class="tip" d="M72 114l8-14 8 14z"/>
+<path class="l" d="M112 260V178H136"/>
+<path class="tip" d="M136 170l14 8-14 8z"/>
+<path class="l" d="M277 178H282"/>
+<path class="tip" d="M281 170l14 8-14 8z"/>
+<path class="l" d="M358 212V246"/>
+<path class="tip" d="M350 246l8 14 8-14z"/>
+<path class="l" d="M142 322H280"/>
+<path class="tip" d="M280 314l14 8-14 8z"/>
+<path class="l" d="M421 306H426"/>
+<path class="tip" d="M425 298l14 8-14 8z"/>
+<path class="l" d="M553 306H562"/>
+<path class="tip" d="M561 298l14 8-14 8z"/>
+<path class="l" d="M692 306H693"/>
+<path class="tip" d="M695 300l10 6-10 6z"/>
+<path class="l" d="M806 306H807"/>
+<path class="tip" d="M809 300l10 6-10 6z"/>
+<path class="flow" d="M500 260V178H542"/>
+<path class="tiph" d="M544 170l14 8-14 8z"/>
+<text class="s e h" x="490" y="226" xml:space="preserve">no</text>
+<path class="flow" d="M634 212V244"/>
+<path class="tiph" d="M626 246l8 14 8-14z"/>
+<path class="l" d="M702 76H875V246"/>
+<path class="tip" d="M867 246l8 14 8-14z"/>
+<text class="d" x="52" y="420" xml:space="preserve">.velocity-store/</text>
+<rect class="box" x="434" y="414" width="118" height="66"/>
+<text class="s" x="444" y="441" xml:space="preserve">last result</text>
+<text class="s" x="444" y="461" xml:space="preserve">and its key</text>
+<rect class="box" x="566" y="414" width="86" height="66"/>
+<text class="s" x="576" y="451" xml:space="preserve">baselines</text>
+<rect class="box" x="664" y="414" width="110" height="66"/>
+<text class="s" x="674" y="441" xml:space="preserve">new result</text>
+<text class="s" x="674" y="461" xml:space="preserve">and traces</text>
+<rect class="box" x="790" y="414" width="140" height="66"/>
+<text class="s" x="800" y="441" xml:space="preserve">this check,</text>
+<text class="s" x="800" y="461" xml:space="preserve">in the history</text>
+<path class="l" d="M496 412V368"/>
+<path class="tip" d="M488 366l8-14 8 14z"/>
+<path class="l" d="M609 412V368"/>
+<path class="tip" d="M601 366l8-14 8 14z"/>
+<path class="flow" d="M678 352V396"/>
+<path class="tiph" d="M670 398l8 14 8-14z"/>
+<path class="flow" d="M875 352V396"/>
+<path class="tiph" d="M867 398l8 14 8-14z"/>
+<circle class="dot" r="6"><animateMotion dur="2.4s" repeatCount="indefinite" path="M500 260V178H542"/></circle>
+</svg></div><figcaption>Read it from left to right. The dashed path is taken only when something changed.</figcaption></figure>
+<ol><li><b>Read <code class=nb>Velocity.toml</code> and start the other commands.</b> Anything under <code class=nb>[[checks]]</code>, such as clippy, starts first and works beside the rest, in a build directory of its own.</li><li><b>Get the wiring.</b> The test binary is built once. Started for the first time, it writes down the <a href="pieces.html#composition-what-is-plugged-into-what">composition</a>. The check makes sure every port has a binding and every policy names an action the program has. If the build or this fails, no test is run and you get the error alone. When no source file changed, nothing is built and the composition of the last check is used.</li><li><b>Ask whether anything changed.</b> If not, the last result is used. If so, the same binary is started again to run the tests, and each monitor in them leaves a <a href="traces.html">trace</a>.</li><li><b>Compare.</b> Each trace is laid beside its baseline, also when the result was reused.</li><li><b>Read the source.</b> The check looks for code that reaches the outside world with no port, for <code class=nb>allow</code> lines that switch off the rule against it, for crates used outside a binding that nobody has <a href="configuration.html#effect_free">classified</a>, and for modules that use what <a href="modules.html"><code class=nb>[[modules]]</code></a> does not list for them.</li><li><b>Say what it found</b> and record the check in the <a href="store.html">store</a>, pass or fail. So there is a history to go back through (<a href="investigate.html">Investigate</a>).</li></ol>
+<p>Before the verdict the check prints what each component needs, such as <code>Mailer needs mail.out</code>. A port that a component gained, lost or has another binding for is the first thing under <code>composition changed</code>, because it says what new part of the world the code can reach.</p>
+<p>These make a check fail:</p>
+<ul><li>a failing test, or a failing command under <code class=nb>[[checks]]</code></li><li>an action with no policy</li><li>an effect with no port, or an <code class=nb>allow</code> that hides one</li><li>a module that reaches outside its list</li><li>a crate used outside a binding that is not classified, once a person has accepted the project with <a href="commands.html#bootstrap"><code class=nb>bootstrap</code></a></li><li>a <a href="state.html">rule about states</a> that is broken or could not be settled, or <a href="rules-between-components.html">rules between components</a> that leave the program stuck</li></ul>
+<p>These do not, though each is reported: a trace that changed, is new or is missing; a composition that differs from the accepted one; an action no test calls; a crate used outside a binding that nobody has classified.</p>
+</section>
+<section id="what-a-failure-looks-like">
+<h2>What a failure looks like</h2>
+<p>Someone adds a shortcut to the body of a transition, <code>std::fs::write(..)</code>, next to the call to the port. The tests still pass and every trace is <code class=nb>unchanged</code>. The check is not fooled:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">...
+</span><span class="w">check lint: failed
+</span><span class="w">Mailer needs mail.out
+</span><span class="w"><span class="no">verification=failed</span> review=available
+</span><span class="w">...
+</span><span class="w">no port: ./src/mailer.rs:58 std::fs::write reaches the outside world with no port
+</span><span class="w">ran=1 reused=0 failed=0
+</span><span class="w">next: repair
+</span><span class="w">next: fix what the check lint reports (`cargo clippy -q -p mailroom <span class="nb">--a</span>ll-targets -- -D warnings`); its output is in this report
+</span><span class="w">...</span></code></pre></div>
+<p>It was caught twice. Clippy has the call on a list in <code class=nb>clippy.toml</code>, and the check's own reading of the source found it as well. The next <code class=nb>next</code> line says what to do: put the call in a binding, behind a port, or take it out.</p>
+</section>
+<section id="why-only-some-tests-run">
+<h2>Why only some tests run</h2>
+<p><code class=nb>Velocity.toml</code> names your tests in groups, one <code class=nb>[[tests]]</code> entry each, usually one for each package. A group is run or reused as a whole. Together with a pass the store keeps a <b>key</b>: a fingerprint of everything the pass depends on. Each check makes the key again and compares.</p>
+<figure><div class="art" tabindex="0" role="group" aria-label="Two keys with nine teeth, one stored with the last pass and one made now. They differ in one tooth, the source files"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-label="Two keys with nine teeth. Each tooth is the fingerprint of one thing a pass depends on. The stored key and the key made now differ in one tooth, the source files, so the tests run again.">
+<circle cx="214" cy="55" r="44" fill="var(--lift)" stroke="var(--ink)" stroke-width="2.5"/><circle cx="200" cy="55" r="12" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+<path d="M250 40H850L866 55L850 70H826V102H782V70H762V90H718V70H698V108H654V70H634V98H590V70H570V114H526V70H506V86H462V70H442V104H398V70H378V92H334V70H314V110H270V70H250Z" fill="var(--lift)" stroke="var(--ink)" stroke-width="2.5"/>
+<text class="h" x="30" y="44" xml:space="preserve">stored</text>
+<text class="s d" x="30" y="64" xml:space="preserve">with the</text>
+<text class="s d" x="30" y="82" xml:space="preserve">last pass</text>
+<circle cx="214" cy="175" r="44" fill="var(--lift)" stroke="var(--ink)" stroke-width="2.5"/><circle cx="200" cy="175" r="12" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+<path d="M250 160H850L866 175L850 190H826V222H782V190H762V210H718V190H698V228H654V190H634V218H590V190H570V234H526V190H506V206H462V190H442V224H398V190H378V212H334V190H314V206H270V190H250Z" fill="var(--lift)" stroke="var(--ink)" stroke-width="2.5"/>
+<path class="blink" d="M266 188V210H318V188" fill="none" stroke="var(--bad)" stroke-width="4"/>
+<text class="h" x="30" y="164" xml:space="preserve">now</text>
+<text class="s d" x="30" y="184" xml:space="preserve">made by</text>
+<text class="s d" x="30" y="202" xml:space="preserve">this check</text>
+<path class="lx" d="M292 212V262"/>
+<path class="dash" d="M356 218V262"/>
+<path class="dash" d="M420 230V262"/>
+<path class="dash" d="M484 212V262"/>
+<path class="dash" d="M548 240V262"/>
+<path class="dash" d="M612 224V262"/>
+<path class="dash" d="M676 234V262"/>
+<path class="dash" d="M740 216V262"/>
+<path class="dash" d="M804 228V262"/>
+<text class="s m x" x="292" y="290" xml:space="preserve">source files</text>
+<text class="s m " x="356" y="312" xml:space="preserve">policies</text>
+<path class="dash" d="M356 262V298"/>
+<text class="s m " x="420" y="334" xml:space="preserve">inputs you list</text>
+<path class="dash" d="M420 262V320"/>
+<text class="s m " x="484" y="290" xml:space="preserve">binding</text>
+<text class="s m " x="548" y="312" xml:space="preserve">states</text>
+<path class="dash" d="M548 262V298"/>
+<text class="s m " x="612" y="334" xml:space="preserve">command</text>
+<path class="dash" d="M612 262V320"/>
+<text class="s m " x="676" y="290" xml:space="preserve">toolchain</text>
+<text class="s m " x="740" y="312" xml:space="preserve">Cargo.lock</text>
+<path class="dash" d="M740 262V298"/>
+<text class="s m " x="804" y="334" xml:space="preserve">[build]</text>
+<path class="dash" d="M804 262V320"/>
+<rect class="box bad" x="30" y="360" width="440" height="84"/>
+<text class="h" x="48" y="388" xml:space="preserve">one tooth differs: run the tests again</text>
+<text class="s x" x="48" y="414" xml:space="preserve">changed: src/mailer.rs</text>
+<text class="s" x="48" y="432" xml:space="preserve">ran=1 reused=0 failed=0</text>
+<rect class="box" x="490" y="360" width="440" height="84"/>
+<text class="h" x="508" y="388" xml:space="preserve">not a tooth</text>
+<text class="s" x="508" y="412" xml:space="preserve">README.md, a file no module names, a date,</text>
+<text class="s x" x="508" y="430" xml:space="preserve">a file a test opens that nobody listed</text>
+</svg></div><figcaption>Each tooth is the fingerprint of one thing the pass depends on. All of them have to fit.</figcaption></figure>
+<table><thead><tr><th scope="col">Part of the key</th><th scope="col">In detail</th></tr></thead><tbody><tr><td data-l="Part of the key">source files</td><td data-l="In detail">the files the compiler really read for this binary, in this package and the local ones it uses, with their <code class=nb>Cargo.toml</code> files</td></tr><tr><td data-l="Part of the key">policies</td><td data-l="In detail">the one for the group's action, and those of a component with states</td></tr><tr><td data-l="Part of the key">inputs you list</td><td data-l="In detail">files named under <code class=nb>inputs</code> in the <code class=nb>[[tests]]</code> entry</td></tr><tr><td data-l="Part of the key">binding, states, command</td><td data-l="In detail">the entry's binding, the component's state rules, the test command</td></tr><tr><td data-l="Part of the key">toolchain, <code class=nb>Cargo.lock</code>, cargo's settings, <code class=nb>[build]</code></td><td data-l="In detail">what it was built with</td></tr></tbody></table>
+<p>The first row needs the check to start the test binary itself. It leaves that to cargo for a library with doc-tests, for an entry with a <code class=nb>command</code> of its own and where cargo is given a runner. A pass then depends on every file in the package and in the local packages it uses. For a library, <code>doctest = false</code> under <code class=nb>[lib]</code> in <code class=nb>Cargo.toml</code> brings the finer form back.</p>
+<p>It goes by content and not by date, so saving a file unchanged runs nothing. The first line after a test run names what was different:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w" style="--n:2">  changed: src/mailer.rs</span></code></pre></div>
+<p>Three things surprise people:</p>
+<ul><li><b>A failure is never reused.</b> It runs again on every check until it passes.</li><li><b>Only the last result counts.</b> Change a file, check, change it back, and the tests run once more. The store still has the older result, but the check looks at the latest.</li><li><b>A new project runs its tests twice.</b> The first check creates <code class=nb>Cargo.lock</code>, which is a part of the key. The third check reuses.</li></ul>
+<p>On one laptop, a check of the mail program with nothing to run took about 50 milliseconds, and one after an edit to a source file between 0.4 and 1.1 seconds.</p>
+<p>To see what would run without running it, ask for the plan:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity plan --json</code></pre></div>
+<div class="code"><div class="bar"><span>json</span><button type="button">Copy</button></div><pre tabindex=0><code>{<span class="s">"checks"</span>:[{<span class="s">"action"</span>:<span class="s">"run"</span>,<span class="s">"changed_inputs"</span>:[],<span class="s">"id"</span>:<span class="s">"lint"</span>,<span class="s">"reason"</span>:<span class="s">"key_changed"</span>}],<span class="s">"kind"</span>:<span class="s">"verification_plan"</span>,<span class="s">"reuse"</span>:0,<span class="s">"run"</span>:2,<span class="s">"tests"</span>:[{<span class="s">"action"</span>:<span class="s">"run"</span>,<span class="s">"changed_inputs"</span>:[<span class="s">"src/mailer.rs"</span>],<span class="s">"id"</span>:<span class="s">"mailroom"</span>,<span class="s">"reason"</span>:<span class="s">"inputs_changed"</span>}]}</code></pre></div>
+<div class="demo" id="demo-stale">
+<style>
+#demo-stale{container-type:inline-size}
+#demo-stale .grid{--side:104px;display:grid;grid-template-columns:minmax(0,1fr) var(--side) var(--side);margin:14px 0 0}
+#demo-stale .top{color:var(--dim);font-size:14px;padding:0 6px 6px;text-align:center;align-self:end;line-height:1.35}
+#demo-stale .top:first-child{text-align:left;padding-left:0}
+#demo-stale .file{border:1px solid var(--line);text-align:left;min-height:40px;padding:6px 12px;margin:3px 0;line-height:1.35;overflow-wrap:anywhere}
+#demo-stale .file small{display:block;color:var(--dim);font-size:13px}
+#demo-stale .file[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+#demo-stale .file[aria-pressed=true] small,#demo-stale .file:hover small{color:inherit}
+#demo-stale .x{position:relative}
+#demo-stale .x::before,#demo-stale .x::after{content:"";position:absolute}
+#demo-stale .x::before{left:0;right:0;top:calc(50% - 1px);border-top:2px solid var(--line)}
+#demo-stale .x::after{top:0;bottom:0;left:calc(50% - 1px);width:2px;background:var(--line)}
+#demo-stale .x.b::before{right:50%}
+#demo-stale .x.none::before{display:none}
+#demo-stale .x i{position:absolute;left:calc(50% - 7px);top:calc(50% - 7px);width:14px;height:14px;border:2px solid var(--dim);background:var(--bg);z-index:1;transform:rotate(45deg)}
+#demo-stale .x.hot::before{border-color:var(--hot);box-shadow:0 0 8px var(--glow)}
+#demo-stale .x.hot i{background:var(--hot);border-color:var(--hot);box-shadow:0 0 12px var(--ink)}
+#demo-stale .x.pass::before{border-color:var(--hot)}
+#demo-stale .x.fall::after{background:linear-gradient(var(--line) 50%,var(--hot) 50%)}
+#demo-stale .x.on::after{background:var(--hot);box-shadow:0 0 8px var(--glow)}
+#demo-stale .x.cut i{border-style:dashed;border-color:var(--bad);background:var(--bg)}
+#demo-stale .lamp{border:2px solid var(--line);text-align:center;padding:8px 4px;margin:0 5px;font-size:14px;line-height:1.35;color:var(--dim)}
+#demo-stale .lamp b{display:block;font-size:16px}
+#demo-stale .lamp.run{border-color:var(--hot);color:var(--ink);box-shadow:0 0 12px var(--glow)}
+#demo-stale .foot{color:var(--dim);align-self:center}
+#demo-stale .why{border-left:4px solid var(--ink);padding:2px 14px;margin:18px 0;min-height:5.2em}
+#demo-stale .why p{margin:0 0 6px}
+#demo-stale .act{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 14px}
+#demo-stale .act button{border:1px solid var(--ink);color:var(--hot);font-weight:700}
+#demo-stale .act button:hover{color:var(--bg)}
+#demo-stale label{display:flex;gap:10px;align-items:center;cursor:pointer;line-height:1.35}
+#demo-stale input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--ink)}
+#demo-stale .out{border:1px solid var(--line);background:var(--lift);padding:12px 14px;font-size:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;min-height:8.5em}
+@container(max-width:520px){#demo-stale .grid{--side:66px}#demo-stale .file small{display:none}#demo-stale .top{font-size:13px;padding-inline:0}#demo-stale .lamp{margin:0 2px;padding:8px 0;font-size:13px}#demo-stale .lamp b{font-size:13px}#demo-stale .file{padding:6px 8px;font-size:14px}}
+</style>
+<p><b>Edit a file and see which tests have to run.</b> The project has three packages: <code>shop</code>, and <code>reports</code> and <code>text</code> that it uses. A mark on a wire means the test group's last pass depends on that file.</p>
+<div class="grid"></div>
+<div class="why" aria-live="polite"></div>
+<div class="act"><button type="button" data-go="check">cargo velocity check</button><label><input type="checkbox" checked><span>List <code>reports/fixtures</code> under <code>inputs</code></span></label></div>
+<div class="out" tabindex="0" role="log" aria-label="What the check prints"></div>
+<script>
+{
+const box=document.getElementById('demo-stale'),$=s=>box.querySelector(s),grid=$('.grid'),why=$('.why'),out=$('.out'),tick=$('input');
+// The dependencies, the words and the quirks are those of a project of this shape, run.
+const FILES=[['README.md','nothing is built from it'],['src/lib.rs','the mailer',1],['text/src/lib.rs','used by both others',1,1],['reports/src/lib.rs','used by shop',1,1],
+ ['reports/fixtures/q3.txt','a test opens it while it runs',0,1],['velocity/policies/mail.send.yaml','the policy of mail.send.v1',1],['Cargo.lock','the exact crates',1,1]];
+const GROUPS=['shop','reports'],Q3=4,POLICY=5,LOCK=6;
+const hash={shop:'1a1f39c051da...',reports:'a3151afb765f...',broken:'702cee082e1b...'};
+let edited,broken,failed,relisted,about;
+grid.innerHTML='<div class="top">click a file to edit it</div>'+GROUPS.map(g=>`<div class="top">test group<br>${g}</div>`).join('')
+ +FILES.map((f,n)=>`<button type="button" class="file" data-f="${n}" aria-pressed="false">${f[0]}<small>${f[1]}</small></button><div class="x" data-x="${n}0"></div><div class="x b" data-x="${n}1"></div>`).join('')
+ +'<div class="foot">the next check</div><div class="lamp"><b></b></div><div class="lamp"><b></b></div>';
+const buttons=[...box.querySelectorAll('.file')],lamps=[...box.querySelectorAll('.lamp')];
+const linked=(f,g)=>!!FILES[f][2+g]&&!(f===Q3&&!tick.checked);
+const changes=g=>FILES.map((f,n)=>n).filter(n=>edited.has(n)&&linked(n,g));
+const runs=g=>changes(g).length>0||g===1&&(failed||relisted);
+function draw(){
+  FILES.forEach((f,n)=>{buttons[n].setAttribute('aria-pressed',edited.has(n));
+    for(const g of[0,1]){const x=box.querySelector(`[data-x="${n}${g}"]`),hot=edited.has(n)&&linked(n,g),above=changes(g).some(m=>m<n);
+      x.className='x'+(g?' b':'')+(hot?' hot':'')+(hot||above?' fall':'')+(above?' on':'')+(!FILES[n][2]&&!FILES[n][3]||g&&!FILES[n][3]?' none':'')+(n===Q3&&g&&!tick.checked?' cut':'')+(!g&&n===Q3&&edited.has(n)&&linked(n,1)?' pass':'');
+      x.innerHTML=FILES[n][2+g]?'<i></i>':''}});
+  lamps.forEach((l,g)=>{const r=runs(g);l.className='lamp'+(r?' run':'');l.innerHTML=`<b>${r?'runs':'reused'}</b>${r?'again':'last pass'}`});
+  why.innerHTML='<p>'+words()+'</p>'}
+function words(){
+  if(about==='inputs')return tick.checked?'<b>inputs = ["reports/fixtures"]</b> puts the fixtures on the list of what <code>reports</code> depends on. Changing the list is itself a reason to run again.':'<b>Now nothing ties the fixture to the test.</b> The compiler never read it, so the check cannot know. Edit <code>q3.txt</code> and see what the check says.';
+  if(failed&&!edited.size)return'<b>A failure is never reused.</b> Nothing changed since, and <code>reports</code> runs again all the same. Click <code>q3.txt</code> to put the file right.';
+  const n=about;if(n==null||!edited.size)return'Nothing has changed since the last check, so both passes are reused. Change something above.';
+  if(!edited.has(n))return'Put back as it was, by its contents and not its date. What is left decides.';
+  return[
+   '<b>README.md</b> is not one of the files either test binary was built from. Both passes stand.',
+   '<b>src/lib.rs</b> was compiled into <code>shop</code> and into nothing else. <code>reports</code> cannot behave otherwise than before.',
+   '<b>text</b> is used by both packages, so both binaries would be built anew.',
+   '<b>reports</b> is tested on its own, and <code>shop</code> uses it, so both run.',
+   !broken?'<b>q3.txt</b> is right again, so the test would pass.':tick.checked?'<b>q3.txt</b> is what the test compares with, and your edit makes it wrong. It is listed under <code>inputs</code>, so the check notices.':'<b>The check is about to miss this.</b> Your edit makes the test wrong, and the old pass is reused. That is what <code>inputs</code> is for.',
+   '<b>The policy</b> governs <code>mail.send.v1</code>, which the group <code>shop</code> names, and its file is read when <code>shop</code> is built. <code>reports</code> is under another policy.',
+   '<b>Cargo.lock</b> is part of every key: another version of a crate is another program.'][n]}
+function check(){let t='',ran=0,bad=0;
+  GROUPS.forEach((name,g)=>{if(!runs(g)){t+=`reused ${name}: result=${hash[name]} passed=true\n`;return}
+    ran++;t+=`running ${name}: cargo test -p ${name}\n...\n`;
+    const c=changes(g).filter(n=>n!==LOCK).flatMap(n=>n===Q3?['reports/fixtures']:n===POLICY?['velocity/policies',FILES[n][0]]:[FILES[n][0]]);
+    if(g&&relisted&&!c.includes('reports/fixtures'))c.push('reports/fixtures');
+    if(c.length)t+=`  changed: ${c.sort().join(', ')}\n`;
+    const fails=g===1&&broken;if(g)failed=fails;bad+=fails;t+=`result=${fails?hash.broken:'...'} passed=${!fails}\n`});
+  t+=`verification=${bad?'failed':'passed'} review=available\n...\nran=${ran} reused=${2-ran} failed=${bad}\nnext: ${bad?'repair\nnext: fix the failing test reports; its output is in this report':'continue'}\n...`;
+  if(!tick.checked)t+='\nnext: a test names reports/fixtures/q3.txt at reports/src/lib.rs:6 to read while it runs, and neither the build of the test binary nor `inputs` covers it, so a pass is reused after it changes: add "reports/fixtures/q3.txt" to `inputs` in the [[tests]] entry reports of Velocity.toml';
+  edited.clear();relisted=false;about=null;out.textContent=t;out.innerHTML=out.innerHTML.replace(/(verification=failed|passed=false)/g,'<span class="no">$1</span>');draw();
+  if(ran===0)why.innerHTML=broken?'<p><b>Passed, and wrong.</b> The test would fail if it ran. The last <code>next</code> line says what to add.</p>':'<p><b>Nothing ran.</b> Both answers come from the last time, because nothing they depend on has changed.</p>'}
+grid.addEventListener('click',e=>{const b=e.target.closest('.file');if(!b)return;const n=+b.dataset.f;edited.has(n)?edited.delete(n):edited.add(n);if(n===Q3)broken=!broken;about=n;draw()});
+tick.addEventListener('change',()=>{relisted=!relisted;about='inputs';draw()});
+$('[data-go]').addEventListener('click',check);
+edited=new Set;broken=failed=relisted=false;about=null;out.textContent='Press cargo velocity check.';draw();
+}
+</script>
+</div>
+</section>
+<section id="when-a-stored-pass-is-wrong">
+<h2>When a stored pass is wrong</h2>
+<p>The key is only as good as the list of what goes into it. One thing is easy to miss: a file a test opens <b>while it runs</b>. The compiler never read it, so it is no part of the key. Here a test reads <code>fixtures/friends.txt</code>:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">unlisted read: src/mailer.rs:97 names fixtures/friends.txt, which test mailroom does not list under inputs</span></code></pre></div>
+<p>The file was then emptied of addresses, so the test ought to fail. The next check said:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">verification=passed review=available
+</span><span class="w">ran=0 reused=1 failed=0</span></code></pre></div>
+<p>That pass is stale. Listing the file puts it in the key:</p>
+<div class="code"><div class="bar"><span>toml</span><button type="button">Copy</button></div><pre tabindex=0><code>[[tests]]
+id = <span class="s">"mailroom"</span>
+transition = <span class="s">"mail.send.v1"</span>
+binding = <span class="s">"Mailer.mail.out"</span>
+package = <span class="s">"mailroom"</span>
+inputs = [<span class="s">"fixtures/friends.txt"</span>]</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w" style="--n:2">  changed: fixtures/friends.txt
+</span><span class="w">...
+</span><span class="w"><span class="no">verification=failed</span> review=available
+</span><span class="w">ran=1 reused=0 failed=1</span></code></pre></div>
+<p>The check finds such a path only when it is written out in the test. One that is put together from variables is for you to list. The same holds for anything else outside the key: an environment variable read while the test runs, the clock, a service on the network. Keep those out of tests, or behind a port with a fake.</p>
+<p>When in doubt, run everything. This reuses nothing, and it accepts only approved traces and an accepted composition, which makes it the form for a release:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity verify .velocity-store --full Velocity.toml</code></pre></div>
+</section>
+<section id="what-a-pass-does-not-show">
+<h2>What a pass does not show</h2>
+<figure><div class="art" tabindex="0" role="group" aria-label="Six parts of a program across, five parts of a check down. Tests and traces stop at the fake bindings, and nothing reaches the outside world"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-label="What each part of a check can see. Tests and traces reach as far as the fake bindings. The source scan sees your code outside bindings. Only the compiler and clippy see the real bindings, and nothing sees the outside world.">
+<rect x="698" y="26" width="236" height="328" fill="var(--lift)" opacity=".55"/>
+<text class="h m s" x="285" y="50" xml:space="preserve">plain</text>
+<text class="h m s" x="285" y="68" xml:space="preserve">code</text>
+<text class="h m s" x="403" y="50" xml:space="preserve">transitions</text>
+<path class="dash" d="M344 30V354"/>
+<text class="h m s" x="521" y="50" xml:space="preserve">policies</text>
+<path class="dash" d="M462 30V354"/>
+<text class="h m s" x="639" y="50" xml:space="preserve">fake</text>
+<text class="h m s" x="639" y="68" xml:space="preserve">bindings</text>
+<path class="dash" d="M580 30V354"/>
+<text class="x m s" x="757" y="50" xml:space="preserve">real</text>
+<text class="x m s" x="757" y="68" xml:space="preserve">bindings</text>
+<path class="dash" d="M698 30V354"/>
+<text class="x m s" x="875" y="50" xml:space="preserve">outside</text>
+<text class="x m s" x="875" y="68" xml:space="preserve">world</text>
+<path class="dash" d="M816 30V354"/>
+<text class="h" x="30" y="114" xml:space="preserve">compiler, clippy</text>
+<rect x="234" y="94" width="220" height="32" fill="var(--ink)" opacity=".16"/><path class="lh" d="M234 94V126M454 94V126M234 110H454" style="stroke-width:1.5"/>
+<rect x="588" y="94" width="220" height="32" fill="var(--ink)" opacity=".16"/><path class="lh" d="M588 94V126M808 94V126M588 110H808" style="stroke-width:1.5"/>
+<text class="h" x="30" y="166" xml:space="preserve">policy check</text>
+<rect x="352" y="146" width="220" height="32" fill="var(--ink)" opacity=".16"/><path class="lh" d="M352 146V178M572 146V178M352 162H572" style="stroke-width:1.5"/>
+<text class="h" x="30" y="218" xml:space="preserve">tests</text>
+<rect x="234" y="198" width="456" height="32" fill="var(--ink)" opacity=".16"/><path class="lh" d="M234 198V230M690 198V230M234 214H690" style="stroke-width:1.5"/>
+<text class="h" x="30" y="270" xml:space="preserve">traces</text>
+<rect x="352" y="250" width="338" height="32" fill="var(--ink)" opacity=".16"/><path class="lh" d="M352 250V282M690 250V282M352 266H690" style="stroke-width:1.5"/>
+<text class="h" x="30" y="322" xml:space="preserve">source scan</text>
+<rect x="234" y="302" width="220" height="32" fill="var(--ink)" opacity=".16"/><path class="lh" d="M234 302V334M454 302V334M234 318H454" style="stroke-width:1.5"/>
+<text class="x m s" x="875" y="206" xml:space="preserve">nothing</text>
+<text class="x m s" x="875" y="224" xml:space="preserve">looks here</text>
+<text class="s" x="30" y="388" xml:space="preserve">The test stops at the fake. What the real binding does when it is used is yours to try,</text>
+<text class="s" x="30" y="408" xml:space="preserve">once, by hand or in a test of its own.</text>
+</svg></div><figcaption>Where each part of a check looks. The two columns on the right are yours.</figcaption></figure>
+<p>A pass means that your tests passed, that every action has a policy and that the check found no way round the monitor. With <code class=nb>unchanged</code> traces it also means that the monitor decided what it decided before. It does not mean:</p>
+<ul><li><b>that the real bindings work.</b> Tests run with fakes. Try the real ones on purpose: <a href="go-to-production.html">Go to production</a>.</li><li><b>that changed behavior is right.</b> The check shows a difference and goes on. Someone has to read it.</li><li><b>that nothing reaches outside without a port.</b> The source is read for <code class=nb>std::fs</code>, <code class=nb>std::net</code>, <code>std::process::Command</code>, their <code class=nb>tokio</code> versions, the clock, random numbers, and environment variables or standard input anywhere but in <code class=nb>main.rs</code>. What is printed is not looked at. A crate used outside a binding is named, and what it does there is for you to say. Its functions are refused only if they are in <code class=nb>clippy.toml</code>. What a dependency does inside itself is not seen.</li><li><b>that the dependencies are safe.</b> That is <a href="release.html"><code>cargo velocity secure</code></a>, a command of its own.</li></ul>
+<aside class="agent"><p><b>Agent:</b> You are done when <code class=nb>ok</code> is <code class=nb>true</code> and you have told the person which traces are new or changed and what they show. <code class=nb>ok</code> alone is not that.</p></aside>
+<p class=more><em>More: <a href="check-report.html">Check report</a> for every field, <a href="configuration.html">Configuration</a> for <code class=nb>Velocity.toml</code>, <a href="test-it.html">Test it</a> for the tests themselves.</em></p>
+</section>
+<div class="turn"><a rel="prev" href="traces.html"><small>Before</small>Traces</a><a rel="next" href="state.html"><small>Next</small>State contracts</a></div>
+</main>
+</div>
+</div>
+<div class="glass"></div>
+<footer><span id="at">Checking</span><span id="pc"></span><a href="#top">Top</a></footer>
+<script src="search.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

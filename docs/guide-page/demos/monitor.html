@@ -1,0 +1,121 @@
+<style>
+#demo-monitor{container-type:inline-size}
+#demo-monitor .ask{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin:0 0 12px}
+#demo-monitor .ask>span{color:var(--dim)}
+#demo-monitor .ask button{border:1px solid var(--line);min-height:38px;padding:4px 12px}
+#demo-monitor .ask button:hover{border-color:var(--ink)}
+#demo-monitor .ask button[aria-checked=true]{background:var(--ink);color:var(--bg)}
+#demo-monitor .ask button[data-go=send]{border-color:var(--ink);color:var(--hot);font-weight:700}
+#demo-monitor .ask button[data-go=send]:hover{color:var(--bg)}
+#demo-monitor .pick{display:inline-flex;gap:0}
+#demo-monitor .pick button+button{border-left:0}
+#demo-monitor .now{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin:16px 0}
+#demo-monitor .now div{padding:8px 12px;border-left:1px solid var(--line)}
+#demo-monitor .now div:first-child{border-left:0}
+#demo-monitor .now small{display:block;color:var(--dim);font-size:13px}
+#demo-monitor .now b{font-size:17px}
+#demo-monitor .now i{display:inline-block;width:12px;height:12px;border:1px solid var(--ink);margin-right:6px;vertical-align:-1px}
+#demo-monitor .now i.on{background:var(--ink);box-shadow:0 0 8px var(--glow)}
+#demo-monitor ol{list-style:none;padding:0;margin:0;position:relative;max-width:none}
+#demo-monitor ol::before{content:"";position:absolute;left:19px;top:20px;bottom:20px;border-left:2px solid var(--line)}
+#demo-monitor li{display:grid;grid-template-columns:40px 9.5em 1fr;align-items:center;min-height:38px;margin:0;position:relative;color:var(--dim)}
+#demo-monitor li::marker{content:""}
+#demo-monitor li>i{width:18px;height:18px;margin-left:11px;border:2px solid var(--line);background:var(--bg);font:700 13px/14px monospace;text-align:center;z-index:1}
+#demo-monitor li>b{color:inherit;font-weight:400}
+#demo-monitor li.ok{color:var(--ink)}
+#demo-monitor li.ok>i{background:var(--ink);border-color:var(--ink);box-shadow:0 0 10px var(--glow)}
+#demo-monitor li.ok>b{color:var(--hot)}
+#demo-monitor li.no,#demo-monitor li.no>b{color:var(--bad)}
+#demo-monitor li.no>i{border-color:var(--bad);color:var(--bad)}
+#demo-monitor li.no>i::before{content:"x"}
+#demo-monitor li.skip>span{font-size:14px}
+#demo-monitor .jump{position:absolute;left:3px;width:17px;border:2px solid var(--bad);border-right:0;border-radius:9px 0 0 9px;pointer-events:none}
+#demo-monitor .dot{position:absolute;left:12px;top:0;width:16px;height:16px;border-radius:50%;background:var(--hot);box-shadow:0 0 12px var(--ink);z-index:2;transition:top .16s linear;pointer-events:none}
+#demo-monitor .said{min-height:3.4em;border-left:4px solid var(--ink);padding:4px 14px;margin:16px 0}
+#demo-monitor .said.no{border-color:var(--bad)}
+#demo-monitor .said p{margin:0}
+#demo-monitor .said p+p{color:var(--ink)}
+#demo-monitor .rec{border:1px solid var(--line);background:var(--lift);max-height:250px;overflow:auto;padding:12px 14px;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+#demo-monitor .rec b{color:var(--bad);font-weight:400}
+#demo-monitor .rec div{padding-left:2ch;text-indent:-2ch}
+#demo-monitor .rec div+div{margin-top:5px}
+#demo-monitor .rec .new{color:var(--hot)}
+#demo-monitor .cap{color:var(--dim);margin:0 0 4px}
+@container(max-width:520px){#demo-monitor .now div{padding:8px}#demo-monitor .now b{font-size:14px}#demo-monitor li{grid-template-columns:34px 1fr;padding:3px 0}#demo-monitor li>i{grid-row:1/3}#demo-monitor li>span{grid-column:2;line-height:1.35;font-size:14px;min-height:1.35em}}
+@media(prefers-reduced-motion:reduce){#demo-monitor .dot{display:none}}
+</style>
+<p><b>Send a call through the monitor.</b> This is the application from the agent skill's examples: a mailer with an approval and a budget of 2, and a task that must be verified before mail goes out.</p>
+<div class="ask"><span id="mon-appr">Present approval</span><span class="pick" role="radiogroup" aria-labelledby="mon-appr"><button type="button" role="radio" data-who="" aria-checked="true">none</button><button type="button" role="radio" data-who="editor" aria-checked="false" tabindex="-1">editor</button><button type="button" role="radio" data-who="intern" aria-checked="false" tabindex="-1">intern</button></span><button type="button" data-go="send">mail.send.v1</button><button type="button" data-go="again" disabled>Repeat that request</button></div>
+<div class="ask"><span>Move the task</span><button type="button" data-go="edit">task.edit.v1</button><button type="button" data-go="verify">task.verify.v1</button><button type="button" data-go="complete">task.complete.v1</button><button type="button" data-go="reset">Start over</button></div>
+<div class="now"><div><small>Task is</small><b data-is="state"></b></div><div><small>mail.send used</small><b data-is="used"></b></div><div><small>state version</small><b data-is="version"></b></div></div>
+<ol aria-label="What the monitor checks, in order"></ol>
+<div class="said" aria-live="polite"></div>
+<p class="cap">The trace, in the monitor's own words</p>
+<div class="rec" tabindex="0" role="log" aria-label="Trace"></div>
+<script>
+{
+const box=document.getElementById('demo-monitor'),$=s=>box.querySelector(s),list=$('ol'),rec=$('.rec'),said=$('.said');
+const GATES=['Binding','Request','Approval','Budget','State','Guards','Port','Record'];
+list.innerHTML=GATES.map(g=>`<li><i></i><b>${g}</b><span></span></li>`).join('');
+const rows=[...list.children],MAIL='mail.send.v1',GUARD='mail.send.v1 while Task in [Verified, Completed]';
+const RULES={'task.edit.v1':[['Ready','Modified','Verified'],'Modified'],'task.verify.v1':[['Modified'],'Verified'],'task.complete.v1':[['Verified'],'Completed']};
+const IN={'mail.send.v1':'{"to":"ada@example.test"}','task.edit.v1':'{"cause":"notes.save"}','task.verify.v1':'{"passed":true}','task.complete.v1':'{}'};
+let who='',state,used,version,events,answered,last,owed,run=0;
+const slow=()=>!matchMedia('(prefers-reduced-motion:reduce)').matches;
+const text=(el,t)=>{el.textContent=t};
+function show(){text($('[data-is=state]'),state);$('[data-is=used]').innerHTML=`${used} of 2 `+[0,1].map(n=>`<i class="${n<used?'on':''}"></i>`).join('');
+  text($('[data-is=version]'),version);$('[data-go=again]').disabled=!last}
+// The order, the reasons and the words are those of LocalTransitionMonitor::prepare.
+function decide(call){const mail=call.id===MAIL,out=[];
+  const stop=(why,note)=>{out.push([false,note]);return{out,denied:why}};
+  out.push([true,mail?'FakeMail is bound to mail.out':'ReplayNotes is bound to notes.files']);
+  const before=answered.get(call.key);
+  if(before){out.push([true,'answered before, as #'+before.n+': the same answer again']);return{out,replay:before}}
+  if(call.version!==version)return stop('StateConflict',`made at state version ${call.version}, and it is ${version} now`);
+  out.push([true,'new, made at state version '+version]);
+  if(mail&&call.who!=='editor')return stop('Approval',`needs editor, was given ${call.who||'none'}`);
+  out.push([true,mail?'needs editor, was given editor':'its policy asks for none']);
+  if(mail&&used>=2)return stop('Budget','2 of 2 used');
+  out.push([true,mail?`${used} of 2 used`:'its policy sets none']);
+  if(mail)out.push([true,'Mailer has no states']);
+  else{const[from,to]=RULES[call.id];if(!from.includes(state))return stop(`InvalidState { current: "${state}" }`,`starts from ${from.join(', ')}; Task is ${state}`);out.push([true,`${state} -> ${to}`])}
+  if(mail&&!['Verified','Completed'].includes(state))return stop(`GuardNotMet { guard: "${GUARD}", found: "Task is ${state}" }`,`while Task in [Verified, Completed]; Task is ${state}`);
+  out.push([true,mail?`while Task in [Verified, Completed]; Task is ${state}`:'none on this transition']);
+  out.push([true,mail?'counted, then mail.out opens and the body runs':'notes.files opens and the body runs']);return{out}}
+function settle(call,d){const mail=call.id===MAIL,n=events+1;if(d.replay)return['nothing added: the trace already has it',null];
+  const where=mail?'Mailer.mail.out [FakeMail Fake]':'Task.notes.files [ReplayNotes Replay]';
+  let t=`#${n} ${call.id} on ${where} capability=${call.id.slice(0,-3)} approval=${call.who||'none'} -> `,was=state;
+  t+=d.denied?'denied: '+d.denied:'applied';
+  if(!d.denied){if(mail)used++;else state=RULES[call.id][1];version++;answered.set(call.key,{n})}
+  if(!mail)t+=`\n    state ${was} -> ${state}`;t+='\n    in  '+IN[call.id];if(!d.denied)t+='\n    out '+(mail?'"queued for ada@example.test"':'null');
+  events=n;return[`#${n} ${d.denied?'denied':'applied'}`,t]}
+async function play(call){const mine=++run,d=decide(call),wait=ms=>slow()?new Promise(r=>setTimeout(r,ms)):0,fail=d.denied?d.out.length-1:-1;
+  write();show();const[note,line]=settle(call,d);owed=line;
+  box.querySelectorAll('.jump,.dot').forEach(e=>e.remove());rows.forEach(r=>{r.className='';r.lastChild.textContent=''});said.className='said';said.textContent='';
+  const dot=document.createElement('span');dot.className='dot';dot.setAttribute('aria-hidden','true');list.append(dot);
+  const at=r=>r.offsetTop+r.offsetHeight/2-8;dot.style.top=at(rows[0])+'px';
+  for(let i=0;i<d.out.length;i++){if(i){dot.style.top=at(rows[i])+'px';await wait(190);if(mine!==run)return}
+    rows[i].className=d.out[i][0]?'ok':'no';text(rows[i].lastChild,d.out[i][1]);await wait(90);if(mine!==run)return}
+  for(let i=d.out.length;i<7;i++){rows[i].className='skip';text(rows[i].lastChild,i===6?'stays shut; the body does not run':'not looked at')}
+  if(fail>=0||d.replay){const from=rows[d.out.length-1],y=from.offsetTop+from.offsetHeight/2,j=document.createElement('span');j.className='jump';if(d.replay)j.style.borderColor='var(--dim)';
+    j.style.top=y+'px';j.style.height=rows[7].offsetTop+rows[7].offsetHeight/2-y+'px';list.append(j)}
+  dot.style.top=at(rows[7])+'px';await wait(190);if(mine!==run)return;
+  if(!d.replay)rows[7].className='ok';text(rows[7].lastChild,note);dot.remove();
+  said.className='said'+(d.denied?' no':'');
+  said.innerHTML=d.denied?`<p><b>transition denied: ${d.denied.split(' ')[0]}</b></p><p>${WHY[d.denied.split(' ')[0]]}</p>`:d.replay?'<p><b>The earlier answer is returned.</b></p><p>A repeat of a request that ran is not a second letter: no body, no budget, no new line.</p>':`<p><b>applied</b></p><p>${call.id===MAIL?'The one call the mail port took. It used one of the two the budget allows.':'Task is now '+state+'. Every applied call moves the state version on.'}</p>`;
+  write();show()}
+// The line of a call is written when its dot arrives, or when the next call does not wait for that.
+function write(){if(!owed)return;if(!rec.firstElementChild)rec.textContent='';rec.querySelector('.new')?.classList.remove('new');const e=document.createElement('div');e.className='new';e.textContent=owed;owed=null;e.innerHTML=e.innerHTML.replace(/(denied: [^\n]*)/,'<b>$1</b>');rec.append(e);rec.scrollTop=rec.scrollHeight}
+const WHY={Approval:'The gates after it are not looked at. A denial uses no budget and is still recorded.',Budget:'The right approval does not lift a limit. Nothing was sent and nothing was counted.',InvalidState:'The task is not in a state this step starts from, so it stays where it is.',GuardNotMet:'Approval and budget were fine. The rule is about another component: mail waits for verified work.',StateConflict:'Something applied since this request was made, so it was decided on an old picture. Make a new one.'};
+function reset(){run++;state='Ready';used=version=events=0;answered=new Map;last=owed=null;rows.forEach(r=>{r.className='';r.lastChild.textContent=''});box.querySelectorAll('.jump,.dot').forEach(e=>e.remove());rec.textContent='Nothing decided yet.';said.className='said';said.innerHTML='<p>Press mail.send.v1 as things stand, then give it the approval and press again.</p>';show()}
+let key=0;
+box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if('who'in b.dataset){who=b.dataset.who;box.querySelectorAll('[data-who]').forEach(x=>{x.setAttribute('aria-checked',x===b);x.tabIndex=x===b?0:-1});return}
+  const go=b.dataset.go;if(go==='reset')return reset();
+  const call=go==='again'?last:{id:go==='send'?MAIL:`task.${go}.v1`,who:go==='send'?who:'',version,key:++key};
+  if(go==='send')last=call;play(call);if(go==='send')$('[data-go=again]').disabled=false});
+box.addEventListener('keydown',e=>{const b=e.target.closest('[data-who]');if(!b||!/^Arrow/.test(e.key))return;e.preventDefault();
+  const all=[...box.querySelectorAll('[data-who]')],n=all[(all.indexOf(b)+(/Right|Down/.test(e.key)?1:2))%3];n.focus();n.click()});
+reset();
+}
+</script>

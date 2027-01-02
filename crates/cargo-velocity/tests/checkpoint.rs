@@ -94,7 +94,20 @@ grep -q good "a file.rs"
         }
         serde_json::from_slice::<Value>(&out.stdout).unwrap_or_else(|e| panic!("{e} {out:?}"))
     };
+    let transition = cli(&["describe", "transition", "stream.run.v1"], true);
+    assert_eq!(transition["component"]["id"], "Runner");
+    assert_eq!(
+        cli(&["impact", "component:Runner"], true)["tests"],
+        serde_json::json!(["stream"])
+    );
+    assert_eq!(
+        cli(&["dependencies", "test:stream"], true)["dependencies"],
+        serde_json::json!(["binding:Runner.stream", "transition:stream.run.v1"])
+    );
+    assert_eq!(cli(&["impact", "transition:typo"], false)["ok"], false);
+    assert!(!root.join(".velocity-store").exists());
     let first = cli(&["checkpoint", "--objective=first"], true);
+    assert_eq!(first.get("evidence_gap_diff"), Some(&Value::Null));
     assert_eq!(first["behavioral_changes"], 1);
     assert_eq!(first["behavior_diff"][0]["before"], Value::Null);
     assert_eq!(first["review"], "available");
@@ -117,6 +130,7 @@ grep -q good "a file.rs"
     write("new.rs", "new\n");
     fs::remove_file(root.join("deleted.rs")).unwrap();
     let second = cli(&["check"], false);
+    assert!(second["evidence_gap_diff"]["added"]["transitions"].is_array());
     assert_eq!(second["previous"], id);
     assert_eq!(second["behavioral_changes"], 1);
     assert_eq!(

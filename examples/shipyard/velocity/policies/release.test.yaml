@@ -1,0 +1,11 @@
+version: v1
+policies:
+  - id: release.test
+    transition: release.test.v1
+    capabilities: [shell.test]
+    requires:
+      approvals: []
+    budgets:
+      requests:
+        limit: 1
+        window: run

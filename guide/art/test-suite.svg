@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-label="The seven calls the generated suite makes for one case, left to right: a stale one, one with no approval, the good one, the same again, the same key with another request, one more within the limit, and one past it. Below each is the line it left.">
+<style data-kit>
+svg{--bg:#04110a;--lift:#0a2115;--ink:#8be8ab;--hot:#d4ffe0;--dim:#58a877;--line:#235a3a;--glow:#3dff8855;--bad:#ff9a7a;background:var(--bg)}
+/* The drawing kit: the classes every SVG in a guide's art/ may use. */
+.art text,svg text{font-family:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:15px;fill:var(--ink)}
+svg .h{fill:var(--hot);font-weight:700}
+svg .big{font-size:20px}
+svg .d{fill:var(--dim)}
+svg .s{font-size:13px}
+svg .x{fill:var(--bad)}
+svg .m{text-anchor:middle}
+svg .e{text-anchor:end}
+svg .inv{fill:var(--bg);font-weight:700}
+svg .box{fill:var(--lift);stroke:var(--line);stroke-width:1.5}
+svg .hot{stroke:var(--ink);stroke-width:2;filter:drop-shadow(0 0 5px var(--glow))}
+svg .bad{stroke:var(--bad)}
+svg .fill{fill:var(--ink);stroke:none}
+svg .fillbad{fill:var(--bad);stroke:none}
+svg .dash{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:6 6}
+svg .l{fill:none;stroke:var(--dim);stroke-width:2}
+svg .lh{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg .lx{fill:none;stroke:var(--bad);stroke-width:2}
+svg .tip{fill:var(--dim)}
+svg .tiph{fill:var(--ink)}
+svg .tipx{fill:var(--bad)}
+svg .dot{fill:var(--hot);filter:drop-shadow(0 0 6px var(--ink))}
+svg .flow{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 10;stroke-linecap:round;animation:flow 1.2s linear infinite}
+svg .blink{animation:blink 1.6s steps(1) infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){svg .flow,svg .blink{animation:none}}
+</style>
+<text class="d" x="30" y="36">one case of the suite: notice.post.v1, on a fresh component and a fresh monitor</text>
+<path class="l" d="M30 220H920"/><path class="tip" d="M918 212l14 8-14 8z"/>
+<g>
+<path class="lx" d="M84 112V214"/><circle class="tipx" cx="84" cy="220" r="8"/>
+<path class="lx" d="M212 112V214"/><circle class="tipx" cx="212" cy="220" r="8"/>
+<path class="lh" d="M340 112V212"/><circle class="tiph" cx="340" cy="220" r="11"/>
+<path class="l" d="M468 112V212"/><circle class="l" cx="468" cy="220" r="8" fill="none"/>
+<path class="lx" d="M596 112V214"/><circle class="tipx" cx="596" cy="220" r="8"/>
+<path class="lh" d="M724 112V212"/><circle class="tiph" cx="724" cy="220" r="11"/>
+<path class="lx" d="M852 112V214"/><circle class="tipx" cx="852" cy="220" r="8"/>
+</g>
+<text class="h s m" x="84" y="82">prepared for</text><text class="h s m" x="84" y="100">an old state</text>
+<text class="h s m" x="212" y="82">with no</text><text class="h s m" x="212" y="100">approval</text>
+<text class="h s m" x="340" y="82">as it</text><text class="h s m" x="340" y="100">should be</text>
+<text class="h s m" x="468" y="82">the very same</text><text class="h s m" x="468" y="100">call again</text>
+<text class="h s m" x="596" y="82">its key, but</text><text class="h s m" x="596" y="100">a new request</text>
+<text class="h s m" x="724" y="82">one more,</text><text class="h s m" x="724" y="100">to the limit</text>
+<text class="h s m" x="852" y="82">one past</text><text class="h s m" x="852" y="100">the limit</text>
+<text class="s m x" x="84" y="254">#1 denied</text><text class="s m x" x="84" y="272">StateConflict</text>
+<text class="s m x" x="212" y="254">#2 denied</text><text class="s m x" x="212" y="272">Approval</text>
+<text class="s m" x="340" y="254">#3 applied</text>
+<text class="s m d" x="468" y="254">no line: the</text><text class="s m d" x="468" y="272">first receipt</text>
+<text class="s m x" x="596" y="254">#4 denied</text><text class="s m x" x="596" y="272">Idempotency-</text><text class="s m x" x="596" y="290">Conflict</text>
+<text class="s m" x="724" y="254">#5 applied</text>
+<text class="s m x" x="852" y="254">#6 denied</text><text class="s m x" x="852" y="272">Budget</text>
+<path class="l" d="M30 322H930"/>
+<text class="d s" x="30" y="350">counted in</text>
+<text class="s m" x="84" y="374">stale 1</text><text class="s m h" x="212" y="374">approval 1</text><text class="s m h" x="340" y="374">applied 1</text><text class="s m" x="468" y="374">retries 1</text><text class="s m" x="596" y="374">conflicts 1</text><text class="s m" x="724" y="374">setup calls 1</text><text class="s m h" x="852" y="374">budget 1</text>
+<text class="d s" x="30" y="416">A component with states gets one case for each state it can reach and each transition.</text>
+<circle class="dot" r="6"><animateMotion dur="7s" repeatCount="indefinite" path="M30 220H920"/></circle>
+</svg>

@@ -1,0 +1,9 @@
+version: v1
+policies:
+  - transition: item.save.v1
+    requires:
+      approvals: [writer]
+    budgets:
+      requests:
+        limit: 4
+        window: run

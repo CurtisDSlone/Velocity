@@ -1,0 +1,93 @@
+# The colours of the guides and of Terminal Velocity, one list for both.
+#
+# In order: the ground, what lies behind code, text, what stands out, what stands back, lines,
+# and trouble. `glow` is the light around what stands out, in the guides only. `swatch` is the
+# square a reader picks the theme by, in the guides only: a colour that tells it from the others.
+# Terminal Velocity has the same list in its `src/themes.rs`, and a test
+# of its own fails when the two differ.
+
+[[theme]]
+name = "amber"
+about = "an amber monitor"
+colours = "140b02 271704 f2b457 ffe6b8 b98338 65420f ff8f78"
+glow = "ffa62b55"
+swatch = "ffa62b"
+
+[[theme]]
+name = "green"
+about = "a green monitor"
+colours = "04110a 0a2115 8be8ab d4ffe0 58a877 235a3a ff9a7a"
+glow = "3dff8855"
+swatch = "3ddc7f"
+
+[[theme]]
+name = "ice"
+about = "a cold blue monitor"
+colours = "030d14 0a202e 7fd4f5 dcf5ff 4f97b5 1d4a60 ff9a7a"
+glow = "3dc8ff55"
+swatch = "3dc8ff"
+
+[[theme]]
+name = "plasma"
+about = "the orange-red of a plasma panel"
+colours = "150402 2c0c06 ff8f63 ffe0d2 c9684a 6e2817 ffd23f"
+glow = "ff5a2a55"
+swatch = "ff5a2a"
+
+[[theme]]
+name = "mono"
+about = "a white monitor"
+colours = "0b0c0e 1c1e22 d3d7de ffffff 8f95a1 454a53 ff8f8f"
+glow = "c8d8ff44"
+swatch = "d3d7de"
+
+[[theme]]
+name = "dracula"
+about = "after Dracula"
+colours = "282a36 383b4c f8f8f2 ff79c6 9aa6d2 565a75 ff7b7b"
+glow = "bd93f955"
+swatch = "ff79c6"
+
+[[theme]]
+name = "nord"
+about = "after Nord"
+colours = "2e3440 3b4252 d8dee9 88c0d0 9dabc4 5d6a82 e59aa2"
+glow = "88c0d033"
+swatch = "88c0d0"
+
+[[theme]]
+name = "gruvbox"
+about = "after Gruvbox"
+colours = "282828 3c3836 ebdbb2 fabd2f a89984 665c54 ff7a66"
+glow = "fabd2f33"
+swatch = "fabd2f"
+
+[[theme]]
+name = "tokyo-night"
+about = "after Tokyo Night"
+colours = "1a1b26 292e42 c0caf5 bb9af7 8089b3 464e73 f7768e"
+glow = "7aa2f755"
+swatch = "7aa2f7"
+
+[[theme]]
+name = "catppuccin"
+about = "after Catppuccin Mocha"
+colours = "1e1e2e 313244 cdd6f4 cba6f7 a6adc8 585b70 f38ba8"
+glow = "cba6f744"
+swatch = "cba6f7"
+
+[[theme]]
+name = "paper"
+about = "light: ink on paper"
+light = true
+colours = "f7f4ea e9e3d1 3b372d 000000 6b6452 b5ab92 b3261e"
+glow = "00000000"
+swatch = "f7f4ea"
+
+[[theme]]
+name = "solarized-light"
+about = "light: after Solarized"
+light = true
+colours = "fdf6e3 eee8d5 4f646b 1a6ba3 5f737a b3bfb9 c42b28"
+glow = "00000000"
+swatch = "eee8d5"

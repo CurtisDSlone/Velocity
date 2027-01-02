@@ -1,0 +1,162 @@
+{
+ "version": "1.1",
+ "source": "NIST SP 800-218, Secure Software Development Framework (SSDF) Version 1.1, February 2022, https://doi.org/10.6028/NIST.SP.800-218",
+ "practices": [
+  {
+   "id": "PO.1",
+   "title": "Define Security Requirements for Software Development",
+   "tasks": [
+    "PO.1.1",
+    "PO.1.2",
+    "PO.1.3"
+   ]
+  },
+  {
+   "id": "PO.2",
+   "title": "Implement Roles and Responsibilities",
+   "tasks": [
+    "PO.2.1",
+    "PO.2.2",
+    "PO.2.3"
+   ]
+  },
+  {
+   "id": "PO.3",
+   "title": "Implement Supporting Toolchains",
+   "tasks": [
+    "PO.3.1",
+    "PO.3.2",
+    "PO.3.3"
+   ]
+  },
+  {
+   "id": "PO.4",
+   "title": "Define and Use Criteria for Software Security Checks",
+   "tasks": [
+    "PO.4.1",
+    "PO.4.2"
+   ]
+  },
+  {
+   "id": "PO.5",
+   "title": "Implement and Maintain Secure Environments for Software Development",
+   "tasks": [
+    "PO.5.1",
+    "PO.5.2"
+   ]
+  },
+  {
+   "id": "PS.1",
+   "title": "Protect All Forms of Code from Unauthorized Access and Tampering",
+   "tasks": [
+    "PS.1.1"
+   ]
+  },
+  {
+   "id": "PS.2",
+   "title": "Provide a Mechanism for Verifying Software Release Integrity",
+   "tasks": [
+    "PS.2.1"
+   ]
+  },
+  {
+   "id": "PS.3",
+   "title": "Archive and Protect Each Software Release",
+   "tasks": [
+    "PS.3.1",
+    "PS.3.2"
+   ]
+  },
+  {
+   "id": "PW.1",
+   "title": "Design Software to Meet Security Requirements and Mitigate Security Risks",
+   "tasks": [
+    "PW.1.1",
+    "PW.1.2",
+    "PW.1.3"
+   ]
+  },
+  {
+   "id": "PW.2",
+   "title": "Review the Software Design to Verify Compliance with Security Requirements and Risk Information",
+   "tasks": [
+    "PW.2.1"
+   ]
+  },
+  {
+   "id": "PW.4",
+   "title": "Reuse Existing, Well-Secured Software When Feasible Instead of Duplicating Functionality",
+   "tasks": [
+    "PW.4.1",
+    "PW.4.2",
+    "PW.4.4"
+   ]
+  },
+  {
+   "id": "PW.5",
+   "title": "Create Source Code by Adhering to Secure Coding Practices",
+   "tasks": [
+    "PW.5.1"
+   ]
+  },
+  {
+   "id": "PW.6",
+   "title": "Configure the Compilation, Interpreter, and Build Processes to Improve Executable Security",
+   "tasks": [
+    "PW.6.1",
+    "PW.6.2"
+   ]
+  },
+  {
+   "id": "PW.7",
+   "title": "Review and/or Analyze Human-Readable Code to Identify Vulnerabilities and Verify Compliance with Security Requirements",
+   "tasks": [
+    "PW.7.1",
+    "PW.7.2"
+   ]
+  },
+  {
+   "id": "PW.8",
+   "title": "Test Executable Code to Identify Vulnerabilities and Verify Compliance with Security Requirements",
+   "tasks": [
+    "PW.8.1",
+    "PW.8.2"
+   ]
+  },
+  {
+   "id": "PW.9",
+   "title": "Configure Software to Have Secure Settings by Default",
+   "tasks": [
+    "PW.9.1",
+    "PW.9.2"
+   ]
+  },
+  {
+   "id": "RV.1",
+   "title": "Identify and Confirm Vulnerabilities on an Ongoing Basis",
+   "tasks": [
+    "RV.1.1",
+    "RV.1.2",
+    "RV.1.3"
+   ]
+  },
+  {
+   "id": "RV.2",
+   "title": "Assess, Prioritize, and Remediate Vulnerabilities",
+   "tasks": [
+    "RV.2.1",
+    "RV.2.2"
+   ]
+  },
+  {
+   "id": "RV.3",
+   "title": "Analyze Vulnerabilities to Identify Their Root Causes",
+   "tasks": [
+    "RV.3.1",
+    "RV.3.2",
+    "RV.3.3",
+    "RV.3.4"
+   ]
+  }
+ ]
+}

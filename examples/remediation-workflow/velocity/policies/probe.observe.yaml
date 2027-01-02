@@ -1,0 +1,3 @@
+version: v1
+policies:
+  - transition: probe.observe.v1

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-label="Findings on a ladder of severity with a line across it, fail_on. A token in the source sits above the line and stops the release. A duplicate crate below it does not. Raising the bar to medium puts the duplicate above the line, and a waiver with a date lets it through.">
+<style data-kit>
+svg{--bg:#04110a;--lift:#0a2115;--ink:#8be8ab;--hot:#d4ffe0;--dim:#58a877;--line:#235a3a;--glow:#3dff8855;--bad:#ff9a7a;background:var(--bg)}
+/* The drawing kit: the classes every SVG in a guide's art/ may use. */
+.art text,svg text{font-family:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:15px;fill:var(--ink)}
+svg .h{fill:var(--hot);font-weight:700}
+svg .big{font-size:20px}
+svg .d{fill:var(--dim)}
+svg .s{font-size:13px}
+svg .x{fill:var(--bad)}
+svg .m{text-anchor:middle}
+svg .e{text-anchor:end}
+svg .inv{fill:var(--bg);font-weight:700}
+svg .box{fill:var(--lift);stroke:var(--line);stroke-width:1.5}
+svg .hot{stroke:var(--ink);stroke-width:2;filter:drop-shadow(0 0 5px var(--glow))}
+svg .bad{stroke:var(--bad)}
+svg .fill{fill:var(--ink);stroke:none}
+svg .fillbad{fill:var(--bad);stroke:none}
+svg .dash{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:6 6}
+svg .l{fill:none;stroke:var(--dim);stroke-width:2}
+svg .lh{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg .lx{fill:none;stroke:var(--bad);stroke-width:2}
+svg .tip{fill:var(--dim)}
+svg .tiph{fill:var(--ink)}
+svg .tipx{fill:var(--bad)}
+svg .dot{fill:var(--hot);filter:drop-shadow(0 0 6px var(--ink))}
+svg .flow{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 10;stroke-linecap:round;animation:flow 1.2s linear infinite}
+svg .blink{animation:blink 1.6s steps(1) infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){svg .flow,svg .blink{animation:none}}
+</style>
+<style>
+#rel-line{animation:rel-move 9s ease-in-out infinite}
+@keyframes rel-move{0%,40%{transform:translateY(0)}52%,90%{transform:translateY(64px)}100%{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#rel-line{animation:none}}
+</style>
+<text class="h" x="24" y="34">scanners</text><text class="h" x="312" y="34">findings, by severity</text><text class="h" x="764" y="34">secure answers</text>
+<rect class="box" x="24" y="54" width="206" height="336"/>
+<text class="s" x="42" y="84">advisories</text><text class="s" x="42" y="112">supply-chain</text><text class="s" x="42" y="140">secrets-source</text><text class="s" x="42" y="168">secrets-traces</text><text class="s" x="42" y="196">crypto  unsafe</text><text class="s" x="42" y="224">profile  posture</text><text class="s" x="42" y="252">sbom  binaries  vet</text>
+<path class="dash" d="M42 276H212"/><text class="s" x="42" y="304">your own tools,</text><text class="s" x="42" y="323">once a person has</text><text class="s" x="42" y="342">accepted them</text>
+<path class="lh" d="M230 222H290"/><path class="tiph" d="M288 215l12 7-12 7z"/>
+<path class="l" d="M424 58V390"/>
+<text class="s d e" x="412" y="86">critical</text><text class="s d e" x="412" y="150">high</text><text class="s d e" x="412" y="214">medium</text><text class="s d e" x="412" y="278">low</text><text class="s d e" x="412" y="342">info</text>
+<path class="l" d="M418 82h12M418 146h12M418 210h12M418 274h12M418 338h12"/>
+<circle class="fillbad" cx="450" cy="146" r="8"/><text class="s x" x="468" y="150">a token in notifier.rs</text>
+<circle class="fill" cx="450" cy="210" r="8"/><text class="s" x="468" y="214">two versions of syn</text>
+<circle class="fill" cx="450" cy="274" r="8"/><text class="s" x="468" y="278">overflow is not checked</text>
+<circle class="fill" cx="450" cy="338" r="8"/><text class="s" x="468" y="342">no toolchain file</text>
+<g id="rel-line"><path class="lx" d="M300 178H720" stroke-dasharray="10 6"/><text class="s x" x="646" y="170">fail_on</text></g>
+<path class="lx" d="M660 146H750"/><path class="tipx" d="M748 139l12 7-12 7z"/>
+<rect class="box bad" x="764" y="112" width="172" height="66"/><text class="x" x="780" y="140">failed</text><text class="s x" x="780" y="162">exit 1</text>
+<path class="lh" d="M672 274H750"/><path class="tiph" d="M748 267l12 7-12 7z"/>
+<rect class="box hot" x="764" y="240" width="172" height="66"/><text class="h" x="780" y="268">passed</text><text class="s" x="780" y="290">exit 0</text>
+<text class="s d" x="312" y="412">a person may waive one finding above the line, with a reason and a date</text>
+<text class="s d" x="312" y="431">and may move the line in Velocity.toml</text>
+</svg>

@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stream and cancel - Velocity user guide</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="guide.css">
+<script>try{const t=localStorage.getItem('guide-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<div class="themes" role="radiogroup" aria-label="Theme" hidden><input type="radio" name="theme" value="amber" aria-label="amber" data-name="amber" style="--is:#ffa62b"><input type="radio" name="theme" value="green" aria-label="green" data-name="green" style="--is:#3ddc7f" checked><input type="radio" name="theme" value="ice" aria-label="ice" data-name="ice" style="--is:#3dc8ff"><input type="radio" name="theme" value="plasma" aria-label="plasma" data-name="plasma" style="--is:#ff5a2a"><input type="radio" name="theme" value="mono" aria-label="mono" data-name="mono" style="--is:#d3d7de"><input type="radio" name="theme" value="dracula" aria-label="dracula" data-name="dracula" style="--is:#ff79c6"><input type="radio" name="theme" value="nord" aria-label="nord" data-name="nord" style="--is:#88c0d0"><input type="radio" name="theme" value="gruvbox" aria-label="gruvbox" data-name="gruvbox" style="--is:#fabd2f"><input type="radio" name="theme" value="tokyo-night" aria-label="tokyo-night" data-name="tokyo-night" style="--is:#7aa2f7"><input type="radio" name="theme" value="catppuccin" aria-label="catppuccin" data-name="catppuccin" style="--is:#cba6f7"><input type="radio" name="theme" value="paper" aria-label="paper" data-name="paper" style="--is:#f7f4ea"><input type="radio" name="theme" value="solarized-light" aria-label="solarized-light" data-name="solarized-light" style="--is:#eee8d5"></div>
+<div class="wrap">
+<header id="top">
+<a class="home" href="index.html" aria-label="Velocity user guide"><svg viewBox="0 0 740 120" shape-rendering="crispEdges" aria-hidden="true"><path style="fill:color-mix(in srgb,var(--line) 25%,var(--bg))" d="M10 0h20v10h-20zM60 10h10v10h-10zM20 20h20v10h-20zM40 40h10v10h-10zM20 60h20v10h-20zM70 70h10v10h-10zM30 80h20v10h-20zM70 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 50%,var(--bg))" d="M30 0h20v10h-20zM70 10h10v10h-10zM40 20h10v10h-10zM50 40h10v10h-10zM70 50h10v10h-10zM40 60h20v10h-20zM80 70h10v10h-10zM50 80h20v10h-20zM80 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 75%,var(--bg))" d="M50 0h10v10h-10zM50 20h20v10h-20zM90 30h10v10h-10zM60 40h20v10h-20zM80 50h10v10h-10zM60 60h10v10h-10zM70 80h10v10h-10zM90 90h10v10h-10z"/>
+<path style="fill:var(--line)" d="M60 0h20v10h-20zM80 10h10v10h-10zM70 20h10v10h-10zM80 40h10v10h-10zM90 50h10v10h-10zM70 60h20v10h-20zM90 70h10v10h-10zM80 80h20v10h-20zM100 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 25%,var(--line))" d="M80 0h20v10h-20zM90 10h10v10h-10zM80 20h20v10h-20zM90 40h10v10h-10zM90 60h20v10h-20zM100 70h10v10h-10zM100 80h20v10h-20zM110 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 50%,var(--line))" d="M100 0h10v10h-10zM100 10h10v10h-10zM100 20h10v10h-10zM100 30h10v10h-10zM100 40h10v10h-10zM100 50h10v10h-10zM110 60h10v10h-10zM110 70h10v10h-10zM120 80h10v10h-10zM120 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 50%,var(--dim))" d="M110 0h20v10h-20zM170 0h10v10h-10zM110 10h20v10h-20zM170 10h10v10h-10zM110 20h20v10h-20zM170 20h10v10h-10zM110 30h20v10h-20zM170 30h10v10h-10zM110 40h20v10h-20zM170 40h10v10h-10zM110 50h20v10h-20zM170 50h10v10h-10zM120 60h20v10h-20zM160 60h20v10h-20zM120 70h20v10h-20zM160 70h20v10h-20zM130 80h40v10h-40zM130 90h40v10h-40z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 75%,var(--dim))" d="M180 0h10v10h-10zM200 0h70v10h-70zM280 0h20v10h-20zM180 10h10v10h-10zM200 10h70v10h-70zM280 10h20v10h-20zM180 20h10v10h-10zM200 20h20v10h-20zM280 20h20v10h-20zM180 30h10v10h-10zM200 30h20v10h-20zM280 30h20v10h-20zM180 40h10v10h-10zM200 40h50v10h-50zM280 40h20v10h-20zM180 50h10v10h-10zM200 50h50v10h-50zM280 50h20v10h-20zM200 60h20v10h-20zM280 60h20v10h-20zM200 70h20v10h-20zM280 70h20v10h-20zM200 80h70v10h-70zM280 80h20v10h-20zM200 90h70v10h-70zM280 90h20v10h-20z"/>
+<path style="fill:var(--ink)" d="M370 0h60v10h-60zM370 10h60v10h-60zM360 20h20v10h-20zM420 20h10v10h-10zM360 30h20v10h-20zM420 30h10v10h-10zM360 40h20v10h-20zM420 40h10v10h-10zM360 50h20v10h-20zM420 50h10v10h-10zM360 60h20v10h-20zM420 60h10v10h-10zM360 70h20v10h-20zM420 70h10v10h-10zM300 80h50v10h-50zM370 80h60v10h-60zM300 90h50v10h-50zM370 90h60v10h-60z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 33%,var(--ink))" d="M460 0h60v10h-60zM530 0h20v10h-20zM460 10h60v10h-60zM530 10h20v10h-20zM430 20h10v10h-10zM450 20h20v10h-20zM530 20h20v10h-20zM430 30h10v10h-10zM450 30h20v10h-20zM530 30h20v10h-20zM430 40h10v10h-10zM450 40h20v10h-20zM530 40h20v10h-20zM430 50h10v10h-10zM450 50h20v10h-20zM530 50h20v10h-20zM430 60h10v10h-10zM450 60h20v10h-20zM530 60h20v10h-20zM430 70h10v10h-10zM450 70h20v10h-20zM530 70h20v10h-20zM460 80h60v10h-60zM530 80h20v10h-20zM460 90h60v10h-60zM530 90h20v10h-20z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 67%,var(--ink))" d="M560 0h80v10h-80zM650 0h20v10h-20zM560 10h80v10h-80zM650 10h20v10h-20zM590 20h20v10h-20zM660 20h20v10h-20zM590 30h20v10h-20zM660 30h20v10h-20zM590 40h20v10h-20zM670 40h10v10h-10zM590 50h20v10h-20zM670 50h10v10h-10zM590 60h20v10h-20zM590 70h20v10h-20zM590 80h20v10h-20zM590 90h20v10h-20z"/>
+<path style="fill:var(--hot)" d="M710 0h20v10h-20zM710 10h20v10h-20zM700 20h20v10h-20zM700 30h20v10h-20zM680 40h30v10h-30zM680 50h30v10h-30zM680 60h20v10h-20zM680 70h20v10h-20zM680 80h20v10h-20zM680 90h20v10h-20z"/>
+<path style="fill:none;stroke:color-mix(in srgb,var(--dim) 25%,var(--line));stroke-width:1.5" d="M130 6H137V20M130 14H133V20M190 6H197V20M190 14H193V20M270 6H277V20M270 14H273V20M300 6H307V20M300 14H303V20M430 6H437V20M430 14H433V20M520 6H527V20M520 14H523V20M550 6H557V20M550 14H553V20M640 6H647V20M640 14H643V20M670 6H677V20M670 14H673V20M730 6H737V20M730 14H733V20M133 20v20M137 20v20M193 20v20M197 20v20M230 26H223V40M230 34H227V40M230 26h10M230 34h10M240 26h10M240 34h10M250 26h10M250 34h10M260 26h10M260 34h10M270 34H277V20M270 26H273V20M303 20v20M307 20v20M390 26H383V40M390 34H387V40M390 26h10M390 34h10M400 26h10M400 34h10M410 26h10M410 34h10M440 26H447V40M440 34H443V40M480 26H473V40M480 34H477V40M480 26h10M480 34h10M490 26h10M490 34h10M500 26h10M500 34h10M510 26h10M510 34h10M520 34H527V20M520 26H523V20M553 20v20M557 20v20M570 34H563V20M570 26H567V20M570 26h10M570 34h10M580 26h10M580 34h10M620 26H613V40M620 34H617V40M620 26h10M620 34h10M630 26h10M630 34h10M640 34H647V20M640 26H643V20M660 34H653V20M660 26H657V20M680 26H687V40M680 34H683V40M730 26H723V40M730 34H727V40M730 34H737V20M730 26H733V20M133 40v20M137 40v20M193 40v20M197 40v20M250 46H257V60M250 54H253V60M303 40v20M307 40v20M383 40v20M387 40v20M443 40v20M447 40v20M473 40v20M477 40v20M553 40v20M557 40v20M613 40v20M617 40v20M670 54H663V40M670 46H667V40M720 46H713V60M720 54H717V60M720 54H727V40M720 46H723V40M140 66H147V80M140 74H143V80M190 66H183V80M190 74H187V80M190 74H197V60M190 66H193V60M230 66H223V80M230 74H227V80M230 66h10M230 74h10M240 66h10M240 74h10M250 74H257V60M250 66H253V60M303 60v20M307 60v20M383 60v20M387 60v20M443 60v20M447 60v20M473 60v20M477 60v20M553 60v20M557 60v20M613 60v20M617 60v20M680 74H673V60M680 66H677V60M710 66H703V80M710 74H707V80M710 74H717V60M710 66H713V60M180 86H173V100M180 94H177V100M180 94H187V80M180 86H183V80M270 86H277V100M270 94H273V100M350 86H357V100M350 94H353V100M370 94H363V80M370 86H367V80M440 86H433V100M440 94H437V100M440 94H447V80M440 86H443V80M460 94H453V80M460 86H457V80M520 86H527V100M520 94H523V100M553 80v20M557 80v20M613 80v20M617 80v20M703 80v20M707 80v20M140 114H133V100M140 106H137V100M140 106h10M140 114h10M150 106h10M150 114h10M160 106h10M160 114h10M170 114H177V100M170 106H173V100M210 114H203V100M210 106H207V100M210 106h10M210 114h10M220 106h10M220 114h10M230 106h10M230 114h10M240 106h10M240 114h10M250 106h10M250 114h10M260 106h10M260 114h10M270 114H277V100M270 106H273V100M290 114H283V100M290 106H287V100M290 106h10M290 114h10M300 106h10M300 114h10M310 106h10M310 114h10M320 106h10M320 114h10M330 106h10M330 114h10M340 106h10M340 114h10M350 114H357V100M350 106H353V100M380 114H373V100M380 106H377V100M380 106h10M380 114h10M390 106h10M390 114h10M400 106h10M400 114h10M410 106h10M410 114h10M420 106h10M420 114h10M430 114H437V100M430 106H433V100M470 114H463V100M470 106H467V100M470 106h10M470 114h10M480 106h10M480 114h10M490 106h10M490 114h10M500 106h10M500 114h10M510 106h10M510 114h10M520 114H527V100M520 106H523V100M540 114H533V100M540 106H537V100M540 106h10M540 114h10M550 114H557V100M550 106H553V100M600 114H593V100M600 106H597V100M600 106h10M600 114h10M610 114H617V100M610 106H613V100M690 114H683V100M690 106H687V100M690 106h10M690 114h10M700 114H707V100M700 106H703V100"/></svg></a><p class="part">How to</p><h1>Stream and cancel<i></i></h1>
+<p>Some calls take minutes, report as they go, and get stopped half way. This page builds one: a deploy that shows each line as it arrives, stops on Ctrl-C, and leaves an honest record when nobody can say how far it got. Then it shows what to do about that record.</p>
+<figure><div class="art" tabindex="0" role="group" aria-label="Three runs side by side. What the monitor recorded is the same for both stopped runs, but the version that is live is not"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 452" role="img" aria-label="Three runs of one deploy against a clock. The first finishes. The second is stopped before the traffic switch and the third after it: the record says unknown for both, and what is live differs">
+<text class="d" x="686" y="40">the record</text>
+<text class="d" x="828" y="40">live.txt</text>
+<text class="d s m" x="124" y="40">0 s</text>
+<path d="M124 50V392" stroke="var(--line)" stroke-dasharray="2 6"/>
+<text class="d s m" x="274" y="40">1 s</text>
+<path d="M274 50V392" stroke="var(--line)" stroke-dasharray="2 6"/>
+<text class="d s m" x="424" y="40">2 s</text>
+<path d="M424 50V392" stroke="var(--line)" stroke-dasharray="2 6"/>
+<text class="d s m" x="574" y="40">3 s</text>
+<path d="M574 50V392" stroke="var(--line)" stroke-dasharray="2 6"/>
+<path class="lh" d="M424 50V392" opacity=".8"/>
+<text class="s m" x="424" y="414">the script writes live.txt</text>
+<text class="h" x="30" y="114">v1</text>
+<text class="d s" x="30" y="134">runs</text>
+<rect class="box" x="126" y="88" width="146" height="50" rx="3"/>
+<text class="s" x="134" y="118">building</text>
+<rect class="box" x="276" y="88" width="146" height="50" rx="3"/>
+<text class="s" x="284" y="118">copying files</text>
+<rect class="box" x="426" y="88" width="146" height="50" rx="3"/>
+<text class="s" x="434" y="118">switching</text>
+<text class="h" x="686" y="118">applied</text>
+<text class="h" x="828" y="118">v1</text>
+<circle class="dot" r="5"><animateMotion dur="5s" repeatCount="indefinite" calcMode="linear" path="M124 130H574" keyPoints="0;1;1" keyTimes="0;0.600;1"/></circle>
+<text class="h" x="30" y="224">v2</text>
+<text class="d s" x="30" y="244">Ctrl-C</text>
+<rect class="box" x="126" y="198" width="146" height="50" rx="3"/>
+<text class="s" x="134" y="228">building</text>
+<rect class="box" x="276" y="198" width="71" height="50" rx="3"/>
+<rect class="dash" x="351" y="198" width="71" height="50" rx="3" opacity=".5"/>
+<text class="s" x="284" y="228">copying</text>
+<rect class="dash" x="426" y="198" width="146" height="50" rx="3" opacity=".5"/>
+<path class="lx" stroke-width="3" d="M349.0 190V256"/><path class="lx" stroke-width="3" d="M342.0 185l14 14m0 -14l-14 14" transform="translate(0 -4)"/>
+<text class="x" x="686" y="228">unknown</text>
+<text class="h" x="828" y="228">v1</text>
+<circle class="dot" r="5"><animateMotion dur="5s" repeatCount="indefinite" calcMode="linear" path="M124 240H349.0" keyPoints="0;1;1" keyTimes="0;0.300;1"/></circle>
+<text class="h" x="30" y="334">v2</text>
+<text class="d s" x="30" y="354">Ctrl-C</text>
+<rect class="box" x="126" y="308" width="146" height="50" rx="3"/>
+<text class="s" x="134" y="338">building</text>
+<rect class="box" x="276" y="308" width="146" height="50" rx="3"/>
+<text class="s" x="284" y="338">copying files</text>
+<rect class="box" x="426" y="308" width="71" height="50" rx="3"/>
+<rect class="dash" x="501" y="308" width="71" height="50" rx="3" opacity=".5"/>
+<text class="s" x="434" y="338">switch</text>
+<path class="lx" stroke-width="3" d="M499.0 300V366"/><path class="lx" stroke-width="3" d="M492.0 295l14 14m0 -14l-14 14" transform="translate(0 -4)"/>
+<text class="x" x="686" y="338">unknown</text>
+<text class="h" x="828" y="338">v2</text>
+<circle class="dot" r="5"><animateMotion dur="5s" repeatCount="indefinite" calcMode="linear" path="M124 350H499.0" keyPoints="0;1;1" keyTimes="0;0.500;1"/></circle>
+<path d="M676 190V366M676 190h8M676 366h8" fill="none" stroke="var(--bad)" stroke-width="1.5"/>
+<text class="s x" x="686" y="414">the same record, two</text>
+<text class="s x" x="686" y="432">different machines</text>
+</svg></div><figcaption>Two runs stopped by the same key. The record of both says <code class=nb>unknown</code>, because only the world knows which version is live.</figcaption></figure>
+<p>You need a project in which <code>cargo velocity check</code> passes. To follow along with the same files, make one in a checkout of Velocity as <a href="install.html">Install</a> shows, with the name <code class=nb>shipper</code>. The example uses <code class=nb>sh</code>, and was tried on Linux.</p>
+<p>Three words used below:</p>
+<ul><li>A <b>stream</b> is an answer that arrives in pieces.</li><li><b>Applied</b>, <b>rejected</b> and <b>unknown</b> are the ways a call that ran can end: it worked, it failed and changed nothing, or nobody can say.</li><li>To <b>reconcile</b> is to find out what an unknown call really did, and decide what happens next.</li></ul>
+</header>
+<div class="cols">
+<nav aria-label="Guide"><label>Search<input type="search" placeholder="type / to search" autocomplete="off"></label><div class="found" hidden></div><div class="tree"><h3>Start</h3><ol><li><a href="index.html">Velocity user guide</a></li><li><a href="install.html">Install and create a project</a></li><li><a href="first-program.html">Your first program</a></li><li><a href="change-and-accept.html">Change it, and accept what it does</a></li><li><a href="with-an-agent.html">Work with an agent</a></li><li><a href="walkthrough.html">Walk through a real app</a></li></ol><h3>Ideas</h3><ol><li><a href="monitor.html">The monitor</a></li><li><a href="pieces.html">Pieces</a></li><li><a href="policies.html">Policies</a></li><li><a href="traces.html">Traces</a></li><li><a href="checking.html">Checking</a></li><li><a href="state.html">State contracts</a></li><li><a href="rules-between-components.html">Rules between components</a></li><li><a href="store.html">The store</a></li><li><a href="modules.html">Module boundaries</a></li><li><a href="specs.html">Specs</a></li></ol><h3>How to</h3><ol><li><a href="use-a-crate.html">Use a crate</a></li><li><a href="test-it.html">Test it</a></li><li><a href="keep-state.html">Keep state in a component</a></li><li><a href="stream-and-cancel.html" aria-current=page>Stream and cancel</a><ol><li><a href="#1-set-up-the-project">1. Set up the project</a></li><li><a href="#2-give-the-call-a-way-out-and-a-way-in">2. Give the call a way out and a way in</a></li><li><a href="#3-write-the-port-and-its-binding">3. Write the port and its binding</a></li><li><a href="#4-write-the-transition">4. Write the transition</a></li><li><a href="#5-run-it-and-print-at-the-same-time">5. Run it and print at the same time</a></li><li><a href="#6-test-it-without-running-anything">6. Test it without running anything</a></li><li><a href="#7-run-it-then-stop-it">7. Run it, then stop it</a></li><li><a href="#8-reconcile">8. Reconcile</a></li><li><a href="#what-goes-wrong">What goes wrong</a></li><li><a href="#next">Next</a></li></ol></li><li><a href="investigate.html">Investigate</a></li><li><a href="review-and-approve.html">Review and approve</a></li><li><a href="recover.html">Recover</a></li><li><a href="go-to-production.html">Go to production</a></li><li><a href="write-a-spec.html">Write a spec</a></li><li><a href="release.html">Release</a></li></ol><h3>Look up</h3><ol><li><a href="commands.html">Commands</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="policy-files.html">Policy files</a></li><li><a href="attributes.html">Attributes</a></li><li><a href="check-report.html">Check report</a></li><li><a href="refusals.html">Refusals</a></li><li><a href="glossary.html">Glossary</a></li></ol></div></nav>
+<main>
+<section id="1-set-up-the-project">
+<h2>1. Set up the project</h2>
+<p>Add the component, the policy of a second transition, and the crates it uses. <code class=nb>$checkout</code> is the directory of your Velocity checkout:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity add component Deploy --port=deploy.host --transition=deploy.run.v1 --capability=deploy.run
+cargo velocity add transition deploy.look.v1 --port=deploy.host --capability=deploy.look
+cargo add --path <span class="s">"$checkout/crates/velocity-store"</span>
+cargo add --dev --path <span class="s">"$checkout/crates/velocity-test"</span>
+cargo add tokio --features macros,rt,sync,process,io-util,signal</code></pre></div>
+<p>The greeter that came with the project is not needed. Remove it, and point the test entry in <code class=nb>Velocity.toml</code> at the new component:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>rm src/greeter.rs velocity/policies/greeting.send.yaml
+sed -i.bak -e <span class="s">'s/greeting.send.v1/deploy.run.v1/'</span> -e <span class="s">'s/Greeter.greeting.out/Deploy.deploy.host/'</span> Velocity.toml
+rm Velocity.toml.bak</code></pre></div>
+<p>Then write the thing to be deployed with, as <code class=nb>deploy.sh</code>. It stands in for your real script:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>echo <span class="s">"building $1"</span>
+sleep 1
+echo <span class="s">"copying files"</span>
+sleep 1
+echo <span class="s">"switching traffic"</span>
+echo <span class="s">"$1"</span> &gt; live.txt
+sleep 1
+echo <span class="s">"$1 is live"</span></code></pre></div>
+<p>The version goes live in the middle, at <code class=nb>live.txt</code>. A stop before that line and a stop after it leave different worlds.</p>
+</section>
+<section id="2-give-the-call-a-way-out-and-a-way-in">
+<h2>2. Give the call a way out and a way in</h2>
+<p>Replace all of <code class=nb>src/deploy.rs</code>, starting with this. Steps 3, 4 and 6 add to the end of it.</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code><span class="c">//! `Deploy`: one long transition that shows its progress and can be stopped.</span>
+
+use tokio::io::{AsyncBufReadExt, BufReader};
+use tokio::sync::{mpsc, watch};
+use velocity::{PortFailure, binding, component, state};
+
+pub const PORT: &amp;str = <span class="s">"deploy.host"</span>;
+pub const RUN: &amp;str = <span class="s">"deploy.run.v1"</span>;
+pub const LOOK: &amp;str = <span class="s">"deploy.look.v1"</span>;
+
+<span class="c">/// How a running deploy reaches the person watching it: lines go out, a stop comes in.</span>
+pub struct Screen {
+    pub lines: mpsc::Sender&lt;String&gt;,
+    pub stop: watch::Receiver&lt;bool&gt;,
+}
+
+impl Screen {
+    pub async fn show(&amp;self, line: &amp;str) -&gt; Result&lt;(), PortFailure&gt; {
+        let sent = self.lines.send(line.to_owned()).await;
+        sent.map_err(|_| PortFailure::Unknown(<span class="s">"nobody is watching any more"</span>.into()))
+    }
+}</code></pre></div>
+<p><code class=nb>lines</code> carries progress out. <code class=nb>stop</code> carries one bit in. Both are fields of the component and not parameters of the transition, for two reasons: parameters are recorded as the call's input, and a channel is not input. What the person sees on the way is not in the record either. Only the final answer is.</p>
+<p><code class=nb>lines</code> has room for eight. When it is full, <code class=nb>show</code> waits until somebody reads, so a slow reader slows the work down and does not fill the memory.</p>
+</section>
+<section id="3-write-the-port-and-its-binding">
+<h2>3. Write the port and its binding</h2>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code><span class="c">/// What the component needs from the machine it deploys to.</span>
+pub trait Host {
+    fn deploy(
+        &amp;self,
+        version: &amp;str,
+        screen: &amp;Screen,
+    ) -&gt; impl Future&lt;Output = Result&lt;String, PortFailure&gt;&gt; + Send;
+    fn live(&amp;self) -&gt; Result&lt;String, String&gt;;
+}
+
+<span class="c">/// Runs `sh &lt;script&gt; &lt;version&gt;`. Each line the script prints is progress; the last is the answer.</span>
+#[binding(port = PORT, mode = <span class="s">"production"</span>)]
+pub struct ScriptHost {
+    pub script: String,
+}
+
+#[binding]
+impl Host for ScriptHost {
+    async fn deploy(&amp;self, version: &amp;str, screen: &amp;Screen) -&gt; Result&lt;String, PortFailure&gt; {
+        let mut stop = screen.stop.clone();
+        if *stop.borrow() {
+            <span class="c">// Nothing was started, so nothing can have changed.</span>
+            return Err(PortFailure::Rejected(<span class="s">"stopped before it began"</span>.into()));
+        }
+        let mut child = tokio::process::Command::new(<span class="s">"sh"</span>)
+            .args([self.script.as_str(), version])
+            .stdout(std::process::Stdio::piped())
+            .kill_on_drop(true)
+            <span class="c">// Ctrl-C in a terminal goes to the whole group: keep it for this program to handle.</span>
+            .process_group(0)
+            .spawn()
+            .map_err(|error| PortFailure::Rejected(error.to_string()))?;
+        let mut output = BufReader::new(child.stdout.take().expect(<span class="s">"piped"</span>)).lines();
+        let mut last = String::new();
+        <span class="c">// The child lives outside this future, so a stop leaves it here to be ended and waited for.</span>
+        let copying = async {
+            while let Some(line) = output
+                .next_line()
+                .await
+                .map_err(|error| PortFailure::Unknown(error.to_string()))?
+            {
+                screen.show(&amp;line).await?;
+                last = line;
+            }
+            Ok(())
+        };
+        let copied = tokio::select! {
+            biased;
+            _ = stop.wait_for(|stop| *stop) =&gt; {
+                Err(PortFailure::Unknown(<span class="s">"stopped while the script was running"</span>.into()))
+            }
+            copied = copying =&gt; copied,
+        };
+        if let Err(failure) = copied {
+            let _ = child.kill().await;
+            return Err(failure);
+        }
+        match child.wait().await {
+            Ok(status) if status.success() =&gt; Ok(last),
+            Ok(status) =&gt; Err(PortFailure::Unknown(format!(
+                <span class="s">"the script ended with {status}"</span>
+            ))),
+            Err(error) =&gt; Err(PortFailure::Unknown(error.to_string())),
+        }
+    }
+
+    fn live(&amp;self) -&gt; Result&lt;String, String&gt; {
+        std::fs::read_to_string(<span class="s">"live.txt"</span>).map_err(|error| error.to_string())
+    }
+}</code></pre></div>
+<p>Every early return answers one question: <b>can anything have changed?</b></p>
+<table><thead><tr><th scope="col">what happened</th><th scope="col">return</th><th scope="col">because</th></tr></thead><tbody><tr><td data-l="what happened">stopped before the script started</td><td data-l="return"><code>PortFailure::Rejected</code></td><td data-l="because">nothing ran</td></tr><tr><td data-l="what happened">the script could not be started</td><td data-l="return"><code>PortFailure::Rejected</code></td><td data-l="because">nothing ran</td></tr><tr><td data-l="what happened">stopped while it ran</td><td data-l="return"><code>PortFailure::Unknown</code></td><td data-l="because">it may have switched already</td></tr><tr><td data-l="what happened">it ended with an error</td><td data-l="return"><code>PortFailure::Unknown</code></td><td data-l="because">it may have switched first</td></tr><tr><td data-l="what happened">its output could not be read</td><td data-l="return"><code>PortFailure::Unknown</code></td><td data-l="because">it may still have worked</td></tr></tbody></table>
+<p>If you are not sure, answer <code class=nb>Unknown</code>. A wrong <code class=nb>Rejected</code> tells the next caller that it is safe to try again.</p>
+<aside class="warning"><p><b>Warning:</b> A plain <code class=nb>String</code> error counts as <code class=nb>Rejected</code>. A method that can be cut off half way needs <code class=nb>PortFailure</code> in its signature.</p></aside>
+<p><code class=nb>stop</code> is watched around the whole of the work, reading and showing included. If it were checked only between lines, a script that prints nothing could not be stopped.</p>
+<aside class="note"><p><b>Note:</b> <code class=nb>child.kill()</code> ends the <code class=nb>sh</code> process. A program that <code class=nb>sh</code> started can live on. That is one more reason a stop is <code class=nb>Unknown</code> and not "stopped".</p></aside>
+</section>
+<section id="4-write-the-transition">
+<h2>4. Write the transition</h2>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>#[state(initial = Idle)]
+pub enum Phase {
+    Idle,
+    Live,
+}
+
+#[component(id = <span class="s">"Deploy"</span>)]
+pub struct Deploy&lt;H&gt; {
+    #[port(PORT)]
+    pub host: H,
+    pub screen: Screen,
+}
+
+#[component(state = Phase)]
+impl&lt;H: Host&gt; Deploy&lt;H&gt; {
+    #[transition(id = RUN, port = PORT, from = [Idle, Live], to = Live)]
+    pub async fn run(&amp;self, version: String) -&gt; Result&lt;String, PortFailure&gt; {
+        self.host.deploy(&amp;version, &amp;self.screen).await
+    }
+}
+
+<span class="c">/// Reads what is live. It is a component of its own, so it can look while `Deploy` is unresolved.</span>
+#[component(id = <span class="s">"Probe"</span>)]
+pub struct Probe&lt;H&gt; {
+    #[port(PORT)]
+    pub host: H,
+}
+
+#[component]
+impl&lt;H: Host&gt; Probe&lt;H&gt; {
+    #[transition(id = LOOK, port = PORT, kind = <span class="s">"read"</span>)]
+    pub fn look(&amp;self) -&gt; Result&lt;String, String&gt; {
+        self.host.live()
+    }
+}</code></pre></div>
+<p>An <code class=nb>async</code> method makes an asynchronous transition. The monitor decides before the first line of the body runs and records the outcome after the last one, however long that takes.</p>
+<aside class="warning"><p><b>Warning:</b> The outcome is written when the call settles. If the process is killed outright, by <code>kill -9</code>, nobody saw how the call ended. A ledger in a store then gets an entry for it at the next <code class=nb>open</code>, <code class=nb>interrupted</code>, and holds nothing back because of it. A power cut can lose that entry too. After such an end, look at the world before you run again.</p></aside>
+<p><code class=nb>Deploy</code> has <a href="state.html">states</a>, and they matter here. After an unknown outcome the monitor does not know which state the component is in, so it lets nothing more through. That hold covers one component, reads included. <code class=nb>Probe</code> is a component of its own so that you can still look.</p>
+</section>
+<section id="5-run-it-and-print-at-the-same-time">
+<h2>5. Run it and print at the same time</h2>
+<p>Replace <code>src/composition.rs</code>:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code><span class="c">//! The composition root: which components, ports and bindings make up the app.</span>
+
+use crate::deploy::{Deploy, Host, Probe, ScriptHost};
+use velocity::{Binding, CompositionDescriptor, Policy};
+
+fn parts&lt;H: Host + Binding&gt;() -&gt; CompositionDescriptor {
+    CompositionDescriptor::new(<span class="s">"shipper"</span>, &amp;policies())
+        .with::&lt;Deploy&lt;H&gt;&gt;()
+        .with::&lt;Probe&lt;H&gt;&gt;()
+}
+
+<span class="c">/// What `main` runs.</span>
+pub fn production() -&gt; CompositionDescriptor {
+    parts::&lt;ScriptHost&gt;()
+}
+
+<span class="c">/// What tests build and `cargo velocity check` tracks.</span>
+#[cfg(test)]
+#[velocity::composition]
+pub fn composition() -&gt; CompositionDescriptor {
+    parts::&lt;crate::deploy::tests::ScriptedHost&gt;()
+}
+
+<span class="c">/// Every policy file in `velocity/policies/`.</span>
+pub fn policies() -&gt; Vec&lt;Policy&gt; {
+    velocity::policies!()
+}</code></pre></div>
+<p>And <code class=nb>src/main.rs</code>:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>#![cfg_attr(
+    test,
+    allow(
+        clippy::disallowed_methods,
+        clippy::disallowed_types,
+        clippy::disallowed_macros
+    )
+)]
+
+mod composition;
+mod deploy;
+
+use deploy::{Deploy, Probe, Screen, ScriptHost};
+use tokio::sync::{mpsc, watch};
+use velocity::{Session, StoreTransitionMonitor, TransitionMonitor};
+use velocity_store::Store;
+
+<span class="c">/// A monitor whose ledger is kept in `ledger/`, so the next run knows how this one ended.</span>
+fn open() -&gt; Result&lt;StoreTransitionMonitor, String&gt; {
+    let store = Store::open(<span class="s">"ledger"</span>).map_err(|error| error.to_string())?;
+    let current = store
+        .read_ref(<span class="s">"composition/current"</span>)
+        .map_err(|error| error.to_string())?;
+    composition::production().select(&amp;store, current.as_ref())?;
+    StoreTransitionMonitor::open(<span class="s">"ledger"</span>, composition::policies())
+}
+
+fn host() -&gt; ScriptHost {
+    ScriptHost {
+        script: <span class="s">"deploy.sh"</span>.into(),
+    }
+}
+
+#[tokio::main(flavor = <span class="s">"current_thread"</span>)]
+async fn main() -&gt; Result&lt;(), String&gt; {
+    let version = std::env::args().nth(1).ok_or(<span class="s">"give a version"</span>)?;
+    let mut monitor = open()?;
+    <span class="c">// Request IDs must not repeat on one ledger, so the session is named after its length.</span>
+    let id = format!(<span class="s">"run-{}"</span>, monitor.checkpoint().sequence);
+    let mut session = Session::new(id, concat!(<span class="s">"shipper@"</span>, env!(<span class="s">"CARGO_PKG_VERSION"</span>)));
+
+    let (lines, mut shown) = mpsc::channel(8);
+    let (stop, stopped) = watch::channel(false);
+    let deploy = Deploy {
+        host: host(),
+        screen: Screen {
+            lines,
+            stop: stopped,
+        },
+    };
+    let call = session.invocation(&amp;monitor, <span class="s">"deploy"</span>);
+    let result = {
+        <span class="c">// One task does both: it runs the transition and prints what it sends.</span>
+        let running = deploy.run(&amp;mut monitor, &amp;call, version);
+        tokio::pin!(running);
+        loop {
+            tokio::select! {
+                Some(line) = shown.recv() =&gt; println!(<span class="s">"  {line}"</span>),
+                _ = tokio::signal::ctrl_c() =&gt; {
+                    let _ = stop.send(true);
+                }
+                result = &amp;mut running =&gt; break result,
+            }
+        }
+    };
+    while let Ok(line) = shown.try_recv() {
+        println!(<span class="s">"  {line}"</span>);
+    }
+    match result {
+        Ok(receipt) =&gt; println!(<span class="s">"settled: {}"</span>, receipt.output),
+        Err(error) =&gt; println!(<span class="s">"settled: {error}"</span>),
+    }
+    if let Some(unresolved) = monitor.unresolved(<span class="s">"Deploy"</span>) {
+        let look = session.invocation(&amp;monitor, <span class="s">"look"</span>);
+        println!(<span class="s">"waiting on entry {}"</span>, unresolved.event.sequence);
+        match (Probe { host: host() }).look(&amp;mut monitor, &amp;look) {
+            Ok(receipt) =&gt; println!(<span class="s">"live now: {}"</span>, receipt.output.trim()),
+            Err(error) =&gt; println!(<span class="s">"live now: {error}"</span>),
+        }
+    }
+    Ok(())
+}</code></pre></div>
+<p>The loop in the middle is the part to copy. One task waits for three things at once: a line to print, Ctrl-C, or the end of the transition. Ctrl-C does not end the loop. It asks the binding to stop, and the loop goes on until the transition has settled and the record is written.</p>
+<p>The ledger, which is the list of everything the monitor decided, is kept in <code class=nb>ledger/</code>. Add that line to <code class=nb>.gitignore</code>.</p>
+<p>The program builds now, but its tests do not: <code class=nb>composition()</code> names a test binding that the next step writes.</p>
+</section>
+<section id="6-test-it-without-running-anything">
+<h2>6. Test it without running anything</h2>
+<p>A <b>replay stream</b> plays pieces you wrote down. <code class=nb>emit</code> sends one, <code class=nb>fail</code> ends with an error, and <code class=nb>stall</code> stops and never answers. Add this at the end of <code class=nb>src/deploy.rs</code>:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>#[cfg(test)]
+pub(crate) mod tests {
+    use super::*;
+    use velocity::{Denial, LocalTransitionMonitor, Outcome, Session, TransitionError};
+    use velocity_test::{ReplayStream, interrupt};
+
+    <span class="c">/// Plays the lines a test wrote down instead of running anything.</span>
+    #[binding(port = PORT, mode = <span class="s">"replay"</span>)]
+    pub struct ScriptedHost(ReplayStream);
+
+    #[binding]
+    impl Host for ScriptedHost {
+        async fn deploy(&amp;self, _version: &amp;str, screen: &amp;Screen) -&gt; Result&lt;String, PortFailure&gt; {
+            self.0
+                .play(async |line: String| screen.show(&amp;line).await)
+                .await
+        }
+
+        fn live(&amp;self) -&gt; Result&lt;String, String&gt; {
+            Ok(<span class="s">"v2"</span>.into())
+        }
+    }
+
+    fn deploy(script: ReplayStream) -&gt; (Deploy&lt;ScriptedHost&gt;, mpsc::Receiver&lt;String&gt;) {
+        let (lines, shown) = mpsc::channel(8);
+        let (_, stop) = watch::channel(false);
+        let deploy = Deploy {
+            host: ScriptedHost(script),
+            screen: Screen { lines, stop },
+        };
+        (deploy, shown)
+    }
+
+    #[velocity::test]
+    #[tokio::test]
+    async fn the_lines_are_shown_and_the_answer_is_recorded(
+        monitor: &amp;mut LocalTransitionMonitor,
+        session: &amp;mut Session,
+    ) {
+        let (deploy, mut shown) = deploy(ReplayStream::default().emit(<span class="s">"copying. "</span>).emit(<span class="s">"done"</span>));
+        let call = session.invocation(monitor, <span class="s">"deploy"</span>);
+        let receipt = deploy.run(monitor, &amp;call, <span class="s">"v2"</span>.into()).await.expect(<span class="s">"runs"</span>);
+        assert_eq!(receipt.output, <span class="s">"copying. done"</span>);
+        assert_eq!(shown.recv().await.as_deref(), Some(<span class="s">"copying. "</span>));
+        assert_eq!(shown.recv().await.as_deref(), Some(<span class="s">"done"</span>));
+    }
+
+    #[velocity::test]
+    #[tokio::test]
+    async fn a_lost_connection_leaves_the_deploy_unresolved(
+        monitor: &amp;mut LocalTransitionMonitor,
+        session: &amp;mut Session,
+    ) {
+        let lost = PortFailure::Unknown(<span class="s">"connection lost"</span>.into());
+        let (deploy, _shown) = deploy(ReplayStream::default().emit(<span class="s">"switching"</span>).fail(lost));
+        let call = session.invocation(monitor, <span class="s">"deploy"</span>);
+        let first = deploy.run(monitor, &amp;call, <span class="s">"v2"</span>.into()).await;
+        assert!(matches!(first, Err(TransitionError::Unknown { .. })));
+
+        <span class="c">// The same request gets the same answer, and nothing runs again.</span>
+        let retry = deploy.run(monitor, &amp;call, <span class="s">"v2"</span>.into()).await;
+        assert_eq!(retry, first);
+        assert_eq!(monitor.events().len(), 1);
+
+        <span class="c">// A new request is refused until somebody finds out what happened.</span>
+        let again = session.invocation(monitor, <span class="s">"again"</span>);
+        assert!(matches!(
+            deploy.run(monitor, &amp;again, <span class="s">"v2"</span>.into()).await,
+            Err(TransitionError::Denied {
+                reason: Denial::ReconciliationRequired,
+                ..
+            })
+        ));
+        <span class="c">// Looking is another component, so it still works. It settles nothing.</span>
+        let probe = Probe {
+            host: ScriptedHost(ReplayStream::default()),
+        };
+        let look = session.invocation(monitor, <span class="s">"look"</span>);
+        assert_eq!(probe.look(monitor, &amp;look).expect(<span class="s">"reads"</span>).output, <span class="s">"v2"</span>);
+        assert!(monitor.unresolved(<span class="s">"Deploy"</span>).is_some());
+    }
+
+    #[velocity::test]
+    fn a_dropped_call_is_recorded_as_unknown(
+        monitor: &amp;mut LocalTransitionMonitor,
+        session: &amp;mut Session,
+    ) {
+        let (deploy, mut shown) = deploy(ReplayStream::default().emit(<span class="s">"copying"</span>).stall());
+        let call = session.invocation(monitor, <span class="s">"deploy"</span>);
+        interrupt(deploy.run(monitor, &amp;call, <span class="s">"v2"</span>.into())).expect(<span class="s">"stops half way"</span>);
+        assert_eq!(shown.try_recv().as_deref(), Ok(<span class="s">"copying"</span>));
+        assert!(matches!(
+            monitor.events()[0].outcome,
+            Outcome::Unknown { .. }
+        ));
+    }
+
+    <span class="c">/// The real binding, stopped before it starts anything.</span>
+    #[velocity::test(composition = crate::composition::production())]
+    #[tokio::test]
+    async fn a_stop_that_comes_first_changes_nothing(
+        monitor: &amp;mut LocalTransitionMonitor,
+        session: &amp;mut Session,
+    ) {
+        let (lines, _shown) = mpsc::channel(8);
+        let (_sender, stop) = watch::channel(true);
+        let deploy = Deploy {
+            host: ScriptHost {
+                script: <span class="s">"deploy.sh"</span>.into(),
+            },
+            screen: Screen { lines, stop },
+        };
+        let call = session.invocation(monitor, <span class="s">"deploy"</span>);
+        let stopped = deploy.run(monitor, &amp;call, <span class="s">"v2"</span>.into()).await;
+        assert!(matches!(stopped, Err(TransitionError::Rejected { .. })));
+        assert_eq!(monitor.component_state(<span class="s">"Deploy"</span>), Ok(Some(<span class="s">"Idle"</span>)));
+    }
+}</code></pre></div>
+<p>The tests cover the four ways such a call ends: it finishes, the connection fails, the caller goes away, and the stop comes first. <code class=nb>interrupt</code> starts a call, lets it run until it has to wait, and drops it. The last test uses the real binding, and can, because that path starts no process.</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo fmt
+cargo velocity check</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">...
+</span><span class="w">running 5 tests
+</span><span class="w">test composition::velocity_composition ... ok
+</span><span class="w">test deploy::tests::a_dropped_call_is_recorded_as_unknown ... ok
+</span><span class="w">test deploy::tests::the_lines_are_shown_and_the_answer_is_recorded ... ok
+</span><span class="w">test deploy::tests::a_stop_that_comes_first_changes_nothing ... ok
+</span><span class="w">test deploy::tests::a_lost_connection_leaves_the_deploy_unresolved ... ok
+</span><span class="w">...
+</span><span class="w">verification=passed review=available
+</span><span class="w">...
+</span><span class="w">ran=1 reused=0 failed=0
+</span><span class="w">next: continue
+</span><span class="w">...</span></code></pre></div>
+<p>The last lines name <code class=nb>tokio</code>: <code class=nb>main</code> uses it, and the check does not know what it does there. That is only reported until you accept the project. <a href="use-a-crate.html">Use a crate</a> says how to answer it.</p>
+<p>Each test that calls the monitor is also recorded as a trace. Print them, and find the one with the lost connection:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity show .velocity-store shipper</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">...
+</span><span class="w">== monitor.deploy.tests.a_lost_connection_leaves_the_deploy_unresolved (not approved) b364096c559a3735426f78c5c92b1738a5a5404f34c5ed41b9bee3531ace8aa3
+</span><span class="w">#1 deploy.run.v1 on Deploy.deploy.host [ScriptedHost Replay] capability=deploy.run approval=none -&gt; unknown: connection lost
+</span><span class="w" style="--n:4">    state Idle -&gt; ?
+</span><span class="w" style="--n:4">    in  {"version":"v2"}
+</span><span class="w">#2 deploy.run.v1 on Deploy.deploy.host [ScriptedHost Replay] capability=deploy.run approval=none -&gt; <span class="no">denied:</span> ReconciliationRequired
+</span><span class="w" style="--n:4">    state ? -&gt; ?
+</span><span class="w" style="--n:4">    in  {"version":"v2"}
+</span><span class="w">#3 deploy.look.v1 on Probe.deploy.host [ScriptedHost Replay] capability=deploy.look approval=none -&gt; applied
+</span><span class="w" style="--n:4">    in  {}
+</span><span class="w" style="--n:4">    out "v2"
+</span><span class="w">...</span></code></pre></div>
+<p><code>Idle -&gt; ?</code> is the state after an unknown outcome. Entry 2 was refused because of it. Entry 3 went through, because <code class=nb>Probe</code> is another component.</p>
+</section>
+<section id="7-run-it-then-stop-it">
+<h2>7. Run it, then stop it</h2>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo run -q -- v1</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w" style="--n:2">  building v1
+</span><span class="w" style="--n:2">  copying files
+</span><span class="w" style="--n:2">  switching traffic
+</span><span class="w" style="--n:2">  v1 is live
+</span><span class="w">settled: v1 is live</span></code></pre></div>
+<p>Now deploy <code class=nb>v2</code> and press Ctrl-C after the second line:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo run -q -- v2</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w" style="--n:2">  building v2
+</span><span class="w" style="--n:2">  copying files
+</span><span class="w">^Csettled: transition outcome unknown: stopped while the script was running
+</span><span class="w">waiting on entry 2
+</span><span class="w">live now: v1</span></code></pre></div>
+<p>This time it was stopped before the switch, and <code class=nb>v1</code> is still live. Try to go on as if nothing had happened:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo run -q -- v3</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">settled: transition <span class="no">denied:</span> ReconciliationRequired
+</span><span class="w">waiting on entry 2
+</span><span class="w">live now: v1</span></code></pre></div>
+<p>No line of the script ran. Entry 2 is in the way, and it stays there after a restart, because the ledger is on disk.</p>
+</section>
+<section id="8-reconcile">
+<h2>8. Reconcile</h2>
+<p>What a later call gets depends on which one it is:</p>
+<table><thead><tr><th scope="col">call</th><th scope="col">answer</th></tr></thead><tbody><tr><td data-l="call">the same request again, with the same request ID</td><td data-l="answer">the recorded <code class=nb>unknown</code>. Nothing runs</td></tr><tr><td data-l="call">a new request to <code class=nb>Deploy</code></td><td data-l="answer">denied: <code>ReconciliationRequired</code></td></tr><tr><td data-l="call">a request to another component</td><td data-l="answer">decided as usual</td></tr><tr><td data-l="call">a request whose <a href="rules-between-components.html">guard</a> asks about <code class=nb>Deploy</code></td><td data-l="answer">denied, since no one knows its state</td></tr></tbody></table>
+<p>There is no call that turns an unknown into a known one. Velocity cannot check the world for you, and a program that could clear the entry itself would not be held by it. So a person does three things:</p>
+<ol><li><b>Look.</b> Here <code class=nb>Probe</code> says <code>live now: v1</code>. Use something that reads the real system, not something the stopped call left behind. Looking is recorded, and it settles nothing.</li><li><b>Put the world right,</b> if what you found is not what you want.</li><li><b>Start a new ledger and keep the old one.</b> The new one starts in the initial state, here <code class=nb>Idle</code>. That is fine for <code class=nb>Deploy</code>, whose transition may start from either state. In a component where the initial state would not be true, bring the world back to it first.</li></ol>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>mv ledger ledger-before
+cargo run -q -- v2</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w" style="--n:2">  building v2
+</span><span class="w" style="--n:2">  copying files
+</span><span class="w" style="--n:2">  switching traffic
+</span><span class="w" style="--n:2">  v2 is live
+</span><span class="w">settled: v2 is live</span></code></pre></div>
+<p>Keep <code class=nb>ledger-before</code>. It is the only record of what was tried. When the rules of the program change as well, a ledger can be <a href="go-to-production.html#4-decide-what-happens-when-the-rules-change">carried forward</a> instead of replaced.</p>
+<aside class="agent"><p><b>Agent:</b> Do not delete or move a ledger to get past <code>ReconciliationRequired</code>. Report the entry and what the look found, and let a person decide.</p></aside>
+</section>
+<section id="what-goes-wrong">
+<h2>What goes wrong</h2>
+<p><b>The call panics with "was called outside the monitor".</b> The binding was used from a task the transition started with <code class=nb>tokio::spawn</code>. The port is open only while the transition itself is running. Keep the work in the same future, with <code class=nb>select!</code> or <code class=nb>join!</code>, as <code class=nb>ScriptHost</code> does.</p>
+<p><b>A second run prints the first run's answer and runs nothing, or is denied with <code>IdempotencyConflict</code>.</b> The request ID was used before. With the same input the monitor takes it for a retry, and with another input it refuses. Name each session after something that changes, as <code class=nb>main</code> does with the ledger's length.</p>
+<p><b>Ctrl-C ends the program at once.</b> The signal was not awaited in the loop. The ledger then has no entry for that call, as after <code>kill -9</code>.</p>
+<p><b>The stop arrives only after a long wait.</b> Something in the work is not inside the <code class=nb>select!</code> that watches <code class=nb>stop</code>. A call that blocks the thread, such as <code>std::thread::sleep</code>, has the same effect.</p>
+<p><b>The caller dropped the call and the record says <code>transition interrupted before settlement</code>.</b> That is the record doing its job. A dropped call is unknown, and the component is held like after any other. Prefer asking the work to stop: the binding then gets to say what it knows.</p>
+<p><b>A dropped call left no record.</b> It was dropped before it was ever awaited, so it never began.</p>
+</section>
+<section id="next">
+<h2>Next</h2>
+<ul><li>A larger program that streams from a provider and retries: <a href="https://github.com/CurtisDSlone/Velocity/blob/main/examples/streaming/README.md"><code>examples/streaming</code></a>.</li><li>What states are and what the check finds in them: <a href="state.html">State contracts</a>.</li><li>Where the ledger should live, and how it goes on when the rules change: <a href="go-to-production.html">Go to production</a>.</li></ul>
+</section>
+<div class="turn"><a rel="prev" href="keep-state.html"><small>Before</small>Keep state in a component</a><a rel="next" href="investigate.html"><small>Next</small>Investigate</a></div>
+</main>
+</div>
+</div>
+<div class="glass"></div>
+<footer><span id="at">Stream and cancel</span><span id="pc"></span><a href="#top">Top</a></footer>
+<script src="search.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

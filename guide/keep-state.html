@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Keep state in a component - Velocity user guide</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="guide.css">
+<script>try{const t=localStorage.getItem('guide-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<div class="themes" role="radiogroup" aria-label="Theme" hidden><input type="radio" name="theme" value="amber" aria-label="amber" data-name="amber" style="--is:#ffa62b"><input type="radio" name="theme" value="green" aria-label="green" data-name="green" style="--is:#3ddc7f" checked><input type="radio" name="theme" value="ice" aria-label="ice" data-name="ice" style="--is:#3dc8ff"><input type="radio" name="theme" value="plasma" aria-label="plasma" data-name="plasma" style="--is:#ff5a2a"><input type="radio" name="theme" value="mono" aria-label="mono" data-name="mono" style="--is:#d3d7de"><input type="radio" name="theme" value="dracula" aria-label="dracula" data-name="dracula" style="--is:#ff79c6"><input type="radio" name="theme" value="nord" aria-label="nord" data-name="nord" style="--is:#88c0d0"><input type="radio" name="theme" value="gruvbox" aria-label="gruvbox" data-name="gruvbox" style="--is:#fabd2f"><input type="radio" name="theme" value="tokyo-night" aria-label="tokyo-night" data-name="tokyo-night" style="--is:#7aa2f7"><input type="radio" name="theme" value="catppuccin" aria-label="catppuccin" data-name="catppuccin" style="--is:#cba6f7"><input type="radio" name="theme" value="paper" aria-label="paper" data-name="paper" style="--is:#f7f4ea"><input type="radio" name="theme" value="solarized-light" aria-label="solarized-light" data-name="solarized-light" style="--is:#eee8d5"></div>
+<div class="wrap">
+<header id="top">
+<a class="home" href="index.html" aria-label="Velocity user guide"><svg viewBox="0 0 740 120" shape-rendering="crispEdges" aria-hidden="true"><path style="fill:color-mix(in srgb,var(--line) 25%,var(--bg))" d="M10 0h20v10h-20zM60 10h10v10h-10zM20 20h20v10h-20zM40 40h10v10h-10zM20 60h20v10h-20zM70 70h10v10h-10zM30 80h20v10h-20zM70 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 50%,var(--bg))" d="M30 0h20v10h-20zM70 10h10v10h-10zM40 20h10v10h-10zM50 40h10v10h-10zM70 50h10v10h-10zM40 60h20v10h-20zM80 70h10v10h-10zM50 80h20v10h-20zM80 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 75%,var(--bg))" d="M50 0h10v10h-10zM50 20h20v10h-20zM90 30h10v10h-10zM60 40h20v10h-20zM80 50h10v10h-10zM60 60h10v10h-10zM70 80h10v10h-10zM90 90h10v10h-10z"/>
+<path style="fill:var(--line)" d="M60 0h20v10h-20zM80 10h10v10h-10zM70 20h10v10h-10zM80 40h10v10h-10zM90 50h10v10h-10zM70 60h20v10h-20zM90 70h10v10h-10zM80 80h20v10h-20zM100 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 25%,var(--line))" d="M80 0h20v10h-20zM90 10h10v10h-10zM80 20h20v10h-20zM90 40h10v10h-10zM90 60h20v10h-20zM100 70h10v10h-10zM100 80h20v10h-20zM110 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 50%,var(--line))" d="M100 0h10v10h-10zM100 10h10v10h-10zM100 20h10v10h-10zM100 30h10v10h-10zM100 40h10v10h-10zM100 50h10v10h-10zM110 60h10v10h-10zM110 70h10v10h-10zM120 80h10v10h-10zM120 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 50%,var(--dim))" d="M110 0h20v10h-20zM170 0h10v10h-10zM110 10h20v10h-20zM170 10h10v10h-10zM110 20h20v10h-20zM170 20h10v10h-10zM110 30h20v10h-20zM170 30h10v10h-10zM110 40h20v10h-20zM170 40h10v10h-10zM110 50h20v10h-20zM170 50h10v10h-10zM120 60h20v10h-20zM160 60h20v10h-20zM120 70h20v10h-20zM160 70h20v10h-20zM130 80h40v10h-40zM130 90h40v10h-40z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 75%,var(--dim))" d="M180 0h10v10h-10zM200 0h70v10h-70zM280 0h20v10h-20zM180 10h10v10h-10zM200 10h70v10h-70zM280 10h20v10h-20zM180 20h10v10h-10zM200 20h20v10h-20zM280 20h20v10h-20zM180 30h10v10h-10zM200 30h20v10h-20zM280 30h20v10h-20zM180 40h10v10h-10zM200 40h50v10h-50zM280 40h20v10h-20zM180 50h10v10h-10zM200 50h50v10h-50zM280 50h20v10h-20zM200 60h20v10h-20zM280 60h20v10h-20zM200 70h20v10h-20zM280 70h20v10h-20zM200 80h70v10h-70zM280 80h20v10h-20zM200 90h70v10h-70zM280 90h20v10h-20z"/>
+<path style="fill:var(--ink)" d="M370 0h60v10h-60zM370 10h60v10h-60zM360 20h20v10h-20zM420 20h10v10h-10zM360 30h20v10h-20zM420 30h10v10h-10zM360 40h20v10h-20zM420 40h10v10h-10zM360 50h20v10h-20zM420 50h10v10h-10zM360 60h20v10h-20zM420 60h10v10h-10zM360 70h20v10h-20zM420 70h10v10h-10zM300 80h50v10h-50zM370 80h60v10h-60zM300 90h50v10h-50zM370 90h60v10h-60z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 33%,var(--ink))" d="M460 0h60v10h-60zM530 0h20v10h-20zM460 10h60v10h-60zM530 10h20v10h-20zM430 20h10v10h-10zM450 20h20v10h-20zM530 20h20v10h-20zM430 30h10v10h-10zM450 30h20v10h-20zM530 30h20v10h-20zM430 40h10v10h-10zM450 40h20v10h-20zM530 40h20v10h-20zM430 50h10v10h-10zM450 50h20v10h-20zM530 50h20v10h-20zM430 60h10v10h-10zM450 60h20v10h-20zM530 60h20v10h-20zM430 70h10v10h-10zM450 70h20v10h-20zM530 70h20v10h-20zM460 80h60v10h-60zM530 80h20v10h-20zM460 90h60v10h-60zM530 90h20v10h-20z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 67%,var(--ink))" d="M560 0h80v10h-80zM650 0h20v10h-20zM560 10h80v10h-80zM650 10h20v10h-20zM590 20h20v10h-20zM660 20h20v10h-20zM590 30h20v10h-20zM660 30h20v10h-20zM590 40h20v10h-20zM670 40h10v10h-10zM590 50h20v10h-20zM670 50h10v10h-10zM590 60h20v10h-20zM590 70h20v10h-20zM590 80h20v10h-20zM590 90h20v10h-20z"/>
+<path style="fill:var(--hot)" d="M710 0h20v10h-20zM710 10h20v10h-20zM700 20h20v10h-20zM700 30h20v10h-20zM680 40h30v10h-30zM680 50h30v10h-30zM680 60h20v10h-20zM680 70h20v10h-20zM680 80h20v10h-20zM680 90h20v10h-20z"/>
+<path style="fill:none;stroke:color-mix(in srgb,var(--dim) 25%,var(--line));stroke-width:1.5" d="M130 6H137V20M130 14H133V20M190 6H197V20M190 14H193V20M270 6H277V20M270 14H273V20M300 6H307V20M300 14H303V20M430 6H437V20M430 14H433V20M520 6H527V20M520 14H523V20M550 6H557V20M550 14H553V20M640 6H647V20M640 14H643V20M670 6H677V20M670 14H673V20M730 6H737V20M730 14H733V20M133 20v20M137 20v20M193 20v20M197 20v20M230 26H223V40M230 34H227V40M230 26h10M230 34h10M240 26h10M240 34h10M250 26h10M250 34h10M260 26h10M260 34h10M270 34H277V20M270 26H273V20M303 20v20M307 20v20M390 26H383V40M390 34H387V40M390 26h10M390 34h10M400 26h10M400 34h10M410 26h10M410 34h10M440 26H447V40M440 34H443V40M480 26H473V40M480 34H477V40M480 26h10M480 34h10M490 26h10M490 34h10M500 26h10M500 34h10M510 26h10M510 34h10M520 34H527V20M520 26H523V20M553 20v20M557 20v20M570 34H563V20M570 26H567V20M570 26h10M570 34h10M580 26h10M580 34h10M620 26H613V40M620 34H617V40M620 26h10M620 34h10M630 26h10M630 34h10M640 34H647V20M640 26H643V20M660 34H653V20M660 26H657V20M680 26H687V40M680 34H683V40M730 26H723V40M730 34H727V40M730 34H737V20M730 26H733V20M133 40v20M137 40v20M193 40v20M197 40v20M250 46H257V60M250 54H253V60M303 40v20M307 40v20M383 40v20M387 40v20M443 40v20M447 40v20M473 40v20M477 40v20M553 40v20M557 40v20M613 40v20M617 40v20M670 54H663V40M670 46H667V40M720 46H713V60M720 54H717V60M720 54H727V40M720 46H723V40M140 66H147V80M140 74H143V80M190 66H183V80M190 74H187V80M190 74H197V60M190 66H193V60M230 66H223V80M230 74H227V80M230 66h10M230 74h10M240 66h10M240 74h10M250 74H257V60M250 66H253V60M303 60v20M307 60v20M383 60v20M387 60v20M443 60v20M447 60v20M473 60v20M477 60v20M553 60v20M557 60v20M613 60v20M617 60v20M680 74H673V60M680 66H677V60M710 66H703V80M710 74H707V80M710 74H717V60M710 66H713V60M180 86H173V100M180 94H177V100M180 94H187V80M180 86H183V80M270 86H277V100M270 94H273V100M350 86H357V100M350 94H353V100M370 94H363V80M370 86H367V80M440 86H433V100M440 94H437V100M440 94H447V80M440 86H443V80M460 94H453V80M460 86H457V80M520 86H527V100M520 94H523V100M553 80v20M557 80v20M613 80v20M617 80v20M703 80v20M707 80v20M140 114H133V100M140 106H137V100M140 106h10M140 114h10M150 106h10M150 114h10M160 106h10M160 114h10M170 114H177V100M170 106H173V100M210 114H203V100M210 106H207V100M210 106h10M210 114h10M220 106h10M220 114h10M230 106h10M230 114h10M240 106h10M240 114h10M250 106h10M250 114h10M260 106h10M260 114h10M270 114H277V100M270 106H273V100M290 114H283V100M290 106H287V100M290 106h10M290 114h10M300 106h10M300 114h10M310 106h10M310 114h10M320 106h10M320 114h10M330 106h10M330 114h10M340 106h10M340 114h10M350 114H357V100M350 106H353V100M380 114H373V100M380 106H377V100M380 106h10M380 114h10M390 106h10M390 114h10M400 106h10M400 114h10M410 106h10M410 114h10M420 106h10M420 114h10M430 114H437V100M430 106H433V100M470 114H463V100M470 106H467V100M470 106h10M470 114h10M480 106h10M480 114h10M490 106h10M490 114h10M500 106h10M500 114h10M510 106h10M510 114h10M520 114H527V100M520 106H523V100M540 114H533V100M540 106H537V100M540 106h10M540 114h10M550 114H557V100M550 106H553V100M600 114H593V100M600 106H597V100M600 106h10M600 114h10M610 114H617V100M610 106H613V100M690 114H683V100M690 106H687V100M690 106h10M690 114h10M700 114H707V100M700 106H703V100"/></svg></a><p class="part">How to</p><h1>Keep state in a component<i></i></h1>
+<p>You have a component whose steps have an order, and nothing holds them to it. This page gives it a <a href="state.html">state contract</a>, tests the orders that must be refused, and ends with one test that tries every step from every state. All of it is in one file. (To keep the record itself from one run of a program to the next, see <a href="go-to-production.html#2-give-it-a-ledger">Go to production</a>.)</p>
+<p>The example is a seat in a theatre. It can be held, let go, and sold once.</p>
+<figure><div class="art" tabindex="0" role="group" aria-label="The attributes that make the contract, numbered, beside the graph they describe"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 396" role="img" aria-label="The attributes in the code on the left, numbered, and the edges of the seat graph they make on the right">
+<rect class="box" x="30" y="24" width="470" height="346" rx="4"/>
+<text class="s" x="50" y="56">#[state(initial = Open, terminal = [Sold])]</text>
+<text class="s" x="50" y="78">pub enum Place { Open, Held, Sold }</text>
+<text class="s" x="50" y="120">#[component(state = Place)]</text>
+<text class="s" x="50" y="142">impl&lt;D: SeatDesk&gt; Seat&lt;D&gt; {</text>
+<circle cx="62" cy="173" r="11" fill="var(--ink)"/>
+<text class="inv m s" x="62" y="178">1</text>
+<text class="s h" x="86" y="178">id = HOLD, from = [Open], to = Held</text>
+<circle cx="62" cy="209" r="11" fill="var(--ink)"/>
+<text class="inv m s" x="62" y="214">2</text>
+<text class="s h" x="86" y="214">id = RELEASE, from = [Held], to = Open</text>
+<circle cx="62" cy="245" r="11" fill="var(--ink)"/>
+<text class="inv m s" x="62" y="250">3</text>
+<text class="s h" x="86" y="250">id = PAY, from = [Held], to = Sold</text>
+<circle cx="62" cy="281" r="11" fill="var(--ink)"/>
+<text class="inv m s" x="62" y="286">4</text>
+<text class="s h" x="86" y="286">id = SHOW, kind = "read"</text>
+<text class="s" x="50" y="322">}</text>
+<text class="s d" x="50" y="352">every number is an edge, except a read</text>
+<circle class="tip" cx="524" cy="110" r="6"/>
+<path class="l" d="M530 110H543"/>
+<path class="tip" d="M555.0 110.0L543.0 116.5L543.0 103.5z"/>
+<path class="l" d="M685 98H783"/>
+<path class="tip" d="M795.0 98.0L783.0 104.5L783.0 91.5z"/>
+<circle cx="736" cy="80" r="11" fill="var(--ink)"/>
+<text class="inv m s" x="736" y="85">1</text>
+<path class="l" d="M795 122H697"/>
+<path class="tip" d="M685.0 122.0L697.0 115.5L697.0 128.5z"/>
+<circle cx="736" cy="142" r="11" fill="var(--ink)"/>
+<text class="inv m s" x="736" y="147">2</text>
+<path class="l" d="M860 132V256"/>
+<path class="tip" d="M860.0 268.0L853.5 256.0L866.5 256.0z"/>
+<circle cx="884" cy="196" r="11" fill="var(--ink)"/>
+<text class="inv m s" x="884" y="201">3</text>
+<rect class="box" x="555" y="88" width="130" height="44" rx="10"/>
+<text class="h m" x="620" y="115">Open</text>
+<rect class="box" x="795" y="88" width="130" height="44" rx="10"/>
+<text class="h m" x="860" y="115">Held</text>
+<rect class="box" x="795" y="268" width="130" height="44" rx="10"/>
+<rect fill="none" stroke="var(--dim)" x="800" y="273" width="120" height="34" rx="6"/>
+<text class="h m" x="860" y="295">Sold</text>
+<circle cx="620" cy="290" r="11" fill="var(--ink)"/>
+<text class="inv m s" x="620" y="295">4</text>
+<text class="s d" x="640" y="284">runs in all three</text>
+<text class="s d" x="640" y="302">and moves none</text>
+<text class="s x m" x="620" y="186">seat.pay.v1 from here:</text>
+<text class="s x m" x="620" y="204">no edge, so InvalidState</text>
+<circle class="dot" r="6"><animateMotion dur="10s" repeatCount="indefinite" calcMode="linear" path="M685 98L795 98L795 122L685 122L685 98L795 98L860 132L860 268" keyPoints="0.0000;0.0000;0.1873;0.1873;0.2281;0.2281;0.4154;0.4154;0.4563;0.4563;0.6436;0.6436;0.7685;0.7685;1.0000;1.0000" keyTimes="0.0000;0.1000;0.2000;0.3000;0.3300;0.3300;0.4300;0.5000;0.5200;0.5200;0.6200;0.7000;0.7300;0.7300;0.8500;1.0000"/></circle>
+</svg></div><figcaption>What you will write, and the graph it makes.</figcaption></figure>
+<p>You need a project in which <code>cargo velocity check</code> passes. To follow along with the same files, make one in a checkout of Velocity as <a href="install.html">Install</a> shows, with the name <code class=nb>boxoffice</code>.</p>
+</header>
+<div class="cols">
+<nav aria-label="Guide"><label>Search<input type="search" placeholder="type / to search" autocomplete="off"></label><div class="found" hidden></div><div class="tree"><h3>Start</h3><ol><li><a href="index.html">Velocity user guide</a></li><li><a href="install.html">Install and create a project</a></li><li><a href="first-program.html">Your first program</a></li><li><a href="change-and-accept.html">Change it, and accept what it does</a></li><li><a href="with-an-agent.html">Work with an agent</a></li><li><a href="walkthrough.html">Walk through a real app</a></li></ol><h3>Ideas</h3><ol><li><a href="monitor.html">The monitor</a></li><li><a href="pieces.html">Pieces</a></li><li><a href="policies.html">Policies</a></li><li><a href="traces.html">Traces</a></li><li><a href="checking.html">Checking</a></li><li><a href="state.html">State contracts</a></li><li><a href="rules-between-components.html">Rules between components</a></li><li><a href="store.html">The store</a></li><li><a href="modules.html">Module boundaries</a></li><li><a href="specs.html">Specs</a></li></ol><h3>How to</h3><ol><li><a href="use-a-crate.html">Use a crate</a></li><li><a href="test-it.html">Test it</a></li><li><a href="keep-state.html" aria-current=page>Keep state in a component</a><ol><li><a href="#1-start-from-a-component-without-one">1. Start from a component without one</a></li><li><a href="#2-decide-the-states">2. Decide the states</a></li><li><a href="#3-write-the-contract">3. Write the contract</a></li><li><a href="#4-test-the-orders-that-must-be-refused">4. Test the orders that must be refused</a></li><li><a href="#5-say-what-must-stay-true">5. Say what must stay true</a></li><li><a href="#6-try-every-step-from-every-state">6. Try every step from every state</a></li><li><a href="#what-goes-wrong">What goes wrong</a></li><li><a href="#next">Next</a></li></ol></li><li><a href="stream-and-cancel.html">Stream and cancel</a></li><li><a href="investigate.html">Investigate</a></li><li><a href="review-and-approve.html">Review and approve</a></li><li><a href="recover.html">Recover</a></li><li><a href="go-to-production.html">Go to production</a></li><li><a href="write-a-spec.html">Write a spec</a></li><li><a href="release.html">Release</a></li></ol><h3>Look up</h3><ol><li><a href="commands.html">Commands</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="policy-files.html">Policy files</a></li><li><a href="attributes.html">Attributes</a></li><li><a href="check-report.html">Check report</a></li><li><a href="refusals.html">Refusals</a></li><li><a href="glossary.html">Glossary</a></li></ol></div></nav>
+<main>
+<section id="1-start-from-a-component-without-one">
+<h2>1. Start from a component without one</h2>
+<p>Ask for the component and the policies of its other transitions:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity add component Seat --port=seat.desk --transition=seat.hold.v1 --capability=seat.hold
+cargo velocity add transition seat.release.v1 --port=seat.desk --capability=seat.release
+cargo velocity add transition seat.pay.v1 --port=seat.desk --capability=seat.pay
+cargo velocity add transition seat.show.v1 --port=seat.desk --capability=seat.show</code></pre></div>
+<p>The scaffolder writes no states. It gives you <code class=nb>src/seat.rs</code>, four policy files and a list of what is left. Replace all of <code class=nb>src/seat.rs</code>:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code><span class="c">//! `Seat`: one seat in a theatre.</span>
+
+<span class="c">// Nothing outside this file's tests uses the component yet.</span>
+#![allow(dead_code)]
+
+use velocity::{binding, component};
+
+pub const PORT: &amp;str = <span class="s">"seat.desk"</span>;
+pub const HOLD: &amp;str = <span class="s">"seat.hold.v1"</span>;
+pub const RELEASE: &amp;str = <span class="s">"seat.release.v1"</span>;
+pub const PAY: &amp;str = <span class="s">"seat.pay.v1"</span>;
+pub const SHOW: &amp;str = <span class="s">"seat.show.v1"</span>;
+
+<span class="c">/// What the component needs from the seating system.</span>
+pub trait SeatDesk {
+    fn mark(&amp;self, note: &amp;str) -&gt; Result&lt;(), String&gt;;
+    fn charge(&amp;self, card: &amp;str) -&gt; Result&lt;String, String&gt;;
+    fn label(&amp;self) -&gt; Result&lt;String, String&gt;;
+}
+
+#[binding(port = PORT, mode = <span class="s">"fake"</span>)]
+pub struct FakeSeatDesk;
+
+#[binding]
+impl SeatDesk for FakeSeatDesk {
+    fn mark(&amp;self, _note: &amp;str) -&gt; Result&lt;(), String&gt; {
+        Ok(())
+    }
+
+    fn charge(&amp;self, card: &amp;str) -&gt; Result&lt;String, String&gt; {
+        match card {
+            <span class="s">"declined"</span> =&gt; Err(<span class="s">"the card was declined"</span>.into()),
+            card =&gt; Ok(format!(<span class="s">"paid with {card}"</span>)),
+        }
+    }
+
+    fn label(&amp;self) -&gt; Result&lt;String, String&gt; {
+        Ok(<span class="s">"row F, seat 12"</span>.into())
+    }
+}
+
+#[component(id = <span class="s">"Seat"</span>)]
+pub struct Seat&lt;D&gt; {
+    #[port(PORT)]
+    pub desk: D,
+}
+
+#[component]
+impl&lt;D: SeatDesk&gt; Seat&lt;D&gt; {
+    #[transition(id = HOLD, port = PORT)]
+    pub fn hold(&amp;self, name: String) -&gt; Result&lt;(), String&gt; {
+        self.desk.mark(&amp;format!(<span class="s">"held for {name}"</span>))
+    }
+
+    #[transition(id = RELEASE, port = PORT)]
+    pub fn release(&amp;self) -&gt; Result&lt;(), String&gt; {
+        self.desk.mark(<span class="s">"open"</span>)
+    }
+
+    #[transition(id = PAY, port = PORT)]
+    pub fn pay(&amp;self, card: String) -&gt; Result&lt;String, String&gt; {
+        self.desk.charge(&amp;card)
+    }
+
+    #[transition(id = SHOW, port = PORT, kind = <span class="s">"read"</span>)]
+    pub fn show(&amp;self) -&gt; Result&lt;String, String&gt; {
+        self.desk.label()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use velocity::{LocalTransitionMonitor, Session};
+
+    fn seat() -&gt; Seat&lt;FakeSeatDesk&gt; {
+        Seat { desk: FakeSeatDesk }
+    }
+
+    #[velocity::test]
+    fn an_open_seat_can_be_paid_for(monitor: &amp;mut LocalTransitionMonitor, session: &amp;mut Session) {
+        let pay = session.invocation(monitor, <span class="s">"pay"</span>);
+        seat()
+            .pay(monitor, &amp;pay, <span class="s">"card 1"</span>.to_owned())
+            .expect(<span class="s">"nothing says no"</span>);
+    }
+}</code></pre></div>
+<p>Add it to the program. In <code class=nb>src/main.rs</code>, beside the other <code class=nb>mod</code> line:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>mod seat;</code></pre></div>
+<p>In <code>src/composition.rs</code>, at the end of the chain in <code class=nb>composition()</code>:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>        .with::&lt;crate::seat::Seat&lt;crate::seat::FakeSeatDesk&gt;&gt;()</code></pre></div>
+<p>Check it:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo fmt
+cargo velocity check
+cargo velocity show .velocity-store boxoffice monitor.seat.tests.an_open_seat_can_be_paid_for</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">== monitor.seat.tests.an_open_seat_can_be_paid_for (not approved) 7abba421ddc2da91ff97f99077fa86b58d7ed9d477788d808535ab61c5c8a0dd
+</span><span class="w">#1 seat.pay.v1 on Seat.seat.desk [FakeSeatDesk Fake] capability=seat.pay approval=none -&gt; applied
+</span><span class="w" style="--n:4">    in  {"card":"card 1"}
+</span><span class="w" style="--n:4">    out "paid with card 1"</span></code></pre></div>
+<p>There is the problem: somebody paid for a seat that nobody held.</p>
+</section>
+<section id="2-decide-the-states">
+<h2>2. Decide the states</h2>
+<p>Write them down before you write code. Ask of each transition where it may start and where it ends:</p>
+<table><thead><tr><th scope="col"></th><th scope="col">starts in</th><th scope="col">ends in</th></tr></thead><tbody><tr><td data-l="">hold</td><td data-l="starts in">Open</td><td data-l="ends in">Held</td></tr><tr><td data-l="">release</td><td data-l="starts in">Held</td><td data-l="ends in">Open</td></tr><tr><td data-l="">pay</td><td data-l="starts in">Held</td><td data-l="ends in">Sold</td></tr><tr><td data-l="">show</td><td data-l="starts in">anywhere</td><td data-l="ends in">where it was</td></tr></tbody></table>
+<p>Two questions find most mistakes now. Is there a way out of every state that is not an end? And what should happen when a step fails? Here a declined card leaves the seat <code class=nb>Held</code>, which needs no state of its own: a body that returns <code class=nb>Err</code> moves nothing.</p>
+<p>The monitor keeps <b>one</b> state for a component. This contract is about one seat. A theatre with many seats needs a ledger for each, or a contract about something there is one of.</p>
+</section>
+<section id="3-write-the-contract">
+<h2>3. Write the contract</h2>
+<p>Three changes, all in <code class=nb>src/seat.rs</code>. Import <code class=nb>state</code>:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>use velocity::{binding, component, state};</code></pre></div>
+<p>Put the enum above the component, name it on the <code class=nb>impl</code> block, and give each transition its <code class=nb>from</code> and <code class=nb>to</code>. A read gets neither:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code><span class="c">/// Every state a seat can be in, and where it starts and may end.</span>
+#[state(initial = Open, terminal = [Sold])]
+pub enum Place {
+    Open,
+    Held,
+    Sold,
+}
+
+#[component(id = <span class="s">"Seat"</span>)]
+pub struct Seat&lt;D&gt; {
+    #[port(PORT)]
+    pub desk: D,
+}
+
+#[component(state = Place)]
+impl&lt;D: SeatDesk&gt; Seat&lt;D&gt; {
+    #[transition(id = HOLD, port = PORT, from = [Open], to = Held)]
+    pub fn hold(&amp;self, name: String) -&gt; Result&lt;(), String&gt; {
+        self.desk.mark(&amp;format!(<span class="s">"held for {name}"</span>))
+    }
+
+    #[transition(id = RELEASE, port = PORT, from = [Held], to = Open)]
+    pub fn release(&amp;self) -&gt; Result&lt;(), String&gt; {
+        self.desk.mark(<span class="s">"open"</span>)
+    }
+
+    #[transition(id = PAY, port = PORT, from = [Held], to = Sold)]
+    pub fn pay(&amp;self, card: String) -&gt; Result&lt;String, String&gt; {
+        self.desk.charge(&amp;card)
+    }
+
+    <span class="c">/// A read: it runs in every state and changes none.</span>
+    #[transition(id = SHOW, port = PORT, kind = <span class="s">"read"</span>)]
+    pub fn show(&amp;self) -&gt; Result&lt;String, String&gt; {
+        self.desk.label()
+    }
+}</code></pre></div>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity graph</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">digraph velocity {
+</span><span class="w" style="--n:2">  rankdir=LR;
+</span><span class="w" style="--n:2">  subgraph cluster_0 {
+</span><span class="w" style="--n:4">    label="Seat";
+</span><span class="w" style="--n:4">    start0 [shape=point];
+</span><span class="w" style="--n:4">    start0 -&gt; c0_s0;
+</span><span class="w" style="--n:4">    c0_s0 [label="Open",shape=ellipse,color=black];
+</span><span class="w" style="--n:4">    c0_s1 [label="Held",shape=ellipse,color=black];
+</span><span class="w" style="--n:4">    c0_s2 [label="Sold",shape=doublecircle,color=black];
+</span><span class="w" style="--n:4">    c0_s0 -&gt; c0_s1 [label="seat.hold.v1"];
+</span><span class="w" style="--n:4">    c0_s1 -&gt; c0_s0 [label="seat.release.v1"];
+</span><span class="w" style="--n:4">    c0_s1 -&gt; c0_s2 [label="seat.pay.v1"];
+</span><span class="w" style="--n:2">  }
+</span><span class="w">}</span></code></pre></div>
+<p>Compare it with your table, edge by edge. A state in gray cannot be reached, and one in red has no way to an end.</p>
+</section>
+<section id="4-test-the-orders-that-must-be-refused">
+<h2>4. Test the orders that must be refused</h2>
+<p>The test from step 1 now fails, as it should. Replace the whole <code class=nb>tests</code> module:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>#[cfg(test)]
+mod tests {
+    use super::*;
+    use velocity::{Denial, LocalTransitionMonitor, Session, TransitionError, TransitionMonitor};
+
+    fn seat() -&gt; Seat&lt;FakeSeatDesk&gt; {
+        Seat { desk: FakeSeatDesk }
+    }
+
+    <span class="c">/// Whether the call was refused because of where the seat stands, and where that was.</span>
+    fn refused_in&lt;T&gt;(result: Result&lt;T, TransitionError&gt;) -&gt; String {
+        match result {
+            Err(TransitionError::Denied {
+                reason: Denial::InvalidState { current },
+                ..
+            }) =&gt; current,
+            Err(other) =&gt; panic!(<span class="s">"expected InvalidState, got: {other}"</span>),
+            Ok(_) =&gt; panic!(<span class="s">"expected InvalidState, and it was allowed"</span>),
+        }
+    }
+
+    #[velocity::test]
+    fn an_open_seat_cannot_be_paid_for(
+        monitor: &amp;mut LocalTransitionMonitor,
+        session: &amp;mut Session,
+    ) {
+        let pay = session.invocation(monitor, <span class="s">"pay"</span>);
+        let result = seat().pay(monitor, &amp;pay, <span class="s">"card 1"</span>.to_owned());
+        assert_eq!(refused_in(result), <span class="s">"Open"</span>);
+        <span class="c">// The refusal is on the record, and the seat is where it was.</span>
+        assert_eq!(monitor.events().len(), 1);
+        assert_eq!(monitor.component_state(<span class="s">"Seat"</span>), Ok(Some(<span class="s">"Open"</span>)));
+        assert_eq!(monitor.state_version(), 0);
+    }
+
+    #[velocity::test]
+    fn two_people_cannot_hold_one_seat(
+        monitor: &amp;mut LocalTransitionMonitor,
+        session: &amp;mut Session,
+    ) {
+        let first = session.invocation(monitor, <span class="s">"first"</span>);
+        seat()
+            .hold(monitor, &amp;first, <span class="s">"ada"</span>.to_owned())
+            .expect(<span class="s">"open"</span>);
+        let second = session.invocation(monitor, <span class="s">"second"</span>);
+        let result = seat().hold(monitor, &amp;second, <span class="s">"grace"</span>.to_owned());
+        assert_eq!(refused_in(result), <span class="s">"Held"</span>);
+    }
+
+    #[velocity::test]
+    fn a_declined_card_leaves_the_seat_held(
+        monitor: &amp;mut LocalTransitionMonitor,
+        session: &amp;mut Session,
+    ) {
+        let hold = session.invocation(monitor, <span class="s">"hold"</span>);
+        seat().hold(monitor, &amp;hold, <span class="s">"ada"</span>.to_owned()).expect(<span class="s">"open"</span>);
+        let declined = session.invocation(monitor, <span class="s">"declined"</span>);
+        let result = seat().pay(monitor, &amp;declined, <span class="s">"declined"</span>.to_owned());
+        assert!(matches!(result, Err(TransitionError::Rejected { .. })));
+        assert_eq!(monitor.component_state(<span class="s">"Seat"</span>), Ok(Some(<span class="s">"Held"</span>)));
+
+        let pay = session.invocation(monitor, <span class="s">"pay"</span>);
+        seat()
+            .pay(monitor, &amp;pay, <span class="s">"card 1"</span>.to_owned())
+            .expect(<span class="s">"held"</span>);
+        <span class="c">// A sold seat can still be looked at, and nothing else.</span>
+        let show = session.invocation(monitor, <span class="s">"show"</span>);
+        seat().show(monitor, &amp;show).expect(<span class="s">"a read runs anywhere"</span>);
+        let release = session.invocation(monitor, <span class="s">"release"</span>);
+        assert_eq!(refused_in(seat().release(monitor, &amp;release)), <span class="s">"Sold"</span>);
+    }
+}</code></pre></div>
+<p>Each test does three things worth copying:</p>
+<ul><li>It names the state the call was refused in. <code class=nb>is_err()</code> would also pass when the policy refused the call, for a reason that has nothing to do with the order.</li><li>It looks at the state after the refusal. <code>component_state</code> gives it.</li><li>The third one shows that a <em>failed</em> payment is not a <em>refused</em> one: the body ran, and the seat stays held.</li></ul>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo fmt
+cargo velocity check</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">test seat::tests::an_open_seat_cannot_be_paid_for ... ok
+</span><span class="w">test seat::tests::two_people_cannot_hold_one_seat ... ok
+</span><span class="w">test seat::tests::a_declined_card_leaves_the_seat_held ... ok
+</span><span class="w">...
+</span><span class="w">verification=passed review=available</span></code></pre></div>
+<p>The record of the third test reads as its story:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">#1 seat.hold.v1 on Seat.seat.desk [FakeSeatDesk Fake] capability=seat.hold approval=none -&gt; applied
+</span><span class="w" style="--n:4">    state Open -&gt; Held
+</span><span class="w" style="--n:4">    in  {"name":"ada"}
+</span><span class="w" style="--n:4">    out null
+</span><span class="w">#2 seat.pay.v1 on Seat.seat.desk [FakeSeatDesk Fake] capability=seat.pay approval=none -&gt; <span class="no">rejected:</span> the card was declined
+</span><span class="w" style="--n:4">    state Held -&gt; Held
+</span><span class="w" style="--n:4">    in  {"card":"declined"}
+</span><span class="w">...
+</span><span class="w">#5 seat.release.v1 on Seat.seat.desk [FakeSeatDesk Fake] capability=seat.release approval=none -&gt; <span class="no">denied:</span> InvalidState { current: "Sold" }
+</span><span class="w" style="--n:4">    state Sold -&gt; Sold
+</span><span class="w" style="--n:4">    in  {}</span></code></pre></div>
+</section>
+<section id="5-say-what-must-stay-true">
+<h2>5. Say what must stay true</h2>
+<p>The contract is now the only thing that says a seat is held before it is paid for. Say it a second time, as a rule about the contract. At the end of <code class=nb>Velocity.toml</code>:</p>
+<div class="code"><div class="bar"><span>toml</span><button type="button">Copy</button></div><pre tabindex=0><code><span class="c"># A seat is paid for only while somebody holds it.</span>
+[[invariants]]
+id = <span class="s">"pay_needs_a_hold"</span>
+component = <span class="s">"Seat"</span>
+assertion = { kind = <span class="s">"requires"</span>, transition = <span class="s">"seat.pay.v1"</span>, prerequisite = <span class="s">"seat.hold.v1"</span>, invalidated_by = [<span class="s">"seat.release.v1"</span>] }
+
+[[invariants]]
+id = <span class="s">"every_seat_can_be_sold"</span>
+component = <span class="s">"Seat"</span>
+assertion = { kind = <span class="s">"can_finish"</span> }</code></pre></div>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity explore</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">verified — Declared applied transitions per component, and across the components an invariant or a guard names together. Excludes policy, budgets, values and external effects.
+</span><span class="w">Seat / every_seat_can_be_sold Verified (3 visited, 3 edges, depth 2)
+</span><span class="w">Seat / pay_needs_a_hold Verified (3 visited, 3 edges, depth 2)</span></code></pre></div>
+<aside class="try"><p><b>Try it:</b> Change <code class=nb>pay</code> to <code>from = [Open, Held]</code> and run <code>cargo velocity counterexample</code>. It prints the shortest way to break the rule: <code>Open <span class="nb">--s</span>eat.pay.v1--&gt; Sold</code>. Change it back.</p></aside>
+</section>
+<section id="6-try-every-step-from-every-state">
+<h2>6. Try every step from every state</h2>
+<p>Three states and four transitions are twelve cases. You wrote tests for the ones you thought of. <code class=nb>velocity-test</code> makes them all from the contract. Add it, and a runtime for its <code class=nb>async</code> test. <code class=nb>$checkout</code> is the checkout you made the project from:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo add --dev --path <span class="s">"$checkout/crates/velocity-test"</span>
+cargo add --dev tokio --features macros,rt</code></pre></div>
+<p>Then add one test at the end of the <code class=nb>tests</code> module. It says how to call each transition, and the suite does the rest:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>    <span class="c">/// Tries every transition from every state the contract can reach.</span>
+    #[tokio::test]
+    async fn every_order_is_allowed_or_refused_as_declared() {
+        let composition = crate::composition::composition();
+        let policies = crate::composition::policies();
+        let suite = velocity_test::Suite::new(&amp;composition, &amp;policies, <span class="s">"Seat"</span>).unwrap();
+        let coverage = suite
+            .verify(seat, async |seat, id, monitor, call| match id {
+                HOLD =&gt; seat.hold(monitor, call, <span class="s">"ada"</span>.into()).map(|r| r.evidence),
+                RELEASE =&gt; seat.release(monitor, call).map(|r| r.evidence),
+                PAY =&gt; seat.pay(monitor, call, <span class="s">"card 1"</span>.into()).map(|r| r.evidence),
+                SHOW =&gt; seat.show(monitor, call).map(|r| r.evidence),
+                _ =&gt; panic!(<span class="s">"no call for {id}"</span>),
+            })
+            .await
+            .unwrap();
+        assert_eq!((coverage.applied, coverage.invalid_state), (6, 6));
+        assert!(coverage.unreachable.is_empty());
+    }</code></pre></div>
+<p>The suite brings a fresh seat to each state, tries each transition there, and compares what happened with the contract. Six of the twelve apply: three moves, and the read in all three states. Six are refused. It also sends each request a second time, and one that is out of date.</p>
+<p>Each case leaves a trace of its own, so this test has twelve: the first has the name of the test, and the others end in <code class=nb>.2</code> to <code class=nb>.12</code>.</p>
+<p>The two numbers are yours to assert. When someone adds a state or a transition, they change, and this test makes them look.</p>
+</section>
+<section id="what-goes-wrong">
+<h2>What goes wrong</h2>
+<table><thead><tr><th scope="col">You see</th><th scope="col">Because</th><th scope="col">Do</th></tr></thead><tbody><tr><td data-l="You see"><code><span class="nb">#[</span>transition] is missing</code>, then <code class=nb>from</code> or <code class=nb>to</code></td><td data-l="Because">the <code class=nb>impl</code> has a contract, so every transition needs one</td><td data-l="Do">give <code class=nb>from</code> and <code class=nb>to</code>, or <code>kind = "read"</code></td></tr><tr><td data-l="You see"><code>declare <span class="nb">#[</span>component(state = Phase)] on the impl block</code></td><td data-l="Because">a transition has <code class=nb>from</code>, and the <code class=nb>impl</code> names no enum</td><td data-l="Do">add <code>state = ...</code> to the <code class=nb>#[component]</code> on the <code class=nb>impl</code>, not the one on the struct</td></tr><tr><td data-l="You see"><code>denied: Budget</code> where you expect <code class=nb>InvalidState</code></td><td data-l="Because">the policy is asked before the state</td><td data-l="Do">in a test about order, stay within the budget</td></tr><tr><td data-l="You see"><code>cargo-velocity: pay_needs_a_hold: missing component contract for Seat</code></td><td data-l="Because">an invariant names a component that has no contract</td><td data-l="Do">add the contract, or take the invariant out</td></tr><tr><td data-l="You see">a program refuses to open its ledger after the change</td><td data-l="Because">its history was made under other rules</td><td data-l="Do">a person decides how it goes on: <a href="go-to-production.html#4-decide-what-happens-when-the-rules-change">Go to production</a></td></tr></tbody></table>
+</section>
+<section id="next">
+<h2>Next</h2>
+<ul><li>Hold one component back until another is ready: <a href="rules-between-components.html">Rules between components</a>.</li><li>A step that takes long or can be cut off: <a href="stream-and-cancel.html">Stream and cancel</a>.</li></ul>
+</section>
+<div class="turn"><a rel="prev" href="test-it.html"><small>Before</small>Test it</a><a rel="next" href="stream-and-cancel.html"><small>Next</small>Stream and cancel</a></div>
+</main>
+</div>
+</div>
+<div class="glass"></div>
+<footer><span id="at">Keep state in a component</span><span id="pc"></span><a href="#top">Top</a></footer>
+<script src="search.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

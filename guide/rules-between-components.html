@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rules between components - Velocity user guide</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="guide.css">
+<script>try{const t=localStorage.getItem('guide-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<div class="themes" role="radiogroup" aria-label="Theme" hidden><input type="radio" name="theme" value="amber" aria-label="amber" data-name="amber" style="--is:#ffa62b"><input type="radio" name="theme" value="green" aria-label="green" data-name="green" style="--is:#3ddc7f" checked><input type="radio" name="theme" value="ice" aria-label="ice" data-name="ice" style="--is:#3dc8ff"><input type="radio" name="theme" value="plasma" aria-label="plasma" data-name="plasma" style="--is:#ff5a2a"><input type="radio" name="theme" value="mono" aria-label="mono" data-name="mono" style="--is:#d3d7de"><input type="radio" name="theme" value="dracula" aria-label="dracula" data-name="dracula" style="--is:#ff79c6"><input type="radio" name="theme" value="nord" aria-label="nord" data-name="nord" style="--is:#88c0d0"><input type="radio" name="theme" value="gruvbox" aria-label="gruvbox" data-name="gruvbox" style="--is:#fabd2f"><input type="radio" name="theme" value="tokyo-night" aria-label="tokyo-night" data-name="tokyo-night" style="--is:#7aa2f7"><input type="radio" name="theme" value="catppuccin" aria-label="catppuccin" data-name="catppuccin" style="--is:#cba6f7"><input type="radio" name="theme" value="paper" aria-label="paper" data-name="paper" style="--is:#f7f4ea"><input type="radio" name="theme" value="solarized-light" aria-label="solarized-light" data-name="solarized-light" style="--is:#eee8d5"></div>
+<div class="wrap">
+<header id="top">
+<a class="home" href="index.html" aria-label="Velocity user guide"><svg viewBox="0 0 740 120" shape-rendering="crispEdges" aria-hidden="true"><path style="fill:color-mix(in srgb,var(--line) 25%,var(--bg))" d="M10 0h20v10h-20zM60 10h10v10h-10zM20 20h20v10h-20zM40 40h10v10h-10zM20 60h20v10h-20zM70 70h10v10h-10zM30 80h20v10h-20zM70 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 50%,var(--bg))" d="M30 0h20v10h-20zM70 10h10v10h-10zM40 20h10v10h-10zM50 40h10v10h-10zM70 50h10v10h-10zM40 60h20v10h-20zM80 70h10v10h-10zM50 80h20v10h-20zM80 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 75%,var(--bg))" d="M50 0h10v10h-10zM50 20h20v10h-20zM90 30h10v10h-10zM60 40h20v10h-20zM80 50h10v10h-10zM60 60h10v10h-10zM70 80h10v10h-10zM90 90h10v10h-10z"/>
+<path style="fill:var(--line)" d="M60 0h20v10h-20zM80 10h10v10h-10zM70 20h10v10h-10zM80 40h10v10h-10zM90 50h10v10h-10zM70 60h20v10h-20zM90 70h10v10h-10zM80 80h20v10h-20zM100 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 25%,var(--line))" d="M80 0h20v10h-20zM90 10h10v10h-10zM80 20h20v10h-20zM90 40h10v10h-10zM90 60h20v10h-20zM100 70h10v10h-10zM100 80h20v10h-20zM110 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 50%,var(--line))" d="M100 0h10v10h-10zM100 10h10v10h-10zM100 20h10v10h-10zM100 30h10v10h-10zM100 40h10v10h-10zM100 50h10v10h-10zM110 60h10v10h-10zM110 70h10v10h-10zM120 80h10v10h-10zM120 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 50%,var(--dim))" d="M110 0h20v10h-20zM170 0h10v10h-10zM110 10h20v10h-20zM170 10h10v10h-10zM110 20h20v10h-20zM170 20h10v10h-10zM110 30h20v10h-20zM170 30h10v10h-10zM110 40h20v10h-20zM170 40h10v10h-10zM110 50h20v10h-20zM170 50h10v10h-10zM120 60h20v10h-20zM160 60h20v10h-20zM120 70h20v10h-20zM160 70h20v10h-20zM130 80h40v10h-40zM130 90h40v10h-40z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 75%,var(--dim))" d="M180 0h10v10h-10zM200 0h70v10h-70zM280 0h20v10h-20zM180 10h10v10h-10zM200 10h70v10h-70zM280 10h20v10h-20zM180 20h10v10h-10zM200 20h20v10h-20zM280 20h20v10h-20zM180 30h10v10h-10zM200 30h20v10h-20zM280 30h20v10h-20zM180 40h10v10h-10zM200 40h50v10h-50zM280 40h20v10h-20zM180 50h10v10h-10zM200 50h50v10h-50zM280 50h20v10h-20zM200 60h20v10h-20zM280 60h20v10h-20zM200 70h20v10h-20zM280 70h20v10h-20zM200 80h70v10h-70zM280 80h20v10h-20zM200 90h70v10h-70zM280 90h20v10h-20z"/>
+<path style="fill:var(--ink)" d="M370 0h60v10h-60zM370 10h60v10h-60zM360 20h20v10h-20zM420 20h10v10h-10zM360 30h20v10h-20zM420 30h10v10h-10zM360 40h20v10h-20zM420 40h10v10h-10zM360 50h20v10h-20zM420 50h10v10h-10zM360 60h20v10h-20zM420 60h10v10h-10zM360 70h20v10h-20zM420 70h10v10h-10zM300 80h50v10h-50zM370 80h60v10h-60zM300 90h50v10h-50zM370 90h60v10h-60z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 33%,var(--ink))" d="M460 0h60v10h-60zM530 0h20v10h-20zM460 10h60v10h-60zM530 10h20v10h-20zM430 20h10v10h-10zM450 20h20v10h-20zM530 20h20v10h-20zM430 30h10v10h-10zM450 30h20v10h-20zM530 30h20v10h-20zM430 40h10v10h-10zM450 40h20v10h-20zM530 40h20v10h-20zM430 50h10v10h-10zM450 50h20v10h-20zM530 50h20v10h-20zM430 60h10v10h-10zM450 60h20v10h-20zM530 60h20v10h-20zM430 70h10v10h-10zM450 70h20v10h-20zM530 70h20v10h-20zM460 80h60v10h-60zM530 80h20v10h-20zM460 90h60v10h-60zM530 90h20v10h-20z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 67%,var(--ink))" d="M560 0h80v10h-80zM650 0h20v10h-20zM560 10h80v10h-80zM650 10h20v10h-20zM590 20h20v10h-20zM660 20h20v10h-20zM590 30h20v10h-20zM660 30h20v10h-20zM590 40h20v10h-20zM670 40h10v10h-10zM590 50h20v10h-20zM670 50h10v10h-10zM590 60h20v10h-20zM590 70h20v10h-20zM590 80h20v10h-20zM590 90h20v10h-20z"/>
+<path style="fill:var(--hot)" d="M710 0h20v10h-20zM710 10h20v10h-20zM700 20h20v10h-20zM700 30h20v10h-20zM680 40h30v10h-30zM680 50h30v10h-30zM680 60h20v10h-20zM680 70h20v10h-20zM680 80h20v10h-20zM680 90h20v10h-20z"/>
+<path style="fill:none;stroke:color-mix(in srgb,var(--dim) 25%,var(--line));stroke-width:1.5" d="M130 6H137V20M130 14H133V20M190 6H197V20M190 14H193V20M270 6H277V20M270 14H273V20M300 6H307V20M300 14H303V20M430 6H437V20M430 14H433V20M520 6H527V20M520 14H523V20M550 6H557V20M550 14H553V20M640 6H647V20M640 14H643V20M670 6H677V20M670 14H673V20M730 6H737V20M730 14H733V20M133 20v20M137 20v20M193 20v20M197 20v20M230 26H223V40M230 34H227V40M230 26h10M230 34h10M240 26h10M240 34h10M250 26h10M250 34h10M260 26h10M260 34h10M270 34H277V20M270 26H273V20M303 20v20M307 20v20M390 26H383V40M390 34H387V40M390 26h10M390 34h10M400 26h10M400 34h10M410 26h10M410 34h10M440 26H447V40M440 34H443V40M480 26H473V40M480 34H477V40M480 26h10M480 34h10M490 26h10M490 34h10M500 26h10M500 34h10M510 26h10M510 34h10M520 34H527V20M520 26H523V20M553 20v20M557 20v20M570 34H563V20M570 26H567V20M570 26h10M570 34h10M580 26h10M580 34h10M620 26H613V40M620 34H617V40M620 26h10M620 34h10M630 26h10M630 34h10M640 34H647V20M640 26H643V20M660 34H653V20M660 26H657V20M680 26H687V40M680 34H683V40M730 26H723V40M730 34H727V40M730 34H737V20M730 26H733V20M133 40v20M137 40v20M193 40v20M197 40v20M250 46H257V60M250 54H253V60M303 40v20M307 40v20M383 40v20M387 40v20M443 40v20M447 40v20M473 40v20M477 40v20M553 40v20M557 40v20M613 40v20M617 40v20M670 54H663V40M670 46H667V40M720 46H713V60M720 54H717V60M720 54H727V40M720 46H723V40M140 66H147V80M140 74H143V80M190 66H183V80M190 74H187V80M190 74H197V60M190 66H193V60M230 66H223V80M230 74H227V80M230 66h10M230 74h10M240 66h10M240 74h10M250 74H257V60M250 66H253V60M303 60v20M307 60v20M383 60v20M387 60v20M443 60v20M447 60v20M473 60v20M477 60v20M553 60v20M557 60v20M613 60v20M617 60v20M680 74H673V60M680 66H677V60M710 66H703V80M710 74H707V80M710 74H717V60M710 66H713V60M180 86H173V100M180 94H177V100M180 94H187V80M180 86H183V80M270 86H277V100M270 94H273V100M350 86H357V100M350 94H353V100M370 94H363V80M370 86H367V80M440 86H433V100M440 94H437V100M440 94H447V80M440 86H443V80M460 94H453V80M460 86H457V80M520 86H527V100M520 94H523V100M553 80v20M557 80v20M613 80v20M617 80v20M703 80v20M707 80v20M140 114H133V100M140 106H137V100M140 106h10M140 114h10M150 106h10M150 114h10M160 106h10M160 114h10M170 114H177V100M170 106H173V100M210 114H203V100M210 106H207V100M210 106h10M210 114h10M220 106h10M220 114h10M230 106h10M230 114h10M240 106h10M240 114h10M250 106h10M250 114h10M260 106h10M260 114h10M270 114H277V100M270 106H273V100M290 114H283V100M290 106H287V100M290 106h10M290 114h10M300 106h10M300 114h10M310 106h10M310 114h10M320 106h10M320 114h10M330 106h10M330 114h10M340 106h10M340 114h10M350 114H357V100M350 106H353V100M380 114H373V100M380 106H377V100M380 106h10M380 114h10M390 106h10M390 114h10M400 106h10M400 114h10M410 106h10M410 114h10M420 106h10M420 114h10M430 114H437V100M430 106H433V100M470 114H463V100M470 106H467V100M470 106h10M470 114h10M480 106h10M480 114h10M490 106h10M490 114h10M500 106h10M500 114h10M510 106h10M510 114h10M520 114H527V100M520 106H523V100M540 114H533V100M540 106H537V100M540 106h10M540 114h10M550 114H557V100M550 106H553V100M600 114H593V100M600 106H597V100M600 106h10M600 114h10M610 114H617V100M610 106H613V100M690 114H683V100M690 106H687V100M690 106h10M690 114h10M700 114H707V100M700 106H703V100"/></svg></a><p class="part">Ideas</p><h1>Rules between components<i></i></h1>
+<p>A <a href="state.html">state contract</a> puts the steps of one component in order. Many rules are about two: mail goes out only for work that was verified; a file is handled only while its batch is open; a tool runs only for a call somebody allowed. Such a rule is a <b>guard</b>. It is written where the components are put together, the monitor enforces it on every call, and <code>cargo velocity</code> checks that the components can still get their work done under it.</p>
+<p>After this page you can write a guard, read what it refuses, and find out whether two guards wait for each other.</p>
+<figure><div class="art" tabindex="0" role="group" aria-label="Two state graphs: Item may move only while Batch is Active, and Batch may report only while Item is Closed"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 452" role="img" aria-label="Two state graphs, Batch above and Item below. Item can move only while Batch is Active, and Batch can report only while Item is Closed">
+<text class="h" x="30" y="76">Batch</text>
+<text class="d s" x="30" y="96">the whole job</text>
+<path class="l" d="M275 80H403"/>
+<path class="tip" d="M415.0 80.0L403.0 86.5L403.0 73.5z"/>
+<text class="s m" x="343" y="69">open</text>
+<path class="l" d="M545 80H763"/>
+<path class="tip" d="M775.0 80.0L763.0 86.5L763.0 73.5z"/>
+<text class="s m" x="600" y="69">report</text>
+<path d="M180 184H850V424H180z" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+<path d="M180 184H850V424H180z" fill="none" stroke="var(--ink)" stroke-width="2.5" opacity=".75"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.1467;0.8667"/></path>
+<text class="h" x="30" y="212">Item</text>
+<text class="d s" x="30" y="232">one file of it</text>
+<path class="dash" d="M480 102V172"/>
+<path class="tiph" d="M480.0 184.0L473.5 172.0L486.5 172.0z"/>
+<text class="s e" x="470" y="134">every transition of Item</text>
+<text class="s e" x="470" y="152">while Batch in [Active]</text>
+<path class="l" d="M415 240H337"/>
+<path class="tip" d="M325.0 240.0L337.0 233.5L337.0 246.5z"/>
+<text class="s m" x="371" y="230">read</text>
+<path class="l" d="M268 262C274 320 284 356 295 364"/>
+<path class="tip" d="M305.0 368.0L291.4 368.8L296.9 357.0z"/>
+<text class="s e" x="262" y="326">validate</text>
+<path class="l" d="M435 370C474 364 478 320 480 274"/>
+<path class="tip" d="M480.0 262.0L486.5 274.0L473.5 274.0z"/>
+<text class="s" x="484" y="334">save or skip</text>
+<path class="l" d="M545 240H658"/>
+<path class="tip" d="M670.0 240.0L658.0 246.5L658.0 233.5z"/>
+<text class="s m" x="606" y="230">close</text>
+<path class="dash" d="M735 218V112"/>
+<path class="tiph" d="M735.0 100.0L741.5 112.0L728.5 112.0z"/>
+<text class="s e" x="725" y="134">batch.report.v1</text>
+<text class="s e" x="725" y="152">while Item in [Closed]</text>
+<path class="lx" stroke-width="5" d="M735 66V94"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" calcMode="discrete" values="1;0;1" keyTimes="0;0.6933;0.9067"/></path>
+<rect class="box" x="145" y="58" width="130" height="44" rx="10"/>
+<text class="h m" x="210" y="85">New</text>
+<rect class="box" x="415" y="58" width="130" height="44" rx="10"/>
+<text class="h m" x="480" y="85">Active</text>
+<rect class="box" x="775" y="58" width="130" height="44" rx="10"/>
+<rect fill="none" stroke="var(--dim)" x="780" y="63" width="120" height="34" rx="6"/>
+<text class="h m" x="840" y="85">Done</text>
+<rect class="box" x="415" y="218" width="130" height="44" rx="10"/>
+<text class="h m" x="480" y="245">Ready</text>
+<rect class="box" x="195" y="218" width="130" height="44" rx="10"/>
+<text class="h m" x="260" y="245">Loaded</text>
+<rect class="box" x="305" y="348" width="130" height="44" rx="10"/>
+<text class="h m" x="370" y="375">Checked</text>
+<rect class="box" x="670" y="218" width="130" height="44" rx="10"/>
+<rect fill="none" stroke="var(--dim)" x="675" y="223" width="120" height="34" rx="6"/>
+<text class="h m" x="735" y="245">Closed</text>
+<text class="d s" x="606" y="300">Item has nowhere to go until</text>
+<text class="d s" x="606" y="318">Batch opens, and Batch cannot</text>
+<text class="d s" x="606" y="336">finish until Item is closed.</text>
+<circle class="dot" r="6"><animateMotion dur="15s" repeatCount="indefinite" calcMode="linear" path="M275 80L415 80L545 80L775 80" keyPoints="0.0000;0.0000;0.2800;0.2800;0.5400;0.5400;1.0000;1.0000" keyTimes="0.0000;0.0667;0.1467;0.7600;0.7733;0.7733;0.8667;1.0000"/></circle>
+<circle class="dot" r="6"><animateMotion dur="15s" repeatCount="indefinite" calcMode="linear" path="M415 240L325 240L268 262L276 326L305 368L435 370L468 346L480 262L545 240L670 240" keyPoints="0.0000;0.0000;0.1257;0.1257;0.3724;0.3724;0.7296;0.7296;0.8254;0.8254;1.0000;1.0000" keyTimes="0.0000;0.2000;0.2667;0.2867;0.3733;0.4000;0.4933;0.5067;0.5200;0.5733;0.6667;1.0000"/></circle>
+</svg></div><figcaption>Two components that lock each other on purpose. Opening the batch lets the item move. Closing the item lets the batch report.</figcaption></figure>
+</header>
+<div class="cols">
+<nav aria-label="Guide"><label>Search<input type="search" placeholder="type / to search" autocomplete="off"></label><div class="found" hidden></div><div class="tree"><h3>Start</h3><ol><li><a href="index.html">Velocity user guide</a></li><li><a href="install.html">Install and create a project</a></li><li><a href="first-program.html">Your first program</a></li><li><a href="change-and-accept.html">Change it, and accept what it does</a></li><li><a href="with-an-agent.html">Work with an agent</a></li><li><a href="walkthrough.html">Walk through a real app</a></li></ol><h3>Ideas</h3><ol><li><a href="monitor.html">The monitor</a></li><li><a href="pieces.html">Pieces</a></li><li><a href="policies.html">Policies</a></li><li><a href="traces.html">Traces</a></li><li><a href="checking.html">Checking</a></li><li><a href="state.html">State contracts</a></li><li><a href="rules-between-components.html" aria-current=page>Rules between components</a><ol><li><a href="#write-a-guard">Write a guard</a></li><li><a href="#what-a-guard-refuses">What a guard refuses</a></li><li><a href="#the-joint-graph">The joint graph</a></li><li><a href="#when-guards-wait-for-each-other">When guards wait for each other</a></li><li><a href="#say-what-the-guards-are-for">Say what the guards are for</a></li><li><a href="#what-a-guard-cannot-do">What a guard cannot do</a></li><li><a href="#test-a-guard">Test a guard</a></li></ol></li><li><a href="store.html">The store</a></li><li><a href="modules.html">Module boundaries</a></li><li><a href="specs.html">Specs</a></li></ol><h3>How to</h3><ol><li><a href="use-a-crate.html">Use a crate</a></li><li><a href="test-it.html">Test it</a></li><li><a href="keep-state.html">Keep state in a component</a></li><li><a href="stream-and-cancel.html">Stream and cancel</a></li><li><a href="investigate.html">Investigate</a></li><li><a href="review-and-approve.html">Review and approve</a></li><li><a href="recover.html">Recover</a></li><li><a href="go-to-production.html">Go to production</a></li><li><a href="write-a-spec.html">Write a spec</a></li><li><a href="release.html">Release</a></li></ol><h3>Look up</h3><ol><li><a href="commands.html">Commands</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="policy-files.html">Policy files</a></li><li><a href="attributes.html">Attributes</a></li><li><a href="check-report.html">Check report</a></li><li><a href="refusals.html">Refusals</a></li><li><a href="glossary.html">Glossary</a></li></ol></div></nav>
+<main>
+<section id="write-a-guard">
+<h2>Write a guard</h2>
+<p>The drawing is <a href="https://github.com/CurtisDSlone/Velocity/blob/main/examples/file-workflow/README.md"><code>examples/file-workflow</code></a>, a program that works through a batch of files. Its composition, the function that lists the components, has both guards:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>#[velocity::composition]
+fn composition() -&gt; CompositionDescriptor {
+    CompositionDescriptor::new(<span class="s">"file-workflow"</span>, &amp;velocity::policies!())
+        .with::&lt;Batch&lt;Input, Output&gt;&gt;()
+        .with::&lt;Item&lt;Input, Output&gt;&gt;()
+        .guard(Guard::on_component(<span class="s">"Item"</span>).while_in(<span class="s">"Batch"</span>, [<span class="s">"Active"</span>]))
+        .guard(Guard::on(REPORT).while_in(<span class="s">"Item"</span>, [<span class="s">"Closed"</span>]))
+}</code></pre></div>
+<table><thead><tr><th scope="col">Write</th><th scope="col">To say</th></tr></thead><tbody><tr><td data-l="Write"><code>Guard::on("mail.send.v1")</code></td><td data-l="To say">the rule is on one transition</td></tr><tr><td data-l="Write"><code>Guard::on_<wbr>component("Item")</code></td><td data-l="To say">the rule is on every transition of a component: its reads, and ones added later</td></tr><tr><td data-l="Write"><code>.while_in("Batch", ["Active"])</code></td><td data-l="To say">the call may run while that component is in one of these states</td></tr><tr><td data-l="Write"><code>.or_while_in("Recipe", ["Running"])</code></td><td data-l="To say">or while this is so. One way is enough</td></tr><tr><td data-l="Write">a second <code class=nb>.guard(..)</code> on the same transition</td><td data-l="To say">both must hold</td></tr></tbody></table>
+<p>The component a guard names needs a state contract. The one it is on does not: a mailer with no states of its own can wait for a task that has them.</p>
+<p>A guard lives in the composition because it is about this application. <code class=nb>Item</code> does not know that there is a batch, so it can be used, and tested, without one.</p>
+</section>
+<section id="what-a-guard-refuses">
+<h2>What a guard refuses</h2>
+<p>From the examples in every new project, where mail waits for a verified task:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">#1 mail.send.v1 on Mailer.mail.out [FakeMail Fake] capability=mail.send approval=editor -&gt; <span class="no">denied:</span> GuardNotMet { guard: "mail.send.v1 while Task in [Verified, Completed]", found: "Task is Ready" }
+</span><span class="w" style="--n:4">    in  {"to":"ada@example.test"}</span></code></pre></div>
+<p>The refusal quotes the rule and says where the other component stands. The editor had approved this letter. An approval does not lift a guard, and a guard does not replace an approval: the monitor asks <a href="monitor.html">the policy, then the component's own state, then the guards</a>, and one no is enough. A refused call does not run and uses no budget.</p>
+<p>A component whose last call ended as <a href="stream-and-cancel.html">unknown</a> is in no known state, so a guard that waits for it is not met.</p>
+</section>
+<section id="the-joint-graph">
+<h2>The joint graph</h2>
+<p>Two correct graphs can make a wrong pair. So Velocity also walks the <b>joint graph</b>: one state of each component, taken together. <code class=nb>Batch</code> has three states and <code class=nb>Item</code> four, which makes twelve pairs. Each step is one transition of one component, taken only when its own contract and every guard on it allow.</p>
+<figure><div class="art" tabindex="0" role="group" aria-label="The twelve pairs of Batch and Item states, with no guards, with the right guards, and with one wrong word"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 428" role="img" aria-label="The twelve joint states of Batch and Item drawn three times: with no guards all twelve are reachable, with the right guards six are, and with one wrong word two are and the second is stuck">
+<text class="d s e" x="96" y="137">Closed</text>
+<text class="d s e" x="96" y="201">Ready</text>
+<text class="d s e" x="96" y="265">Loaded</text>
+<text class="d s e" x="96" y="329">Checked</text>
+<text class="h" x="116" y="34">no guards</text>
+<text class="s" x="116" y="56">12 of 12 reachable</text>
+<text class="d s m" x="149" y="98">New</text>
+<text class="d s m" x="233" y="98">Active</text>
+<text class="d s m" x="317" y="98">Done</text>
+<rect class="box" x="116" y="112" width="66" height="40" rx="7"/>
+<rect class="box" x="116" y="176" width="66" height="40" rx="7"/>
+<rect class="box" x="116" y="240" width="66" height="40" rx="7"/>
+<rect class="box" x="116" y="304" width="66" height="40" rx="7"/>
+<rect class="box" x="200" y="112" width="66" height="40" rx="7"/>
+<rect class="box" x="200" y="176" width="66" height="40" rx="7"/>
+<rect class="box" x="200" y="240" width="66" height="40" rx="7"/>
+<rect class="box" x="200" y="304" width="66" height="40" rx="7"/>
+<rect class="box" x="284" y="112" width="66" height="40" rx="7"/>
+<rect class="box" x="284" y="176" width="66" height="40" rx="7"/>
+<rect class="box" x="284" y="240" width="66" height="40" rx="7"/>
+<rect class="box bad" x="284" y="304" width="66" height="40" rx="7"/>
+<path class="l" d="M138 176L138 161"/>
+<path class="tip" d="M138.0 152.0L144.5 164.0L131.5 164.0z"/>
+<path class="l" d="M138 216L138 231"/>
+<path class="tip" d="M138.0 240.0L131.5 228.0L144.5 228.0z"/>
+<path class="l" d="M138 280L138 295"/>
+<path class="tip" d="M138.0 304.0L131.5 292.0L144.5 292.0z"/>
+<path class="l" d="M168 304V282M168 238V225"/><path class="dash" d="M168 279V241" style="stroke-dasharray:3 4"/>
+<path class="tip" d="M168.0 216.0L174.5 228.0L161.5 228.0z"/>
+<path class="l" d="M222 176L222 161"/>
+<path class="tip" d="M222.0 152.0L228.5 164.0L215.5 164.0z"/>
+<path class="l" d="M222 216L222 231"/>
+<path class="tip" d="M222.0 240.0L215.5 228.0L228.5 228.0z"/>
+<path class="l" d="M222 280L222 295"/>
+<path class="tip" d="M222.0 304.0L215.5 292.0L228.5 292.0z"/>
+<path class="l" d="M252 304V282M252 238V225"/><path class="dash" d="M252 279V241" style="stroke-dasharray:3 4"/>
+<path class="tip" d="M252.0 216.0L258.5 228.0L245.5 228.0z"/>
+<path class="l" d="M306 176L306 161"/>
+<path class="tip" d="M306.0 152.0L312.5 164.0L299.5 164.0z"/>
+<path class="l" d="M306 216L306 231"/>
+<path class="tip" d="M306.0 240.0L299.5 228.0L312.5 228.0z"/>
+<path class="l" d="M306 280L306 295"/>
+<path class="tip" d="M306.0 304.0L299.5 292.0L312.5 292.0z"/>
+<path class="l" d="M336 304V282M336 238V225"/><path class="dash" d="M336 279V241" style="stroke-dasharray:3 4"/>
+<path class="tip" d="M336.0 216.0L342.5 228.0L329.5 228.0z"/>
+<path class="l" d="M182 132L191 132"/>
+<path class="tip" d="M200.0 132.0L188.0 138.5L188.0 125.5z"/>
+<path class="l" d="M182 196L191 196"/>
+<path class="tip" d="M200.0 196.0L188.0 202.5L188.0 189.5z"/>
+<path class="l" d="M182 260L191 260"/>
+<path class="tip" d="M200.0 260.0L188.0 266.5L188.0 253.5z"/>
+<path class="l" d="M182 324L191 324"/>
+<path class="tip" d="M200.0 324.0L188.0 330.5L188.0 317.5z"/>
+<path class="l" d="M266 132L275 132"/>
+<path class="tip" d="M284.0 132.0L272.0 138.5L272.0 125.5z"/>
+<path class="l" d="M266 196L275 196"/>
+<path class="tip" d="M284.0 196.0L272.0 202.5L272.0 189.5z"/>
+<path class="l" d="M266 260L275 260"/>
+<path class="tip" d="M284.0 260.0L272.0 266.5L272.0 253.5z"/>
+<path class="l" d="M266 324L275 324"/>
+<path class="tip" d="M284.0 324.0L272.0 330.5L272.0 317.5z"/>
+<text class="s m" x="149" y="201">start</text>
+<text class="s m" x="317" y="137">end</text>
+<text class="s x m" x="317" y="329">open</text>
+<text class="s" x="116" y="384">the report can be sent</text>
+<text class="s x" x="116" y="402">with work still open</text>
+<text class="h" x="406" y="34">while Batch in [Active]</text>
+<text class="s" x="406" y="56">6 of 12 reachable</text>
+<text class="d s m" x="439" y="98">New</text>
+<text class="d s m" x="523" y="98">Active</text>
+<text class="d s m" x="607" y="98">Done</text>
+<rect class="dash" x="406" y="112" width="66" height="40" rx="7" opacity=".55"/>
+<rect class="box" x="406" y="176" width="66" height="40" rx="7"/>
+<rect class="dash" x="406" y="240" width="66" height="40" rx="7" opacity=".55"/>
+<rect class="dash" x="406" y="304" width="66" height="40" rx="7" opacity=".55"/>
+<rect class="box" x="490" y="112" width="66" height="40" rx="7"/>
+<rect class="box" x="490" y="176" width="66" height="40" rx="7"/>
+<rect class="box" x="490" y="240" width="66" height="40" rx="7"/>
+<rect class="box" x="490" y="304" width="66" height="40" rx="7"/>
+<rect class="box" x="574" y="112" width="66" height="40" rx="7"/>
+<rect class="dash" x="574" y="176" width="66" height="40" rx="7" opacity=".55"/>
+<rect class="dash" x="574" y="240" width="66" height="40" rx="7" opacity=".55"/>
+<rect class="dash" x="574" y="304" width="66" height="40" rx="7" opacity=".55"/>
+<path class="l" d="M512 176L512 161"/>
+<path class="tip" d="M512.0 152.0L518.5 164.0L505.5 164.0z"/>
+<path class="l" d="M512 216L512 231"/>
+<path class="tip" d="M512.0 240.0L505.5 228.0L518.5 228.0z"/>
+<path class="l" d="M512 280L512 295"/>
+<path class="tip" d="M512.0 304.0L505.5 292.0L518.5 292.0z"/>
+<path class="l" d="M542 304V282M542 238V225"/><path class="dash" d="M542 279V241" style="stroke-dasharray:3 4"/>
+<path class="tip" d="M542.0 216.0L548.5 228.0L535.5 228.0z"/>
+<path class="l" d="M472 196L481 196"/>
+<path class="tip" d="M490.0 196.0L478.0 202.5L478.0 189.5z"/>
+<path class="l" d="M556 132L565 132"/>
+<path class="tip" d="M574.0 132.0L562.0 138.5L562.0 125.5z"/>
+<text class="s m" x="439" y="201">start</text>
+<text class="s m" x="607" y="137">end</text>
+<text class="s" x="406" y="384">one way in, one way out</text>
+<text class="s" x="406" y="402">through Item=Closed</text>
+<circle class="dot" r="5"><animateMotion dur="9s" repeatCount="indefinite" calcMode="linear" path="M472 196L490 196L512 216L512 240L512 280L512 304L542 304L542 216L512 176L512 152L556 132L574 132" keyPoints="0.0000;0.0000;0.0457;0.0457;0.1211;0.1211;0.1820;0.1820;0.2835;0.2835;0.3444;0.3444;0.4206;0.4206;0.6439;0.6439;0.7708;0.7708;0.8317;0.8317;0.9543;0.9543;1.0000;1.0000" keyTimes="0.0000;0.0556;0.1333;0.1333;0.1667;0.1667;0.2444;0.2444;0.2778;0.2778;0.3556;0.3556;0.4000;0.4000;0.5556;0.5556;0.6000;0.6000;0.6778;0.6778;0.7222;0.7222;0.8000;1.0000"/></circle>
+<text class="h" x="696" y="34">while Batch in [Done]</text>
+<text class="s" x="696" y="56">2 of 12 reachable</text>
+<text class="d s m" x="729" y="98">New</text>
+<text class="d s m" x="813" y="98">Active</text>
+<text class="d s m" x="897" y="98">Done</text>
+<rect class="dash" x="696" y="112" width="66" height="40" rx="7" opacity=".55"/>
+<rect class="box" x="696" y="176" width="66" height="40" rx="7"/>
+<rect class="dash" x="696" y="240" width="66" height="40" rx="7" opacity=".55"/>
+<rect class="dash" x="696" y="304" width="66" height="40" rx="7" opacity=".55"/>
+<rect class="dash" x="780" y="112" width="66" height="40" rx="7" opacity=".55"/>
+<rect class="box bad" x="780" y="176" width="66" height="40" rx="7"/>
+<rect class="dash" x="780" y="240" width="66" height="40" rx="7" opacity=".55"/>
+<rect class="dash" x="780" y="304" width="66" height="40" rx="7" opacity=".55"/>
+<rect class="dash" x="864" y="112" width="66" height="40" rx="7" opacity=".55"/>
+<rect class="dash" x="864" y="176" width="66" height="40" rx="7" opacity=".55"/>
+<rect class="dash" x="864" y="240" width="66" height="40" rx="7" opacity=".55"/>
+<rect class="dash" x="864" y="304" width="66" height="40" rx="7" opacity=".55"/>
+<path class="l" d="M762 196L771 196"/>
+<path class="tip" d="M780.0 196.0L768.0 202.5L768.0 189.5z"/>
+<text class="s m" x="729" y="201">start</text>
+<text class="s x m" x="813" y="201">stuck</text>
+<text class="s" x="696" y="384">Item waits for Done, and</text>
+<text class="s x" x="696" y="402">Done waits for Item</text>
+</svg></div><figcaption>Columns are the states of <code class=nb>Batch</code>, rows those of <code class=nb>Item</code>. Solid pairs can be reached. The guards remove the pair where a report was sent with work still open.</figcaption></figure>
+<p><code class=nb>explore</code> walks it, for each group of components that guards connect, whether or not you ask:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity explore</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">...
+</span><span class="w">Batch + Item guards hold (6 joint states visited)</span></code></pre></div>
+<p><code class=nb>check</code> does the same on every run and fails on two mistakes:</p>
+<ul><li><b>a stuck pair:</b> no transition can change anything, and at least one component is not in a terminal state.</li><li><b>a transition that is never allowed:</b> it has a guard, and no pair that can be reached meets it.</li></ul>
+</section>
+<section id="when-guards-wait-for-each-other">
+<h2>When guards wait for each other</h2>
+<p>On the right of the drawing one word is different. <code class=nb>Item</code> may move while <code class=nb>Batch</code> is <code class=nb>Done</code>, and <code class=nb>Batch</code> is done only after <code class=nb>Item</code> is closed. Each guard reads well alone:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity counterexample</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">violated — Declared applied transitions per component, and across the components an invariant or a guard names together. Excludes policy, budgets, values and external effects.
+</span><span class="w">Batch + Item: the guards leave a joint state nothing can leave — Batch=New, Item=Ready <span class="nb">--b</span>atch.open.v1--&gt; Batch=Active, Item=Ready
+</span><span class="w">Batch + Item: no reachable state allows batch.report.v1, item.close.v1, item.read.v1, item.save.v1, item.skip.v1, item.validate.v1 under every transition of Item while Batch in [Done]; batch.report.v1 while Item in [Closed]</span></code></pre></div>
+<p>Read the first line as a path: open the batch, and nothing can happen any more. Read the second as the reason: the transitions that were shut out, and the guards that shut them out.</p>
+</section>
+<section id="say-what-the-guards-are-for">
+<h2>Say what the guards are for</h2>
+<p>A guard says what the program may do now. An invariant over several components says what the guards are there to achieve, so that a later change to one of them is caught. Use <code class=nb>components</code> in place of <code class=nb>component</code>:</p>
+<div class="code"><div class="bar"><span>toml</span><button type="button">Copy</button></div><pre tabindex=0><code>[[invariants]]
+id = <span class="s">"report_after_close"</span>
+components = [<span class="s">"Batch"</span>, <span class="s">"Item"</span>]
+assertion = { kind = <span class="s">"requires"</span>, transition = <span class="s">"batch.report.v1"</span>, prerequisite = <span class="s">"item.close.v1"</span> }
+
+[[invariants]]
+id = <span class="s">"no_report_with_work_open"</span>
+components = [<span class="s">"Batch"</span>, <span class="s">"Item"</span>]
+assertion = { kind = <span class="s">"forbid_state"</span>, state = <span class="s">"Batch=Done, Item=Checked"</span> }</code></pre></div>
+<p>The kinds are <a href="state.html#say-what-must-hold">those of one component</a>. <code class=nb>requires</code> may name transitions of different components. <code class=nb>forbid_state</code> takes states that must never hold together, as <code>Component=State</code> with commas between, and may leave out components it does not care about.</p>
+<p>Take away the second guard and both are violated, each with the path that shows it:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">Batch + Item / no_report_with_work_open Violated (9 visited, 10 edges, depth 4) — Batch=Done, Item=Checked is reachable — Batch=New, Item=Ready <span class="nb">--b</span>atch.open.v1--&gt; Batch=Active, Item=Ready <span class="nb">--i</span>tem.read.v1--&gt; Batch=Active, Item=Loaded <span class="nb">--i</span>tem.validate.v1--&gt; Batch=Active, Item=Checked <span class="nb">--b</span>atch.report.v1--&gt; Batch=Done, Item=Checked
+</span><span class="w">Batch + Item / report_after_close Violated (2 visited, 2 edges, depth 2) — batch.report.v1 requires a current item.close.v1 — Batch=New, Item=Ready <span class="nb">--b</span>atch.open.v1--&gt; Batch=Active, Item=Ready <span class="nb">--b</span>atch.report.v1--&gt; Batch=Done, Item=Ready</span></code></pre></div>
+<aside class="note"><p><b>Note:</b> When guards leave a transition no way to run at all, an invariant that names it stops the command with <code>unknown transition batch.report.v1</code>, and the finding about the guards is not printed. Take that invariant out for a moment to see it.</p></aside>
+</section>
+<section id="what-a-guard-cannot-do">
+<h2>What a guard cannot do</h2>
+<ul><li><b>Count.</b> It looks at a state and does not move it. After one item was read the batch is still <code class=nb>Active</code>, so a second read is allowed. "Once for each opening" belongs in the component that moves.</li><li><b>See values.</b> "Only for the letter that was verified" is about data. Put what identifies it in the inputs, and compare it in the body or in a <a href="policies.html">policy</a>.</li><li><b>Show that the joint graph is whole when it is very large.</b> The walk stops at 20,000 joint states. A mistake met before that still fails the check. What lies further on is not settled: an invariant that held so far is <code class=nb>Bounded</code>, which is not a pass, and the check says in <code class=nb>next</code> that the guards were walked in part, and passes. Connect fewer components with guards, or give them fewer states.</li></ul>
+</section>
+<section id="test-a-guard">
+<h2>Test a guard</h2>
+<p>Write one test that is refused, and one that does the steps in order and succeeds, both over the whole composition. To test the guarded component alone, give the test a composition without its neighbour:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>fn alone() -&gt; CompositionDescriptor {
+    CompositionDescriptor::new(<span class="s">"mailer"</span>, &amp;crate::composition::policies())
+        .with::&lt;Mailer&lt;FakeMail&gt;&gt;()
+}
+
+#[velocity::test(composition = alone())]
+fn an_approved_letter_is_sent(monitor: &amp;mut LocalTransitionMonitor, session: &amp;mut Session) {
+    <span class="c">// ...</span>
+}</code></pre></div>
+<p><a href="https://github.com/CurtisDSlone/Velocity/blob/main/skills/velocity/examples/src/mailer.rs"><code class=nb>mailer.rs</code></a> has both kinds whole.</p>
+<aside class="agent"><p><b>Agent:</b> A guard is a rule a person set. When one is in the way, call the transitions that lead to the state it names. Do not widen it to get a pass.</p></aside>
+<p class=more><em>More: <a href="https://github.com/CurtisDSlone/Velocity/blob/main/docs/contracts.md">contracts.md</a>, the page for people who change Velocity itself.</em></p>
+</section>
+<div class="turn"><a rel="prev" href="state.html"><small>Before</small>State contracts</a><a rel="next" href="store.html"><small>Next</small>The store</a></div>
+</main>
+</div>
+</div>
+<div class="glass"></div>
+<footer><span id="at">Rules between components</span><span id="pc"></span><a href="#top">Top</a></footer>
+<script src="search.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

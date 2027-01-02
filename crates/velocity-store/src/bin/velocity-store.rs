@@ -1,3 +1,5 @@
+// file-kw: store inspect debug verify command
+
 use std::env;
 use velocity_store::{ObjectId, Store};
 

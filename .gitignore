@@ -8,6 +8,7 @@ target/
 *.cdx.json
 
 # Secrets and local environment
+.secret/
 .env
 .env.*
 !.env.example
@@ -16,6 +17,9 @@ target/
 
 # Claude Code local settings (the skill in .claude/skills is tracked)
 .claude/settings.local.json
+
+# Worktrees made beside the main checkout: each is a checkout of its own, never content
+.claude/worktrees/
 
 # Editors and operating systems
 .vscode/
@@ -28,3 +32,6 @@ Thumbs.db
 # Rust leftovers
 **/*.rs.bk
 *.pdb
+
+# What docs/guide-page/shot.py renders from, removed when it ends
+.shot-*.html

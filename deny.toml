@@ -20,11 +20,20 @@ allow = [
     "Apache-2.0 WITH LLVM-exception",
     "BSD-3-Clause",
     "Unicode-3.0",
+    "Zlib",
+    # The five below reach only the examples: TLS and its root certificates for those that make
+    # web requests, and the window and its fonts for the one that draws.
+    "ISC",
+    "BSL-1.0",
+    "OFL-1.1",
+    "Ubuntu-font-1.0",
+    "CDLA-Permissive-2.0",
 ]
 
 [bans]
-# Two versions of one crate cost build time, not safety, so they are reported and not refused.
-multiple-versions = "warn"
+# Two versions of one crate cost build time, not safety. The examples' window and TLS stacks
+# bring about thirty, and reporting each would bury everything else.
+multiple-versions = "allow"
 wildcards = "deny"
 # A path dependency between this workspace's own crates is not a wildcard.
 allow-wildcard-paths = true

@@ -1,6 +1,10 @@
 //! Generic transition semantics for Velocity: policies, composition descriptors, the local
 //! monitor pipeline, its store-backed host, and the verification graph. Nothing here is specific
 //! to a protocol; operation details live in the typed input of each transition.
+// file-kw: policy engine authorization audit log event sourcing middleware interceptor
+
+pub mod security;
+pub mod spec;
 
 use ed25519_dalek::{Signature, Signer, SigningKey, Verifier, VerifyingKey};
 use serde::de::DeserializeOwned;
@@ -8,151 +12,12 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
+pub use velocity_contract::policy::{Condition, Policy, transition_stem};
 pub use velocity_contract::{
     Assertion, Contract, Exploration, Guard, GuardOn, Machine, Product, Rule, State, Step, Verdict,
     WhileIn, groups as guard_groups,
 };
-use velocity_store::{Object, ObjectId, ObjectKind, Store, StoreError};
-
-/// The operational conditions under which one transition may run. Code declares what it requests
-/// in a `TransitionSpec`; the policy decides whether that request is allowed right now.
-#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
-pub struct Policy {
-    pub id: String,
-    pub transition: String,
-    pub capability: String,
-    /// The approval an invocation must carry, if any.
-    pub required_approval: Option<String>,
-    /// How many requests the monitor lets through in one ledger. `None` is no limit.
-    #[serde(default)]
-    pub request_limit: Option<u64>,
-    /// Keep this transition's input and output values out of behavior traces, which then show
-    /// only their hashes. For a transition that handles secrets. Written `trace: hashes`.
-    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
-    pub hashes_only: bool,
-    /// The approval is not needed for a call whose input meets every one of these. Empty means
-    /// it is always needed. Written `requires.unless`.
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub approval_unless: Vec<Condition>,
-    /// A call whose input meets any one of these is denied, whatever approval it carries.
-    /// Written `denies`.
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub denied_when: Vec<Condition>,
-}
-
-impl Policy {
-    /// The approval a call with this input must carry, if any. A caller that asks a person
-    /// before presenting an approval uses this to know whether to ask.
-    pub fn approval_for(&self, input: &serde_json::Value) -> Option<&str> {
-        let exempt =
-            !self.approval_unless.is_empty() && self.approval_unless.iter().all(|c| c.holds(input));
-        self.required_approval.as_deref().filter(|_| !exempt)
-    }
-
-    /// The condition that denies a call with this input, if one does.
-    pub fn denying(&self, input: &serde_json::Value) -> Option<&Condition> {
-        self.denied_when.iter().find(|c| c.denies(input))
-    }
-}
-
-/// One test of a transition's input, in a policy. `input` is a path into the recorded input:
-/// a parameter's name, then object keys and list positions separated by dots, as in
-/// `command.0`. Exactly one of the tests is given.
-#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
-#[serde(deny_unknown_fields)]
-pub struct Condition {
-    pub input: String,
-    /// The value is exactly this.
-    #[serde(
-        default,
-        deserialize_with = "written",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub equals: Option<serde_json::Value>,
-    /// The value is one of these.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub one_of: Option<Vec<serde_json::Value>>,
-    /// The value is a string that starts with this.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub starts_with: Option<String>,
-}
-
-/// A value that was written, `null` included: `equals: null` is a test, not a missing one.
-fn written<'de, D: serde::Deserializer<'de>>(
-    deserializer: D,
-) -> Result<Option<serde_json::Value>, D::Error> {
-    serde_json::Value::deserialize(deserializer).map(Some)
-}
-
-impl Condition {
-    /// The value the path leads to, when the input has one there.
-    fn found<'a>(&self, input: &'a serde_json::Value) -> Option<&'a serde_json::Value> {
-        self.input.split('.').try_fold(input, |at, part| match at {
-            serde_json::Value::Array(items) => items.get(part.parse::<usize>().ok()?),
-            other => other.get(part),
-        })
-    }
-
-    fn matches(&self, found: &serde_json::Value) -> bool {
-        if let Some(equals) = &self.equals {
-            return found == equals;
-        }
-        if let Some(one_of) = &self.one_of {
-            return one_of.contains(found);
-        }
-        match (&self.starts_with, found.as_str()) {
-            (Some(start), Some(text)) => text.starts_with(start.as_str()),
-            _ => false,
-        }
-    }
-
-    /// Whether the input meets the condition. An input with nothing at the path does not.
-    pub fn holds(&self, input: &serde_json::Value) -> bool {
-        self.found(input).is_some_and(|found| self.matches(found))
-    }
-
-    /// Whether the condition denies the input. It also does when the path names no parameter
-    /// of the transition: a rule that cannot be read is not a rule that was passed.
-    fn denies(&self, input: &serde_json::Value) -> bool {
-        let parameter = self.input.split('.').next().unwrap_or_default();
-        input.get(parameter).is_none() || self.holds(input)
-    }
-
-    fn check(&self, policy: &str) -> Result<(), String> {
-        let tests = usize::from(self.equals.is_some())
-            + usize::from(self.one_of.is_some())
-            + usize::from(self.starts_with.is_some());
-        if self.input.is_empty() || self.input.split('.').any(str::is_empty) {
-            return Err(format!(
-                "policy {policy} has a condition with a malformed input path {:?}",
-                self.input
-            ));
-        }
-        if tests != 1 {
-            return Err(format!(
-                "policy {policy} condition on {} needs exactly one of equals, one_of, starts_with",
-                self.input
-            ));
-        }
-        Ok(())
-    }
-}
-
-impl std::fmt::Display for Condition {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}", self.input)?;
-        if let Some(equals) = &self.equals {
-            write!(f, " equals {equals}")?;
-        }
-        if let Some(one_of) = &self.one_of {
-            write!(f, " one of {}", serde_json::Value::Array(one_of.clone()))?;
-        }
-        if let Some(start) = &self.starts_with {
-            write!(f, " starts with {start:?}")?;
-        }
-        Ok(())
-    }
-}
+use velocity_store::{Hold, Object, ObjectId, ObjectKind, Store, StoreError};
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct CompiledPolicy {
@@ -160,205 +25,18 @@ pub struct CompiledPolicy {
     pub hash: String,
 }
 
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct PolicyFile {
-    version: String,
-    policies: Vec<PolicyEntry>,
-}
-
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct PolicyEntry {
-    /// Left out, the policy is named after its transition without the version.
-    #[serde(default)]
-    id: Option<String>,
-    transition: String,
-    /// Left out, the one capability has that same name.
-    #[serde(default)]
-    capabilities: Option<Vec<String>>,
-    #[serde(default)]
-    requires: Requirements,
-    #[serde(default)]
-    budgets: Budgets,
-    #[serde(default)]
-    trace: Option<String>,
-    #[serde(default)]
-    denies: Vec<Condition>,
-}
-
-/// A policy entry with the names it left out filled in.
-struct NamedEntry {
-    id: String,
-    transition: String,
-    capabilities: Vec<String>,
-    requires: Requirements,
-    budgets: Budgets,
-    trace: Option<String>,
-    denies: Vec<Condition>,
-}
-
-/// A transition ID without its version: `mail.send.v1` is `mail.send`. It is what a policy and
-/// its capability are called when nothing names them, in `#[transition]` and in a policy file.
-/// An ID that does not end in `.v` and digits is returned whole.
-pub const fn transition_stem(id: &str) -> &str {
-    let bytes = id.as_bytes();
-    let mut dot = bytes.len();
-    while dot > 0 && bytes[dot - 1] != b'.' {
-        dot -= 1;
-    }
-    // `dot` is now just past the last '.', or 0 when there is none.
-    if dot == 0 || dot + 1 >= bytes.len() || bytes[dot] != b'v' {
-        return id;
-    }
-    let mut digit = dot + 1;
-    while digit < bytes.len() {
-        if !bytes[digit].is_ascii_digit() {
-            return id;
-        }
-        digit += 1;
-    }
-    match std::str::from_utf8(bytes.split_at(dot - 1).0) {
-        Ok(stem) => stem,
-        Err(_) => id,
-    }
-}
-
-/// Left out, a policy asks for no approval.
-#[derive(Default, Deserialize)]
-#[serde(deny_unknown_fields)]
-struct Requirements {
-    #[serde(default)]
-    approvals: Vec<String>,
-    #[serde(default)]
-    unless: Vec<Condition>,
-}
-
-/// Left out, a policy sets no limit on how often its transition runs.
-#[derive(Default, Deserialize)]
-#[serde(deny_unknown_fields)]
-struct Budgets {
-    #[serde(default)]
-    requests: Option<RequestBudget>,
-}
-
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct RequestBudget {
-    limit: u64,
-    window: String,
-}
-
-/// Compile one deliberately narrow v0.1 policy. The YAML authoring form is never hashed or used
+// kw: parse rules config yaml
+/// Compile one deliberately narrow policy. The YAML authoring form is never hashed or used
 /// by the monitor directly; only the validated typed policy and its canonical hash are used.
 pub fn compile_policy_yaml(source: &str) -> Result<CompiledPolicy, String> {
-    let file: PolicyFile =
-        serde_yaml::from_str(source).map_err(|error| format!("invalid policy YAML: {error}"))?;
-    if file.version != "v1" {
-        return Err(format!("unsupported policy version {:?}", file.version));
-    }
-    let [entry]: [PolicyEntry; 1] =
-        file.policies
-            .try_into()
-            .map_err(|entries: Vec<PolicyEntry>| {
-                format!(
-                    "v0.1 requires exactly one policy entry, found {}",
-                    entries.len()
-                )
-            })?;
-    let named = transition_stem(&entry.transition).to_owned();
-    let entry = NamedEntry {
-        id: entry.id.unwrap_or_else(|| named.clone()),
-        transition: entry.transition,
-        capabilities: entry.capabilities.unwrap_or_else(|| vec![named]),
-        requires: entry.requires,
-        budgets: entry.budgets,
-        trace: entry.trace,
-        denies: entry.denies,
-    };
-    let [capability]: [String; 1] =
-        entry
-            .capabilities
-            .try_into()
-            .map_err(|items: Vec<String>| {
-                format!(
-                    "policy {} requires exactly one capability, found {}",
-                    entry.id,
-                    items.len()
-                )
-            })?;
-    let (unless, denies) = (entry.requires.unless, entry.denies);
-    for condition in unless.iter().chain(&denies) {
-        condition.check(&entry.id)?;
-    }
-    if !unless.is_empty() && entry.requires.approvals.is_empty() {
-        return Err(format!(
-            "policy {} has `unless` with no approval for it to waive",
-            entry.id
-        ));
-    }
-    // No approval means the transition may run on policy and budget alone.
-    let approval = match <[String; 1]>::try_from(entry.requires.approvals) {
-        Ok([approval]) => Some(approval),
-        Err(items) if items.is_empty() => None,
-        Err(items) => {
-            return Err(format!(
-                "policy {} allows at most one approval, found {}",
-                entry.id,
-                items.len()
-            ));
-        }
-    };
-    if let Some(requests) = &entry.budgets.requests {
-        if requests.window != "run" {
-            return Err(format!(
-                "policy {} only supports a run request window in v0.1",
-                entry.id
-            ));
-        }
-        if requests.limit == 0 {
-            return Err(format!(
-                "policy {} request limit must be greater than zero",
-                entry.id
-            ));
-        }
-    }
-    for (name, value) in [
-        ("id", entry.id.as_str()),
-        ("transition", entry.transition.as_str()),
-        ("capability", capability.as_str()),
-        ("approval", approval.as_deref().unwrap_or("none")),
-    ] {
-        if value.is_empty() {
-            return Err(format!("policy {name} must not be empty"));
-        }
-    }
-    let hashes_only = match entry.trace.as_deref() {
-        None | Some("values") => false,
-        Some("hashes") => true,
-        Some(other) => {
-            return Err(format!(
-                "policy {} trace must be `values` or `hashes`, found {other:?}",
-                entry.id
-            ));
-        }
-    };
-    let policy = Policy {
-        id: entry.id,
-        transition: entry.transition,
-        capability,
-        required_approval: approval,
-        request_limit: entry.budgets.requests.map(|requests| requests.limit),
-        hashes_only,
-        approval_unless: unless,
-        denied_when: denies,
-    };
+    let policy = velocity_contract::policy::compile_policy_yaml(source)?;
     Ok(CompiledPolicy {
         hash: policy_hash(&policy),
         policy,
     })
 }
 
+// kw: read rules directory
 /// Compiles policy files given as `(file name, YAML)`. `velocity::policies!()` calls this with
 /// every file in an application's `velocity/policies/` directory.
 ///
@@ -379,7 +57,7 @@ pub fn policy_hash(policy: &Policy) -> String {
     digest_json(&("velocity.policy.v1", policy))
 }
 
-/// Static composition metadata emitted by future Velocity macros. These descriptors are intentionally
+/// Static composition metadata, as the Velocity macros write it. These descriptors are intentionally
 /// independent of any particular crate or protocol.
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 pub struct ComponentDescriptor {
@@ -449,18 +127,27 @@ pub trait Guarded {}
 
 thread_local! {
     /// The ports open on this thread, innermost last: one per running join point, and one per
-    /// [`outside_monitor`] in progress.
-    static OPEN_PORTS: std::cell::RefCell<Vec<&'static str>> =
+    /// [`outside_monitor`] in progress. Each with the binding that was entered first on it: a
+    /// binding may hand on to another of the same port, and the outer one is the component's.
+    static OPEN_PORTS: std::cell::RefCell<Vec<(&'static str, Option<Describe>)>> =
         const { std::cell::RefCell::new(Vec::new()) };
 }
+
+/// Gives the descriptor of a binding for a component.
+type Describe = fn(&str) -> BindingDescriptor;
 
 /// Marks a port as open on this thread until dropped.
 struct OpenPort;
 
 impl OpenPort {
     fn new(port: &'static str) -> Self {
-        OPEN_PORTS.with(|open| open.borrow_mut().push(port));
+        OPEN_PORTS.with(|open| open.borrow_mut().push((port, None)));
         Self
+    }
+
+    /// The binding that was entered, if one was.
+    fn entered(&self) -> Option<Describe> {
+        OPEN_PORTS.with(|open| open.borrow().last().and_then(|(_, entered)| *entered))
     }
 }
 
@@ -471,7 +158,21 @@ impl Drop for OpenPort {
 }
 
 /// Called first by every port method of a binding, which `#[binding]` on the impl block
-/// arranges. A port may be used only while the monitor is running a transition declared on
+/// arranges. It checks the port, as [`port_entered`] does, and tells the monitor which binding
+/// runs, so that the record names that one and not the one the composition promised.
+#[doc(hidden)]
+pub fn binding_entered<B: Binding + ?Sized>(method: &'static str) {
+    port_entered(B::PORT, method);
+    OPEN_PORTS.with(|open| {
+        if let Some((_, entered)) = open.borrow_mut().last_mut() {
+            entered.get_or_insert(B::velocity_binding);
+        }
+    });
+}
+
+/// Stops a call to a port that is not open.
+///
+/// A port may be used only while the monitor is running a transition declared on
 /// it, on the thread that transition runs on. Anything else is a call the monitor never
 /// decided on and left no evidence of, so it stops here.
 ///
@@ -479,7 +180,7 @@ impl Drop for OpenPort {
 ///
 /// When the port is not open on this thread.
 pub fn port_entered(port: &'static str, method: &'static str) {
-    let open = OPEN_PORTS.with(|open| open.borrow().last().is_some_and(|open| *open == port));
+    let open = OPEN_PORTS.with(|open| open.borrow().last().is_some_and(|(open, _)| *open == port));
     assert!(
         open,
         "{method} was called outside the monitor: port {port} may only be used from a \
@@ -512,10 +213,31 @@ pub trait Component {
     fn velocity_bindings() -> Vec<BindingDescriptor>;
 }
 
+/// The first transition that more than one of these policies governs.
+fn governed_twice(policies: &[Policy]) -> Option<&str> {
+    let mut seen = BTreeSet::new();
+    policies
+        .iter()
+        .map(|policy| policy.transition.as_str())
+        .find(|transition| !seen.insert(*transition))
+}
+
 impl CompositionDescriptor {
     /// An empty composition governed by `policies`. A change to any policy changes the
     /// composition, so a person who accepted it sees a loosened policy as a composition change.
+    ///
+    /// # Panics
+    ///
+    /// When two policies govern one transition. No monitor takes those, so the program could
+    /// not start; refused here, `cargo velocity check` meets it too, since it asks for the
+    /// composition before anything else.
+    #[track_caller]
     pub fn new(id: &str, policies: &[Policy]) -> Self {
+        if let Some(transition) = governed_twice(policies) {
+            panic!(
+                "more than one policy for transition {transition}: the policies given to composition {id:?} hold two. Keep one, either the application's own file or the one it takes from elsewhere"
+            );
+        }
         let mut hashes: Vec<String> = policies.iter().map(policy_hash).collect();
         hashes.sort();
         Self {
@@ -959,10 +681,25 @@ pub struct TransitionRequest {
 /// retry can return the original result without running the join point again.
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 pub enum Outcome {
-    Applied { output: String },
-    Rejected { reason: String },
-    Denied { reason: Denial },
-    Unknown { reason: String },
+    Applied {
+        output: String,
+    },
+    Rejected {
+        reason: String,
+    },
+    Denied {
+        reason: Denial,
+    },
+    Unknown {
+        reason: String,
+    },
+    /// The call began and the program ended, or the body panicked, before it settled. It is
+    /// charged to the budget and not run again. Unlike `Unknown` it leaves the component in the
+    /// state it was in and blocks nothing: whether the effect happened is for a person, or the
+    /// next call, to find out.
+    Interrupted {
+        reason: String,
+    },
 }
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
@@ -1026,6 +763,19 @@ pub struct TransitionReceipt<T> {
     pub evidence: Receipt,
 }
 
+/// The transition that left a component waiting for reconciliation: its effect is not known,
+/// so the state of the component is not known either. Reading this changes nothing and
+/// resolves nothing.
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+pub struct Unresolved {
+    pub component: String,
+    /// The event as it was recorded. Its outcome is [`Outcome::Unknown`].
+    pub event: Event,
+    /// The receipt the caller was given with [`TransitionError::Unknown`], and is given again
+    /// when it sends the same request again.
+    pub receipt: Receipt,
+}
+
 /// Why a transition did not return an output. Every variant except `Monitor` is recorded in the
 /// evidence chain and carries its receipt.
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -1034,7 +784,8 @@ pub enum TransitionError {
     Denied { reason: Denial, evidence: Receipt },
     /// The join point ran and reported a definite failure.
     Rejected { reason: String, evidence: Receipt },
-    /// The join point ran and its effect is not known. Never treat this as success or failure.
+    /// The join point ran and its effect is not known, now or when this request was first sent.
+    /// Never treat this as success or failure.
     Unknown { reason: String, evidence: Receipt },
     /// The monitor itself failed. If the message says evidence could not be committed, the join
     /// point may already have run.
@@ -1056,8 +807,8 @@ impl std::fmt::Display for TransitionError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::Denied { reason, .. } => write!(f, "transition denied: {reason:?}"),
-            Self::Rejected { reason, .. } => write!(f, "join point rejected: {reason}"),
-            Self::Unknown { reason, .. } => write!(f, "join point outcome unknown: {reason}"),
+            Self::Rejected { reason, .. } => write!(f, "transition rejected: {reason}"),
+            Self::Unknown { reason, .. } => write!(f, "transition outcome unknown: {reason}"),
             Self::Monitor(message) => write!(f, "monitor failure: {message}"),
         }
     }
@@ -1297,6 +1048,25 @@ pub fn describe_composition(composition: &CompositionDescriptor) {
     }
 }
 
+/// Writes a behavior record to `<directory>/<name>.json`, where `cargo-velocity` collects the
+/// records of the test that is running. A monitor writes its own trace this way. This is for a
+/// host that keeps a record of its own beside it, such as a front end's clicks and views:
+/// `payload` is that record as JSON, and `directory` is what [`TRACE_DIR_VAR`] names, which
+/// [`export_record`] looks up itself.
+pub fn export_record_to(directory: &Path, name: &str, payload: &[u8]) -> Result<PathBuf, String> {
+    let path = directory.join(format!("{name}.json"));
+    std::fs::write(&path, payload).map_err(|error| format!("{}: {error}", path.display()))?;
+    Ok(path)
+}
+
+/// The same, in the directory `cargo-velocity` collects from while it runs a test. Does nothing,
+/// and returns `None`, when no check is running.
+pub fn export_record(name: &str, payload: &[u8]) -> Result<Option<PathBuf>, String> {
+    std::env::var_os(TRACE_DIR_VAR)
+        .map(|directory| export_record_to(Path::new(&directory), name, payload))
+        .transpose()
+}
+
 thread_local! {
     /// How many monitors this thread has already exported, to keep their names apart.
     static EXPORTED: std::cell::Cell<u32> = const { std::cell::Cell::new(0) };
@@ -1375,7 +1145,10 @@ fn advance(
     let Some(contract) = contracts.get(&request.component) else {
         return Ok(());
     };
-    if matches!(outcome, Outcome::Denied { .. }) {
+    if matches!(
+        outcome,
+        Outcome::Denied { .. } | Outcome::Interrupted { .. }
+    ) {
         return Ok(());
     }
     let state = states
@@ -1420,6 +1193,10 @@ pub struct LocalTransitionMonitor {
     inputs: BTreeMap<u64, String>,
     #[serde(skip)]
     pending_input: Option<String>,
+    /// The binding that ran, by sequence, where it was not the one the composition names. The
+    /// chain holds its hash; this is what the hash stands for, in the process that saw it run.
+    #[serde(skip)]
+    others: BTreeMap<u64, BindingDescriptor>,
     /// Set when a person carried this ledger forward to changed contracts. Absent otherwise,
     /// so a ledger that was never carried forward is stored exactly as before.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -1452,13 +1229,13 @@ impl LocalTransitionMonitor {
     /// binding each component port uses; the policies decide what may run.
     pub fn new(composition: &CompositionDescriptor, policies: Vec<Policy>) -> Result<Self, String> {
         composition.validate()?;
-        let mut by_transition = BTreeMap::new();
-        for policy in policies {
-            let transition = policy.transition.clone();
-            if by_transition.insert(transition.clone(), policy).is_some() {
-                return Err(format!("more than one policy for transition {transition}"));
-            }
+        if let Some(transition) = governed_twice(&policies) {
+            return Err(format!("more than one policy for transition {transition}"));
         }
+        let by_transition = policies
+            .into_iter()
+            .map(|policy| (policy.transition.clone(), policy))
+            .collect();
         let contracts: Contracts = composition
             .components
             .iter()
@@ -1478,6 +1255,7 @@ impl LocalTransitionMonitor {
             idempotency: BTreeMap::new(),
             inputs: BTreeMap::new(),
             pending_input: None,
+            others: BTreeMap::new(),
             carried: None,
         })
     }
@@ -1491,37 +1269,84 @@ impl LocalTransitionMonitor {
         }
     }
 
+    /// The transition whose unknown outcome left `component` waiting for reconciliation, or
+    /// `None` when the component's state is known or it has no state contract.
+    ///
+    /// This only reads the ledger. An unresolved component stays unresolved, and every
+    /// transition on it, reads included, stays denied.
+    pub fn unresolved(&self, component: &str) -> Option<Unresolved> {
+        if !matches!(self.states.get(component), Some(None)) {
+            return None;
+        }
+        // Once a component is unresolved every call on it is denied before its binding, so
+        // nothing after the event that caused it can settle as unknown.
+        let event = self.events.iter().rev().find(|event| {
+            event.request.component == component && matches!(event.outcome, Outcome::Unknown { .. })
+        })?;
+        Some(Unresolved {
+            component: component.to_owned(),
+            receipt: Receipt {
+                sequence: event.sequence,
+                event_hash: event.hash.clone(),
+                chain_head: event.hash.clone(),
+                // The call ran, so it was asked at the version then current, and an unknown
+                // outcome does not advance it.
+                state_version: event.request.expected_state_version,
+            },
+            event: event.clone(),
+        })
+    }
+
     pub fn events(&self) -> &[Event] {
         &self.events
     }
 
     /// What this monitor decided, in order, as a behavior record that can be approved and
     /// compared between runs. `outline` has one line per transition: what was asked, of which
-    /// binding, with what approval, and how it settled, followed by the input and output values,
-    /// or their hashes when the policy says `trace: hashes`. Request IDs are left out so that
+    /// binding, with what approval, and how it settled, followed by the input and output values.
+    /// Those, and the text of an error, are hashes when the policy says `trace: hashes`. Request IDs are left out so that
     /// the record depends on behavior alone.
     pub fn trace(&self) -> serde_json::Value {
         let mut transitions = BTreeSet::new();
         let mut outline = String::new();
         let (mut states, carried_after) = self.replay_start();
+        let hashes: Vec<String> = self.bindings.iter().map(digest_json).collect();
         for event in &self.events {
             let request = &event.request;
             transitions.insert(request.transition.clone());
-            let binding = self
-                .bindings
-                .iter()
-                .find(|binding| {
-                    binding.component == request.component && binding.port == request.port
-                })
-                .map_or_else(
-                    || "unbound".to_owned(),
-                    |binding| format!("{} {:?}", binding.implementation, binding.mode),
-                );
+            let named = self.bindings.iter().zip(&hashes).find(|(binding, _)| {
+                binding.component == request.component && binding.port == request.port
+            });
+            let shown = |binding: &BindingDescriptor| {
+                format!("{} {:?}", binding.implementation, binding.mode)
+            };
+            let binding = match (
+                self.others.get(&event.sequence),
+                named,
+                &request.binding_hash,
+            ) {
+                (Some(other), ..) => shown(other),
+                (None, Some((named, hash)), Some(ran)) if hash == ran => shown(named),
+                // Read back from a store, which keeps the hash and not the name.
+                (None, _, Some(ran)) => format!("another binding, {}", shown_value(None, ran)),
+                (None, _, None) => "unbound".to_owned(),
+            };
+            // The policy may keep values out, and the text of an error can hold one: it is the
+            // binding's own. A refusal's reason and that of a call cut short are the monitor's.
+            let hidden = self
+                .policies
+                .get(&request.transition)
+                .is_some_and(|policy| policy.hashes_only);
+            let told = |reason: &String| match hidden {
+                true => shown_value(None, &sha256_hex(reason.as_bytes())),
+                false => reason.clone(),
+            };
             let outcome = match &event.outcome {
                 Outcome::Applied { .. } => "applied".to_owned(),
-                Outcome::Rejected { reason } => format!("rejected: {reason}"),
+                Outcome::Rejected { reason } => format!("rejected: {}", told(reason)),
                 Outcome::Denied { reason } => format!("denied: {reason:?}"),
-                Outcome::Unknown { reason } => format!("unknown: {reason}"),
+                Outcome::Unknown { reason } => format!("unknown: {}", told(reason)),
+                Outcome::Interrupted { reason } => format!("interrupted: {reason}"),
             };
             outline.push_str(&format!(
                 "#{} {} on {}.{} [{binding}] capability={} approval={} -> {outcome}\n",
@@ -1551,10 +1376,6 @@ impl LocalTransitionMonitor {
             }
             // The values under it: whole when short, cut and followed by a hash when long, and
             // a hash alone when the policy keeps values out or the value was not kept.
-            let hidden = self
-                .policies
-                .get(&request.transition)
-                .is_some_and(|policy| policy.hashes_only);
             let input = self.inputs.get(&event.sequence).filter(|_| !hidden);
             outline.push_str(&format!(
                 "    in  {}\n",
@@ -1579,10 +1400,8 @@ impl LocalTransitionMonitor {
 
     /// Writes [`Self::trace`] to `<directory>/<name>.json`, where `cargo-velocity` collects it.
     pub fn export_trace_to(&self, directory: &Path, name: &str) -> Result<PathBuf, String> {
-        let path = directory.join(format!("{name}.json"));
         let payload = serde_json::to_vec(&self.trace()).map_err(|error| error.to_string())?;
-        std::fs::write(&path, payload).map_err(|error| format!("{}: {error}", path.display()))?;
-        Ok(path)
+        export_record_to(directory, name, &payload)
     }
 
     pub fn verify(&self, checkpoint: &Checkpoint) -> Result<(), String> {
@@ -1621,6 +1440,7 @@ impl LocalTransitionMonitor {
         Ok(())
     }
 
+    // kw: permission check access control rate limit quota budget exhausted exceeded refused
     fn authorize(&self, request: &TransitionRequest) -> Option<Denial> {
         let Some(policy) = self.policies.get(&request.transition) else {
             return Some(Denial::UnknownTransition);
@@ -1670,6 +1490,7 @@ impl LocalTransitionMonitor {
         Err(TransitionError::Denied { reason, evidence })
     }
 
+    // kw: append audit event hash chain
     /// Appends the event. Only an applied outcome advances the state version.
     fn record(&mut self, request: TransitionRequest, outcome: Outcome) -> Receipt {
         let read = self.reads.contains(&request.transition);
@@ -1728,23 +1549,27 @@ pub trait AsyncTransitionMonitor: TransitionMonitor {
 
 /// Async binding methods must still be inside their port on every resume.
 #[doc(hidden)]
-pub async fn guarded_binding<F: Future>(
-    port: &'static str,
+pub async fn guarded_binding<B: Binding + ?Sized, F: Future>(
     method: &'static str,
     body: F,
 ) -> F::Output {
     let mut body = std::pin::pin!(body);
     std::future::poll_fn(|cx| {
-        port_entered(port, method);
+        binding_entered::<B>(method);
         body.as_mut().poll(cx)
     })
     .await
 }
 
+/// Why a call is recorded as [`Outcome::Interrupted`].
+const PANICKED: &str = "the call panicked";
+const ENDED: &str = "the program ended before the call did";
+
 struct Reservation {
     request: TransitionRequest,
     fingerprint: String,
-    binding: BindingDescriptor,
+    /// Where the binding the composition names is, in the monitor's list.
+    named: usize,
 }
 
 enum Start<O> {
@@ -1753,6 +1578,7 @@ enum Start<O> {
 }
 
 impl LocalTransitionMonitor {
+    // kw: deduplicate retry idempotent replay same request twice receipt
     fn prepare<I: Serialize, O: DeserializeOwned>(
         &mut self,
         spec: &TransitionSpec,
@@ -1766,16 +1592,15 @@ impl LocalTransitionMonitor {
         })?;
         let input_hash = sha256_hex(encoded.as_bytes());
         self.pending_input = Some(encoded);
-        let binding = self
+        let named = self
             .bindings
             .iter()
-            .find(|binding| binding.component == spec.component && binding.port == spec.port)
-            .cloned();
+            .position(|binding| binding.component == spec.component && binding.port == spec.port);
         let request = TransitionRequest {
             transition: spec.id.to_owned(),
             component: spec.component.to_owned(),
             port: spec.port.to_owned(),
-            binding_hash: binding.as_ref().map(digest_json),
+            binding_hash: named.map(|named| digest_json(&self.bindings[named])),
             policy: spec.policy.to_owned(),
             capability: spec.capability.to_owned(),
             input_hash: input_hash.clone(),
@@ -1785,15 +1610,16 @@ impl LocalTransitionMonitor {
             approval: invocation.approval.clone(),
             expected_state_version: invocation.expected_state_version,
         };
-        let Some(binding) = binding else {
+        let Some(named) = named else {
             return self.deny(request, Denial::Unbound);
         };
         let fingerprint = digest_json(&request);
         if let Some(record) = self.idempotency.get(&request.idempotency_key) {
             if record.fingerprint == fingerprint {
+                let ran = self.others.get(&record.receipt.sequence);
                 return settle(
                     spec,
-                    binding,
+                    ran.unwrap_or(&self.bindings[named]).clone(),
                     input_hash,
                     record.outcome.clone(),
                     record.receipt.clone(),
@@ -1846,7 +1672,7 @@ impl LocalTransitionMonitor {
         Ok(Start::Run(Reservation {
             request,
             fingerprint,
-            binding,
+            named,
         }))
     }
 
@@ -1855,13 +1681,8 @@ impl LocalTransitionMonitor {
         spec: &TransitionSpec,
         reservation: Reservation,
         joined: Result<O, E>,
+        entered: Option<Describe>,
     ) -> Result<TransitionReceipt<O>, TransitionError> {
-        let Reservation {
-            request,
-            fingerprint,
-            binding,
-        } = reservation;
-        let input_hash = request.input_hash.clone();
         let (outcome, output) = match joined {
             Ok(output) => match serde_json::to_string(&output) {
                 Ok(encoded) => (Outcome::Applied { output: encoded }, Some(output)),
@@ -1877,48 +1698,117 @@ impl LocalTransitionMonitor {
                 PortFailure::Unknown(reason) => (Outcome::Unknown { reason }, None),
             },
         };
+        self.conclude(spec, reservation, outcome, output, entered)
+    }
+
+    /// Records how a call that was let through settled, and answers its caller.
+    fn conclude<O: DeserializeOwned>(
+        &mut self,
+        spec: &TransitionSpec,
+        reservation: Reservation,
+        outcome: Outcome,
+        output: Option<O>,
+        entered: Option<Describe>,
+    ) -> Result<TransitionReceipt<O>, TransitionError> {
+        let Reservation {
+            mut request,
+            fingerprint,
+            named,
+        } = reservation;
+        // What ran is what the record names. A body that never reached its port ran none, and
+        // keeps the composition's.
+        let named = &self.bindings[named];
+        let binding = entered.map_or_else(|| named.clone(), |describe| describe(spec.component));
+        let other = binding != *named;
+        if other {
+            request.binding_hash = Some(digest_json(&binding));
+        }
+        let input_hash = request.input_hash.clone();
+        let receipt = self.answer(request, fingerprint, outcome.clone());
+        if other {
+            self.others.insert(receipt.sequence, binding.clone());
+        }
+        settle(spec, binding, input_hash, outcome, receipt, output)
+    }
+
+    /// Records a call that ran, so that the same request again gets the same answer.
+    fn answer(
+        &mut self,
+        request: TransitionRequest,
+        fingerprint: String,
+        outcome: Outcome,
+    ) -> Receipt {
         let key = request.idempotency_key.clone();
         let receipt = self.record(request, outcome.clone());
         self.idempotency.insert(
             key,
             IdempotencyRecord {
                 fingerprint,
-                outcome: outcome.clone(),
+                outcome,
                 receipt: receipt.clone(),
             },
         );
-        settle(spec, binding, input_hash, outcome, receipt, output)
+        receipt
     }
-}
 
-// Dropping an authorized future cannot prove that no external effect occurred.
-// Preserve the charge and cache Unknown so a retry cannot execute twice.
-struct InFlight<'a> {
-    monitor: &'a mut LocalTransitionMonitor,
-    spec: &'a TransitionSpec,
-    reservation: Option<Reservation>,
-}
-impl Drop for InFlight<'_> {
-    fn drop(&mut self) {
-        if let Some(reservation) = self.reservation.take() {
-            let _ = self.monitor.finish::<(), _>(
-                self.spec,
-                reservation,
-                Err(PortFailure::Unknown(
-                    "transition interrupted before settlement".into(),
-                )),
-            );
-        }
+    /// Tells `begin` that a call is about to run. If it will not have it, the call is not
+    /// charged and leaves no event: nothing happened.
+    fn begin(
+        &mut self,
+        reservation: &Reservation,
+        begin: impl FnOnce(&TransitionRequest) -> Result<(), TransitionError>,
+    ) -> Result<(), TransitionError> {
+        begin(&reservation.request).inspect_err(|_| {
+            self.pending_input = None;
+            if let Some(used) = self.used.get_mut(&reservation.request.transition) {
+                *used -= 1;
+            }
+        })
     }
-}
 
-impl AsyncTransitionMonitor for LocalTransitionMonitor {
-    async fn around_async<I, O, E, F>(
+    fn run<I, O, E, F>(
         &mut self,
         spec: &TransitionSpec,
         invocation: &Invocation,
         input: &I,
         join_point: F,
+        begin: impl FnOnce(&TransitionRequest) -> Result<(), TransitionError>,
+    ) -> Result<TransitionReceipt<O>, TransitionError>
+    where
+        I: Serialize,
+        O: Serialize + DeserializeOwned,
+        E: Into<PortFailure>,
+        F: FnOnce() -> Result<O, E>,
+    {
+        let reservation = match self.prepare(spec, invocation, input)? {
+            Start::Replay(receipt) => return Ok(receipt),
+            Start::Run(r) => r,
+        };
+        self.begin(&reservation, begin)?;
+        let (joined, entered) = {
+            let open = OpenPort::new(spec.port);
+            let joined = std::panic::catch_unwind(std::panic::AssertUnwindSafe(join_point));
+            (joined, open.entered())
+        };
+        match joined {
+            Ok(joined) => self.finish(spec, reservation, joined, entered),
+            Err(panic) => {
+                let outcome = Outcome::Interrupted {
+                    reason: PANICKED.into(),
+                };
+                let _ = self.conclude::<()>(spec, reservation, outcome, None, entered);
+                std::panic::resume_unwind(panic)
+            }
+        }
+    }
+
+    async fn run_async<I, O, E, F>(
+        &mut self,
+        spec: &TransitionSpec,
+        invocation: &Invocation,
+        input: &I,
+        join_point: F,
+        begin: impl FnOnce(&TransitionRequest) -> Result<(), TransitionError>,
     ) -> Result<TransitionReceipt<O>, TransitionError>
     where
         I: Serialize,
@@ -1930,21 +1820,69 @@ impl AsyncTransitionMonitor for LocalTransitionMonitor {
             Start::Replay(receipt) => return Ok(receipt),
             Start::Run(r) => r,
         };
+        self.begin(&reservation, begin)?;
         let mut flight = InFlight {
             monitor: self,
             spec,
             reservation: Some(reservation),
+            entered: None,
         };
         let mut body = std::pin::pin!(join_point);
         let joined = std::future::poll_fn(|cx| {
             // Never keep thread-local authority while another task can run.
-            let _open = OpenPort::new(spec.port);
-            body.as_mut().poll(cx)
+            let open = OpenPort::new(spec.port);
+            let polled = body.as_mut().poll(cx);
+            flight.entered = flight.entered.or(open.entered());
+            polled
         })
         .await;
+        let reservation = flight.reservation.take().unwrap();
         flight
             .monitor
-            .finish(spec, flight.reservation.take().unwrap(), joined)
+            .finish(spec, reservation, joined, flight.entered)
+    }
+}
+
+// Dropping an authorized future cannot prove that no external effect occurred.
+// Preserve the charge and cache Unknown so a retry cannot execute twice.
+struct InFlight<'a> {
+    monitor: &'a mut LocalTransitionMonitor,
+    spec: &'a TransitionSpec,
+    reservation: Option<Reservation>,
+    entered: Option<Describe>,
+}
+impl Drop for InFlight<'_> {
+    fn drop(&mut self) {
+        if let Some(reservation) = self.reservation.take() {
+            let _ = self.monitor.finish::<(), _>(
+                self.spec,
+                reservation,
+                Err(PortFailure::Unknown(
+                    "transition interrupted before settlement".into(),
+                )),
+                self.entered,
+            );
+        }
+    }
+}
+
+impl AsyncTransitionMonitor for LocalTransitionMonitor {
+    // Not an `async fn`: one that only awaited another would hold the body twice over, and a
+    // pending call is as large as all it holds.
+    fn around_async<I, O, E, F>(
+        &mut self,
+        spec: &TransitionSpec,
+        invocation: &Invocation,
+        input: &I,
+        join_point: F,
+    ) -> impl Future<Output = Result<TransitionReceipt<O>, TransitionError>>
+    where
+        I: Serialize,
+        O: Serialize + DeserializeOwned,
+        E: Into<PortFailure>,
+        F: Future<Output = Result<O, E>>,
+    {
+        self.run_async(spec, invocation, input, join_point, |_| Ok(()))
     }
 }
 
@@ -1966,15 +1904,7 @@ impl TransitionMonitor for LocalTransitionMonitor {
         E: Into<PortFailure>,
         F: FnOnce() -> Result<O, E>,
     {
-        let reservation = match self.prepare(spec, invocation, input)? {
-            Start::Replay(receipt) => return Ok(receipt),
-            Start::Run(r) => r,
-        };
-        let joined = {
-            let _open = OpenPort::new(spec.port);
-            join_point()
-        };
-        self.finish(spec, reservation, joined)
+        self.run(spec, invocation, input, join_point, |_| Ok(()))
     }
 
     fn state_version(&self) -> u64 {
@@ -2027,7 +1957,9 @@ fn settle<O: DeserializeOwned>(
         }
         Outcome::Rejected { reason } => Err(TransitionError::Rejected { reason, evidence }),
         Outcome::Denied { reason } => Err(TransitionError::Denied { reason, evidence }),
-        Outcome::Unknown { reason } => Err(TransitionError::Unknown { reason, evidence }),
+        Outcome::Unknown { reason } | Outcome::Interrupted { reason } => {
+            Err(TransitionError::Unknown { reason, evidence })
+        }
     }
 }
 
@@ -2040,6 +1972,11 @@ fn settle<O: DeserializeOwned>(
 /// A ledger may hold both. A format 3 commit, or an accepted change, carries everything up to
 /// itself; format 4 commits after it are read on top of it.
 const LEDGER_FORMAT: u16 = 4;
+
+/// The format of a commit that records an interrupted call: format 4, holding an outcome that a
+/// Velocity reading only up to format 4 does not know. No other commit is written in it, so a
+/// ledger without such a call stays readable there.
+const INTERRUPTED_FORMAT: u16 = 5;
 
 /// The last format that stored the whole state with each transition.
 const WHOLE_STATE_FORMAT: u16 = 3;
@@ -2159,6 +2096,13 @@ enum Head {
 }
 
 impl Head {
+    fn current(store: &Store) -> Result<Option<(ObjectId, Self)>, String> {
+        let Some(id) = store.read_ref("monitor-head").map_err(store_error)? else {
+            return Ok(None);
+        };
+        let head = Self::read(store, &id)?;
+        Ok(Some((id, head)))
+    }
     fn read(store: &Store, id: &ObjectId) -> Result<Self, String> {
         match store.get(id).map_err(store_error)?.kind {
             ObjectKind::CarryForward => get_json(store, id, ObjectKind::CarryForward)
@@ -2212,13 +2156,7 @@ impl Examined {
             get_json(&store, &composition_id, ObjectKind::Composition)?;
         let fresh = LocalTransitionMonitor::new(&composition, policies)?;
         let policy_id = put_json(&store, ObjectKind::Policy, &fresh.policies)?;
-        let head = match store.read_ref("monitor-head").map_err(store_error)? {
-            Some(id) => {
-                let head = Head::read(&store, &id)?;
-                Some((id, head))
-            }
-            None => None,
-        };
+        let head = Head::current(&store)?;
         Ok(Self {
             store,
             fresh,
@@ -2226,6 +2164,32 @@ impl Examined {
             composition_id,
             head,
         })
+    }
+
+    // kw: crash recovery repair interrupted commit heads
+    /// Finishes a commit that was cut short. `monitor-head` moves first and says what the other
+    /// heads are to be, so a process killed after that lost nothing.
+    fn settle(&mut self) -> Result<(), String> {
+        // Another process may be between two of those moves now. That takes a moment, where a
+        // call can take as long as its binding does, so it is waited for and the call is not.
+        for _ in 0..50 {
+            let Some((_, head)) = &self.head else {
+                return Ok(());
+            };
+            if unsettled(&self.store, head)?.is_empty() {
+                return Ok(());
+            }
+            if let Some(_hold) = self.store.try_hold(LEDGER).map_err(store_error)? {
+                self.head = Head::current(&self.store)?;
+                let Some((_, head)) = &self.head else {
+                    return Ok(());
+                };
+                return settle_refs(&self.store, head);
+            }
+            std::thread::sleep(std::time::Duration::from_millis(10));
+            self.head = Head::current(&self.store)?;
+        }
+        Err("another program is writing to this ledger: open it again when it is done".into())
     }
 
     /// The recorded state under the head, with its idempotency index.
@@ -2296,9 +2260,9 @@ fn recorded(store: &Store, head: &Head) -> Result<LocalTransitionMonitor, String
         Ok(state)
     };
     let appended = |head: &Head| match head {
-        Head::Transition(commit) if commit.pipeline_version > LEDGER_FORMAT => Err(format!(
+        Head::Transition(commit) if commit.pipeline_version > INTERRUPTED_FORMAT => Err(format!(
             "this ledger was written in format {}, by a newer Velocity than this one, which \
-             reads up to format {LEDGER_FORMAT}",
+             reads up to format {INTERRUPTED_FORMAT}",
             commit.pipeline_version
         )),
         Head::Transition(commit) => Ok(commit.pipeline_version > WHOLE_STATE_FORMAT),
@@ -2405,10 +2369,8 @@ impl StoreTransitionMonitor {
     /// than the ones that history was recorded under. [`Self::pending_change`] says what
     /// differs and [`Self::carry_forward`] records a person's acceptance of it.
     pub fn open(path: impl Into<PathBuf>, policies: Vec<Policy>) -> Result<Self, String> {
-        let examined = Examined::read(path, policies)?;
-        if let Some((_, Head::Carry(carry))) = &examined.head {
-            settle_refs(&examined.store, carry)?;
-        }
+        let mut examined = Examined::read(path, policies)?;
+        examined.settle()?;
         let Examined {
             store,
             fresh,
@@ -2458,7 +2420,7 @@ impl StoreTransitionMonitor {
             }
             None => fresh,
         };
-        Ok(Self {
+        let mut opened = Self {
             store,
             monitor,
             commit_error: None,
@@ -2466,9 +2428,56 @@ impl StoreTransitionMonitor {
             composition_id,
             head: head.map(|(id, _)| id),
             idempotency_head,
-        })
+        };
+        // A note and nobody holding it: a program ended in the middle of a call. One that is
+        // held is a call under way now, whose own program records it.
+        if opened.store.has_note(LEDGER).map_err(store_error)?
+            && let Some(mut hold) = opened.store.try_hold(LEDGER).map_err(store_error)?
+            && opened.store.read_ref("monitor-head").map_err(store_error)? == opened.head
+        {
+            opened.record_interrupted(&mut hold)?;
+        }
+        Ok(opened)
     }
 
+    // kw: crash recovery killed process lost call
+    /// Records the call whose program ended before it settled, from the note that program left
+    /// in `hold`. A note for a call that is on the ledger was only not cleared, and one that
+    /// does not read was cut short before its call began.
+    fn record_interrupted(&mut self, hold: &mut Hold) -> Result<(), String> {
+        let Some(note) = hold.noted().map_err(store_error)? else {
+            return Ok(());
+        };
+        if let Ok(request) = serde_json::from_slice::<TransitionRequest>(&note)
+            && !self
+                .monitor
+                .idempotency
+                .contains_key(&request.idempotency_key)
+        {
+            let used = &mut self.monitor.used;
+            *used.entry(request.transition.clone()).or_default() += 1;
+            let fingerprint = digest_json(&request);
+            let outcome = Outcome::Interrupted {
+                reason: ENDED.into(),
+            };
+            self.monitor.answer(request, fingerprint, outcome);
+            self.commit()
+                .map_err(|error| format!("record the call that was interrupted: {error}"))?;
+        }
+        hold.clear().map_err(store_error)
+    }
+
+    /// The call this ledger ends with, if the program making it ended, or its body panicked,
+    /// before it settled. Its effect may or may not have happened. Ask after opening a ledger,
+    /// to say so to a person or to look before doing the work again. Nothing is blocked by it,
+    /// and the next call recorded puts it behind: it stays in [`Self::events`].
+    pub fn interrupted(&self) -> Option<&Event> {
+        self.events()
+            .last()
+            .filter(|event| matches!(event.outcome, Outcome::Interrupted { .. }))
+    }
+
+    // kw: migration needed rules changed detect
     /// What differs between the ledger at `path` and the selected composition with these
     /// policies, when that difference is why [`Self::open`] would refuse. `None` when it would
     /// not refuse for that reason.
@@ -2479,6 +2488,7 @@ impl StoreTransitionMonitor {
         Examined::read(path, policies)?.change()
     }
 
+    // kw: migrate upgrade accept rules changed
     /// Records that a person accepts the change [`Self::pending_change`] reports, so the ledger
     /// continues under the selected composition and these policies. The history stays: the
     /// acceptance is one more entry on it, naming who accepted, why, and what changed.
@@ -2501,6 +2511,87 @@ impl StoreTransitionMonitor {
         let Some(change) = examined.change()? else {
             return Err("nothing to carry forward: the ledger already matches".into());
         };
+        Self::commit_change(examined, change, acceptance)
+    }
+
+    // kw: migrate upgrade without review
+    /// Opt in to new stateless components only. All earlier bindings, guards,
+    /// contracts and permissions must survive. New writes require explicit
+    /// approval at execution. Never remap states or authorize a tool here.
+    pub fn extend_stateless(
+        path: impl Into<PathBuf>,
+        policies: Vec<Policy>,
+    ) -> Result<bool, String> {
+        let examined = Examined::read(path, policies)?;
+        let Some(change) = examined.change()? else {
+            return Ok(true);
+        };
+        if change.policies.is_empty()
+            || change.policies.values().any(|v| v != "added")
+            || !change.contracts.is_empty()
+            || !change.unplaced.is_empty()
+            || !change.dropped.is_empty()
+        {
+            return Ok(false);
+        }
+        let (_, head) = examined.head.as_ref().expect("change implies history");
+        let old: CompositionDescriptor =
+            get_json(&examined.store, head.composition(), ObjectKind::Composition)?;
+        let next: CompositionDescriptor = get_json(
+            &examined.store,
+            &examined.composition_id,
+            ObjectKind::Composition,
+        )?;
+        if old.id != next.id
+            || !old.components.iter().all(|c| next.components.contains(c))
+            || !old.ports.iter().all(|p| next.ports.contains(p))
+            || !old.bindings.iter().all(|b| next.bindings.contains(b))
+            || !old.guards.iter().all(|g| next.guards.contains(g))
+        {
+            return Ok(false);
+        }
+        let mut added = BTreeSet::new();
+        for component in next
+            .components
+            .iter()
+            .filter(|c| !old.components.contains(c))
+        {
+            if component.contract.is_some() {
+                return Ok(false);
+            }
+            for id in &component.transitions {
+                let Some(policy) = examined.fresh.policies.get(id) else {
+                    return Ok(false);
+                };
+                if !component.reads.contains(id)
+                    && (policy.required_approval.is_none() || !policy.approval_unless.is_empty())
+                {
+                    return Ok(false);
+                }
+                added.insert(id);
+            }
+        }
+        if added != change.policies.keys().collect() {
+            return Ok(false);
+        }
+        Self::commit_change(
+            examined,
+            change,
+            &Acceptance {
+                by: "velocity:stateless-extension".into(),
+                reason: "Existing authority preserved. New writes require explicit approval."
+                    .into(),
+                states: BTreeMap::new(),
+            },
+        )?;
+        Ok(true)
+    }
+
+    fn commit_change(
+        examined: Examined,
+        change: LedgerChange,
+        acceptance: &Acceptance,
+    ) -> Result<CarryForward, String> {
         let (head_id, head) = examined.head.as_ref().expect("a change implies history");
         let fresh = &examined.fresh;
         for (component, state) in &acceptance.states {
@@ -2557,6 +2648,10 @@ impl StoreTransitionMonitor {
         state.state_version += 1;
         state.verify(&state.checkpoint())?;
         let store = &examined.store;
+        // A call another program is in the middle of could not be recorded after this.
+        let _hold = store.try_hold(LEDGER).map_err(store_error)?.ok_or(
+            "another program is in the middle of a call on this ledger. Try again when it is done",
+        )?;
         let carry = CarryForward {
             parent: head_id.clone(),
             from_policy: head.policy().clone(),
@@ -2575,7 +2670,7 @@ impl StoreTransitionMonitor {
         store
             .compare_and_swap_ref("monitor-head", Some(head_id), &id)
             .map_err(store_error)?;
-        settle_refs(store, &carry)?;
+        settle_refs(store, &Head::Carry(Box::new(carry.clone())))?;
         Ok(carry)
     }
 
@@ -2601,10 +2696,18 @@ impl StoreTransitionMonitor {
         self.monitor.component_state(component)
     }
 
+    /// The transition whose unknown outcome left `component` waiting for reconciliation. See
+    /// [`LocalTransitionMonitor::unresolved`]. It reads the ledger as it was opened and writes
+    /// nothing to the store.
+    pub fn unresolved(&self, component: &str) -> Option<Unresolved> {
+        self.monitor.unresolved(component)
+    }
+
     pub fn events(&self) -> &[Event] {
         self.monitor.events()
     }
 
+    // kw: audit hash chain integrity tamper
     /// Verifies the in-memory hash chain against its own head.
     pub fn verify(&self) -> Result<(), String> {
         self.monitor.verify(&self.monitor.checkpoint())
@@ -2647,6 +2750,10 @@ impl StoreTransitionMonitor {
             .into_iter()
             .collect();
         let idempotency_id = put_json(&self.store, ObjectKind::IdempotencyIndex, &made)?;
+        let pipeline_version = match event.outcome {
+            Outcome::Interrupted { .. } => INTERRUPTED_FORMAT,
+            _ => LEDGER_FORMAT,
+        };
         let commit = TransitionCommit {
             parent: prior_head.clone(),
             policy: self.policy_id.clone(),
@@ -2656,7 +2763,7 @@ impl StoreTransitionMonitor {
             outcome: outcome_id,
             receipt: receipt_id,
             idempotency: idempotency_id.clone(),
-            pipeline_version: LEDGER_FORMAT,
+            pipeline_version,
         };
         let commit_id = put_json(&self.store, ObjectKind::TransitionCommit, &commit)?;
         self.store
@@ -2737,6 +2844,7 @@ impl StoreTransitionMonitor {
         Ok(())
     }
 
+    // kw: signature attest tamper proof
     pub fn sign_checkpoint(&self, key: &SigningKey) -> Result<SignedCheckpoint, String> {
         self.verify_store()?;
         let monitor_head = self
@@ -2754,6 +2862,7 @@ impl StoreTransitionMonitor {
         })
     }
 
+    // kw: signature attest check
     pub fn verify_checkpoint(
         &self,
         checkpoint: &SignedCheckpoint,
@@ -2789,13 +2898,40 @@ struct Publication<'a> {
     host: &'a mut StoreTransitionMonitor,
     recorded: usize,
     done: bool,
+    /// Keeps every other writer out from before the call until its record is written. While
+    /// the call runs it holds a note of it, which is all that is left if the program is killed.
+    hold: Hold,
 }
 impl<'a> Publication<'a> {
     fn new(host: &'a mut StoreTransitionMonitor) -> Result<Self, TransitionError> {
         if let Some(error) = &host.commit_error {
             return Err(TransitionError::Monitor(error.clone()));
         }
+        // A call that could not be recorded afterwards must not run.
+        let refused = |why: &str| TransitionError::Monitor(format!("the call did not run: {why}"));
+        let mut hold = host
+            .store
+            .try_hold(LEDGER)
+            .map_err(|error| refused(&format!("lock the ledger: {error}")))?
+            .ok_or_else(|| {
+                refused("another program is in the middle of a call on this ledger. Try again")
+            })?;
+        let head = host
+            .store
+            .read_ref("monitor-head")
+            .map_err(|error| refused(&error.to_string()))?;
+        if head != host.head {
+            return Err(refused(
+                "another program has written to this ledger since it was opened here. Open it again",
+            ));
+        }
+        if let Err(error) = host.record_interrupted(&mut hold) {
+            // The ledger in memory may now be ahead of the one in the store.
+            host.commit_error = Some(error.clone());
+            return Err(refused(&error));
+        }
         Ok(Self {
+            hold,
             recorded: host.monitor.events.len(),
             host,
             done: false,
@@ -2812,10 +2948,25 @@ impl<'a> Publication<'a> {
                 self.host.commit_error = Some(message.clone());
                 TransitionError::Monitor(message)
             })?;
+            // One that stays names a call that is on the ledger, and the next holder clears it.
+            let _ = self.hold.clear();
         }
         Ok(())
     }
 }
+
+/// Leaves a note of the call about to run. Without one a killed call would leave no record, so
+/// a call that cannot be noted does not run.
+fn note(hold: &mut Hold, request: &TransitionRequest) -> Result<(), TransitionError> {
+    let noted = serde_json::to_vec(request)
+        .map_err(|error| error.to_string())
+        .and_then(|note| hold.note(&note).map_err(store_error));
+    noted.map_err(|error| {
+        let _ = hold.clear();
+        TransitionError::Monitor(format!("the call did not run: note it first: {error}"))
+    })
+}
+
 impl Drop for Publication<'_> {
     fn drop(&mut self) {
         let _ = self.publish();
@@ -2837,10 +2988,11 @@ impl AsyncTransitionMonitor for StoreTransitionMonitor {
         F: Future<Output = Result<O, E>>,
     {
         let mut publication = Publication::new(self)?;
+        let hold = &mut publication.hold;
         let result = publication
             .host
             .monitor
-            .around_async(spec, invocation, input, join_point)
+            .run_async(spec, invocation, input, join_point, |r| note(hold, r))
             .await;
         publication.publish()?;
         result
@@ -2865,10 +3017,11 @@ impl TransitionMonitor for StoreTransitionMonitor {
         F: FnOnce() -> Result<O, E>,
     {
         let mut publication = Publication::new(self)?;
+        let hold = &mut publication.hold;
         let result = publication
             .host
             .monitor
-            .around(spec, invocation, input, join_point);
+            .run(spec, invocation, input, join_point, |r| note(hold, r));
         publication.publish()?;
         result
     }
@@ -2895,20 +3048,60 @@ fn parent_state(store: &Store, commit_id: &ObjectId) -> Result<ObjectId, String>
     Ok(Head::read(store, commit_id)?.state().clone())
 }
 
-/// Moves the refs that follow `monitor-head` to what an accepted change recorded. `monitor-head`
-/// moves first, so doing this again finishes a change that was interrupted after it.
-fn settle_refs(store: &Store, carry: &CarryForward) -> Result<(), String> {
-    for (name, wanted) in [
-        ("state-head", &carry.state),
-        ("idempotency-head", &carry.idempotency),
-        ("active-policy", &carry.policy),
-    ] {
+/// The hold on a store that a process has while it makes a call on the ledger in it.
+const LEDGER: &str = "ledger";
+
+/// A ref that follows `monitor-head` and does not hold what it says.
+struct Unsettled {
+    name: &'static str,
+    held: Option<ObjectId>,
+    wanted: ObjectId,
+}
+
+fn unsettled(store: &Store, head: &Head) -> Result<Vec<Unsettled>, String> {
+    let mut wanted = vec![
+        ("state-head", head.state()),
+        ("idempotency-head", head.idempotency()),
+    ];
+    if let Head::Carry(carry) = head {
+        wanted.push(("active-policy", &carry.policy));
+    }
+    let mut found = Vec::new();
+    for (name, wanted) in wanted {
         let held = store.read_ref(name).map_err(store_error)?;
         if held.as_ref() != Some(wanted) {
-            store
-                .compare_and_swap_ref(name, held.as_ref(), wanted)
-                .map_err(store_error)?;
+            found.push(Unsettled {
+                name,
+                held,
+                wanted: wanted.clone(),
+            });
         }
+    }
+    Ok(found)
+}
+
+/// Moves the refs that follow `monitor-head` to what it says. `monitor-head` moves first, so
+/// doing this again finishes what was interrupted after it. After a transition each ref must
+/// hold what the commit before says: anything else is not an interruption, and is refused.
+fn settle_refs(store: &Store, head: &Head) -> Result<(), String> {
+    let behind = match head {
+        Head::Transition(commit) => match &commit.parent {
+            Some(parent) => Some(Head::read(store, parent)?),
+            None => None,
+        },
+        Head::Carry(_) => None,
+    };
+    for Unsettled { name, held, wanted } in unsettled(store, head)? {
+        let earlier = behind.as_ref().map(|behind| match name {
+            "state-head" => behind.state(),
+            _ => behind.idempotency(),
+        });
+        if matches!(head, Head::Transition(_)) && held.as_ref() != earlier {
+            return Err(format!("{name} disagrees with monitor head"));
+        }
+        store
+            .compare_and_swap_ref(name, held.as_ref(), &wanted)
+            .map_err(store_error)?;
     }
     Ok(())
 }
@@ -2942,6 +3135,15 @@ pub struct VerificationGraph {
 }
 
 impl VerificationGraph {
+    /// Direct prerequisites of a node, sorted by identifier. Unknown nodes yield no edges.
+    pub fn dependencies_of(&self, node: &str) -> impl Iterator<Item = &str> {
+        self.dependencies
+            .get(node)
+            .into_iter()
+            .flatten()
+            .map(String::as_str)
+    }
+
     pub fn link(&mut self, node: impl Into<String>, dependency: impl Into<String>) {
         self.dependencies
             .entry(node.into())
@@ -2949,6 +3151,7 @@ impl VerificationGraph {
             .insert(dependency.into());
     }
 
+    // kw: impact blast radius dependents
     pub fn affected_from(&self, changed: &str) -> BTreeSet<String> {
         let mut affected = BTreeSet::from([changed.to_owned()]);
         loop {
@@ -3159,6 +3362,29 @@ mod tests {
         assert_eq!(monitor.events().len(), 1);
     }
 
+    /// A call inside a call inside a call is held whole, on the stack of a test or a thread, so
+    /// one more wrapper around the body of each is paid for many times over.
+    #[test]
+    fn a_pending_call_holds_its_body_no_more_than_it_has_to() {
+        let body = || async {
+            let held = [1u8; 4096];
+            std::future::ready(()).await;
+            Ok::<_, String>(held[0].to_string())
+        };
+        let (spec, call, input) = (spec(), invocation(None), input());
+        let size = std::mem::size_of_val(&body());
+        let mut local = monitor();
+        let pending = local.around_async(&spec, &call, &input, body());
+        assert!(std::mem::size_of_val(&pending) < 2 * size + 1024);
+        drop(pending);
+        let path = temp_path("store-pending-size");
+        let mut stored = store_monitor(&path, policy()).expect("open");
+        let pending = stored.around_async(&spec, &call, &input, body());
+        assert!(std::mem::size_of_val(&pending) < 3 * size + 1536);
+        drop(pending);
+        let _ = fs::remove_dir_all(path);
+    }
+
     #[test]
     fn async_denial_and_unpolled_drop_never_start_work() {
         let mut monitor = monitor();
@@ -3273,6 +3499,38 @@ mod tests {
         assert!(lines[1].starts_with("    in  sha256:") && lines[2].starts_with("    out sha256:"));
         assert!(!outline.contains("secret") && !outline.contains("signature"));
 
+        // An error is the binding's own text, and can repeat what it was given.
+        for (failure, word) in [
+            (
+                PortFailure::Rejected("no such key: the secret".into()),
+                "rejected",
+            ),
+            (
+                PortFailure::Unknown("cut off at the secret".into()),
+                "unknown",
+            ),
+        ] {
+            let mut policy = self::policy();
+            policy.hashes_only = true;
+            let mut monitor =
+                LocalTransitionMonitor::new(&composition(), vec![policy]).expect("monitor");
+            let result =
+                monitor.around(&spec(), &call, &"the secret", || Err::<String, _>(failure));
+            assert!(
+                result
+                    .expect_err("it failed")
+                    .to_string()
+                    .contains("the secret")
+            );
+            let trace = monitor.trace();
+            let outline = trace["outline"].as_str().expect("outline");
+            assert!(
+                outline.contains(&format!("-> {word}: sha256:")),
+                "{outline}"
+            );
+            assert!(!outline.contains("the secret"), "{outline}");
+        }
+
         let yaml = "version: v1\npolicies:\n  - id: release.sign\n    transition: release.sign.v1\n    capabilities: [crypto.sign]\n    requires:\n      approvals: []\n    budgets:\n      requests:\n        limit: 1\n        window: run\n    trace: hashes\n";
         assert!(
             compile_policy_yaml(yaml)
@@ -3345,6 +3603,16 @@ mod tests {
         let read: serde_json::Value =
             serde_json::from_slice(&std::fs::read(&path).expect("read")).expect("json");
         assert_eq!(read, trace);
+
+        // A host's own record goes to the same place, as the bytes it was given.
+        let record = export_record_to(&directory, "host.example", b"{\"kind\":\"ui\"}")
+            .expect("export a record");
+        assert_eq!(record, directory.join("host.example.json"));
+        assert_eq!(std::fs::read(&record).expect("read"), b"{\"kind\":\"ui\"}");
+        let nowhere = export_record_to(&directory.join("missing"), "host", b"{}");
+        assert!(nowhere.expect_err("no directory").contains("missing"));
+        // No check runs this test, so there is nowhere a record would be collected from.
+        assert_eq!(export_record("host", b"{}"), Ok(None));
         std::fs::remove_dir_all(&directory).expect("clean up");
     }
 
@@ -3734,6 +4002,24 @@ mod tests {
     }
 
     #[test]
+    fn two_policies_for_one_transition_are_refused_where_the_composition_is_built() {
+        let (own, mut other) = (policy(), policy());
+        other.transition = "release.undo.v1".into();
+        CompositionDescriptor::new("app", &[own.clone(), other.clone()]);
+
+        other.transition = own.transition.clone();
+        let both = [own, other];
+        let refused = std::panic::catch_unwind(|| CompositionDescriptor::new("app", &both));
+        let said = refused.expect_err("two policies for one transition");
+        let said = said.downcast_ref::<String>().expect("a message");
+        assert!(
+            said.contains("more than one policy for transition release.sign.v1")
+                && said.contains("composition \"app\""),
+            "{said}"
+        );
+    }
+
+    #[test]
     fn yaml_compilation_yields_a_stable_typed_policy_hash() {
         let yaml = include_str!("../tests/fixtures/release.sign.yaml");
         let compiled = compile_policy_yaml(yaml).expect("policy must compile");
@@ -3846,6 +4132,7 @@ policies: []
             .expect("examined")
             .expect("a change is pending");
         assert_eq!(change.policies["release.sign.v1"], "changed");
+        assert!(!StoreTransitionMonitor::extend_stateless(&path, vec![widened.clone()]).unwrap());
         assert!(change.contracts.is_empty() && change.unplaced.is_empty());
 
         let nobody = Acceptance::default();
@@ -4075,13 +4362,397 @@ policies: []
         let head = store.read_ref("monitor-head").expect("read").expect("set");
         let mut commit: TransitionCommit =
             get_json(&store, &head, ObjectKind::TransitionCommit).expect("commit");
-        commit.pipeline_version = LEDGER_FORMAT + 1;
+        commit.pipeline_version = INTERRUPTED_FORMAT + 1;
         let newer = put_json(&store, ObjectKind::TransitionCommit, &commit).expect("put");
         store
             .compare_and_swap_ref("monitor-head", Some(&head), &newer)
             .expect("move head");
         let error = store_monitor(&path, policy()).err().expect("refused");
         assert!(error.contains("a newer Velocity"), "{error}");
+        let _ = fs::remove_dir_all(path);
+    }
+
+    /// Two calls on a ledger that allows three.
+    fn signed_twice(path: &std::path::Path) -> StoreTransitionMonitor {
+        signed_twice_of(path, 3)
+    }
+
+    fn signed_twice_of(path: &std::path::Path, limit: u64) -> StoreTransitionMonitor {
+        let mut monitor = store_monitor(path, roomy(limit)).expect("open");
+        for number in 1..=2 {
+            let call = numbered(&monitor, number, Some("release-manager"));
+            sign(&mut monitor, &spec(), &call, &Cell::new(0)).expect("signed");
+        }
+        monitor
+    }
+
+    #[test]
+    fn a_lock_file_an_earlier_velocity_left_stops_no_record() {
+        let path = temp_path("store-leftover-lock");
+        let mut monitor = signed_twice(&path);
+        for name in ["monitor-head", "state-head", "idempotency-head"] {
+            fs::write(path.join(format!("refs/{name}.lock")), "").expect("lock");
+        }
+        let calls = Cell::new(0);
+        let call = numbered(&monitor, 3, Some("release-manager"));
+        sign(&mut monitor, &spec(), &call, &calls).expect("recorded");
+        drop(monitor);
+        let monitor = store_monitor(&path, roomy(3)).expect("opens");
+        assert_eq!((calls.get(), monitor.events().len()), (1, 3));
+        let _ = fs::remove_dir_all(path);
+    }
+
+    #[test]
+    fn a_call_that_could_not_be_recorded_does_not_run() {
+        let path = temp_path("store-two-writers");
+        let mut one = signed_twice(&path);
+        let mut two = store_monitor(&path, roomy(3)).expect("open");
+        let calls = Cell::new(0);
+        let call = numbered(&one, 3, Some("release-manager"));
+
+        // While another is in the middle of a call. It can be tried again afterwards.
+        let store = Store::open(&path).expect("open store");
+        let held = store.try_hold(LEDGER).expect("try").expect("free");
+        let busy = sign(&mut one, &spec(), &call, &calls).expect_err("held");
+        assert!(busy.to_string().contains("the call did not run"), "{busy}");
+        assert!(busy.to_string().contains("in the middle of a call"));
+        drop(held);
+        sign(&mut one, &spec(), &call, &calls).expect("free again");
+        assert_eq!(calls.get(), 1);
+
+        // Once another has written, until the ledger is opened again.
+        let call = numbered(&two, 4, Some("release-manager"));
+        let stale = sign(&mut two, &spec(), &call, &calls).expect_err("moved on");
+        assert!(stale.to_string().contains("Open it again"), "{stale}");
+        assert_eq!(calls.get(), 1);
+        drop(two);
+        let two = store_monitor(&path, roomy(3)).expect("opens");
+        assert_eq!(two.events().len(), 3);
+        two.verify_store().expect("object graph verifies");
+        let _ = fs::remove_dir_all(path);
+    }
+
+    /// Leaves the ledger at `path` as a program killed in the middle of `call` leaves it: the
+    /// note it made, and no record.
+    fn killed_during(path: &std::path::Path, policy: Policy, call: &Invocation) {
+        let mut monitor = store_monitor(path, policy).expect("open");
+        let lock = path.join(format!("{LEDGER}.lock"));
+        let mut noted = Vec::new();
+        let heads = ["monitor-head", "state-head", "idempotency-head"];
+        let held = heads.map(|name| fs::read(path.join("refs").join(name)).ok());
+        monitor
+            .around(&spec(), call, &input(), || {
+                noted = fs::read(&lock).expect("noted before it runs");
+                Ok::<_, String>("signature-a".to_owned())
+            })
+            .expect("let through");
+        drop(monitor);
+        assert!(!noted.is_empty());
+        assert_eq!(fs::read(&lock).expect("read"), b"", "cleared once recorded");
+        for (name, held) in heads.iter().zip(held) {
+            let head = path.join("refs").join(name);
+            match held {
+                Some(held) => fs::write(head, held).expect("put back"),
+                None => fs::remove_file(head).expect("not there yet"),
+            }
+        }
+        fs::write(lock, noted).expect("left behind");
+    }
+
+    #[test]
+    fn a_call_its_program_did_not_live_to_record_is_recorded_by_the_next_open() {
+        // Killed in its first call, and after two.
+        for before in [0, 2] {
+            let path = temp_path("store-killed");
+            if before > 0 {
+                drop(signed_twice_of(&path, before + 2));
+            }
+            let mut call = invocation(Some("release-manager"));
+            call.idempotency_key = "killed".into();
+            call.expected_state_version = before;
+            killed_during(&path, roomy(before + 2), &call);
+
+            let mut monitor = store_monitor(&path, roomy(before + 2)).expect("opens");
+            let event = monitor.interrupted().expect("recorded").clone();
+            assert_eq!(event.sequence, before + 1);
+            assert_eq!(event.request.idempotency_key, "killed");
+            assert_eq!(monitor.state_version(), before, "nothing was applied");
+            monitor.verify().expect("chain verifies");
+            monitor.verify_store().expect("object graph verifies");
+
+            // The same request again is answered, and not run.
+            let calls = Cell::new(0);
+            let again = sign(&mut monitor, &spec(), &call, &calls).expect_err("not known");
+            assert!(matches!(again, TransitionError::Unknown { .. }), "{again}");
+            assert!(again.to_string().contains("the program ended"), "{again}");
+            assert_eq!(calls.get(), 0);
+
+            // It is recorded once, blocks nothing, and has used one of the two calls left.
+            drop(monitor);
+            let mut monitor = store_monitor(&path, roomy(before + 2)).expect("opens");
+            assert_eq!(monitor.interrupted(), Some(&event));
+            let next = numbered(&monitor, 8, Some("release-manager"));
+            sign(&mut monitor, &spec(), &next, &calls).expect("goes on");
+            assert_eq!(monitor.interrupted(), None);
+            let over = numbered(&monitor, 9, Some("release-manager"));
+            let over = sign(&mut monitor, &spec(), &over, &calls);
+            assert_eq!(denial(over), Denial::Budget);
+            let events = monitor.events().to_vec();
+            drop(monitor);
+            let monitor = store_monitor(&path, roomy(before + 2)).expect("opens");
+            assert_eq!(monitor.events(), events);
+            let _ = fs::remove_dir_all(path);
+        }
+    }
+
+    #[test]
+    fn a_monitor_already_open_records_the_call_another_program_was_killed_in() {
+        let path = temp_path("store-killed-beside");
+        let mut monitor = signed_twice(&path);
+        let call = numbered(&monitor, 3, Some("release-manager"));
+        killed_during(&path, roomy(3), &call);
+        let calls = Cell::new(0);
+        let next = numbered(&monitor, 4, Some("release-manager"));
+        // The ledger allows three: two were used, and the killed call was the third.
+        let refused = sign(&mut monitor, &spec(), &next, &calls);
+        assert_eq!(denial(refused), Denial::Budget);
+        assert!(matches!(
+            monitor.events()[2].outcome,
+            Outcome::Interrupted { .. }
+        ));
+        monitor.verify_store().expect("object graph verifies");
+        let _ = fs::remove_dir_all(path);
+    }
+
+    #[test]
+    fn a_call_under_way_is_not_taken_for_an_interrupted_one() {
+        let path = temp_path("store-under-way");
+        let mut monitor = signed_twice(&path);
+        let call = numbered(&monitor, 3, Some("release-manager"));
+        monitor
+            .around(&spec(), &call, &input(), || {
+                let beside = store_monitor(&path, roomy(3)).expect("opens beside it");
+                assert_eq!(beside.events().len(), 2);
+                Ok::<_, String>("signature-a".to_owned())
+            })
+            .expect("its own program records it");
+        assert_eq!(monitor.events().len(), 3);
+        assert_eq!(monitor.interrupted(), None);
+        let _ = fs::remove_dir_all(path);
+    }
+
+    #[test]
+    fn a_note_that_names_no_lost_call_is_cleared() {
+        let path = temp_path("store-stale-note");
+        let mut monitor = signed_twice(&path);
+        let recorded = serde_json::to_vec(&monitor.events()[1].request).expect("encode");
+        let lock = path.join(format!("{LEDGER}.lock"));
+        // Recorded and not cleared; cut short before the call began.
+        for note in [&recorded[..], &recorded[..40]] {
+            fs::write(&lock, note).expect("left");
+            let opened = store_monitor(&path, roomy(3)).expect("opens");
+            assert_eq!(opened.events().len(), 2);
+            assert_eq!(fs::read(&lock).expect("read"), b"");
+        }
+        // A call refused by policy has not begun, so it leaves none.
+        let refused = numbered(&monitor, 3, None);
+        let refused = sign(&mut monitor, &spec(), &refused, &Cell::new(0));
+        assert_eq!(denial(refused), Denial::Approval);
+        assert_eq!(fs::read(&lock).expect("read"), b"");
+        let _ = fs::remove_dir_all(path);
+    }
+
+    #[test]
+    fn an_interrupted_call_waits_for_the_ledger_to_be_carried_forward() {
+        let path = temp_path("store-killed-carried");
+        drop(signed_twice(&path));
+        let mut call = invocation(Some("release-manager"));
+        call.idempotency_key = "killed".into();
+        call.expected_state_version = 2;
+        killed_during(&path, roomy(3), &call);
+        store_monitor(&path, roomy(4)).err().expect("other policy");
+        StoreTransitionMonitor::carry_forward(&path, vec![roomy(4)], &accepted())
+            .expect("accepted");
+        let monitor = store_monitor(&path, roomy(4)).expect("opens");
+        assert_eq!(monitor.interrupted().map(|event| event.sequence), Some(3));
+        monitor.verify().expect("chain verifies");
+        monitor.verify_store().expect("object graph verifies");
+        let _ = fs::remove_dir_all(path);
+    }
+
+    #[test]
+    fn a_call_that_ran_and_was_not_recorded_is_left_for_the_next_open() {
+        let path = temp_path("store-uncommitted");
+        let mut monitor = signed_twice(&path);
+        let (objects, away) = (path.join("objects"), path.join("objects.away"));
+        let call = numbered(&monitor, 3, Some("release-manager"));
+        let failed = monitor.around(&spec(), &call, &input(), || {
+            fs::rename(&objects, &away).expect("taken away");
+            fs::write(&objects, "").expect("not a directory");
+            Ok::<_, String>("signature-a".to_owned())
+        });
+        assert!(matches!(failed, Err(TransitionError::Monitor(_))));
+        drop(monitor);
+        fs::remove_file(&objects).expect("remove");
+        fs::rename(&away, &objects).expect("back again");
+        let monitor = store_monitor(&path, roomy(3)).expect("opens");
+        let event = monitor.interrupted().expect("recorded");
+        assert_eq!(event.request.idempotency_key, call.idempotency_key);
+        let _ = fs::remove_dir_all(path);
+    }
+
+    #[test]
+    fn a_call_that_could_not_be_noted_does_not_run_and_is_not_charged() {
+        let mut monitor = monitor();
+        let call = invocation(Some("release-manager"));
+        let calls = Cell::new(0);
+        let body = || {
+            calls.set(calls.get() + 1);
+            Ok::<_, String>("signature-a".to_owned())
+        };
+        let full = |_: &TransitionRequest| Err(TransitionError::Monitor("no space".into()));
+        let refused = monitor.run(&spec(), &call, &input(), body, full);
+        assert_eq!(refused, Err(TransitionError::Monitor("no space".into())));
+        assert_eq!((calls.get(), monitor.events().len()), (0, 0));
+        // The policy allows one, and it is still there.
+        sign(&mut monitor, &spec(), &call, &calls).expect("runs now");
+        assert_eq!(calls.get(), 1);
+    }
+
+    #[test]
+    fn only_an_interrupted_call_is_written_in_the_newer_format() {
+        let path = temp_path("store-interrupted-format");
+        drop(signed_twice_of(&path, 4));
+        let mut call = invocation(Some("release-manager"));
+        call.idempotency_key = "killed".into();
+        call.expected_state_version = 2;
+        killed_during(&path, roomy(4), &call);
+        let mut monitor = store_monitor(&path, roomy(4)).expect("opens");
+        let next = numbered(&monitor, 4, Some("release-manager"));
+        sign(&mut monitor, &spec(), &next, &Cell::new(0)).expect("goes on");
+        let mut formats = Vec::new();
+        let mut at = monitor.head.clone();
+        while let Some(id) = at {
+            let Head::Transition(commit) = Head::read(&monitor.store, &id).expect("read") else {
+                panic!("no accepted change here");
+            };
+            formats.push(commit.pipeline_version);
+            at = commit.parent;
+        }
+        assert_eq!(
+            formats,
+            [
+                LEDGER_FORMAT,
+                INTERRUPTED_FORMAT,
+                LEDGER_FORMAT,
+                LEDGER_FORMAT
+            ]
+        );
+        let _ = fs::remove_dir_all(path);
+    }
+
+    #[test]
+    fn a_panic_in_a_body_is_recorded_and_leaves_the_state_as_it_was() {
+        let path = temp_path("store-panic");
+        let composition = staged(["Draft", "Signed"]);
+        select(&path, &composition);
+        let call = invocation(Some("release-manager"));
+        let panicked = |monitor: &mut dyn FnMut(&dyn Fn())| {
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                monitor(&|| panic!("in the body"));
+            }))
+            .expect_err("the panic goes on to the caller")
+        };
+        let mut local = LocalTransitionMonitor::new(&composition, vec![policy()]).expect("valid");
+        let mut stored = StoreTransitionMonitor::open(&path, vec![policy()]).expect("open");
+        panicked(&mut |body| {
+            let _ = local.around(&spec(), &call, &input(), || {
+                body();
+                Ok::<String, String>(String::new())
+            });
+        });
+        panicked(&mut |body| {
+            let _ = stored.around(&spec(), &call, &input(), || {
+                body();
+                Ok::<String, String>(String::new())
+            });
+        });
+        assert_eq!(local.events(), stored.events());
+        assert_eq!(stored.interrupted().map(|event| event.sequence), Some(1));
+        assert!(local.trace()["outline"].as_str().is_some_and(|outline| {
+            outline.contains("-> interrupted: the call panicked\n    state Draft -> Draft\n")
+        }));
+        drop(stored);
+        let stored = StoreTransitionMonitor::open(&path, vec![policy()]).expect("opens");
+        assert_eq!(stored.events(), local.events());
+        assert_eq!(stored.component_state(spec().component), Ok(Some("Draft")));
+        assert!(stored.unresolved(spec().component).is_none());
+        let _ = fs::remove_dir_all(path);
+    }
+
+    #[test]
+    fn a_commit_cut_short_between_its_heads_is_finished_by_the_next_open() {
+        let heads = ["state-head", "idempotency-head"];
+        // Killed after `monitor-head` moved, and after `state-head` did too.
+        for left in [&heads[..], &heads[1..]] {
+            let path = temp_path("store-cut-short");
+            let before: Vec<_> = {
+                let mut monitor = store_monitor(&path, roomy(3)).expect("open");
+                let call = numbered(&monitor, 1, Some("release-manager"));
+                sign(&mut monitor, &spec(), &call, &Cell::new(0)).expect("signed");
+                let read = |name: &&str| monitor.store.read_ref(name).expect("read");
+                let before = heads.iter().map(read).collect();
+                let call = numbered(&monitor, 2, Some("release-manager"));
+                sign(&mut monitor, &spec(), &call, &Cell::new(0)).expect("signed");
+                before
+            };
+            let store = Store::open(&path).expect("open store");
+            for (name, before) in heads.iter().zip(&before).filter(|(n, _)| left.contains(n)) {
+                let now = store.read_ref(name).expect("read");
+                store
+                    .compare_and_swap_ref(name, now.as_ref(), before.as_ref().expect("set"))
+                    .expect("moved back");
+            }
+            let mut monitor = store_monitor(&path, roomy(3)).expect("finishes the commit");
+            assert_eq!(monitor.events().len(), 2);
+            monitor.verify().expect("chain verifies");
+            monitor.verify_store().expect("object graph verifies");
+            let call = numbered(&monitor, 3, Some("release-manager"));
+            sign(&mut monitor, &spec(), &call, &Cell::new(0)).expect("goes on");
+            let _ = fs::remove_dir_all(path);
+        }
+
+        // The first commit has nothing before it.
+        let path = temp_path("store-cut-short-first");
+        signed_once(&path);
+        for name in heads {
+            fs::remove_file(path.join("refs").join(name)).expect("not written yet");
+        }
+        let monitor = store_monitor(&path, policy()).expect("finishes the commit");
+        assert_eq!(monitor.events().len(), 1);
+        monitor.verify_store().expect("object graph verifies");
+        let _ = fs::remove_dir_all(path);
+    }
+
+    #[test]
+    fn a_head_that_no_interruption_explains_is_still_refused() {
+        let path = temp_path("store-odd-head");
+        drop(signed_twice(&path));
+        let store = Store::open(&path).expect("open store");
+        let (kind, payload) = (ObjectKind::State, b"{}".to_vec());
+        let odd = store.put(&Object { kind, payload }).expect("put");
+        for name in ["state-head", "idempotency-head"] {
+            let held = store.read_ref(name).expect("read");
+            store
+                .compare_and_swap_ref(name, held.as_ref(), &odd)
+                .expect("moved");
+            let error = store_monitor(&path, roomy(3)).err().expect("refused");
+            assert_eq!(error, format!("{name} disagrees with monitor head"));
+            store
+                .compare_and_swap_ref(name, Some(&odd), held.as_ref().expect("set"))
+                .expect("moved back");
+        }
+        store_monitor(&path, roomy(3)).expect("opens");
         let _ = fs::remove_dir_all(path);
     }
 
@@ -4185,8 +4856,13 @@ policies: []
             .expect("examined")
             .expect("a change is pending");
         assert_eq!(change.kept["ReleaseService"], "Signed");
-        StoreTransitionMonitor::carry_forward(&path, vec![policy()], &accepted())
-            .expect("nothing to name");
+        let carry = || StoreTransitionMonitor::carry_forward(&path, vec![policy()], &accepted());
+        // Not while another program is in the middle of a call, which could not be recorded after.
+        let held = Store::open(&path).expect("open store").try_hold(LEDGER);
+        let busy = carry().expect_err("held");
+        assert!(busy.contains("in the middle of a call"), "{busy}");
+        drop(held);
+        carry().expect("nothing to name");
 
         // A change that stopped after moving the head is finished by the next open.
         let store = Store::open(&path).expect("open store");

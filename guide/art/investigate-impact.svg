@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" role="img" aria-label="The parts of the example application as a graph. From the policy mail.send, impact follows the arrows to the transition mail.send.v1 and on to the tests. From the transition, dependencies goes one step back, to the policy, the component Mailer and the component Task.">
+<style data-kit>
+svg{--bg:#04110a;--lift:#0a2115;--ink:#8be8ab;--hot:#d4ffe0;--dim:#58a877;--line:#235a3a;--glow:#3dff8855;--bad:#ff9a7a;background:var(--bg)}
+/* The drawing kit: the classes every SVG in a guide's art/ may use. */
+.art text,svg text{font-family:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:15px;fill:var(--ink)}
+svg .h{fill:var(--hot);font-weight:700}
+svg .big{font-size:20px}
+svg .d{fill:var(--dim)}
+svg .s{font-size:13px}
+svg .x{fill:var(--bad)}
+svg .m{text-anchor:middle}
+svg .e{text-anchor:end}
+svg .inv{fill:var(--bg);font-weight:700}
+svg .box{fill:var(--lift);stroke:var(--line);stroke-width:1.5}
+svg .hot{stroke:var(--ink);stroke-width:2;filter:drop-shadow(0 0 5px var(--glow))}
+svg .bad{stroke:var(--bad)}
+svg .fill{fill:var(--ink);stroke:none}
+svg .fillbad{fill:var(--bad);stroke:none}
+svg .dash{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:6 6}
+svg .l{fill:none;stroke:var(--dim);stroke-width:2}
+svg .lh{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg .lx{fill:none;stroke:var(--bad);stroke-width:2}
+svg .tip{fill:var(--dim)}
+svg .tiph{fill:var(--ink)}
+svg .tipx{fill:var(--bad)}
+svg .dot{fill:var(--hot);filter:drop-shadow(0 0 6px var(--ink))}
+svg .flow{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 10;stroke-linecap:round;animation:flow 1.2s linear infinite}
+svg .blink{animation:blink 1.6s steps(1) infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){svg .flow,svg .blink{animation:none}}
+</style>
+<text class="h" x="40" y="34">impact policy:mail.send</text><text class="s d" x="262" y="34">what may notice, all the way down</text>
+<rect class="box hot" x="40" y="58" width="210" height="52"/><text class="h" x="56" y="90">policy:mail.send</text>
+<rect class="box" x="40" y="156" width="210" height="52"/><text x="56" y="188">component:Mailer</text>
+<rect class="box" x="40" y="254" width="210" height="52"/><text x="56" y="286">component:Task</text>
+<rect class="box hot" x="372" y="146" width="256" height="72"/><text class="h" x="390" y="178">transition:mail.send.v1</text><text class="s" x="390" y="201">one letter leaves</text>
+<rect class="box hot" x="742" y="146" width="194" height="72"/><text class="h" x="760" y="178">test:examples</text><text class="s" x="760" y="201">so run these</text>
+<rect class="box" x="372" y="58" width="256" height="52"/><text x="390" y="90">binding:Mailer.mail.out</text>
+<path class="lh" d="M250 84H310V166H358"/><path class="tiph" d="M358 159l13 7-13 7z"/>
+<path class="l" d="M250 182H358"/><path class="tip" d="M358 175l13 7-13 7z"/>
+<path class="l" d="M250 280H310V198H358"/><path class="tip" d="M358 191l13 7-13 7z"/>
+<path class="lh" d="M628 182H728"/><path class="tiph" d="M728 175l13 7-13 7z"/>
+<path class="l" d="M628 84H840V132"/><path class="tip" d="M833 132l7 13 7-13z"/>
+<text class="s d" x="324" y="266">a rule between components:</text><text class="s d" x="324" y="285">mail waits for verified work</text>
+<path class="flow" d="M600 222V346H16V84H28M16 182H28M16 280H28"/><path class="tiph" d="M27 78l11 6-11 6zM27 176l11 6-11 6zM27 274l11 6-11 6z"/>
+<text class="h" x="618" y="332">dependencies</text><text class="h" x="618" y="353">transition:mail.send.v1</text><text class="s d" x="618" y="375">what it stands on, one step back</text>
+</svg>

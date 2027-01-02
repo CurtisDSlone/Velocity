@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 730" role="img" aria-label="Nine questions as nine gates, one above the other. Ten real calls fall through them; seven stop at a gate, each at a different one, and three reach the port.">
+<style data-kit>
+svg{--bg:#04110a;--lift:#0a2115;--ink:#8be8ab;--hot:#d4ffe0;--dim:#58a877;--line:#235a3a;--glow:#3dff8855;--bad:#ff9a7a;background:var(--bg)}
+/* The drawing kit: the classes every SVG in a guide's art/ may use. */
+.art text,svg text{font-family:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:15px;fill:var(--ink)}
+svg .h{fill:var(--hot);font-weight:700}
+svg .big{font-size:20px}
+svg .d{fill:var(--dim)}
+svg .s{font-size:13px}
+svg .x{fill:var(--bad)}
+svg .m{text-anchor:middle}
+svg .e{text-anchor:end}
+svg .inv{fill:var(--bg);font-weight:700}
+svg .box{fill:var(--lift);stroke:var(--line);stroke-width:1.5}
+svg .hot{stroke:var(--ink);stroke-width:2;filter:drop-shadow(0 0 5px var(--glow))}
+svg .bad{stroke:var(--bad)}
+svg .fill{fill:var(--ink);stroke:none}
+svg .fillbad{fill:var(--bad);stroke:none}
+svg .dash{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:6 6}
+svg .l{fill:none;stroke:var(--dim);stroke-width:2}
+svg .lh{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg .lx{fill:none;stroke:var(--bad);stroke-width:2}
+svg .tip{fill:var(--dim)}
+svg .tiph{fill:var(--ink)}
+svg .tipx{fill:var(--bad)}
+svg .dot{fill:var(--hot);filter:drop-shadow(0 0 6px var(--ink))}
+svg .flow{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 10;stroke-linecap:round;animation:flow 1.2s linear infinite}
+svg .blink{animation:blink 1.6s steps(1) infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){svg .flow,svg .blink{animation:none}}
+</style>
+<text class="d" x="30" y="40" xml:space="preserve">the question</text>
+<text class="d m" x="501.5" y="40" xml:space="preserve">ten calls, as recorded</text>
+<text class="d" x="694" y="40" xml:space="preserve">stops as</text>
+<text class="s m x" x="362" y="66" xml:space="preserve">#1</text>
+<path class="lx" d="M362 76V524"/>
+<text class="s m h" x="393" y="66" xml:space="preserve">#2</text>
+<path class="lh" d="M393 76V586"/>
+<text class="s m x" x="424" y="66" xml:space="preserve">#3</text>
+<path class="lx" d="M424 76V472"/>
+<text class="s m x" x="455" y="66" xml:space="preserve">#4</text>
+<path class="lx" d="M455 76V212"/>
+<text class="s m x" x="486" y="66" xml:space="preserve">#5</text>
+<path class="lx" d="M486 76V316"/>
+<text class="s m x" x="517" y="66" xml:space="preserve">#6</text>
+<path class="lx" d="M517 76V368"/>
+<text class="s m h" x="548" y="66" xml:space="preserve">#7</text>
+<path class="lh" d="M548 76V586"/>
+<text class="s m x" x="579" y="66" xml:space="preserve">#8</text>
+<path class="lx" d="M579 76V160"/>
+<text class="s m h" x="610" y="66" xml:space="preserve">#9</text>
+<path class="lh" d="M610 76V586"/>
+<text class="s m x" x="641" y="66" xml:space="preserve">#10</text>
+<path class="lx" d="M641 76V420"/>
+<text class="h" x="30" y="123" xml:space="preserve">1</text>
+<text class="s" x="52" y="123" xml:space="preserve">Is a binding wired to the port?</text>
+<path class="l" d="M344 118H354M370 118H385M401 118H416M432 118H447M463 118H478M494 118H509M525 118H540M556 118H571M587 118H602M618 118H633M649 118H664"/>
+<text class="s d" x="694" y="123" xml:space="preserve">Unbound</text>
+<text class="h" x="30" y="175" xml:space="preserve">2</text>
+<text class="s" x="52" y="175" xml:space="preserve">A request it has not answered?</text>
+<path class="l" d="M344 170H354M370 170H385M401 170H416M432 170H447M463 170H478M494 170H509M525 170H540M556 170H602M618 170H633M649 170H664"/>
+<path class="lx" d="M566 170H592" style="stroke-width:5"/>
+<text class="s x" x="694" y="175" xml:space="preserve">IdempotencyConflict</text>
+<text class="s d" x="52" y="192" xml:space="preserve">asked again: the earlier answer</text>
+<text class="s x e" x="930" y="175" xml:space="preserve">#8</text>
+<text class="h" x="30" y="227" xml:space="preserve">3</text>
+<text class="s" x="52" y="227" xml:space="preserve">Made for the state as it is now?</text>
+<path class="l" d="M344 222H354M370 222H385M401 222H416M432 222H478M494 222H509M525 222H540M556 222H602M618 222H633M649 222H664"/>
+<path class="lx" d="M442 222H468" style="stroke-width:5"/>
+<text class="s x" x="694" y="227" xml:space="preserve">StateConflict</text>
+<text class="s x e" x="930" y="227" xml:space="preserve">#4</text>
+<text class="h" x="30" y="279" xml:space="preserve">4</text>
+<text class="s" x="52" y="279" xml:space="preserve">A policy, with the same names?</text>
+<path class="l" d="M344 274H354M370 274H385M401 274H416M432 274H478M494 274H509M525 274H540M556 274H602M618 274H633M649 274H664"/>
+<text class="s d" x="694" y="271" xml:space="preserve">UnknownTransition</text>
+<text class="s d" x="694" y="288" xml:space="preserve">Policy, Capability</text>
+<text class="h" x="30" y="331" xml:space="preserve">5</text>
+<text class="s" x="52" y="331" xml:space="preserve">Input the policy does not deny?</text>
+<path class="l" d="M344 326H354M370 326H385M401 326H416M432 326H509M525 326H540M556 326H602M618 326H633M649 326H664"/>
+<path class="lx" d="M473 326H499" style="stroke-width:5"/>
+<text class="s x" x="694" y="331" xml:space="preserve">InputDenied</text>
+<text class="s x e" x="930" y="331" xml:space="preserve">#5</text>
+<text class="h" x="30" y="383" xml:space="preserve">6</text>
+<text class="s" x="52" y="383" xml:space="preserve">The approval it needs?</text>
+<path class="l" d="M344 378H354M370 378H385M401 378H416M432 378H540M556 378H602M618 378H633M649 378H664"/>
+<path class="lx" d="M504 378H530" style="stroke-width:5"/>
+<text class="s x" x="694" y="383" xml:space="preserve">Approval</text>
+<text class="s x e" x="930" y="383" xml:space="preserve">#6</text>
+<text class="h" x="30" y="435" xml:space="preserve">7</text>
+<text class="s" x="52" y="435" xml:space="preserve">Any budget left?</text>
+<path class="l" d="M344 430H354M370 430H385M401 430H416M432 430H540M556 430H602M618 430H664"/>
+<path class="lx" d="M628 430H654" style="stroke-width:5"/>
+<text class="s x" x="694" y="435" xml:space="preserve">Budget</text>
+<text class="s x e" x="930" y="435" xml:space="preserve">#10</text>
+<text class="h" x="30" y="487" xml:space="preserve">8</text>
+<text class="s" x="52" y="487" xml:space="preserve">Allowed from its own state?</text>
+<path class="l" d="M344 482H354M370 482H385M401 482H540M556 482H602M618 482H664"/>
+<path class="lx" d="M411 482H437" style="stroke-width:5"/>
+<text class="s x" x="694" y="479" xml:space="preserve">InvalidState</text>
+<text class="s x" x="694" y="496" xml:space="preserve">ReconciliationRequired</text>
+<text class="s x e" x="930" y="487" xml:space="preserve">#3</text>
+<text class="h" x="30" y="539" xml:space="preserve">9</text>
+<text class="s" x="52" y="539" xml:space="preserve">Do the guards let it?</text>
+<path class="l" d="M344 534H385M401 534H540M556 534H602M618 534H664"/>
+<path class="lx" d="M349 534H375" style="stroke-width:5"/>
+<text class="s x" x="694" y="539" xml:space="preserve">GuardNotMet</text>
+<text class="s x e" x="930" y="539" xml:space="preserve">#1</text>
+<rect class="box hot" x="344" y="586" width="320" height="58"/>
+<text class="s m" x="504" y="611" xml:space="preserve">the port opens, the body runs</text>
+<text class="s m d" x="504" y="631" xml:space="preserve">one call of the budget is used</text>
+<path class="lh" d="M393 644V672"/>
+<path class="tiph" d="M385 666l8 14 8-14z"/>
+<text class="s m " x="391" y="698" xml:space="preserve">applied</text>
+<path class="lh" d="M548 644V672"/>
+<path class="tiph" d="M540 666l8 14 8-14z"/>
+<text class="s m " x="546" y="698" xml:space="preserve">applied</text>
+<path class="lx" d="M610 644V672"/>
+<path class="tipx" d="M602 666l8 14 8-14z"/>
+<text class="s m x" x="624" y="698" xml:space="preserve">rejected</text>
+<text class="s x" x="694" y="611" xml:space="preserve">no such mailbox: #9 ran,</text>
+<text class="s x" x="694" y="631" xml:space="preserve">and the port said no</text>
+<text class="h" x="30" y="611" xml:space="preserve">All nine answered yes</text>
+<text class="s" x="30" y="633" xml:space="preserve">#2, #7 and #9 get here</text>
+<circle class="dot" r="6"><animateMotion dur="5s" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.8;1" repeatCount="indefinite" path="M548 76V580"/></circle>
+<circle class="dot" r="6"><animateMotion dur="5s" begin="-2.2s" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.8;1" repeatCount="indefinite" path="M393 76V580"/></circle>
+</svg>

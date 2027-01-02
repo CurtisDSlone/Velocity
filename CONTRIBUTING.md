@@ -1,7 +1,39 @@
 # Contributing
 
-Velocity is a preview and its design is still moving. Before writing anything larger than a
+Velocity's design is still moving. Before writing anything larger than a
 fix, open an issue saying what you want to change, so the work is not wasted.
+
+## Where things are
+
+An arrow points at what a crate depends on.
+
+```mermaid
+flowchart TD
+  app["an application"] --> velocity
+  app -. "tests only" .-> test["velocity-test: generated suite, replay streams"]
+  cli["cargo-velocity: the command, its report, the security gate"] --> core
+  cli --> store
+  cli --> find["velocity-find: searches a directory for code"]
+  find --> search["velocity-search: ranks code by plain words"]
+  test --> velocity["velocity: what an application names"]
+  velocity --> macros["velocity-macros: the attributes"]
+  velocity --> core["velocity-core: the monitor, policies, descriptors"]
+  core --> store["velocity-store: objects and refs"]
+  core --> contract["velocity-contract: states, guards, invariants, policy files"]
+  macros --> contract
+```
+
+`cargo-velocity` does not link the application it checks. It builds the application's test
+binary, asks it for the composition, and runs it. [AGENTS.md](AGENTS.md#route) says which
+document covers which crate.
+
+| Directory | Holds |
+|---|---|
+| `crates/` | the framework |
+| `skills/velocity/` | what a coding agent reads to work in a Velocity application, with its example programs |
+| `examples/` | applications, each with its own `Velocity.toml` and check |
+| `docs/` | these documents, for people who change the framework |
+| `guide/`, `docs/guide-page/` | the user guide, and what makes its HTML |
 
 ## Building and testing
 
@@ -13,12 +45,12 @@ cargo clippy --workspace --all-targets --locked -- -D warnings
 cargo test --workspace --locked
 ```
 
-CI runs these on Rust 1.92 and on stable, runs `cargo velocity check` on the skill's example
-programs, then scaffolds a new project outside the repository and checks that too.
+[AGENTS.md](AGENTS.md#workflow) has the whole workflow, with the `cargo velocity check` lines
+that follow these.
 
-The agent skill is [skills/velocity/](skills/velocity/SKILL.md). A file added there must be
-added to the list in `crates/cargo-velocity/src/scaffold.rs`; a test fails until it is. Its
-examples are a workspace member, so they are built and tested with everything else.
+On the public repository CI runs these on Rust 1.92 and on stable, then `cargo velocity check`
+on every example and on the skill's examples, and scaffolds a new project outside the
+repository and checks it.
 
 ## The dependency checks
 
@@ -40,6 +72,9 @@ request.
   own on purpose: a capability from the ecosystem is bound to a port by the application.
 - Nothing shaped like one application inside `crates/`.
 - A line under **Unreleased** in [CHANGELOG.md](CHANGELOG.md) when behaviour changes.
+- The user guide in [guide/](guide/README.md) changed too, when what a person types or
+  reads changes, and its HTML made again with `python3 docs/guide-page/make.py`.
+  [docs/guide-page/README.md](docs/guide-page/README.md) says how a page is written.
 - The agent skill in [skills/velocity/](skills/velocity/SKILL.md) changed in the same commit, when
   the change is to something an application's agent relies on.
 

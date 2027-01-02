@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-label="On the left the code you write for one transition. On the right what callers meet after the macros have run: two more parameters, a receipt, and your body inside a closure the monitor runs.">
+<style data-kit>
+svg{--bg:#04110a;--lift:#0a2115;--ink:#8be8ab;--hot:#d4ffe0;--dim:#58a877;--line:#235a3a;--glow:#3dff8855;--bad:#ff9a7a;background:var(--bg)}
+/* The drawing kit: the classes every SVG in a guide's art/ may use. */
+.art text,svg text{font-family:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:15px;fill:var(--ink)}
+svg .h{fill:var(--hot);font-weight:700}
+svg .big{font-size:20px}
+svg .d{fill:var(--dim)}
+svg .s{font-size:13px}
+svg .x{fill:var(--bad)}
+svg .m{text-anchor:middle}
+svg .e{text-anchor:end}
+svg .inv{fill:var(--bg);font-weight:700}
+svg .box{fill:var(--lift);stroke:var(--line);stroke-width:1.5}
+svg .hot{stroke:var(--ink);stroke-width:2;filter:drop-shadow(0 0 5px var(--glow))}
+svg .bad{stroke:var(--bad)}
+svg .fill{fill:var(--ink);stroke:none}
+svg .fillbad{fill:var(--bad);stroke:none}
+svg .dash{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:6 6}
+svg .l{fill:none;stroke:var(--dim);stroke-width:2}
+svg .lh{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg .lx{fill:none;stroke:var(--bad);stroke-width:2}
+svg .tip{fill:var(--dim)}
+svg .tiph{fill:var(--ink)}
+svg .tipx{fill:var(--bad)}
+svg .dot{fill:var(--hot);filter:drop-shadow(0 0 6px var(--ink))}
+svg .flow{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 10;stroke-linecap:round;animation:flow 1.2s linear infinite}
+svg .blink{animation:blink 1.6s steps(1) infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){svg .flow,svg .blink{animation:none}}
+</style>
+<text class="h" x="30" y="44" xml:space="preserve">you write</text>
+<rect class="box" x="30" y="58" width="400" height="246"/>
+<text class="s d" x="46" y="84" xml:space="preserve">#[component]</text>
+<text class="s" x="46" y="104" xml:space="preserve">impl&lt;P: MailerPort&gt; Mailer&lt;P&gt; {</text>
+<text class="s d" x="46" y="124" xml:space="preserve">    #[transition(id = MAIL_SEND,</text>
+<text class="s d" x="46" y="144" xml:space="preserve">                 port = PORT)]</text>
+<text class="s" x="46" y="164" xml:space="preserve">    pub fn mail_send(&amp;self,</text>
+<text class="s" x="46" y="184" xml:space="preserve">        input: String)</text>
+<text class="s" x="46" y="204" xml:space="preserve">        -&gt; Result&lt;String, String&gt;</text>
+<text class="s" x="46" y="224" xml:space="preserve">    {</text>
+<text class="s h" x="46" y="244" xml:space="preserve">        self.port.call(&amp;input)</text>
+<text class="s" x="46" y="264" xml:space="preserve">    }</text>
+<text class="s" x="46" y="284" xml:space="preserve">}</text>
+<path class="lh" d="M430 180H486"/>
+<path class="tiph" d="M478 173l13 7-13 7z"/>
+<text class="s m d" x="459" y="166" xml:space="preserve">#[..]</text>
+<text class="h" x="500" y="44" xml:space="preserve">callers meet</text>
+<rect class="box hot" x="500" y="58" width="430" height="360"/>
+<text class="s" x="516" y="84" xml:space="preserve">pub fn mail_send(&amp;self,</text>
+<text class="s h" x="516" y="104" xml:space="preserve">    monitor: &amp;mut impl TransitionMonitor,</text>
+<text class="s h" x="516" y="124" xml:space="preserve">    invocation: &amp;Invocation,</text>
+<text class="s" x="516" y="144" xml:space="preserve">    input: String)</text>
+<text class="s h" x="516" y="164" xml:space="preserve">    -&gt; Result&lt;TransitionReceipt&lt;String&gt;,</text>
+<text class="s h" x="516" y="184" xml:space="preserve">              TransitionError&gt;</text>
+<text class="s" x="516" y="204" xml:space="preserve">{</text>
+<text class="s d" x="516" y="224" xml:space="preserve">    ask the monitor: nine questions,</text>
+<text class="s d" x="516" y="244" xml:space="preserve">    the policy's among them. A no</text>
+<text class="s d" x="516" y="264" xml:space="preserve">    ends here.</text>
+<text class="s" x="516" y="304" xml:space="preserve">    yes: open port mail.out and run</text>
+<text class="s d" x="516" y="384" xml:space="preserve">    shut the port, write the record</text>
+<text class="s" x="516" y="404" xml:space="preserve">}</text>
+<rect class="dash" x="550" y="322" width="270" height="30"/>
+<text class="s h" x="566" y="342" xml:space="preserve">self.port.call(&amp;input)</text>
+<path class="flow" d="M288 236C360 236 420 337 540 337"/>
+<path class="tiph" d="M536 330l13 7-13 7z"/>
+<text class="h" x="30" y="466" xml:space="preserve">also made, from the same lines</text>
+<rect class="box" x="30" y="484" width="290" height="96"/>
+<text class="s h" x="44" y="512" xml:space="preserve">Mailer::velocity_component()</text>
+<text class="s d" x="44" y="536" xml:space="preserve">the description `with` adds</text>
+<text class="s d" x="44" y="554" xml:space="preserve">to a composition</text>
+<rect class="box" x="335" y="484" width="290" height="96"/>
+<text class="s h" x="349" y="512" xml:space="preserve">VELOCITY_TRANSITION_MAIL_SEND</text>
+<text class="s d" x="349" y="536" xml:space="preserve">its names, compared with</text>
+<text class="s d" x="349" y="554" xml:space="preserve">#[port] while compiling</text>
+<rect class="box" x="640" y="484" width="290" height="96"/>
+<text class="s h" x="654" y="512" xml:space="preserve">velocity_signatures()</text>
+<text class="s d" x="654" y="536" xml:space="preserve">with call = "json" only:</text>
+<text class="s d" x="654" y="554" xml:space="preserve">a JSON schema for a caller</text>
+<text class="s" x="30" y="616" xml:space="preserve">There is no way to call mail_send without a monitor: the version you wrote no longer exists.</text>
+</svg>

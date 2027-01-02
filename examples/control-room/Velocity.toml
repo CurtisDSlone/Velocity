@@ -1,0 +1,38 @@
+# Run from the workspace root:
+#   cargo run -p cargo-velocity -- bootstrap <store> examples/control-room/Velocity.toml
+#   cargo run -p cargo-velocity -- test <store> --affected policy:agent.shell examples/control-room/Velocity.toml
+
+# The function marked #[velocity::composition] in src/lib.rs describes the app. `check` reads it
+# from the test binary, so the tests and the composition come from one build.
+[composition]
+package = "velocity-control-room"
+
+[build]
+profile = "test"
+
+# Policies are the YAML files in velocity/policies/; nothing lists them here.
+
+# `check` builds this package's tests once and starts the test binaries itself (the library
+# says `doctest = false`). A pass is reused until a file one of them was built from changes; a
+# file a test reads while it runs would go under `inputs`.
+[[tests]]
+id = "control-room-session"
+transition = "agent.shell.run.v1"
+binding = "Operator.tools.terminal"
+package = "velocity-control-room"
+
+# Crates that may be used outside a binding. All they do there is compute. An entry here is a proposal:
+# what counts is the list a person accepted at a terminal with `cargo velocity bootstrap`, and the check
+# says where this one differs. Once a list is accepted, a crate that is used outside a binding and
+# is not in it fails the check.
+[[effect_free]]
+crate = "serde"
+reason = "derives how a type is written and read; it opens nothing itself"
+
+[[effect_free]]
+crate = "serde_json"
+reason = "turns values into JSON text and back, in memory; no reader or writer of its is used outside a binding"
+
+[[effect_free]]
+crate = "sha2"
+reason = "hashes bytes that are in memory"

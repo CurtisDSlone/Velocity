@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Specs - Velocity user guide</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="guide.css">
+<script>try{const t=localStorage.getItem('guide-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<div class="themes" role="radiogroup" aria-label="Theme" hidden><input type="radio" name="theme" value="amber" aria-label="amber" data-name="amber" style="--is:#ffa62b"><input type="radio" name="theme" value="green" aria-label="green" data-name="green" style="--is:#3ddc7f" checked><input type="radio" name="theme" value="ice" aria-label="ice" data-name="ice" style="--is:#3dc8ff"><input type="radio" name="theme" value="plasma" aria-label="plasma" data-name="plasma" style="--is:#ff5a2a"><input type="radio" name="theme" value="mono" aria-label="mono" data-name="mono" style="--is:#d3d7de"><input type="radio" name="theme" value="dracula" aria-label="dracula" data-name="dracula" style="--is:#ff79c6"><input type="radio" name="theme" value="nord" aria-label="nord" data-name="nord" style="--is:#88c0d0"><input type="radio" name="theme" value="gruvbox" aria-label="gruvbox" data-name="gruvbox" style="--is:#fabd2f"><input type="radio" name="theme" value="tokyo-night" aria-label="tokyo-night" data-name="tokyo-night" style="--is:#7aa2f7"><input type="radio" name="theme" value="catppuccin" aria-label="catppuccin" data-name="catppuccin" style="--is:#cba6f7"><input type="radio" name="theme" value="paper" aria-label="paper" data-name="paper" style="--is:#f7f4ea"><input type="radio" name="theme" value="solarized-light" aria-label="solarized-light" data-name="solarized-light" style="--is:#eee8d5"></div>
+<div class="wrap">
+<header id="top">
+<a class="home" href="index.html" aria-label="Velocity user guide"><svg viewBox="0 0 740 120" shape-rendering="crispEdges" aria-hidden="true"><path style="fill:color-mix(in srgb,var(--line) 25%,var(--bg))" d="M10 0h20v10h-20zM60 10h10v10h-10zM20 20h20v10h-20zM40 40h10v10h-10zM20 60h20v10h-20zM70 70h10v10h-10zM30 80h20v10h-20zM70 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 50%,var(--bg))" d="M30 0h20v10h-20zM70 10h10v10h-10zM40 20h10v10h-10zM50 40h10v10h-10zM70 50h10v10h-10zM40 60h20v10h-20zM80 70h10v10h-10zM50 80h20v10h-20zM80 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 75%,var(--bg))" d="M50 0h10v10h-10zM50 20h20v10h-20zM90 30h10v10h-10zM60 40h20v10h-20zM80 50h10v10h-10zM60 60h10v10h-10zM70 80h10v10h-10zM90 90h10v10h-10z"/>
+<path style="fill:var(--line)" d="M60 0h20v10h-20zM80 10h10v10h-10zM70 20h10v10h-10zM80 40h10v10h-10zM90 50h10v10h-10zM70 60h20v10h-20zM90 70h10v10h-10zM80 80h20v10h-20zM100 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 25%,var(--line))" d="M80 0h20v10h-20zM90 10h10v10h-10zM80 20h20v10h-20zM90 40h10v10h-10zM90 60h20v10h-20zM100 70h10v10h-10zM100 80h20v10h-20zM110 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 50%,var(--line))" d="M100 0h10v10h-10zM100 10h10v10h-10zM100 20h10v10h-10zM100 30h10v10h-10zM100 40h10v10h-10zM100 50h10v10h-10zM110 60h10v10h-10zM110 70h10v10h-10zM120 80h10v10h-10zM120 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 50%,var(--dim))" d="M110 0h20v10h-20zM170 0h10v10h-10zM110 10h20v10h-20zM170 10h10v10h-10zM110 20h20v10h-20zM170 20h10v10h-10zM110 30h20v10h-20zM170 30h10v10h-10zM110 40h20v10h-20zM170 40h10v10h-10zM110 50h20v10h-20zM170 50h10v10h-10zM120 60h20v10h-20zM160 60h20v10h-20zM120 70h20v10h-20zM160 70h20v10h-20zM130 80h40v10h-40zM130 90h40v10h-40z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 75%,var(--dim))" d="M180 0h10v10h-10zM200 0h70v10h-70zM280 0h20v10h-20zM180 10h10v10h-10zM200 10h70v10h-70zM280 10h20v10h-20zM180 20h10v10h-10zM200 20h20v10h-20zM280 20h20v10h-20zM180 30h10v10h-10zM200 30h20v10h-20zM280 30h20v10h-20zM180 40h10v10h-10zM200 40h50v10h-50zM280 40h20v10h-20zM180 50h10v10h-10zM200 50h50v10h-50zM280 50h20v10h-20zM200 60h20v10h-20zM280 60h20v10h-20zM200 70h20v10h-20zM280 70h20v10h-20zM200 80h70v10h-70zM280 80h20v10h-20zM200 90h70v10h-70zM280 90h20v10h-20z"/>
+<path style="fill:var(--ink)" d="M370 0h60v10h-60zM370 10h60v10h-60zM360 20h20v10h-20zM420 20h10v10h-10zM360 30h20v10h-20zM420 30h10v10h-10zM360 40h20v10h-20zM420 40h10v10h-10zM360 50h20v10h-20zM420 50h10v10h-10zM360 60h20v10h-20zM420 60h10v10h-10zM360 70h20v10h-20zM420 70h10v10h-10zM300 80h50v10h-50zM370 80h60v10h-60zM300 90h50v10h-50zM370 90h60v10h-60z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 33%,var(--ink))" d="M460 0h60v10h-60zM530 0h20v10h-20zM460 10h60v10h-60zM530 10h20v10h-20zM430 20h10v10h-10zM450 20h20v10h-20zM530 20h20v10h-20zM430 30h10v10h-10zM450 30h20v10h-20zM530 30h20v10h-20zM430 40h10v10h-10zM450 40h20v10h-20zM530 40h20v10h-20zM430 50h10v10h-10zM450 50h20v10h-20zM530 50h20v10h-20zM430 60h10v10h-10zM450 60h20v10h-20zM530 60h20v10h-20zM430 70h10v10h-10zM450 70h20v10h-20zM530 70h20v10h-20zM460 80h60v10h-60zM530 80h20v10h-20zM460 90h60v10h-60zM530 90h20v10h-20z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 67%,var(--ink))" d="M560 0h80v10h-80zM650 0h20v10h-20zM560 10h80v10h-80zM650 10h20v10h-20zM590 20h20v10h-20zM660 20h20v10h-20zM590 30h20v10h-20zM660 30h20v10h-20zM590 40h20v10h-20zM670 40h10v10h-10zM590 50h20v10h-20zM670 50h10v10h-10zM590 60h20v10h-20zM590 70h20v10h-20zM590 80h20v10h-20zM590 90h20v10h-20z"/>
+<path style="fill:var(--hot)" d="M710 0h20v10h-20zM710 10h20v10h-20zM700 20h20v10h-20zM700 30h20v10h-20zM680 40h30v10h-30zM680 50h30v10h-30zM680 60h20v10h-20zM680 70h20v10h-20zM680 80h20v10h-20zM680 90h20v10h-20z"/>
+<path style="fill:none;stroke:color-mix(in srgb,var(--dim) 25%,var(--line));stroke-width:1.5" d="M130 6H137V20M130 14H133V20M190 6H197V20M190 14H193V20M270 6H277V20M270 14H273V20M300 6H307V20M300 14H303V20M430 6H437V20M430 14H433V20M520 6H527V20M520 14H523V20M550 6H557V20M550 14H553V20M640 6H647V20M640 14H643V20M670 6H677V20M670 14H673V20M730 6H737V20M730 14H733V20M133 20v20M137 20v20M193 20v20M197 20v20M230 26H223V40M230 34H227V40M230 26h10M230 34h10M240 26h10M240 34h10M250 26h10M250 34h10M260 26h10M260 34h10M270 34H277V20M270 26H273V20M303 20v20M307 20v20M390 26H383V40M390 34H387V40M390 26h10M390 34h10M400 26h10M400 34h10M410 26h10M410 34h10M440 26H447V40M440 34H443V40M480 26H473V40M480 34H477V40M480 26h10M480 34h10M490 26h10M490 34h10M500 26h10M500 34h10M510 26h10M510 34h10M520 34H527V20M520 26H523V20M553 20v20M557 20v20M570 34H563V20M570 26H567V20M570 26h10M570 34h10M580 26h10M580 34h10M620 26H613V40M620 34H617V40M620 26h10M620 34h10M630 26h10M630 34h10M640 34H647V20M640 26H643V20M660 34H653V20M660 26H657V20M680 26H687V40M680 34H683V40M730 26H723V40M730 34H727V40M730 34H737V20M730 26H733V20M133 40v20M137 40v20M193 40v20M197 40v20M250 46H257V60M250 54H253V60M303 40v20M307 40v20M383 40v20M387 40v20M443 40v20M447 40v20M473 40v20M477 40v20M553 40v20M557 40v20M613 40v20M617 40v20M670 54H663V40M670 46H667V40M720 46H713V60M720 54H717V60M720 54H727V40M720 46H723V40M140 66H147V80M140 74H143V80M190 66H183V80M190 74H187V80M190 74H197V60M190 66H193V60M230 66H223V80M230 74H227V80M230 66h10M230 74h10M240 66h10M240 74h10M250 74H257V60M250 66H253V60M303 60v20M307 60v20M383 60v20M387 60v20M443 60v20M447 60v20M473 60v20M477 60v20M553 60v20M557 60v20M613 60v20M617 60v20M680 74H673V60M680 66H677V60M710 66H703V80M710 74H707V80M710 74H717V60M710 66H713V60M180 86H173V100M180 94H177V100M180 94H187V80M180 86H183V80M270 86H277V100M270 94H273V100M350 86H357V100M350 94H353V100M370 94H363V80M370 86H367V80M440 86H433V100M440 94H437V100M440 94H447V80M440 86H443V80M460 94H453V80M460 86H457V80M520 86H527V100M520 94H523V100M553 80v20M557 80v20M613 80v20M617 80v20M703 80v20M707 80v20M140 114H133V100M140 106H137V100M140 106h10M140 114h10M150 106h10M150 114h10M160 106h10M160 114h10M170 114H177V100M170 106H173V100M210 114H203V100M210 106H207V100M210 106h10M210 114h10M220 106h10M220 114h10M230 106h10M230 114h10M240 106h10M240 114h10M250 106h10M250 114h10M260 106h10M260 114h10M270 114H277V100M270 106H273V100M290 114H283V100M290 106H287V100M290 106h10M290 114h10M300 106h10M300 114h10M310 106h10M310 114h10M320 106h10M320 114h10M330 106h10M330 114h10M340 106h10M340 114h10M350 114H357V100M350 106H353V100M380 114H373V100M380 106H377V100M380 106h10M380 114h10M390 106h10M390 114h10M400 106h10M400 114h10M410 106h10M410 114h10M420 106h10M420 114h10M430 114H437V100M430 106H433V100M470 114H463V100M470 106H467V100M470 106h10M470 114h10M480 106h10M480 114h10M490 106h10M490 114h10M500 106h10M500 114h10M510 106h10M510 114h10M520 114H527V100M520 106H523V100M540 114H533V100M540 106H537V100M540 106h10M540 114h10M550 114H557V100M550 106H553V100M600 114H593V100M600 106H597V100M600 106h10M600 114h10M610 114H617V100M610 106H613V100M690 114H683V100M690 106H687V100M690 106h10M690 114h10M700 114H707V100M700 106H703V100"/></svg></a><p class="part">Ideas</p><h1>Specs<i></i></h1>
+<p>A <b>spec</b> says what a component is meant to do, in a short YAML file, before the code or beside it. It is a place to agree: a person reads ten lines and says "yes, that", and an agent then writes the code. What makes it more than a note is that a program can judge most of it.</p>
+<p>After this page you know what a spec can promise, who judges each part, and when to do without one.</p>
+<figure><div class="art" tabindex="0" role="group" aria-label="A spec file with brackets around its parts, each leading to what judges it: the composition, the policy file, every path of the spec, and recorded traces"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 456" role="img" aria-label="A spec file. Its ports and states are compared with the composition, its approvals with the policy file, its rules with every path of the spec, and its examples with recorded traces. Its words are compared with nothing">
+<rect class="box" x="20" y="44" width="452" height="396" rx="8"/>
+<text class="h" x="20" y="30" xml:space="preserve">velocity/specs/Order.yaml</text>
+<text class="" x="38" y="72" xml:space="preserve">name: Order</text>
+<text class="d" x="38" y="97" xml:space="preserve">intent: An order that ships once, after…</text>
+<text class="" x="38" y="122" xml:space="preserve">ports: [orders.desk]</text>
+<text class="" x="38" y="147" xml:space="preserve">states: {initial: Open, …}</text>
+<text class="" x="38" y="172" xml:space="preserve">transitions:</text>
+<text class="" x="38" y="197" xml:space="preserve">  order.ship.v1:</text>
+<text class="" x="38" y="222" xml:space="preserve">    from: [Paid]</text>
+<text class="" x="38" y="247" xml:space="preserve">    approval: clerk</text>
+<text class="d" x="38" y="272" xml:space="preserve">    does: Writes the label.</text>
+<text class="" x="38" y="297" xml:space="preserve">always:</text>
+<text class="" x="38" y="322" xml:space="preserve">  - ship needs pay before it</text>
+<text class="" x="38" y="347" xml:space="preserve">examples:</text>
+<text class="" x="38" y="372" xml:space="preserve">  - ship: denied</text>
+<text class="" x="38" y="397" xml:space="preserve">    pay:  applied</text>
+<text class="" x="38" y="422" xml:space="preserve">    ship: applied</text>
+<rect class="box" x="600" y="44" width="340" height="78" rx="8"/>
+<text class="h" x="616" y="69" xml:space="preserve">the composition</text>
+<text class="s" x="616" y="89" xml:space="preserve">what the code declares:</text>
+<text class="s" x="616" y="107" xml:space="preserve">ports, states, from, to</text>
+<rect class="box" x="600" y="142" width="340" height="62" rx="8"/>
+<text class="h" x="616" y="167" xml:space="preserve">the policy file</text>
+<text class="s" x="616" y="187" xml:space="preserve">who must approve, how often</text>
+<rect class="box" x="600" y="226" width="340" height="62" rx="8"/>
+<text class="h" x="616" y="251" xml:space="preserve">every path of the spec</text>
+<text class="s" x="616" y="271" xml:space="preserve">searched before there is code</text>
+<rect class="box" x="600" y="310" width="340" height="78" rx="8"/>
+<text class="h" x="616" y="335" xml:space="preserve">the traces of the last check</text>
+<text class="s" x="616" y="355" xml:space="preserve">what the monitor recorded</text>
+<text class="s" x="616" y="373" xml:space="preserve">in a test that passed</text>
+<path class="l" d="M434 108H442V226H434"/>
+<path class="l" d="M442 167.0H505V83H588"/>
+<path class="tip" d="M600 83l-12 -6.5v13z"/>
+<circle class="dot" r="5" opacity="0"><animateMotion dur="8s" begin="0s" repeatCount="indefinite" calcMode="linear" path="M442 167.0H505V83H588" keyPoints="0;0;1;1" keyTimes="0;0.00;0.17;1"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.001;0.20"/></circle>
+<path class="l" d="M434 233H442V251H434"/>
+<path class="l" d="M442 242.0H519V173H588"/>
+<path class="tip" d="M600 173l-12 -6.5v13z"/>
+<circle class="dot" r="5" opacity="0"><animateMotion dur="8s" begin="0s" repeatCount="indefinite" calcMode="linear" path="M442 242.0H519V173H588" keyPoints="0;0;1;1" keyTimes="0;0.25;0.42;1"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.251;0.45"/></circle>
+<path class="l" d="M434 283H442V326H434"/>
+<path class="l" d="M442 304.5H533V257H588"/>
+<path class="tip" d="M600 257l-12 -6.5v13z"/>
+<circle class="dot" r="5" opacity="0"><animateMotion dur="8s" begin="0s" repeatCount="indefinite" calcMode="linear" path="M442 304.5H533V257H588" keyPoints="0;0;1;1" keyTimes="0;0.50;0.67;1"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.501;0.70"/></circle>
+<path class="l" d="M434 333H442V426H434"/>
+<path class="l" d="M442 379.5H547V349H588"/>
+<path class="tip" d="M600 349l-12 -6.5v13z"/>
+<circle class="dot" r="5" opacity="0"><animateMotion dur="8s" begin="0s" repeatCount="indefinite" calcMode="linear" path="M442 379.5H547V349H588" keyPoints="0;0;1;1" keyTimes="0;0.75;0.92;1"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.751;0.95"/></circle>
+<rect x="600" y="404" width="340" height="36" rx="8" fill="none" stroke="var(--dim)" stroke-dasharray="6 6"/>
+<text class="s d" x="616" y="427" xml:space="preserve">intent, does: compared with nothing</text>
+</svg></div><figcaption>Every part of a spec has its own judge, and the words have none. No model is asked whether the code is right.</figcaption></figure>
+</header>
+<div class="cols">
+<nav aria-label="Guide"><label>Search<input type="search" placeholder="type / to search" autocomplete="off"></label><div class="found" hidden></div><div class="tree"><h3>Start</h3><ol><li><a href="index.html">Velocity user guide</a></li><li><a href="install.html">Install and create a project</a></li><li><a href="first-program.html">Your first program</a></li><li><a href="change-and-accept.html">Change it, and accept what it does</a></li><li><a href="with-an-agent.html">Work with an agent</a></li><li><a href="walkthrough.html">Walk through a real app</a></li></ol><h3>Ideas</h3><ol><li><a href="monitor.html">The monitor</a></li><li><a href="pieces.html">Pieces</a></li><li><a href="policies.html">Policies</a></li><li><a href="traces.html">Traces</a></li><li><a href="checking.html">Checking</a></li><li><a href="state.html">State contracts</a></li><li><a href="rules-between-components.html">Rules between components</a></li><li><a href="store.html">The store</a></li><li><a href="modules.html">Module boundaries</a></li><li><a href="specs.html" aria-current=page>Specs</a><ol><li><a href="#what-is-in-one">What is in one</a></li><li><a href="#three-questions-in-order">Three questions, in order</a></li><li><a href="#rules-between-components">Rules between components</a></li><li><a href="#a-step-you-choose">A step you choose</a></li><li><a href="#what-a-match-does-not-show">What a match does not show</a></li><li><a href="#next">Next</a></li></ol></li></ol><h3>How to</h3><ol><li><a href="use-a-crate.html">Use a crate</a></li><li><a href="test-it.html">Test it</a></li><li><a href="keep-state.html">Keep state in a component</a></li><li><a href="stream-and-cancel.html">Stream and cancel</a></li><li><a href="investigate.html">Investigate</a></li><li><a href="review-and-approve.html">Review and approve</a></li><li><a href="recover.html">Recover</a></li><li><a href="go-to-production.html">Go to production</a></li><li><a href="write-a-spec.html">Write a spec</a></li><li><a href="release.html">Release</a></li></ol><h3>Look up</h3><ol><li><a href="commands.html">Commands</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="policy-files.html">Policy files</a></li><li><a href="attributes.html">Attributes</a></li><li><a href="check-report.html">Check report</a></li><li><a href="refusals.html">Refusals</a></li><li><a href="glossary.html">Glossary</a></li></ol></div></nav>
+<main>
+<section id="what-is-in-one">
+<h2>What is in one</h2>
+<p>A spec lives in <code>velocity/specs/&lt;Component&gt;.yaml</code>. This one is for an order that ships once:</p>
+<div class="code"><div class="bar"><span>yaml</span><button type="button">Copy</button></div><pre tabindex=0><code>name: Order
+intent: An order that ships once, after it is paid.
+ports: [orders.desk]
+states: {initial: Open, others: [Paid], terminal: [Shipped]}
+transitions:
+  order.pay.v1: {from: [Open], to: Paid, does: Refuses an amount of 0.}
+  order.ship.v1: {from: [Paid], to: Shipped, approval: clerk}
+always:
+  - {kind: requires, transition: order.ship.v1, prerequisite: order.pay.v1}
+examples:
+  - name: an order ships once, after it is paid
+    steps:
+      - order.ship.v1: denied
+      - order.pay.v1: rejected
+      - order.pay.v1: applied
+      - order.ship.v1: applied
+      - order.ship.v1: denied</code></pre></div>
+<p>It speaks of three things:</p>
+<ul><li><b>The shape.</b> Which ports, which <a href="state.html">states</a>, which transition leads where, and who must approve one.</li><li><b>What always holds.</b> The same four rules as an <a href="state.html#say-what-must-hold">invariant</a>, over every path and not only the ones somebody thought of.</li><li><b>Examples.</b> A few calls from a fresh start, and how each ends. <code class=nb>denied</code> means the monitor refuses it. <code class=nb>rejected</code> means it ran and its own code said no.</li></ul>
+<p>It says nothing about how. There is no pseudocode in it, because nothing could check that.</p>
+</section>
+<section id="three-questions-in-order">
+<h2>Three questions, in order</h2>
+<p><code>cargo velocity spec</code> asks the first by itself, and the other two only when it is answered with yes.</p>
+<p><b>1. Does the spec agree with itself?</b> This needs no code. Suppose the spec lets an order ship from <code class=nb>Open</code> as well:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">problem: Order: "order.ship.v1 needs order.pay.v1 before it" does not hold: Open <span class="nb">--o</span>rder.ship.v1--&gt; Shipped
+</span><span class="w">problems. change the spec; nothing was compared with the app</span></code></pre></div>
+<p>The states say one thing and the rule says another. You see the shortest way to break the rule, before anyone has written a line of Rust. This is the cheapest moment to find it.</p>
+<p><b>2. Is the program what the spec says?</b> The component's ports, states and transitions come from the composition, the approvals and limits from the policy files:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">differs: Order: order.ship.v1 from: the spec has Paid, the app has Open, Paid
+</span><span class="w">differs: Order: order.ship.v1 approval: the spec has clerk, the app has manager</span></code></pre></div>
+<p><b>3. Did a test show each example?</b> The command looks for a passing test whose <a href="traces.html">trace</a> begins with those calls, settled those ways:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">shown: Order: example "an order ships once, after it is paid" by orders/monitor.order.tests.an_order_ships_once_after_it_is_paid
+</span><span class="w">matches. the app has what the specs state. `intent` and `does` are compared with nothing</span></code></pre></div>
+<p>It reads the traces of the last <a href="commands.html#check"><code class=nb>check</code></a> and starts no test itself. After a change to the code, run <code class=nb>check</code> first.</p>
+</section>
+<section id="rules-between-components">
+<h2>Rules between components</h2>
+<p>One more file, <code>velocity/specs/app.yaml</code>, holds what no single component can say. In the examples that come with every project, mail may leave only for work that was verified:</p>
+<div class="code"><div class="bar"><span>yaml</span><button type="button">Copy</button></div><pre tabindex=0><code>intent: Mail goes out only for work that has been verified.
+guards:
+  - {on: mail.send.v1, while: {Task: [Verified, Completed]}}
+always:
+  - {kind: requires, transition: mail.send.v1, prerequisite: task.verify.v1, invalidated_by: [task.edit.v1]}
+examples:
+  - name: no mail before the work is verified
+    steps:
+      - mail.send.v1: denied
+      - task.edit.v1: applied
+      - task.verify.v1: applied
+      - mail.send.v1: applied</code></pre></div>
+<p>The components are then walked together, so two that wait for each other are found here too. What a guard is, and how it is written in the code, is in <a href="rules-between-components.html">Rules between components</a>.</p>
+</section>
+<section id="a-step-you-choose">
+<h2>A step you choose</h2>
+<p><code class=nb>check</code> does not read specs. Nothing is slower or stricter because a project has them, and a project without any is not incomplete.</p>
+<table><thead><tr><th scope="col">Write one when</th><th scope="col">Do without when</th></tr></thead><tbody><tr><td data-l="Write one when">the order of steps matters</td><td data-l="Do without when">the component keeps no state and has one or two calls</td></tr><tr><td data-l="Write one when">two components depend on each other</td><td data-l="Do without when">you are still finding out what you want</td></tr><tr><td data-l="Write one when">one person decides and another, or an agent, writes the code</td><td data-l="Do without when">the change is smaller than its spec</td></tr></tbody></table>
+<p>To hold every later change to a rule, put it in <code class=nb>Velocity.toml</code> as an <a href="state.html#say-what-must-hold">invariant</a> as well. <code class=nb>spec</code> tells you which of its rules are not there:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">note: Order: no [[invariants]] entry says {...}, so `check` does not hold the app to it</span></code></pre></div>
+</section>
+<section id="what-a-match-does-not-show">
+<h2>What a match does not show</h2>
+<ul><li>That the code does what <code class=nb>intent</code> and <code class=nb>does</code> say. Those are for a reader. Have one read them.</li><li>That a real binding works. The traces come from tests, and tests use fakes.</li><li>Anything no rule and no example mentions. A spec with no examples matches easily.</li></ul>
+</section>
+<section id="next">
+<h2>Next</h2>
+<ul><li>Write one, build it, and watch it catch a change: <a href="write-a-spec.html">Write a spec</a>.</li><li>Have an agent build what a spec says, and check the two against each other: <a href="write-a-spec.html">the last part of Write a spec</a>.</li><li>Every option: <a href="commands.html#spec"><code class=nb>spec</code></a>.</li></ul>
+<p class=more><em>More: <a href="https://github.com/CurtisDSlone/Velocity/blob/main/docs/specs.md">specs.md</a>, the page for people who change Velocity itself.</em></p>
+</section>
+<div class="turn"><a rel="prev" href="modules.html"><small>Before</small>Module boundaries</a><a rel="next" href="use-a-crate.html"><small>Next</small>Use a crate</a></div>
+</main>
+</div>
+</div>
+<div class="glass"></div>
+<footer><span id="at">Specs</span><span id="pc"></span><a href="#top">Top</a></footer>
+<script src="search.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

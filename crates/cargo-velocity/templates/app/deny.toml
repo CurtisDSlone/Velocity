@@ -1,0 +1,11 @@
+# The licences `cargo velocity secure` accepts in what this project depends on. A crate under any
+# other licence fails the gate. `cargo-deny` reads this file.
+#
+# These four cover a new project. They are a starting point, and yours to change: what you may
+# distribute, and how, is a person's decision and not a coding agent's.
+[licenses]
+allow = ["MIT", "Apache-2.0", "BSD-3-Clause", "Unicode-3.0"]
+
+# Leaves this project's own crate out, for as long as Cargo.toml says `publish = false`.
+[licenses.private]
+ignore = true

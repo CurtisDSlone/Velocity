@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 508" role="img" aria-label="A policy file on the left. Each group of lines answers one question, asked in order. Three letters are followed down: one is denied by its address, one lacks an approval, one is allowed.">
+<style data-kit>
+svg{--bg:#04110a;--lift:#0a2115;--ink:#8be8ab;--hot:#d4ffe0;--dim:#58a877;--line:#235a3a;--glow:#3dff8855;--bad:#ff9a7a;background:var(--bg)}
+/* The drawing kit: the classes every SVG in a guide's art/ may use. */
+.art text,svg text{font-family:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:15px;fill:var(--ink)}
+svg .h{fill:var(--hot);font-weight:700}
+svg .big{font-size:20px}
+svg .d{fill:var(--dim)}
+svg .s{font-size:13px}
+svg .x{fill:var(--bad)}
+svg .m{text-anchor:middle}
+svg .e{text-anchor:end}
+svg .inv{fill:var(--bg);font-weight:700}
+svg .box{fill:var(--lift);stroke:var(--line);stroke-width:1.5}
+svg .hot{stroke:var(--ink);stroke-width:2;filter:drop-shadow(0 0 5px var(--glow))}
+svg .bad{stroke:var(--bad)}
+svg .fill{fill:var(--ink);stroke:none}
+svg .fillbad{fill:var(--bad);stroke:none}
+svg .dash{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:6 6}
+svg .l{fill:none;stroke:var(--dim);stroke-width:2}
+svg .lh{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg .lx{fill:none;stroke:var(--bad);stroke-width:2}
+svg .tip{fill:var(--dim)}
+svg .tiph{fill:var(--ink)}
+svg .tipx{fill:var(--bad)}
+svg .dot{fill:var(--hot);filter:drop-shadow(0 0 6px var(--ink))}
+svg .flow{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 10;stroke-linecap:round;animation:flow 1.2s linear infinite}
+svg .blink{animation:blink 1.6s steps(1) infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){svg .flow,svg .blink{animation:none}}
+</style>
+<style>.policies-v{stroke:var(--dim);stroke-width:1.5;fill:none}</style>
+<text class="d" x="30" y="34" xml:space="preserve">velocity/policies/mail.send.yaml</text>
+<text class="d" x="396" y="34" xml:space="preserve">asked in this order</text>
+<rect class="box" x="30" y="48" width="330" height="440"/>
+<text class="s d" x="46" y="78" xml:space="preserve">version: v1</text>
+<text class="s d" x="46" y="104" xml:space="preserve">policies:</text>
+<text class="s h" x="46" y="130" xml:space="preserve">  - transition: mail.send.v1</text>
+<text class="s x" x="46" y="156" xml:space="preserve">    denies:</text>
+<text class="s x" x="46" y="182" xml:space="preserve">      - input: to</text>
+<text class="s x" x="46" y="208" xml:space="preserve">        equals:</text>
+<text class="s x" x="46" y="234" xml:space="preserve">          everyone@example.test</text>
+<text class="s" x="46" y="260" xml:space="preserve">    requires:</text>
+<text class="s" x="46" y="286" xml:space="preserve">      approvals: [editor]</text>
+<text class="s" x="46" y="312" xml:space="preserve">      unless:</text>
+<text class="s" x="46" y="338" xml:space="preserve">        - input: to</text>
+<text class="s" x="46" y="364" xml:space="preserve">          starts_with: "team-"</text>
+<text class="s h" x="46" y="390" xml:space="preserve">    budgets:</text>
+<text class="s h" x="46" y="416" xml:space="preserve">      requests:</text>
+<text class="s h" x="46" y="442" xml:space="preserve">        limit: 2</text>
+<text class="s h" x="46" y="468" xml:space="preserve">        window: run</text>
+<text class="m s h" x="716" y="34" xml:space="preserve">everyone@</text>
+<text class="m s d" x="716" y="52" xml:space="preserve">editor</text>
+<text class="m s h" x="806" y="34" xml:space="preserve">ada@</text>
+<text class="m s d" x="806" y="52" xml:space="preserve">none</text>
+<text class="m s h" x="896" y="34" xml:space="preserve">team-b@</text>
+<text class="m s d" x="896" y="52" xml:space="preserve">none</text>
+<rect class="box" x="396" y="64" width="262" height="56"/>
+<text class="s" x="412" y="97" xml:space="preserve">Is there one for this action?</text>
+<rect class="box" x="396" y="150" width="262" height="56"/>
+<text class="s" x="412" y="183" xml:space="preserve">Is this input denied?</text>
+<rect class="box" x="396" y="236" width="262" height="56"/>
+<text class="s" x="412" y="260" xml:space="preserve">Is the approval there,</text>
+<rect class="box" x="396" y="322" width="262" height="56"/>
+<text class="s" x="412" y="355" xml:space="preserve">Is any budget left?</text>
+<text class="s" x="412" y="278" xml:space="preserve">or does unless waive it?</text>
+<path class="l" d="M364 118H369V134H364M369 126H375V92H382"/>
+<path class="tip" d="M381 84l14 8-14 8z"/>
+<path class="lx" d="M364 144H369V238H364M369 191H375V178H382"/>
+<path class="tipx" d="M381 170l14 8-14 8z"/>
+<path class="l" d="M364 248H369V368H364M369 308H375V264H382"/>
+<path class="tip" d="M381 256l14 8-14 8z"/>
+<path class="l" d="M364 378H369V472H364M369 425H375V350H382"/>
+<path class="tip" d="M381 342l14 8-14 8z"/>
+<path class="lx" d="M716 62V164"/>
+<path class="lx" d="M806 62V250"/>
+<path class="lh" d="M896 62V420"/>
+<path class="policies-v" d="M664 92H700"/>
+<path class="policies-v" d="M732 92H790"/>
+<path class="policies-v" d="M822 92H880"/>
+<path class="policies-v" d="M912 92H930"/>
+<path class="policies-v" d="M664 178H790"/>
+<path class="policies-v" d="M822 178H880"/>
+<path class="policies-v" d="M912 178H930"/>
+<path class="policies-v" d="M664 264H880"/>
+<path class="policies-v" d="M912 264H930"/>
+<path class="policies-v" d="M664 350H880"/>
+<path class="policies-v" d="M912 350H930"/>
+<path class="lx" d="M700 178H732" style="stroke-width:5"/>
+<path class="lx" d="M790 264H822" style="stroke-width:5"/>
+<text class="s x m" x="716" y="204" xml:space="preserve">denied:</text>
+<text class="s x m" x="716" y="222" xml:space="preserve">InputDenied</text>
+<text class="s x m" x="806" y="290" xml:space="preserve">denied:</text>
+<text class="s x m" x="806" y="308" xml:space="preserve">Approval</text>
+<path class="tiph" d="M888 420l8 14 8-14z"/>
+<text class="s m" x="896" y="454" xml:space="preserve">applied</text>
+<text class="s" x="396" y="420" xml:space="preserve">The first no ends it. An approval does</text>
+<text class="s" x="396" y="440" xml:space="preserve">not lift a deny: everyone@ had one.</text>
+<circle class="dot" r="6"><animateMotion dur="4s" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.85;1" repeatCount="indefinite" path="M896 62V420"/></circle>
+</svg>

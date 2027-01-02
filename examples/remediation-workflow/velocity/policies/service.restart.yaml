@@ -1,0 +1,9 @@
+version: v1
+policies:
+  - transition: service.restart.v1
+    requires:
+      approvals: [operator]
+    budgets:
+      requests:
+        limit: 2
+        window: run

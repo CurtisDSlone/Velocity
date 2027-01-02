@@ -1,5 +1,8 @@
-# Pushing a tag `v<version>` makes a release: the gate runs, a CycloneDX bill of materials is
-# generated for each crate under crates/, and both are published as a GitHub release.
+# Pushing a tag `v<version>` makes a release: the tests and the security gate run, a CycloneDX bill
+# of materials is written for each crate under crates/, and `cargo-velocity` is built for Linux. They and
+# the security report are attached to a GitHub release. Nothing is published when one of them fails.
+#
+# Do not put [skip ci] in the message of the commit that is tagged. v0.1.0 had it, and no workflow ran.
 #
 # `cargo velocity new` writes a dependency on this repository at the tag of the version it was
 # built as, so a version nobody tagged cannot be scaffolded from.
@@ -20,7 +23,7 @@ jobs:
 
       - name: Install Rust
         run: |
-          rustup toolchain install stable --profile minimal
+          rustup toolchain install stable --profile minimal --component rustfmt,clippy
           rustup default stable
 
       - uses: taiki-e/install-action@v2
@@ -44,18 +47,49 @@ jobs:
           cargo install --locked --path crates/cargo-velocity
           cargo velocity check
 
+      # `secure` exits 0 on a pass over fewer scanners than were asked for, so that is looked at too.
+      - name: Security report
+        run: |
+          mkdir assets
+          cargo velocity secure --store=security-store --sarif=assets/security-report.sarif \
+            --json > assets/security-report.json || { cat assets/security-report.json; exit 1; }
+          python3 -c "import json; r = json.load(open('assets/security-report.json')); assert r['complete'], [s for s in r['scanners'] if s['status'] == 'not_run']"
+          cargo velocity report security-store --out=assets/security-report.html --stamp
+
       - name: Bills of materials
         run: |
-          cargo cyclonedx --format json --all
-          mkdir sbom
-          cp crates/*/*.cdx.json sbom/
-          ls -l sbom
+          cargo cyclonedx --format json --spec-version 1.5 --all
+          cp crates/*/*.cdx.json assets/
+          ls -l assets
+
+      - name: The program for Linux, and its checksum
+        run: |
+          python3 .github/linux_binary.py "$GITHUB_REF_NAME" assets
+          cp install.sh assets/
+
+      # The archive as a user gets it, outside this checkout. The project depends on the pushed tag.
+      - name: Try the program on a new project
+        run: |
+          cd "$RUNNER_TEMP"
+          (cd "$GITHUB_WORKSPACE/assets" && sha256sum -c ./*.tar.gz.sha256)
+          tar -xzf "$GITHUB_WORKSPACE"/assets/*.tar.gz
+          # Over the one installed above: cargo looks in its own bin directory first.
+          cp "cargo-velocity-$GITHUB_REF_NAME-x86_64-linux/cargo-velocity" "${CARGO_HOME:-$HOME/.cargo}/bin/"
+          cargo velocity new mailroom
+          cd mailroom
+          cargo fmt
+          cargo velocity check
 
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" sbom/*.cdx.json \
+          gh release create "$GITHUB_REF_NAME" assets/* \
             --title "Velocity $GITHUB_REF_NAME" \
-            --notes "See CHANGELOG.md. Each attached file is the CycloneDX bill of materials of one crate." \
-            --prerelease
+            --notes "See [CHANGELOG.md](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/CHANGELOG.md). Install on Linux x86_64: \`curl -fsSL https://github.com/$GITHUB_REPOSITORY/releases/latest/download/install.sh | sh\`. Attached: the program with its checksum, the security report (open the .html in a browser) and the CycloneDX bill of materials (SBOM) of each crate. [SECURITY.md](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/SECURITY.md) says what they are."
+
+      # A failure here comes too late to stop the release: look at it at once.
+      - name: Install it as the README says
+        run: |
+          sh install.sh "$GITHUB_REF_NAME"
+          cargo velocity --version

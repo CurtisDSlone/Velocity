@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" role="img" aria-label="The life of a baseline. A trace starts with none. A person's approve makes it theirs. In auto mode a passing check makes an automatic one, which later passing checks may move, until a person confirms it. A baseline a person set moves only when a person approves or rolls back, and is retired by a person once its test is gone.">
+<style data-kit>
+svg{--bg:#04110a;--lift:#0a2115;--ink:#8be8ab;--hot:#d4ffe0;--dim:#58a877;--line:#235a3a;--glow:#3dff8855;--bad:#ff9a7a;background:var(--bg)}
+/* The drawing kit: the classes every SVG in a guide's art/ may use. */
+.art text,svg text{font-family:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:15px;fill:var(--ink)}
+svg .h{fill:var(--hot);font-weight:700}
+svg .big{font-size:20px}
+svg .d{fill:var(--dim)}
+svg .s{font-size:13px}
+svg .x{fill:var(--bad)}
+svg .m{text-anchor:middle}
+svg .e{text-anchor:end}
+svg .inv{fill:var(--bg);font-weight:700}
+svg .box{fill:var(--lift);stroke:var(--line);stroke-width:1.5}
+svg .hot{stroke:var(--ink);stroke-width:2;filter:drop-shadow(0 0 5px var(--glow))}
+svg .bad{stroke:var(--bad)}
+svg .fill{fill:var(--ink);stroke:none}
+svg .fillbad{fill:var(--bad);stroke:none}
+svg .dash{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:6 6}
+svg .l{fill:none;stroke:var(--dim);stroke-width:2}
+svg .lh{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg .lx{fill:none;stroke:var(--bad);stroke-width:2}
+svg .tip{fill:var(--dim)}
+svg .tiph{fill:var(--ink)}
+svg .tipx{fill:var(--bad)}
+svg .dot{fill:var(--hot);filter:drop-shadow(0 0 6px var(--ink))}
+svg .flow{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 10;stroke-linecap:round;animation:flow 1.2s linear infinite}
+svg .blink{animation:blink 1.6s steps(1) infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){svg .flow,svg .blink{animation:none}}
+</style>
+<rect class="dash" x="12" y="14" width="936" height="128"/><text class="d s" x="26" y="36">a passing check may move these, and only in auto mode</text>
+<rect class="box" x="40" y="58" width="200" height="60"/><text class="h m" x="140" y="84">none</text><text class="s d m" x="140" y="105">not approved yet</text>
+<rect class="box" x="470" y="58" width="226" height="60"/><text class="h m" x="583" y="84">automatic</text><text class="s d m" x="583" y="105">awaits a person</text>
+<path class="l" d="M240 88H456"/><path class="tip" d="M455 81l14 7-14 7z"/><text class="s d m" x="348" y="78">first passing check</text>
+<path class="l" d="M696 76H734V100H712"/><path class="tip" d="M713 93l-14 7 14 7z"/><text class="s d" x="746" y="84">behavior changed,</text><text class="s d" x="746" y="102">and still passes</text>
+<rect class="box hot" x="470" y="230" width="226" height="68"/><text class="h m" x="583" y="259">a person's</text><text class="s m" x="583" y="281">approved by Ada</text>
+<path class="lh" d="M583 118V216"/><path class="tiph" d="M576 215h14l-7 14z"/><text class="h" x="600" y="172">approve</text><text class="s d" x="600" y="191">confirms it</text>
+<path class="lh" d="M140 118V264H456"/><path class="tiph" d="M455 257l14 7-14 7z"/><text class="h" x="160" y="254">approve</text><text class="s d" x="160" y="284">after reading the trace</text>
+<path class="lh" d="M696 250H734V278H712"/><path class="tiph" d="M713 271l-14 7 14 7z"/><text class="h" x="746" y="260">approve</text><text class="h" x="746" y="282">rollback</text>
+<rect class="box" x="40" y="318" width="200" height="56"/><text class="h m" x="140" y="342">retired</text><text class="s d m" x="140" y="362">its test is gone</text>
+<path class="l" d="M530 298V336H254"/><path class="tip" d="M255 329l-14 7 14 7z"/><text class="h" x="290" y="326">--retire</text>
+<path class="dash" d="M240 360H630V312"/><path class="tip" d="M623 313h14l-7-14z"/><text class="h" x="290" y="380">rollback</text>
+<text class="s d" x="660" y="342">below the box, every arrow</text><text class="s d" x="660" y="360">is a person's command</text>
+</svg>

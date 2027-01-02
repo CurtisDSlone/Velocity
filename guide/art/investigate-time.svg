@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-label="A line in time with three checks on it and your files now at the right end. Each command is drawn over the part of the line it reads: history, log, metrics and report over all checks, diff between two of them, show and inspect at the latest, plan between the latest check and now, and describe, graph, impact and dependencies at now.">
+<style data-kit>
+svg{--bg:#04110a;--lift:#0a2115;--ink:#8be8ab;--hot:#d4ffe0;--dim:#58a877;--line:#235a3a;--glow:#3dff8855;--bad:#ff9a7a;background:var(--bg)}
+/* The drawing kit: the classes every SVG in a guide's art/ may use. */
+.art text,svg text{font-family:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:15px;fill:var(--ink)}
+svg .h{fill:var(--hot);font-weight:700}
+svg .big{font-size:20px}
+svg .d{fill:var(--dim)}
+svg .s{font-size:13px}
+svg .x{fill:var(--bad)}
+svg .m{text-anchor:middle}
+svg .e{text-anchor:end}
+svg .inv{fill:var(--bg);font-weight:700}
+svg .box{fill:var(--lift);stroke:var(--line);stroke-width:1.5}
+svg .hot{stroke:var(--ink);stroke-width:2;filter:drop-shadow(0 0 5px var(--glow))}
+svg .bad{stroke:var(--bad)}
+svg .fill{fill:var(--ink);stroke:none}
+svg .fillbad{fill:var(--bad);stroke:none}
+svg .dash{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:6 6}
+svg .l{fill:none;stroke:var(--dim);stroke-width:2}
+svg .lh{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg .lx{fill:none;stroke:var(--bad);stroke-width:2}
+svg .tip{fill:var(--dim)}
+svg .tiph{fill:var(--ink)}
+svg .tipx{fill:var(--bad)}
+svg .dot{fill:var(--hot);filter:drop-shadow(0 0 6px var(--ink))}
+svg .flow{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 10;stroke-linecap:round;animation:flow 1.2s linear infinite}
+svg .blink{animation:blink 1.6s steps(1) infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){svg .flow,svg .blink{animation:none}}
+</style>
+<style>
+#inv-eye{animation:inv-look 9s ease-in-out infinite}
+@keyframes inv-look{0%,12%{transform:translateX(0)}24%,37%{transform:translateX(-220px)}49%,62%{transform:translateX(-440px)}74%,82%{transform:translateX(-220px)}94%,100%{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){#inv-eye{animation:none}}
+</style>
+<text class="h" x="24" y="34">what the checks stored</text><text class="h" x="692" y="34">your files</text>
+<path class="dash" d="M672 20V404"/>
+<path class="dash" d="M52 112V250M628 112V250"/>
+<rect class="box" x="40" y="54" width="600" height="58"/><text class="h" x="58" y="79">history</text><text class="h" x="148" y="79">log</text><text class="h" x="202" y="79">metrics</text><text class="h" x="292" y="79">report</text><text class="s d" x="58" y="100">every check: what passed, what moved, how long it took</text>
+<path class="lh" d="M120 198V246M340 198V246"/>
+<rect class="box" x="106" y="140" width="248" height="58"/><text class="h" x="122" y="165">diff</text><text class="s d" x="122" y="186">what changed between two</text>
+<path class="lh" d="M560 198V246M780 198V246"/>
+<rect class="box hot" x="546" y="140" width="248" height="58"/><text class="h" x="562" y="165">plan</text><text class="s d" x="562" y="186">what must run again, why</text>
+<path class="l" d="M24 270H900"/><path class="tip" d="M898 263l14 7-14 7z"/>
+<circle class="fill" cx="120" cy="270" r="9"/><circle class="fill" cx="340" cy="270" r="9"/><circle class="fill" cx="560" cy="270" r="9"/><circle class="box hot" cx="780" cy="270" r="10"/>
+<circle id="inv-eye" class="lh" cx="780" cy="270" r="18"/>
+<text class="s d m" x="120" y="308">~2</text><text class="s d m" x="340" y="308">~1</text><text class="s m" x="560" y="308">the latest, ~0</text><text class="s m" x="780" y="308">now, with your edits</text>
+<path class="lh" d="M560 318V340M780 318V340"/>
+<rect class="box" x="400" y="340" width="252" height="60"/><text class="h" x="416" y="365">show</text><text class="h" x="476" y="365">inspect</text><text class="s d" x="416" y="387">each call, each binding</text>
+<rect class="box" x="692" y="340" width="252" height="60"/><text class="h" x="708" y="365">describe</text><text class="h" x="798" y="365">graph</text><text class="h" x="708" y="387">impact</text><text class="h" x="798" y="387">dependencies</text>
+</svg>

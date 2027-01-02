@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 760" role="img" aria-label="A policy file with every key, its parts marked, and below it six calls with the line of the file that decided each.">
+<style data-kit>
+svg{--bg:#04110a;--lift:#0a2115;--ink:#8be8ab;--hot:#d4ffe0;--dim:#58a877;--line:#235a3a;--glow:#3dff8855;--bad:#ff9a7a;background:var(--bg)}
+/* The drawing kit: the classes every SVG in a guide's art/ may use. */
+.art text,svg text{font-family:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:15px;fill:var(--ink)}
+svg .h{fill:var(--hot);font-weight:700}
+svg .big{font-size:20px}
+svg .d{fill:var(--dim)}
+svg .s{font-size:13px}
+svg .x{fill:var(--bad)}
+svg .m{text-anchor:middle}
+svg .e{text-anchor:end}
+svg .inv{fill:var(--bg);font-weight:700}
+svg .box{fill:var(--lift);stroke:var(--line);stroke-width:1.5}
+svg .hot{stroke:var(--ink);stroke-width:2;filter:drop-shadow(0 0 5px var(--glow))}
+svg .bad{stroke:var(--bad)}
+svg .fill{fill:var(--ink);stroke:none}
+svg .fillbad{fill:var(--bad);stroke:none}
+svg .dash{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:6 6}
+svg .l{fill:none;stroke:var(--dim);stroke-width:2}
+svg .lh{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg .lx{fill:none;stroke:var(--bad);stroke-width:2}
+svg .tip{fill:var(--dim)}
+svg .tiph{fill:var(--ink)}
+svg .tipx{fill:var(--bad)}
+svg .dot{fill:var(--hot);filter:drop-shadow(0 0 6px var(--ink))}
+svg .flow{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 10;stroke-linecap:round;animation:flow 1.2s linear infinite}
+svg .blink{animation:blink 1.6s steps(1) infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){svg .flow,svg .blink{animation:none}}
+</style>
+<rect class="box" x="30" y="24" width="420" height="452"/>
+<path class="l" d="M30 54H450"/>
+<text class="d" x="46" y="45" xml:space="preserve">velocity/policies/mail.send.yaml</text>
+<text x="46" y="80" xml:space="preserve">version: v1</text>
+<text x="46" y="102" xml:space="preserve">policies:</text>
+<text class="h" x="46" y="124" xml:space="preserve">  - id: mail.send</text>
+<text x="46" y="146" xml:space="preserve">    transition: mail.send.v1</text>
+<text x="46" y="168" xml:space="preserve">    capabilities: [mail.send]</text>
+<text class="h" x="46" y="190" xml:space="preserve">    denies:</text>
+<text x="46" y="212" xml:space="preserve">      - input: to</text>
+<text x="46" y="234" xml:space="preserve">        equals: everyone@example.test</text>
+<text x="46" y="256" xml:space="preserve">    requires:</text>
+<text class="h" x="46" y="278" xml:space="preserve">      approvals: [editor]</text>
+<text class="h" x="46" y="300" xml:space="preserve">      unless:</text>
+<text x="46" y="322" xml:space="preserve">        - input: to</text>
+<text x="46" y="344" xml:space="preserve">          starts_with: team-</text>
+<text class="h" x="46" y="366" xml:space="preserve">    budgets:</text>
+<text x="46" y="388" xml:space="preserve">      requests:</text>
+<text x="46" y="410" xml:space="preserve">        limit: 3</text>
+<text x="46" y="432" xml:space="preserve">        window: run</text>
+<text class="h" x="46" y="454" xml:space="preserve">    trace: hashes</text>
+<path class="lh" d="M458 111h10V173h-10"/>
+<path class="lh" d="M468 142.0H500"/>
+<circle class="fill" cx="516" cy="142.0" r="14"/>
+<text class="m inv" x="516" y="147.0" xml:space="preserve">1</text>
+<text class="h" x="542" y="140.0" xml:space="preserve">Who it governs</text>
+<text class="s d" x="542" y="158.0" xml:space="preserve">one transition. id and capability may be left out</text>
+<path class="lh" d="M458 177h10V239h-10"/>
+<path class="lh" d="M468 208.0H500"/>
+<circle class="fill" cx="516" cy="208.0" r="14"/>
+<text class="m inv" x="516" y="213.0" xml:space="preserve">2</text>
+<text class="h" x="542" y="206.0" xml:space="preserve">Never, whoever asks</text>
+<text class="s d" x="542" y="224.0" xml:space="preserve">one match refuses. Looked at first</text>
+<path class="lh" d="M458 265h10V283h-10"/>
+<path class="lh" d="M468 274.0H500"/>
+<circle class="fill" cx="516" cy="274.0" r="14"/>
+<text class="m inv" x="516" y="279.0" xml:space="preserve">3</text>
+<text class="h" x="542" y="272.0" xml:space="preserve">Needs a yes from</text>
+<text class="s d" x="542" y="290.0" xml:space="preserve">the role the call must carry</text>
+<path class="lh" d="M458 287h10V349h-10"/>
+<path class="lh" d="M468 318.0H500"/>
+<circle class="fill" cx="516" cy="318.0" r="14"/>
+<text class="m inv" x="516" y="323.0" xml:space="preserve">4</text>
+<text class="h" x="542" y="316.0" xml:space="preserve">...unless all of this holds</text>
+<text class="s d" x="542" y="334.0" xml:space="preserve">then no approval is needed</text>
+<path class="lh" d="M458 353h10V437h-10"/>
+<path class="lh" d="M468 395.0H500"/>
+<circle class="fill" cx="516" cy="395.0" r="14"/>
+<text class="m inv" x="516" y="400.0" xml:space="preserve">5</text>
+<text class="h" x="542" y="393.0" xml:space="preserve">How often</text>
+<text class="s d" x="542" y="411.0" xml:space="preserve">counted for each monitor</text>
+<path class="lh" d="M458 441h10V459h-10"/>
+<path class="lh" d="M468 450.0H500"/>
+<circle class="fill" cx="516" cy="450.0" r="14"/>
+<text class="m inv" x="516" y="455.0" xml:space="preserve">6</text>
+<text class="h" x="542" y="448.0" xml:space="preserve">What the trace keeps</text>
+<text class="s d" x="542" y="466.0" xml:space="preserve">hashes: a digest in place of each value</text>
+<text class="d" x="30" y="520" xml:space="preserve">six calls, in order</text>
+<text class="d" x="330" y="520" xml:space="preserve">approval</text>
+<text class="d" x="450" y="520" xml:space="preserve">decided by</text>
+<text class="d" x="640" y="520" xml:space="preserve">ends as</text>
+<text x="30" y="554" xml:space="preserve">team-lunch@example.test</text>
+<text class="d" x="330" y="554" xml:space="preserve">none</text>
+<circle class="fill" cx="462" cy="549" r="12"/>
+<text class="m inv" x="462" y="554" xml:space="preserve">4</text>
+<text class="s" x="484" y="554" xml:space="preserve">lets it pass</text>
+<path class="lh" d="M600 549H622"/>
+<path class="tiph" d="M616 542l13 7-13 7z"/>
+<text class="h" x="640" y="554" xml:space="preserve">applied</text>
+<text x="30" y="586" xml:space="preserve">ada@example.test</text>
+<text class="d" x="330" y="586" xml:space="preserve">none</text>
+<circle class="fillbad" cx="462" cy="581" r="12"/>
+<text class="m inv" x="462" y="586" xml:space="preserve">3</text>
+<text class="s" x="484" y="586" xml:space="preserve">is missing</text>
+<path class="lx" d="M600 581H622"/>
+<path class="tipx" d="M616 574l13 7-13 7z"/>
+<text class="x" x="640" y="586" xml:space="preserve">denied: Approval</text>
+<text x="30" y="618" xml:space="preserve">ada@example.test</text>
+<text x="330" y="618" xml:space="preserve">editor</text>
+<circle class="fill" cx="462" cy="613" r="12"/>
+<text class="m inv" x="462" y="618" xml:space="preserve">3</text>
+<text class="s" x="484" y="618" xml:space="preserve">is given</text>
+<path class="lh" d="M600 613H622"/>
+<path class="tiph" d="M616 606l13 7-13 7z"/>
+<text class="h" x="640" y="618" xml:space="preserve">applied</text>
+<text x="30" y="650" xml:space="preserve">everyone@example.test</text>
+<text x="330" y="650" xml:space="preserve">editor</text>
+<circle class="fillbad" cx="462" cy="645" r="12"/>
+<text class="m inv" x="462" y="650" xml:space="preserve">2</text>
+<text class="s" x="484" y="650" xml:space="preserve">matches</text>
+<path class="lx" d="M600 645H622"/>
+<path class="tipx" d="M616 638l13 7-13 7z"/>
+<text class="x" x="640" y="650" xml:space="preserve">denied: InputDenied</text>
+<text x="30" y="682" xml:space="preserve">bo@example.test</text>
+<text x="330" y="682" xml:space="preserve">editor</text>
+<circle class="fill" cx="462" cy="677" r="12"/>
+<text class="m inv" x="462" y="682" xml:space="preserve">3</text>
+<text class="s" x="484" y="682" xml:space="preserve">is given</text>
+<path class="lh" d="M600 677H622"/>
+<path class="tiph" d="M616 670l13 7-13 7z"/>
+<text class="h" x="640" y="682" xml:space="preserve">applied, the third</text>
+<text x="30" y="714" xml:space="preserve">cy@example.test</text>
+<text x="330" y="714" xml:space="preserve">editor</text>
+<circle class="fillbad" cx="462" cy="709" r="12"/>
+<text class="m inv" x="462" y="714" xml:space="preserve">5</text>
+<text class="s" x="484" y="714" xml:space="preserve">is used up</text>
+<path class="lx" d="M600 709H622"/>
+<path class="tipx" d="M616 702l13 7-13 7z"/>
+<text class="x" x="640" y="714" xml:space="preserve">denied: Budget</text>
+</svg>

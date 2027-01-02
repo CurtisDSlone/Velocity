@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Test it - Velocity user guide</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="guide.css">
+<script>try{const t=localStorage.getItem('guide-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<div class="themes" role="radiogroup" aria-label="Theme" hidden><input type="radio" name="theme" value="amber" aria-label="amber" data-name="amber" style="--is:#ffa62b"><input type="radio" name="theme" value="green" aria-label="green" data-name="green" style="--is:#3ddc7f" checked><input type="radio" name="theme" value="ice" aria-label="ice" data-name="ice" style="--is:#3dc8ff"><input type="radio" name="theme" value="plasma" aria-label="plasma" data-name="plasma" style="--is:#ff5a2a"><input type="radio" name="theme" value="mono" aria-label="mono" data-name="mono" style="--is:#d3d7de"><input type="radio" name="theme" value="dracula" aria-label="dracula" data-name="dracula" style="--is:#ff79c6"><input type="radio" name="theme" value="nord" aria-label="nord" data-name="nord" style="--is:#88c0d0"><input type="radio" name="theme" value="gruvbox" aria-label="gruvbox" data-name="gruvbox" style="--is:#fabd2f"><input type="radio" name="theme" value="tokyo-night" aria-label="tokyo-night" data-name="tokyo-night" style="--is:#7aa2f7"><input type="radio" name="theme" value="catppuccin" aria-label="catppuccin" data-name="catppuccin" style="--is:#cba6f7"><input type="radio" name="theme" value="paper" aria-label="paper" data-name="paper" style="--is:#f7f4ea"><input type="radio" name="theme" value="solarized-light" aria-label="solarized-light" data-name="solarized-light" style="--is:#eee8d5"></div>
+<div class="wrap">
+<header id="top">
+<a class="home" href="index.html" aria-label="Velocity user guide"><svg viewBox="0 0 740 120" shape-rendering="crispEdges" aria-hidden="true"><path style="fill:color-mix(in srgb,var(--line) 25%,var(--bg))" d="M10 0h20v10h-20zM60 10h10v10h-10zM20 20h20v10h-20zM40 40h10v10h-10zM20 60h20v10h-20zM70 70h10v10h-10zM30 80h20v10h-20zM70 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 50%,var(--bg))" d="M30 0h20v10h-20zM70 10h10v10h-10zM40 20h10v10h-10zM50 40h10v10h-10zM70 50h10v10h-10zM40 60h20v10h-20zM80 70h10v10h-10zM50 80h20v10h-20zM80 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 75%,var(--bg))" d="M50 0h10v10h-10zM50 20h20v10h-20zM90 30h10v10h-10zM60 40h20v10h-20zM80 50h10v10h-10zM60 60h10v10h-10zM70 80h10v10h-10zM90 90h10v10h-10z"/>
+<path style="fill:var(--line)" d="M60 0h20v10h-20zM80 10h10v10h-10zM70 20h10v10h-10zM80 40h10v10h-10zM90 50h10v10h-10zM70 60h20v10h-20zM90 70h10v10h-10zM80 80h20v10h-20zM100 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 25%,var(--line))" d="M80 0h20v10h-20zM90 10h10v10h-10zM80 20h20v10h-20zM90 40h10v10h-10zM90 60h20v10h-20zM100 70h10v10h-10zM100 80h20v10h-20zM110 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 50%,var(--line))" d="M100 0h10v10h-10zM100 10h10v10h-10zM100 20h10v10h-10zM100 30h10v10h-10zM100 40h10v10h-10zM100 50h10v10h-10zM110 60h10v10h-10zM110 70h10v10h-10zM120 80h10v10h-10zM120 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 50%,var(--dim))" d="M110 0h20v10h-20zM170 0h10v10h-10zM110 10h20v10h-20zM170 10h10v10h-10zM110 20h20v10h-20zM170 20h10v10h-10zM110 30h20v10h-20zM170 30h10v10h-10zM110 40h20v10h-20zM170 40h10v10h-10zM110 50h20v10h-20zM170 50h10v10h-10zM120 60h20v10h-20zM160 60h20v10h-20zM120 70h20v10h-20zM160 70h20v10h-20zM130 80h40v10h-40zM130 90h40v10h-40z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 75%,var(--dim))" d="M180 0h10v10h-10zM200 0h70v10h-70zM280 0h20v10h-20zM180 10h10v10h-10zM200 10h70v10h-70zM280 10h20v10h-20zM180 20h10v10h-10zM200 20h20v10h-20zM280 20h20v10h-20zM180 30h10v10h-10zM200 30h20v10h-20zM280 30h20v10h-20zM180 40h10v10h-10zM200 40h50v10h-50zM280 40h20v10h-20zM180 50h10v10h-10zM200 50h50v10h-50zM280 50h20v10h-20zM200 60h20v10h-20zM280 60h20v10h-20zM200 70h20v10h-20zM280 70h20v10h-20zM200 80h70v10h-70zM280 80h20v10h-20zM200 90h70v10h-70zM280 90h20v10h-20z"/>
+<path style="fill:var(--ink)" d="M370 0h60v10h-60zM370 10h60v10h-60zM360 20h20v10h-20zM420 20h10v10h-10zM360 30h20v10h-20zM420 30h10v10h-10zM360 40h20v10h-20zM420 40h10v10h-10zM360 50h20v10h-20zM420 50h10v10h-10zM360 60h20v10h-20zM420 60h10v10h-10zM360 70h20v10h-20zM420 70h10v10h-10zM300 80h50v10h-50zM370 80h60v10h-60zM300 90h50v10h-50zM370 90h60v10h-60z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 33%,var(--ink))" d="M460 0h60v10h-60zM530 0h20v10h-20zM460 10h60v10h-60zM530 10h20v10h-20zM430 20h10v10h-10zM450 20h20v10h-20zM530 20h20v10h-20zM430 30h10v10h-10zM450 30h20v10h-20zM530 30h20v10h-20zM430 40h10v10h-10zM450 40h20v10h-20zM530 40h20v10h-20zM430 50h10v10h-10zM450 50h20v10h-20zM530 50h20v10h-20zM430 60h10v10h-10zM450 60h20v10h-20zM530 60h20v10h-20zM430 70h10v10h-10zM450 70h20v10h-20zM530 70h20v10h-20zM460 80h60v10h-60zM530 80h20v10h-20zM460 90h60v10h-60zM530 90h20v10h-20z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 67%,var(--ink))" d="M560 0h80v10h-80zM650 0h20v10h-20zM560 10h80v10h-80zM650 10h20v10h-20zM590 20h20v10h-20zM660 20h20v10h-20zM590 30h20v10h-20zM660 30h20v10h-20zM590 40h20v10h-20zM670 40h10v10h-10zM590 50h20v10h-20zM670 50h10v10h-10zM590 60h20v10h-20zM590 70h20v10h-20zM590 80h20v10h-20zM590 90h20v10h-20z"/>
+<path style="fill:var(--hot)" d="M710 0h20v10h-20zM710 10h20v10h-20zM700 20h20v10h-20zM700 30h20v10h-20zM680 40h30v10h-30zM680 50h30v10h-30zM680 60h20v10h-20zM680 70h20v10h-20zM680 80h20v10h-20zM680 90h20v10h-20z"/>
+<path style="fill:none;stroke:color-mix(in srgb,var(--dim) 25%,var(--line));stroke-width:1.5" d="M130 6H137V20M130 14H133V20M190 6H197V20M190 14H193V20M270 6H277V20M270 14H273V20M300 6H307V20M300 14H303V20M430 6H437V20M430 14H433V20M520 6H527V20M520 14H523V20M550 6H557V20M550 14H553V20M640 6H647V20M640 14H643V20M670 6H677V20M670 14H673V20M730 6H737V20M730 14H733V20M133 20v20M137 20v20M193 20v20M197 20v20M230 26H223V40M230 34H227V40M230 26h10M230 34h10M240 26h10M240 34h10M250 26h10M250 34h10M260 26h10M260 34h10M270 34H277V20M270 26H273V20M303 20v20M307 20v20M390 26H383V40M390 34H387V40M390 26h10M390 34h10M400 26h10M400 34h10M410 26h10M410 34h10M440 26H447V40M440 34H443V40M480 26H473V40M480 34H477V40M480 26h10M480 34h10M490 26h10M490 34h10M500 26h10M500 34h10M510 26h10M510 34h10M520 34H527V20M520 26H523V20M553 20v20M557 20v20M570 34H563V20M570 26H567V20M570 26h10M570 34h10M580 26h10M580 34h10M620 26H613V40M620 34H617V40M620 26h10M620 34h10M630 26h10M630 34h10M640 34H647V20M640 26H643V20M660 34H653V20M660 26H657V20M680 26H687V40M680 34H683V40M730 26H723V40M730 34H727V40M730 34H737V20M730 26H733V20M133 40v20M137 40v20M193 40v20M197 40v20M250 46H257V60M250 54H253V60M303 40v20M307 40v20M383 40v20M387 40v20M443 40v20M447 40v20M473 40v20M477 40v20M553 40v20M557 40v20M613 40v20M617 40v20M670 54H663V40M670 46H667V40M720 46H713V60M720 54H717V60M720 54H727V40M720 46H723V40M140 66H147V80M140 74H143V80M190 66H183V80M190 74H187V80M190 74H197V60M190 66H193V60M230 66H223V80M230 74H227V80M230 66h10M230 74h10M240 66h10M240 74h10M250 74H257V60M250 66H253V60M303 60v20M307 60v20M383 60v20M387 60v20M443 60v20M447 60v20M473 60v20M477 60v20M553 60v20M557 60v20M613 60v20M617 60v20M680 74H673V60M680 66H677V60M710 66H703V80M710 74H707V80M710 74H717V60M710 66H713V60M180 86H173V100M180 94H177V100M180 94H187V80M180 86H183V80M270 86H277V100M270 94H273V100M350 86H357V100M350 94H353V100M370 94H363V80M370 86H367V80M440 86H433V100M440 94H437V100M440 94H447V80M440 86H443V80M460 94H453V80M460 86H457V80M520 86H527V100M520 94H523V100M553 80v20M557 80v20M613 80v20M617 80v20M703 80v20M707 80v20M140 114H133V100M140 106H137V100M140 106h10M140 114h10M150 106h10M150 114h10M160 106h10M160 114h10M170 114H177V100M170 106H173V100M210 114H203V100M210 106H207V100M210 106h10M210 114h10M220 106h10M220 114h10M230 106h10M230 114h10M240 106h10M240 114h10M250 106h10M250 114h10M260 106h10M260 114h10M270 114H277V100M270 106H273V100M290 114H283V100M290 106H287V100M290 106h10M290 114h10M300 106h10M300 114h10M310 106h10M310 114h10M320 106h10M320 114h10M330 106h10M330 114h10M340 106h10M340 114h10M350 114H357V100M350 106H353V100M380 114H373V100M380 106H377V100M380 106h10M380 114h10M390 106h10M390 114h10M400 106h10M400 114h10M410 106h10M410 114h10M420 106h10M420 114h10M430 114H437V100M430 106H433V100M470 114H463V100M470 106H467V100M470 106h10M470 114h10M480 106h10M480 114h10M490 106h10M490 114h10M500 106h10M500 114h10M510 106h10M510 114h10M520 114H527V100M520 106H523V100M540 114H533V100M540 106H537V100M540 106h10M540 114h10M550 114H557V100M550 106H553V100M600 114H593V100M600 106H597V100M600 106h10M600 114h10M610 114H617V100M610 106H613V100M690 114H683V100M690 106H687V100M690 106h10M690 114h10M700 114H707V100M700 106H703V100"/></svg></a><p class="part">How to</p><h1>Test it<i></i></h1>
+<p>A test in a Velocity program does two jobs. It asserts what you thought of, and it leaves a <b>trace</b>, the monitor's record of every call, which catches what you did not think of. After this page your tests cover each way a call can end, you can script the awkward answers of the outside world, a generated suite checks the rules for you, and nothing in your traces changes by itself.</p>
+<p>The steps add tests to the <code class=nb>notices</code> program of <a href="first-program.html">Your first program</a>. A test goes at the end of <code>mod tests</code>, in <code>src/notifier.rs</code>. Work on a branch, since other pages start from the program without these tests: <code>git switch -c tests</code>.</p>
+</header>
+<div class="cols">
+<nav aria-label="Guide"><label>Search<input type="search" placeholder="type / to search" autocomplete="off"></label><div class="found" hidden></div><div class="tree"><h3>Start</h3><ol><li><a href="index.html">Velocity user guide</a></li><li><a href="install.html">Install and create a project</a></li><li><a href="first-program.html">Your first program</a></li><li><a href="change-and-accept.html">Change it, and accept what it does</a></li><li><a href="with-an-agent.html">Work with an agent</a></li><li><a href="walkthrough.html">Walk through a real app</a></li></ol><h3>Ideas</h3><ol><li><a href="monitor.html">The monitor</a></li><li><a href="pieces.html">Pieces</a></li><li><a href="policies.html">Policies</a></li><li><a href="traces.html">Traces</a></li><li><a href="checking.html">Checking</a></li><li><a href="state.html">State contracts</a></li><li><a href="rules-between-components.html">Rules between components</a></li><li><a href="store.html">The store</a></li><li><a href="modules.html">Module boundaries</a></li><li><a href="specs.html">Specs</a></li></ol><h3>How to</h3><ol><li><a href="use-a-crate.html">Use a crate</a></li><li><a href="test-it.html" aria-current=page>Test it</a><ol><li><a href="#1-assert-how-it-ended-not-only-that-it-failed">1. Assert how it ended, not only that it failed</a></li><li><a href="#2-spend-the-budget">2. Spend the budget</a></li><li><a href="#3-script-what-the-outside-world-answers">3. Script what the outside world answers</a></li><li><a href="#4-let-the-rules-test-themselves">4. Let the rules test themselves</a></li><li><a href="#5-keep-the-trace-still">5. Keep the trace still</a></li><li><a href="#6-say-which-files-a-test-reads">6. Say which files a test reads</a></li><li><a href="#7-read-what-they-left">7. Read what they left</a></li><li><a href="#what-a-pass-does-not-show">What a pass does not show</a></li><li><a href="#when-it-goes-wrong">When it goes wrong</a></li></ol></li><li><a href="keep-state.html">Keep state in a component</a></li><li><a href="stream-and-cancel.html">Stream and cancel</a></li><li><a href="investigate.html">Investigate</a></li><li><a href="review-and-approve.html">Review and approve</a></li><li><a href="recover.html">Recover</a></li><li><a href="go-to-production.html">Go to production</a></li><li><a href="write-a-spec.html">Write a spec</a></li><li><a href="release.html">Release</a></li></ol><h3>Look up</h3><ol><li><a href="commands.html">Commands</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="policy-files.html">Policy files</a></li><li><a href="attributes.html">Attributes</a></li><li><a href="check-report.html">Check report</a></li><li><a href="refusals.html">Refusals</a></li><li><a href="glossary.html">Glossary</a></li></ol></div></nav>
+<main>
+<section id="1-assert-how-it-ended-not-only-that-it-failed">
+<h2>1. Assert how it ended, not only that it failed</h2>
+<p>A call that fails can fail for the wrong reason. <code>an_empty_notice_is_rejected</code> from the first program asks for <code class=nb>is_err()</code>, and that would still pass if the editor's approval went missing. Replace its last line, and ask for the ending you mean:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>        assert!(matches!(
+            notifier.notice_post(monitor, &amp;call, <span class="s">" "</span>.into()),
+            Err(TransitionError::Rejected { .. })
+        ));</code></pre></div>
+<table><thead><tr><th scope="col">To say</th><th scope="col">Match</th></tr></thead><tbody><tr><td data-l="To say">your code refused it</td><td data-l="Match"><code>Err(TransitionError::Rejected { reason, .. })</code></td></tr><tr><td data-l="To say">a rule refused it, and your code never ran</td><td data-l="Match"><code>Err(TransitionError::Denied { reason: Denial::Approval, .. })</code></td></tr><tr><td data-l="To say">nobody can tell whether it happened</td><td data-l="Match"><code>Err(TransitionError::Unknown { .. })</code></td></tr><tr><td data-l="To say">it ran</td><td data-l="Match"><code class=nb>Ok(receipt)</code>, and then look at <code class=nb>receipt.output</code></td></tr></tbody></table>
+<p>The reasons under <code class=nb>Denied</code> are listed in <a href="refusals.html">Refusals</a>.</p>
+</section>
+<section id="2-spend-the-budget">
+<h2>2. Spend the budget</h2>
+<p>The policy says <code>limit: 2</code>, and nothing tests it. So somebody can raise it and every test will still pass. One call past the limit pins it down:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>    #[velocity::test]
+    fn the_third_notice_is_past_the_limit(
+        monitor: &amp;mut LocalTransitionMonitor,
+        session: &amp;mut Session,
+    ) {
+        let notifier = Notifier { notices: FakeNotices };
+        for text in [<span class="s">"one"</span>, <span class="s">"two"</span>] {
+            let call = session.invocation(monitor, <span class="s">"post"</span>).approved_by(<span class="s">"editor"</span>);
+            notifier.notice_post(monitor, &amp;call, text.into()).expect(<span class="s">"within the limit"</span>);
+        }
+        let call = session.invocation(monitor, <span class="s">"post"</span>).approved_by(<span class="s">"editor"</span>);
+        assert!(matches!(
+            notifier.notice_post(monitor, &amp;call, <span class="s">"three"</span>.into()),
+            Err(TransitionError::Denied { reason: Denial::Budget, .. })
+        ));
+    }</code></pre></div>
+<p>As a rule of thumb, write one test for each line you would want a reviewer to read: the call that works, the missing approval, the spent budget, a step from the wrong <a href="state.html">state</a>, a guard that is not met, and each <code class=nb>Err</code> your own code returns.</p>
+</section>
+<section id="3-script-what-the-outside-world-answers">
+<h2>3. Script what the outside world answers</h2>
+<p><code class=nb>FakeNotices</code> always says 1. To see what the program does when the board is full, record the answer. Put <code class=nb>#[replay]</code> on the port trait, above <code>pub trait Notices</code>:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>#[velocity::replay(port = PORT)]</code></pre></div>
+<p>That generates a third binding, <code class=nb>ReplayNotices</code>, with one <code class=nb>on_&lt;method&gt;</code> for each method of the trait. Each call to it records the next call to expect and the answer to give. In <code>mod tests</code>, make its imports these:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>    use crate::composition::policies;
+    use velocity::{
+        CompositionDescriptor, Denial, LocalTransitionMonitor, Session, TransitionError,
+    };</code></pre></div>
+<p>Then add a composition that uses the replay, and a test on it:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>    <span class="c">/// The same application, answering from a recording.</span>
+    fn replayed() -&gt; CompositionDescriptor {
+        CompositionDescriptor::new(<span class="s">"notices"</span>, &amp;policies()).with::&lt;Notifier&lt;ReplayNotices&gt;&gt;()
+    }
+
+    #[velocity::test(composition = replayed())]
+    fn a_full_board_is_reported(monitor: &amp;mut LocalTransitionMonitor, session: &amp;mut Session) {
+        let notifier = Notifier {
+            notices: ReplayNotices::new()
+                .on_post(<span class="s">"Lunch is at noon"</span>, Ok(7))
+                .on_post(<span class="s">"Bring a chair"</span>, Err(<span class="s">"the board is full"</span>.into())),
+        };
+        let call = session.invocation(monitor, <span class="s">"post"</span>).approved_by(<span class="s">"editor"</span>);
+        let first = notifier.notice_post(monitor, &amp;call, <span class="s">"Lunch is at noon"</span>.into());
+        assert_eq!(first.expect(<span class="s">"posted"</span>).output, 7);
+
+        let call = session.invocation(monitor, <span class="s">"post"</span>).approved_by(<span class="s">"editor"</span>);
+        let second = notifier.notice_post(monitor, &amp;call, <span class="s">"Bring a chair"</span>.into());
+        assert!(matches!(
+            second,
+            Err(TransitionError::Rejected { reason, .. }) if reason == <span class="s">"the board is full"</span>
+        ));
+        assert_eq!(notifier.notices.remaining(), 0);
+    }</code></pre></div>
+<figure><div class="art" tabindex="0" role="group" aria-label="A replay binding drawn as a tape under a reading head, with one call that matches and one that does not"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" role="img" aria-label="A replay binding as a tape under a reading head. Each call is held against the next entry on the tape. The same call gets the recorded answer and the tape moves on. Any other call is refused as diverged.">
+<style>
+#tap-strip{animation:tap-run 8s ease-in-out infinite}
+@keyframes tap-run{0%,40%{transform:translateX(0)}50%,92%{transform:translateX(-290px)}100%{transform:translateX(0)}}
+#tap-wa,#tap-wb{animation:tap-turn 8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tap-turn{0%,40%{transform:rotate(0)}50%,92%{transform:rotate(-240deg)}100%{transform:rotate(0)}}
+@media(prefers-reduced-motion:reduce){#tap-strip,#tap-wa,#tap-wb{animation:none}}
+</style>
+<clipPath id="tap-window"><rect x="124" y="20" width="712" height="250"/></clipPath>
+<text class="d s" x="16" y="58">your code</text><text class="d s" x="16" y="76">calls</text>
+<g clip-path="url(#tap-window)"><g id="tap-strip">
+<path class="l" d="M124 118H1200M124 212H1200"/>
+<text x="150" y="58">post("Lunch is at noon")</text><text x="440" y="58">post("Bring two chairs")</text>
+<path class="lh" d="M275 70V112"/><path class="tiph" d="M268 110h14l-7 12z"/><path class="lx" d="M565 70V112"/><path class="tipx" d="M558 110h14l-7 12z"/>
+<rect class="box" x="150" y="128" width="250" height="74"/><text class="d s" x="164" y="150">.on_post(</text><text class="s" x="164" y="169">"Lunch is at noon",</text><text class="s h" x="164" y="189">Ok(7))</text>
+<rect class="box" x="440" y="128" width="250" height="74"/><text class="d s" x="454" y="150">.on_post(</text><text class="s" x="454" y="169">"Bring a chair",</text><text class="s x" x="454" y="189">Err("the board is full"))</text>
+<rect class="dash" x="730" y="128" width="250" height="74"/><text class="d s" x="744" y="169">nothing more was recorded</text>
+<text class="s" x="150" y="244">the same: answered with 7</text><text class="s x" x="440" y="244">not the same: refused</text>
+</g></g>
+<path class="lh" d="M138 142V120H160M390 120H412V142M138 188V210H160M390 210H412V188"/>
+<g id="tap-wa"><circle class="box" cx="70" cy="165" r="48"/><circle class="l" cx="70" cy="165" r="16"/><path class="l" d="M70 149v-22M84 173l19 11M56 173l-19 11"/></g>
+<g id="tap-wb"><circle class="box" cx="890" cy="165" r="48"/><circle class="l" cx="890" cy="165" r="16"/><path class="l" d="M890 149v-22M904 173l19 11M876 173l-19 11"/></g>
+<text class="h" x="30" y="302">the record</text>
+<text class="s" x="30" y="328">#1 notice.post.v1 ... [ReplayNotices Replay] ... -> applied</text>
+<text class="s" x="30" y="350">#2 notice.post.v1 ... [ReplayNotices Replay] ... -> rejected:</text>
+<text class="s x" x="30" y="370">replay diverged: recorded post {"text":"Bring a chair"}, but post {"text":"Bring two chairs"} was asked</text>
+</svg></div><figcaption>The tape pins the calls, their arguments and their order. Anything else is refused.</figcaption></figure>
+<p><code class=nb>remaining()</code> is the number of recorded calls nobody asked for. Without that last line, a program that stopped after the first post would pass.</p>
+<p>Which stand-in to use:</p>
+<table><thead><tr><th scope="col">Use</th><th scope="col">When</th></tr></thead><tbody><tr><td data-l="Use">a fake you write, like <code class=nb>FakeNotices</code></td><td data-l="When">one plain answer will do. Also for a dry run of the program</td></tr><tr><td data-l="Use"><code><span class="nb">#[</span>velocity::replay]</code></td><td data-l="When">the test should pin the exact calls in order</td></tr><tr><td data-l="Use"><code><span class="nb">#[</span>velocity::fake(port = PORT)]</code></td><td data-l="When">the answer depends on the arguments, or the binding must do something while it answers, such as <a href="stream-and-cancel.html">send pieces of a stream</a>. It generates <code>FakeNotices::new().on_post(|text| ..)</code> from closures, so it replaces a fake of that name</td></tr></tbody></table>
+<p><a href="attributes.html">Attributes</a> has the details of both.</p>
+</section>
+<section id="4-let-the-rules-test-themselves">
+<h2>4. Let the rules test themselves</h2>
+<p>The composition and the policies already say which calls are allowed. <code class=nb>velocity-test</code> reads them and makes the calls for you. Add it, with a runtime, because the suite is <code class=nb>async</code>:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo add --dev velocity-test --path=<span class="s">"$checkout/crates/velocity-test"</span>
+cargo add --dev tokio --features macros,rt</code></pre></div>
+<p><code class=nb>$checkout</code> is your copy of the Velocity repository, as in <a href="install.html">Install</a>. Then:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>    #[tokio::test]
+    async fn the_rules_hold_for_every_call() {
+        let composition = crate::composition::composition();
+        let policies = policies();
+        let suite = velocity_test::Suite::new(&amp;composition, &amp;policies, <span class="s">"Notifier"</span>)
+            .expect(<span class="s">"a composition with no production binding"</span>)
+            .with_budget_steps(2);
+        let coverage = suite
+            .verify(
+                || Notifier { notices: FakeNotices },
+                async |notifier, id, monitor, call| match id {
+                    NOTICE_POST =&gt; notifier
+                        .notice_post(monitor, call, <span class="s">"generated"</span>.into())
+                        .map(|receipt| receipt.evidence),
+                    _ =&gt; panic!(<span class="s">"no call written for {id}"</span>),
+                },
+            )
+            .await
+            .expect(<span class="s">"the policy and the states hold"</span>);
+        assert_eq!((coverage.applied, coverage.approval, coverage.budget), (1, 1, 1));
+    }</code></pre></div>
+<p>You supply two things: a fresh component, and a <code class=nb>match</code> from each transition's ID to the method that runs it, with fixed inputs. The suite supplies the rest.</p>
+<figure><div class="art" tabindex="0" role="group" aria-label="The seven calls the suite makes for one case, with the line each left in the trace"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-label="The seven calls the generated suite makes for one case, left to right: a stale one, one with no approval, the good one, the same again, the same key with another request, one more within the limit, and one past it. Below each is the line it left.">
+<text class="d" x="30" y="36">one case of the suite: notice.post.v1, on a fresh component and a fresh monitor</text>
+<path class="l" d="M30 220H920"/><path class="tip" d="M918 212l14 8-14 8z"/>
+<g>
+<path class="lx" d="M84 112V214"/><circle class="tipx" cx="84" cy="220" r="8"/>
+<path class="lx" d="M212 112V214"/><circle class="tipx" cx="212" cy="220" r="8"/>
+<path class="lh" d="M340 112V212"/><circle class="tiph" cx="340" cy="220" r="11"/>
+<path class="l" d="M468 112V212"/><circle class="l" cx="468" cy="220" r="8" fill="none"/>
+<path class="lx" d="M596 112V214"/><circle class="tipx" cx="596" cy="220" r="8"/>
+<path class="lh" d="M724 112V212"/><circle class="tiph" cx="724" cy="220" r="11"/>
+<path class="lx" d="M852 112V214"/><circle class="tipx" cx="852" cy="220" r="8"/>
+</g>
+<text class="h s m" x="84" y="82">prepared for</text><text class="h s m" x="84" y="100">an old state</text>
+<text class="h s m" x="212" y="82">with no</text><text class="h s m" x="212" y="100">approval</text>
+<text class="h s m" x="340" y="82">as it</text><text class="h s m" x="340" y="100">should be</text>
+<text class="h s m" x="468" y="82">the very same</text><text class="h s m" x="468" y="100">call again</text>
+<text class="h s m" x="596" y="82">its key, but</text><text class="h s m" x="596" y="100">a new request</text>
+<text class="h s m" x="724" y="82">one more,</text><text class="h s m" x="724" y="100">to the limit</text>
+<text class="h s m" x="852" y="82">one past</text><text class="h s m" x="852" y="100">the limit</text>
+<text class="s m x" x="84" y="254">#1 denied</text><text class="s m x" x="84" y="272">StateConflict</text>
+<text class="s m x" x="212" y="254">#2 denied</text><text class="s m x" x="212" y="272">Approval</text>
+<text class="s m" x="340" y="254">#3 applied</text>
+<text class="s m d" x="468" y="254">no line: the</text><text class="s m d" x="468" y="272">first receipt</text>
+<text class="s m x" x="596" y="254">#4 denied</text><text class="s m x" x="596" y="272">Idempotency-</text><text class="s m x" x="596" y="290">Conflict</text>
+<text class="s m" x="724" y="254">#5 applied</text>
+<text class="s m x" x="852" y="254">#6 denied</text><text class="s m x" x="852" y="272">Budget</text>
+<path class="l" d="M30 322H930"/>
+<text class="d s" x="30" y="350">counted in</text>
+<text class="s m" x="84" y="374">stale 1</text><text class="s m h" x="212" y="374">approval 1</text><text class="s m h" x="340" y="374">applied 1</text><text class="s m" x="468" y="374">retries 1</text><text class="s m" x="596" y="374">conflicts 1</text><text class="s m" x="724" y="374">setup calls 1</text><text class="s m h" x="852" y="374">budget 1</text>
+<text class="d s" x="30" y="416">A component with states gets one case for each state it can reach and each transition.</text>
+<circle class="dot" r="6"><animateMotion dur="7s" repeatCount="indefinite" path="M30 220H920"/></circle>
+</svg></div><figcaption>Seven calls, six lines. The exact repeat got the first receipt back, so nothing ran and nothing was written.</figcaption></figure>
+<ul><li><b>Assert the counts.</b> They are how you know that a case was tried and not skipped.</li><li><b><code>with_budget_steps(n)</code></b> lets the suite make up to <code class=nb>n</code> more calls to reach a limit. With the default, 0, a limit of 2 is never reached and <code>coverage.budget</code> stays 0.</li><li><b>States multiply.</b> A component with four states and three transitions gets twelve cases, each reached by the shortest path. <code>coverage.unreachable</code> lists states no path reaches.</li><li><b>It does not know what your program is for.</b> It checks that calls are allowed and refused as written, and nothing about the answer. Keep your own tests for that.</li></ul>
+</section>
+<section id="5-keep-the-trace-still">
+<h2>5. Keep the trace still</h2>
+<p>Traces are compared byte for byte. Anything that differs from run to run looks like changed behavior, and after a few of those nobody reads the diff any more. This is one process ID in a notice, after an edit somewhere else entirely:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w" style="--n:2">  - in  {"text":"Lunch, from process 3754408"}
+</span><span class="w" style="--n:2">  + in  {"text":"Lunch, from process 3754724"}</span></code></pre></div>
+<table><thead><tr><th scope="col">Source of noise</th><th scope="col">What to do</th></tr></thead><tbody><tr><td data-l="Source of noise">request IDs</td><td data-l="What to do">nothing: <code><span class="nb">#[</span>velocity::test]</code> gives the session the test's name. A session you make yourself needs a fixed ID</td></tr><tr><td data-l="Source of noise">the time, a random value, a new ID</td><td data-l="What to do">take it through a port, and let the fake answer with a constant</td></tr><tr><td data-l="Source of noise">a temporary directory</td><td data-l="What to do">keep the path in the binding, as <code class=nb>FileNotices</code> does, and not in what goes into a transition or comes out</td></tr><tr><td data-l="Source of noise">the order of a <code class=nb>HashMap</code></td><td data-l="What to do">sort it, or use a <code class=nb>BTreeMap</code></td></tr><tr><td data-l="Source of noise">an error text with a path or number in it</td><td data-l="What to do">make the binding say it in your own words</td></tr></tbody></table>
+<p>And do not sleep in a test. Every check that changes something runs them all.</p>
+</section>
+<section id="6-say-which-files-a-test-reads">
+<h2>6. Say which files a test reads</h2>
+<p>The check reuses a pass until something changes that the test was built from. A file that a test opens while it runs is not part of the build. Make one, and a test that reads it:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>mkdir fixtures
+printf <span class="s">'Lunch is at noon\nBring a chair\n'</span> &gt; fixtures/notices.txt</code></pre></div>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>    #[velocity::test]
+    fn every_notice_in_the_file_can_be_posted(
+        monitor: &amp;mut LocalTransitionMonitor,
+        session: &amp;mut Session,
+    ) {
+        let notifier = Notifier { notices: FakeNotices };
+        let path = concat!(env!(<span class="s">"CARGO_MANIFEST_DIR"</span>), <span class="s">"/fixtures/notices.txt"</span>);
+        for line in std::fs::read_to_string(path).expect(<span class="s">"the fixture"</span>).lines() {
+            let call = session.invocation(monitor, <span class="s">"post"</span>).approved_by(<span class="s">"editor"</span>);
+            notifier.notice_post(monitor, &amp;call, line.into()).expect(<span class="s">"may be posted"</span>);
+        }
+    }</code></pre></div>
+<p>Run <code>cargo fmt</code> and <code>cargo velocity check</code> once, so that the pass is stored. Now add a third line to the file, which is one more than the policy allows, and check again:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>echo <span class="s">"Free cake"</span> &gt;&gt; fixtures/notices.txt
+cargo velocity check</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">...
+</span><span class="w">verification=passed review=clear
+</span><span class="w">unlisted read: src/notifier.rs:199 names fixtures/notices.txt, which test notices does not list under inputs
+</span><span class="w">ran=0 reused=1 failed=0
+</span><span class="w">...</span></code></pre></div>
+<p>It passes, and it should not: nothing was run. <code>cargo test</code> fails on the same file. The <code>unlisted read</code> line is the check telling you why. Do what it says, in the <code class=nb>[[tests]]</code> entry of <code class=nb>Velocity.toml</code>:</p>
+<div class="code"><div class="bar"><span>toml</span><button type="button">Copy</button></div><pre tabindex=0><code>inputs = [<span class="s">"fixtures"</span>]</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">...
+</span><span class="w">test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+</span><span class="w">
+</span><span class="w" style="--n:2">  changed: fixtures
+</span><span class="w">...
+</span><span class="w"><span class="no">verification=failed</span> review=available</span></code></pre></div>
+<p>Take the third line out again and it passes. The check finds such reads by looking at the text of your tests, and it misses a path that is put together at run time. So list what you know.</p>
+</section>
+<section id="7-read-what-they-left">
+<h2>7. Read what they left</h2>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity check
+cargo velocity show .velocity-store notices</code></pre></div>
+<p>Read the traces once, as a stranger would. A missing refusal is easier to see there than in the test file. When they show what you want, <a href="review-and-approve.html">approve them</a>, and from then on any difference is reported against your approval. To follow the other pages, commit this on its branch first and go back with <code>git switch -</code>.</p>
+<p>Two lists in <code>cargo velocity check <span class="nb">--j</span>son</code> say what you forgot: <code>transitions_without_evidence</code>, which no test crosses, and <code>tests_without_evidence</code>, which never reached a monitor.</p>
+</section>
+<section id="what-a-pass-does-not-show">
+<h2>What a pass does not show</h2>
+<ul><li><b>That a real binding works.</b> Every test here used a stand-in. <a href="go-to-production.html#1-exercise-the-real-binding">Go to production</a> deals with that.</li><li><b>That an unapproved trace is right.</b> Without a baseline, "passed" means that your assertions held.</li></ul>
+</section>
+<section id="when-it-goes-wrong">
+<h2>When it goes wrong</h2>
+<table><thead><tr><th scope="col">You see</th><th scope="col">It means</th></tr></thead><tbody><tr><td data-l="You see"><code>replay diverged: recorded post ..., but post ... was asked</code></td><td data-l="It means">the program made another call than the next one recorded. The two are printed: decide which is right</td></tr><tr><td data-l="You see"><code>replay diverged: nothing more was recorded</code></td><td data-l="It means">the program made one call too many</td></tr><tr><td data-l="You see"><code>... was called outside the monitor: port notice.out may only be used from a <span class="nb">#[</span>transition] method</code></td><td data-l="It means">a test called a binding directly. Call the transition, or for a test of the binding itself wrap it in <code>velocity::outside_monitor(PORT, || ..)</code></td></tr><tr><td data-l="You see"><code>denied: StateConflict</code> in a test</td><td data-l="It means">the invocation was made before another call changed the state. Make each one just before its call</td></tr><tr><td data-l="You see"><code>use a test composition without production bindings</code></td><td data-l="It means"><code class=nb>Suite::new</code> was given <code class=nb>production()</code></td></tr><tr><td data-l="You see">a trace that is <code class=nb>CHANGED</code> on every check</td><td data-l="It means">see <a href="#5-keep-the-trace-still">step 5</a></td></tr><tr><td data-l="You see">the trace names <code class=nb>FakeNotices</code>, and the test used something else</td><td data-l="It means">the composition names the fake. Give the test its own with <code><span class="nb">#[</span>velocity::test(composition = ..)]</code></td></tr></tbody></table>
+<p class=more><em>More: <a href="traces.html">Traces</a>, <a href="checking.html">Checking</a>, <a href="attributes.html">Attributes</a>.</em></p>
+</section>
+<div class="turn"><a rel="prev" href="use-a-crate.html"><small>Before</small>Use a crate</a><a rel="next" href="keep-state.html"><small>Next</small>Keep state in a component</a></div>
+</main>
+</div>
+</div>
+<div class="glass"></div>
+<footer><span id="at">Test it</span><span id="pc"></span><a href="#top">Top</a></footer>
+<script src="search.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

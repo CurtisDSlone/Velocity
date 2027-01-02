@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Attributes - Velocity user guide</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="guide.css">
+<script>try{const t=localStorage.getItem('guide-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<div class="themes" role="radiogroup" aria-label="Theme" hidden><input type="radio" name="theme" value="amber" aria-label="amber" data-name="amber" style="--is:#ffa62b"><input type="radio" name="theme" value="green" aria-label="green" data-name="green" style="--is:#3ddc7f" checked><input type="radio" name="theme" value="ice" aria-label="ice" data-name="ice" style="--is:#3dc8ff"><input type="radio" name="theme" value="plasma" aria-label="plasma" data-name="plasma" style="--is:#ff5a2a"><input type="radio" name="theme" value="mono" aria-label="mono" data-name="mono" style="--is:#d3d7de"><input type="radio" name="theme" value="dracula" aria-label="dracula" data-name="dracula" style="--is:#ff79c6"><input type="radio" name="theme" value="nord" aria-label="nord" data-name="nord" style="--is:#88c0d0"><input type="radio" name="theme" value="gruvbox" aria-label="gruvbox" data-name="gruvbox" style="--is:#fabd2f"><input type="radio" name="theme" value="tokyo-night" aria-label="tokyo-night" data-name="tokyo-night" style="--is:#7aa2f7"><input type="radio" name="theme" value="catppuccin" aria-label="catppuccin" data-name="catppuccin" style="--is:#cba6f7"><input type="radio" name="theme" value="paper" aria-label="paper" data-name="paper" style="--is:#f7f4ea"><input type="radio" name="theme" value="solarized-light" aria-label="solarized-light" data-name="solarized-light" style="--is:#eee8d5"></div>
+<div class="wrap">
+<header id="top">
+<a class="home" href="index.html" aria-label="Velocity user guide"><svg viewBox="0 0 740 120" shape-rendering="crispEdges" aria-hidden="true"><path style="fill:color-mix(in srgb,var(--line) 25%,var(--bg))" d="M10 0h20v10h-20zM60 10h10v10h-10zM20 20h20v10h-20zM40 40h10v10h-10zM20 60h20v10h-20zM70 70h10v10h-10zM30 80h20v10h-20zM70 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 50%,var(--bg))" d="M30 0h20v10h-20zM70 10h10v10h-10zM40 20h10v10h-10zM50 40h10v10h-10zM70 50h10v10h-10zM40 60h20v10h-20zM80 70h10v10h-10zM50 80h20v10h-20zM80 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 75%,var(--bg))" d="M50 0h10v10h-10zM50 20h20v10h-20zM90 30h10v10h-10zM60 40h20v10h-20zM80 50h10v10h-10zM60 60h10v10h-10zM70 80h10v10h-10zM90 90h10v10h-10z"/>
+<path style="fill:var(--line)" d="M60 0h20v10h-20zM80 10h10v10h-10zM70 20h10v10h-10zM80 40h10v10h-10zM90 50h10v10h-10zM70 60h20v10h-20zM90 70h10v10h-10zM80 80h20v10h-20zM100 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 25%,var(--line))" d="M80 0h20v10h-20zM90 10h10v10h-10zM80 20h20v10h-20zM90 40h10v10h-10zM90 60h20v10h-20zM100 70h10v10h-10zM100 80h20v10h-20zM110 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 50%,var(--line))" d="M100 0h10v10h-10zM100 10h10v10h-10zM100 20h10v10h-10zM100 30h10v10h-10zM100 40h10v10h-10zM100 50h10v10h-10zM110 60h10v10h-10zM110 70h10v10h-10zM120 80h10v10h-10zM120 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 50%,var(--dim))" d="M110 0h20v10h-20zM170 0h10v10h-10zM110 10h20v10h-20zM170 10h10v10h-10zM110 20h20v10h-20zM170 20h10v10h-10zM110 30h20v10h-20zM170 30h10v10h-10zM110 40h20v10h-20zM170 40h10v10h-10zM110 50h20v10h-20zM170 50h10v10h-10zM120 60h20v10h-20zM160 60h20v10h-20zM120 70h20v10h-20zM160 70h20v10h-20zM130 80h40v10h-40zM130 90h40v10h-40z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 75%,var(--dim))" d="M180 0h10v10h-10zM200 0h70v10h-70zM280 0h20v10h-20zM180 10h10v10h-10zM200 10h70v10h-70zM280 10h20v10h-20zM180 20h10v10h-10zM200 20h20v10h-20zM280 20h20v10h-20zM180 30h10v10h-10zM200 30h20v10h-20zM280 30h20v10h-20zM180 40h10v10h-10zM200 40h50v10h-50zM280 40h20v10h-20zM180 50h10v10h-10zM200 50h50v10h-50zM280 50h20v10h-20zM200 60h20v10h-20zM280 60h20v10h-20zM200 70h20v10h-20zM280 70h20v10h-20zM200 80h70v10h-70zM280 80h20v10h-20zM200 90h70v10h-70zM280 90h20v10h-20z"/>
+<path style="fill:var(--ink)" d="M370 0h60v10h-60zM370 10h60v10h-60zM360 20h20v10h-20zM420 20h10v10h-10zM360 30h20v10h-20zM420 30h10v10h-10zM360 40h20v10h-20zM420 40h10v10h-10zM360 50h20v10h-20zM420 50h10v10h-10zM360 60h20v10h-20zM420 60h10v10h-10zM360 70h20v10h-20zM420 70h10v10h-10zM300 80h50v10h-50zM370 80h60v10h-60zM300 90h50v10h-50zM370 90h60v10h-60z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 33%,var(--ink))" d="M460 0h60v10h-60zM530 0h20v10h-20zM460 10h60v10h-60zM530 10h20v10h-20zM430 20h10v10h-10zM450 20h20v10h-20zM530 20h20v10h-20zM430 30h10v10h-10zM450 30h20v10h-20zM530 30h20v10h-20zM430 40h10v10h-10zM450 40h20v10h-20zM530 40h20v10h-20zM430 50h10v10h-10zM450 50h20v10h-20zM530 50h20v10h-20zM430 60h10v10h-10zM450 60h20v10h-20zM530 60h20v10h-20zM430 70h10v10h-10zM450 70h20v10h-20zM530 70h20v10h-20zM460 80h60v10h-60zM530 80h20v10h-20zM460 90h60v10h-60zM530 90h20v10h-20z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 67%,var(--ink))" d="M560 0h80v10h-80zM650 0h20v10h-20zM560 10h80v10h-80zM650 10h20v10h-20zM590 20h20v10h-20zM660 20h20v10h-20zM590 30h20v10h-20zM660 30h20v10h-20zM590 40h20v10h-20zM670 40h10v10h-10zM590 50h20v10h-20zM670 50h10v10h-10zM590 60h20v10h-20zM590 70h20v10h-20zM590 80h20v10h-20zM590 90h20v10h-20z"/>
+<path style="fill:var(--hot)" d="M710 0h20v10h-20zM710 10h20v10h-20zM700 20h20v10h-20zM700 30h20v10h-20zM680 40h30v10h-30zM680 50h30v10h-30zM680 60h20v10h-20zM680 70h20v10h-20zM680 80h20v10h-20zM680 90h20v10h-20z"/>
+<path style="fill:none;stroke:color-mix(in srgb,var(--dim) 25%,var(--line));stroke-width:1.5" d="M130 6H137V20M130 14H133V20M190 6H197V20M190 14H193V20M270 6H277V20M270 14H273V20M300 6H307V20M300 14H303V20M430 6H437V20M430 14H433V20M520 6H527V20M520 14H523V20M550 6H557V20M550 14H553V20M640 6H647V20M640 14H643V20M670 6H677V20M670 14H673V20M730 6H737V20M730 14H733V20M133 20v20M137 20v20M193 20v20M197 20v20M230 26H223V40M230 34H227V40M230 26h10M230 34h10M240 26h10M240 34h10M250 26h10M250 34h10M260 26h10M260 34h10M270 34H277V20M270 26H273V20M303 20v20M307 20v20M390 26H383V40M390 34H387V40M390 26h10M390 34h10M400 26h10M400 34h10M410 26h10M410 34h10M440 26H447V40M440 34H443V40M480 26H473V40M480 34H477V40M480 26h10M480 34h10M490 26h10M490 34h10M500 26h10M500 34h10M510 26h10M510 34h10M520 34H527V20M520 26H523V20M553 20v20M557 20v20M570 34H563V20M570 26H567V20M570 26h10M570 34h10M580 26h10M580 34h10M620 26H613V40M620 34H617V40M620 26h10M620 34h10M630 26h10M630 34h10M640 34H647V20M640 26H643V20M660 34H653V20M660 26H657V20M680 26H687V40M680 34H683V40M730 26H723V40M730 34H727V40M730 34H737V20M730 26H733V20M133 40v20M137 40v20M193 40v20M197 40v20M250 46H257V60M250 54H253V60M303 40v20M307 40v20M383 40v20M387 40v20M443 40v20M447 40v20M473 40v20M477 40v20M553 40v20M557 40v20M613 40v20M617 40v20M670 54H663V40M670 46H667V40M720 46H713V60M720 54H717V60M720 54H727V40M720 46H723V40M140 66H147V80M140 74H143V80M190 66H183V80M190 74H187V80M190 74H197V60M190 66H193V60M230 66H223V80M230 74H227V80M230 66h10M230 74h10M240 66h10M240 74h10M250 74H257V60M250 66H253V60M303 60v20M307 60v20M383 60v20M387 60v20M443 60v20M447 60v20M473 60v20M477 60v20M553 60v20M557 60v20M613 60v20M617 60v20M680 74H673V60M680 66H677V60M710 66H703V80M710 74H707V80M710 74H717V60M710 66H713V60M180 86H173V100M180 94H177V100M180 94H187V80M180 86H183V80M270 86H277V100M270 94H273V100M350 86H357V100M350 94H353V100M370 94H363V80M370 86H367V80M440 86H433V100M440 94H437V100M440 94H447V80M440 86H443V80M460 94H453V80M460 86H457V80M520 86H527V100M520 94H523V100M553 80v20M557 80v20M613 80v20M617 80v20M703 80v20M707 80v20M140 114H133V100M140 106H137V100M140 106h10M140 114h10M150 106h10M150 114h10M160 106h10M160 114h10M170 114H177V100M170 106H173V100M210 114H203V100M210 106H207V100M210 106h10M210 114h10M220 106h10M220 114h10M230 106h10M230 114h10M240 106h10M240 114h10M250 106h10M250 114h10M260 106h10M260 114h10M270 114H277V100M270 106H273V100M290 114H283V100M290 106H287V100M290 106h10M290 114h10M300 106h10M300 114h10M310 106h10M310 114h10M320 106h10M320 114h10M330 106h10M330 114h10M340 106h10M340 114h10M350 114H357V100M350 106H353V100M380 114H373V100M380 106H377V100M380 106h10M380 114h10M390 106h10M390 114h10M400 106h10M400 114h10M410 106h10M410 114h10M420 106h10M420 114h10M430 114H437V100M430 106H433V100M470 114H463V100M470 106H467V100M470 106h10M470 114h10M480 106h10M480 114h10M490 106h10M490 114h10M500 106h10M500 114h10M510 106h10M510 114h10M520 114H527V100M520 106H523V100M540 114H533V100M540 106H537V100M540 106h10M540 114h10M550 114H557V100M550 106H553V100M600 114H593V100M600 106H597V100M600 106h10M600 114h10M610 114H617V100M610 106H613V100M690 114H683V100M690 106H687V100M690 106h10M690 114h10M700 114H707V100M700 106H703V100"/></svg></a><p class="part">Look up</p><h1>Attributes<i></i></h1>
+<p>An attribute is the line in <code class=nb>#[...]</code> above a piece of Rust code. Velocity has nine, and they are how your code tells the monitor what it is. This page lists every argument of each, what the attribute makes for you, and what the compiler says when you get one wrong.</p>
+<table><thead><tr><th scope="col">Attribute</th><th scope="col">Goes on</th><th scope="col">Says</th></tr></thead><tbody><tr><td data-l="Attribute"><a href="#component"><code class=nb>#[component]</code></a></td><td data-l="Goes on">a struct, and its <code class=nb>impl</code></td><td data-l="Says">this holds the decisions</td></tr><tr><td data-l="Attribute"><a href="#port"><code class=nb>#[port("...")]</code></a></td><td data-l="Goes on">a field of that struct</td><td data-l="Says">this is a way out</td></tr><tr><td data-l="Attribute"><a href="#transition"><code><span class="nb">#[</span>transition(...)]</code></a></td><td data-l="Goes on">a method of that <code class=nb>impl</code></td><td data-l="Says">this is an action the monitor governs</td></tr><tr><td data-l="Attribute"><a href="#binding"><code><span class="nb">#[</span>binding(...)]</code></a></td><td data-l="Goes on">a struct, and its <code class=nb>impl</code> of a port trait</td><td data-l="Says">this is what really answers a port</td></tr><tr><td data-l="Attribute"><a href="#state"><code><span class="nb">#[</span>velocity::state(...)]</code></a></td><td data-l="Goes on">an enum</td><td data-l="Says">these are the states a component can be in</td></tr><tr><td data-l="Attribute"><a href="#composition"><code><span class="nb">#[</span>velocity::composition]</code></a></td><td data-l="Goes on">a function</td><td data-l="Says">this lists the parts of the program</td></tr><tr><td data-l="Attribute"><a href="#test"><code><span class="nb">#[</span>velocity::test]</code></a></td><td data-l="Goes on">a test function</td><td data-l="Says">hand me a monitor and a session</td></tr><tr><td data-l="Attribute"><a href="#fake"><code><span class="nb">#[</span>velocity::fake(...)]</code></a></td><td data-l="Goes on">a port trait</td><td data-l="Says">make me a binding that answers from closures</td></tr><tr><td data-l="Attribute"><a href="#replay"><code><span class="nb">#[</span>velocity::replay(...)]</code></a></td><td data-l="Goes on">a port trait</td><td data-l="Says">make me a binding that answers from a script</td></tr></tbody></table>
+<p>There is also a macro, <a href="#policies"><code>velocity::policies!()</code></a>, that reads the policy files. <a href="pieces.html">Pieces</a> explains the ideas behind them.</p>
+<figure><div class="art" tabindex="0" role="group" aria-label="On the left the code you write for one transition. On the right what callers meet after the macros have run: two more parameters, a receipt, and your body inside a closure the monitor runs"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-label="On the left the code you write for one transition. On the right what callers meet after the macros have run: two more parameters, a receipt, and your body inside a closure the monitor runs.">
+<text class="h" x="30" y="44" xml:space="preserve">you write</text>
+<rect class="box" x="30" y="58" width="400" height="246"/>
+<text class="s d" x="46" y="84" xml:space="preserve">#[component]</text>
+<text class="s" x="46" y="104" xml:space="preserve">impl&lt;P: MailerPort&gt; Mailer&lt;P&gt; {</text>
+<text class="s d" x="46" y="124" xml:space="preserve">    #[transition(id = MAIL_SEND,</text>
+<text class="s d" x="46" y="144" xml:space="preserve">                 port = PORT)]</text>
+<text class="s" x="46" y="164" xml:space="preserve">    pub fn mail_send(&amp;self,</text>
+<text class="s" x="46" y="184" xml:space="preserve">        input: String)</text>
+<text class="s" x="46" y="204" xml:space="preserve">        -&gt; Result&lt;String, String&gt;</text>
+<text class="s" x="46" y="224" xml:space="preserve">    {</text>
+<text class="s h" x="46" y="244" xml:space="preserve">        self.port.call(&amp;input)</text>
+<text class="s" x="46" y="264" xml:space="preserve">    }</text>
+<text class="s" x="46" y="284" xml:space="preserve">}</text>
+<path class="lh" d="M430 180H486"/>
+<path class="tiph" d="M478 173l13 7-13 7z"/>
+<text class="s m d" x="459" y="166" xml:space="preserve">#[..]</text>
+<text class="h" x="500" y="44" xml:space="preserve">callers meet</text>
+<rect class="box hot" x="500" y="58" width="430" height="360"/>
+<text class="s" x="516" y="84" xml:space="preserve">pub fn mail_send(&amp;self,</text>
+<text class="s h" x="516" y="104" xml:space="preserve">    monitor: &amp;mut impl TransitionMonitor,</text>
+<text class="s h" x="516" y="124" xml:space="preserve">    invocation: &amp;Invocation,</text>
+<text class="s" x="516" y="144" xml:space="preserve">    input: String)</text>
+<text class="s h" x="516" y="164" xml:space="preserve">    -&gt; Result&lt;TransitionReceipt&lt;String&gt;,</text>
+<text class="s h" x="516" y="184" xml:space="preserve">              TransitionError&gt;</text>
+<text class="s" x="516" y="204" xml:space="preserve">{</text>
+<text class="s d" x="516" y="224" xml:space="preserve">    ask the monitor: nine questions,</text>
+<text class="s d" x="516" y="244" xml:space="preserve">    the policy's among them. A no</text>
+<text class="s d" x="516" y="264" xml:space="preserve">    ends here.</text>
+<text class="s" x="516" y="304" xml:space="preserve">    yes: open port mail.out and run</text>
+<text class="s d" x="516" y="384" xml:space="preserve">    shut the port, write the record</text>
+<text class="s" x="516" y="404" xml:space="preserve">}</text>
+<rect class="dash" x="550" y="322" width="270" height="30"/>
+<text class="s h" x="566" y="342" xml:space="preserve">self.port.call(&amp;input)</text>
+<path class="flow" d="M288 236C360 236 420 337 540 337"/>
+<path class="tiph" d="M536 330l13 7-13 7z"/>
+<text class="h" x="30" y="466" xml:space="preserve">also made, from the same lines</text>
+<rect class="box" x="30" y="484" width="290" height="96"/>
+<text class="s h" x="44" y="512" xml:space="preserve">Mailer::velocity_component()</text>
+<text class="s d" x="44" y="536" xml:space="preserve">the description `with` adds</text>
+<text class="s d" x="44" y="554" xml:space="preserve">to a composition</text>
+<rect class="box" x="335" y="484" width="290" height="96"/>
+<text class="s h" x="349" y="512" xml:space="preserve">VELOCITY_TRANSITION_MAIL_SEND</text>
+<text class="s d" x="349" y="536" xml:space="preserve">its names, compared with</text>
+<text class="s d" x="349" y="554" xml:space="preserve">#[port] while compiling</text>
+<rect class="box" x="640" y="484" width="290" height="96"/>
+<text class="s h" x="654" y="512" xml:space="preserve">velocity_signatures()</text>
+<text class="s d" x="654" y="536" xml:space="preserve">with call = "json" only:</text>
+<text class="s d" x="654" y="554" xml:space="preserve">a JSON schema for a caller</text>
+<text class="s" x="30" y="616" xml:space="preserve">There is no way to call mail_send without a monitor: the version you wrote no longer exists.</text>
+</svg></div><figcaption>The method you wrote is not the one that is called. Your body runs inside it, or not at all.</figcaption></figure>
+<p>Import the ones you use by name: <code>use velocity::{binding, component};</code>.</p>
+<aside class="warning"><p><b>Warning:</b> Do not write <code>use velocity::*;</code>. It brings in <code class=nb>velocity::test</code>, and every <code class=nb>#[test]</code> in that file then fails with <code>error[E0659]: `test` is ambiguous</code>.</p></aside>
+<p><code class=nb>port</code>, and the <code class=nb>id</code>, <code class=nb>policy</code> and <code class=nb>capability</code> of a transition, take text or a constant: <code>port = PORT</code>. A constant is spelled in one place, and a misspelt one does not compile. Every other argument that is text must be written out, or you see <code>`mode` must be a string literal</code>.</p>
+<p>The examples on this page are one file, <code class=nb>src/lib.rs</code>, with a policy file for each transition. It compiles and its tests pass.</p>
+</header>
+<div class="cols">
+<nav aria-label="Guide"><label>Search<input type="search" placeholder="type / to search" autocomplete="off"></label><div class="found" hidden></div><div class="tree"><h3>Start</h3><ol><li><a href="index.html">Velocity user guide</a></li><li><a href="install.html">Install and create a project</a></li><li><a href="first-program.html">Your first program</a></li><li><a href="change-and-accept.html">Change it, and accept what it does</a></li><li><a href="with-an-agent.html">Work with an agent</a></li><li><a href="walkthrough.html">Walk through a real app</a></li></ol><h3>Ideas</h3><ol><li><a href="monitor.html">The monitor</a></li><li><a href="pieces.html">Pieces</a></li><li><a href="policies.html">Policies</a></li><li><a href="traces.html">Traces</a></li><li><a href="checking.html">Checking</a></li><li><a href="state.html">State contracts</a></li><li><a href="rules-between-components.html">Rules between components</a></li><li><a href="store.html">The store</a></li><li><a href="modules.html">Module boundaries</a></li><li><a href="specs.html">Specs</a></li></ol><h3>How to</h3><ol><li><a href="use-a-crate.html">Use a crate</a></li><li><a href="test-it.html">Test it</a></li><li><a href="keep-state.html">Keep state in a component</a></li><li><a href="stream-and-cancel.html">Stream and cancel</a></li><li><a href="investigate.html">Investigate</a></li><li><a href="review-and-approve.html">Review and approve</a></li><li><a href="recover.html">Recover</a></li><li><a href="go-to-production.html">Go to production</a></li><li><a href="write-a-spec.html">Write a spec</a></li><li><a href="release.html">Release</a></li></ol><h3>Look up</h3><ol><li><a href="commands.html">Commands</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="policy-files.html">Policy files</a></li><li><a href="attributes.html" aria-current=page>Attributes</a><ol><li><a href="#component">component</a></li><li><a href="#port">port</a></li><li><a href="#transition">transition</a></li><li><a href="#binding">binding</a></li><li><a href="#state">state</a></li><li><a href="#composition">composition</a></li><li><a href="#test">test</a></li><li><a href="#fake">fake</a></li><li><a href="#replay">replay</a></li><li><a href="#policies">policies!</a></li></ol></li><li><a href="check-report.html">Check report</a></li><li><a href="refusals.html">Refusals</a></li><li><a href="glossary.html">Glossary</a></li></ol></div></nav>
+<main>
+<section id="component">
+<h2>component</h2>
+<p>On the struct, it says which fields are ports:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>use velocity::{LocalTransitionMonitor, Session, binding, component, state};
+
+pub const PORT: &amp;str = <span class="s">"mail.out"</span>;
+
+pub trait Mail {
+    fn send(&amp;self, to: &amp;str) -&gt; Result&lt;String, String&gt;;
+}
+
+#[component]
+pub struct Mailer&lt;M&gt; {
+    #[port(PORT)]
+    pub mail: M,
+}</code></pre></div>
+<table><thead><tr><th scope="col">Argument</th><th scope="col">Needed</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td data-l="Argument"><code class=nb>id</code></td><td data-l="Needed">no</td><td data-l="Default">the struct's name</td><td data-l="Meaning">the component's name in policies, traces and <code class=nb>Velocity.toml</code></td></tr></tbody></table>
+<p>On the <code class=nb>impl</code> block, it turns the marked methods into transitions:</p>
+<table><thead><tr><th scope="col">Argument</th><th scope="col">Needed</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td data-l="Argument"><code class=nb>state</code></td><td data-l="Needed">when the component has states</td><td data-l="Meaning">the enum marked <a href="#state"><code><span class="nb">#[</span>velocity::state]</code></a>, as in <code>state = Phase</code></td></tr><tr><td data-l="Argument"><code class=nb>call</code></td><td data-l="Needed">no</td><td data-l="Meaning"><code class=nb>"json"</code> is the only value. Adds a way to call a transition by its name; see <a href="#calling-by-name">below</a></td></tr></tbody></table>
+<p><b>It makes</b> the description that <a href="#composition"><code class=nb>with::&lt;...&gt;()</code></a> adds to a composition, and the code that stands between a caller and your method.</p>
+<table><thead><tr><th scope="col">You see</th><th scope="col">The mistake</th></tr></thead><tbody><tr><td data-l="You see"><code>unknown <span class="nb">#[</span>component] key; expected one of: id</code></td><td data-l="The mistake"><code class=nb>state</code> or <code class=nb>call</code> is on the struct. Both belong on the <code class=nb>impl</code></td></tr><tr><td data-l="You see"><code>unknown <span class="nb">#[</span>component] key; expected one of: state, call</code></td><td data-l="The mistake"><code class=nb>id</code> is on the <code class=nb>impl</code>. It belongs on the struct</td></tr><tr><td data-l="You see"><code><span class="nb">#[</span>component] goes on a struct or on its inherent impl block</code></td><td data-l="The mistake">it is on something else</td></tr><tr><td data-l="You see"><code><span class="nb">#[</span>component] goes on the inherent impl block, not on a trait impl</code></td><td data-l="The mistake">it is on <code>impl Trait for X</code>. Write a plain <code>impl X</code></td></tr><tr><td data-l="You see"><code>`call` must be "json"</code></td><td data-l="The mistake">another value</td></tr></tbody></table>
+</section>
+<section id="port">
+<h2>port</h2>
+<p>On a field of a <code class=nb>#[component]</code> struct. It takes one name, in brackets: <code><span class="nb">#[</span>port("mail.out")]</code>, or a constant as above. Write the field's type as a parameter of the struct, as <code class=nb>M</code> is here, so that a test can plug in something else.</p>
+<table><thead><tr><th scope="col">You see</th><th scope="col">The mistake</th></tr></thead><tbody><tr><td data-l="You see"><code>expected <span class="nb">#[</span>port("port.id")] with one port ID, or a constant holding one</code></td><td data-l="The mistake">no name, or something that is not one</td></tr><tr><td data-l="You see"><code>a port ID must not be empty</code></td><td data-l="The mistake"><code class=nb>#[port("")]</code></td></tr><tr><td data-l="You see"><code>this port is already declared on another field</code></td><td data-l="The mistake">two fields with one name</td></tr></tbody></table>
+</section>
+<section id="transition">
+<h2>transition</h2>
+<p>On a method inside an <code class=nb>impl</code> marked <code class=nb>#[component]</code>. This is an action: the only code that may use the port, and only with the monitor's leave.</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>#[component]
+impl&lt;M: Mail&gt; Mailer&lt;M&gt; {
+    #[transition(id = <span class="s">"mail.send.v1"</span>, port = PORT)]
+    pub fn send(&amp;self, to: String) -&gt; Result&lt;String, String&gt; {
+        self.mail.send(&amp;to)
+    }
+
+    #[transition(id = <span class="s">"mail.preview.v1"</span>, port = PORT, kind = <span class="s">"read"</span>)]
+    pub fn preview(&amp;self, to: String) -&gt; Result&lt;String, String&gt; {
+        Ok(format!(<span class="s">"a letter for {to}"</span>))
+    }
+}</code></pre></div>
+<table><thead><tr><th scope="col">Argument</th><th scope="col">Needed</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td data-l="Argument"><code class=nb>id</code></td><td data-l="Needed">yes</td><td data-l="Default"></td><td data-l="Meaning">the action's name, ending in a version</td></tr><tr><td data-l="Argument"><code class=nb>port</code></td><td data-l="Needed">yes</td><td data-l="Default"></td><td data-l="Meaning">the one port it may use</td></tr><tr><td data-l="Argument"><code class=nb>policy</code></td><td data-l="Needed">no</td><td data-l="Default">the <code class=nb>id</code> without its version</td><td data-l="Meaning">the <code class=nb>id</code> of the <a href="policy-files.html">policy</a> that governs it</td></tr><tr><td data-l="Argument"><code class=nb>capability</code></td><td data-l="Needed">no</td><td data-l="Default">the same</td><td data-l="Meaning">the capability it asks for</td></tr><tr><td data-l="Argument"><code class=nb>from</code></td><td data-l="Needed">in a component with states</td><td data-l="Default"></td><td data-l="Meaning">a list of states it may start in: <code>from = [Ready, Modified]</code></td></tr><tr><td data-l="Argument"><code class=nb>to</code></td><td data-l="Needed">in a component with states</td><td data-l="Default"></td><td data-l="Meaning">the state it ends in: <code>to = Modified</code></td></tr><tr><td data-l="Argument"><code class=nb>kind</code></td><td data-l="Needed">no</td><td data-l="Default"><code class=nb>"change"</code></td><td data-l="Meaning"><code class=nb>"read"</code> says it changes nothing. It then runs in any state, and takes no <code class=nb>from</code> or <code class=nb>to</code></td></tr></tbody></table>
+<p><b>The method</b> must return <code>Result&lt;Output, Error&gt;</code>, written out. <code class=nb>Output</code> and every parameter must be something serde can write, because they are recorded. <code class=nb>Error</code> must turn into a <code>velocity::PortFailure</code>, which a <code class=nb>String</code> does. It may be <code class=nb>async</code>.</p>
+<p><b>Callers see</b> two more parameters first, a monitor and an invocation, and get a receipt:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>#[cfg(test)]
+fn send_one(monitor: &amp;mut LocalTransitionMonitor, session: &amp;mut Session) -&gt; String {
+    let mailer = Mailer { mail: FakeMail };
+    let call = session.invocation(monitor, <span class="s">"send"</span>).approved_by(<span class="s">"editor"</span>);
+    match mailer.send(monitor, &amp;call, <span class="s">"ada@example.test"</span>.into()) {
+        Ok(receipt) =&gt; receipt.output,
+        Err(error) =&gt; error.to_string(),
+    }
+}</code></pre></div>
+<table><thead><tr><th scope="col">You see</th><th scope="col">The mistake</th></tr></thead><tbody><tr><td data-l="You see"><code>unknown <span class="nb">#[</span>transition] key; expected one of: id, port, policy, capability, from, to, kind</code></td><td data-l="The mistake">a misspelt argument</td></tr><tr><td data-l="You see"><code><span class="nb">#[</span>transition] is missing `id = "..."`</code>, or <code class=nb>port</code>, <code class=nb>from</code>, <code class=nb>to</code></td><td data-l="The mistake">the argument is needed. <code class=nb>from</code> and <code class=nb>to</code> are, once the component has <code class=nb>state</code></td></tr><tr><td data-l="You see"><code>`id` must not be empty</code>, <code>`port` is given more than once</code></td><td data-l="The mistake">as it says</td></tr><tr><td data-l="You see"><code>this transition ID is already used in this impl block</code></td><td data-l="The mistake">two methods with one name</td></tr><tr><td data-l="You see"><code>a transition must return Result&lt;Output, Error&gt;</code></td><td data-l="The mistake">the method returns something else, or nothing</td></tr><tr><td data-l="You see"><code>a transition must return Result&lt;Output, Error&gt;, written with both type arguments</code></td><td data-l="The mistake">an alias such as <code>std::io::Result&lt;()&gt;</code>. Write both types</td></tr><tr><td data-l="You see"><code>a transition parameter must be a plain `name: Type`, because it is recorded by name as the transition input</code></td><td data-l="The mistake">a pattern such as <code>(a, b): (String, String)</code></td></tr><tr><td data-l="You see"><code>`monitor` and `invocation` are added by <span class="nb">#[</span>transition]; rename this parameter</code></td><td data-l="The mistake">your own parameter has one of those names</td></tr><tr><td data-l="You see"><code>a const fn cannot be a transition</code></td><td data-l="The mistake">as it says</td></tr><tr><td data-l="You see"><code>the trait bound `Instant: serde::Serialize` is not satisfied</code></td><td data-l="The mistake">a parameter or an output that serde cannot write</td></tr><tr><td data-l="You see"><code>`kind` must be "read" or "change"</code></td><td data-l="The mistake">another value</td></tr><tr><td data-l="You see"><code>a read runs in any state and changes none; remove `from` and `to`</code></td><td data-l="The mistake"><code>kind = "read"</code> together with states</td></tr><tr><td data-l="You see"><code>declare <span class="nb">#[</span>component(state = Phase)] on the impl block</code></td><td data-l="The mistake"><code class=nb>from</code> or <code class=nb>to</code> in a component without states</td></tr><tr><td data-l="You see"><code>expected a bare state variant</code></td><td data-l="The mistake"><code>from = ["Ready"]</code>. Write <code>from = [Ready]</code></td></tr><tr><td data-l="You see"><code>expected an array of state variants</code></td><td data-l="The mistake"><code>from = Ready</code>. Write <code>from = [Ready]</code></td></tr><tr><td data-l="You see"><code>no variant or associated item named `Raedy` found for enum `Phase`</code></td><td data-l="The mistake">a misspelt state</td></tr><tr><td data-l="You see"><code><span class="nb">#[</span>transition] must be on a method inside an impl block marked <span class="nb">#[</span>velocity::component]</code></td><td data-l="The mistake">the <code class=nb>impl</code> is not marked</td></tr></tbody></table>
+<p>One mistake is found later. A port the component does not have passes <code>cargo check</code>, and stops <code>cargo build</code> and <code>cargo test</code> once something uses the component:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">error[E0080]: evaluation panicked: transition mail.send.v1 uses port mail.uot, which Mailer&lt;M&gt; does not declare with <span class="nb">#[</span>port]</span></code></pre></div>
+<h3 id="calling-by-name">Calling by name</h3>
+<p>With <code><span class="nb">#[</span>component(call = "json")]</code> on the <code class=nb>impl</code>, a caller that has a name and some JSON, such as a model asking for a tool, can call any transition of the component. It passes the same monitor and leaves the same trace.</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>#[component]
+pub struct Desk&lt;M&gt; {
+    #[port(PORT)]
+    pub mail: M,
+}
+
+#[component(call = <span class="s">"json"</span>)]
+impl&lt;M: Mail&gt; Desk&lt;M&gt; {
+    <span class="c">/// Send one letter.</span>
+    #[transition(id = <span class="s">"desk.send.v1"</span>, port = PORT)]
+    pub fn send(
+        &amp;self,
+        <span class="c">/// Who it goes to.</span>
+        to: String,
+        copies: Option&lt;u32&gt;,
+    ) -&gt; Result&lt;String, String&gt; {
+        let sent = self.mail.send(&amp;to)?;
+        Ok(format!(<span class="s">"{sent}, {} copies"</span>, copies.unwrap_or(1)))
+    }
+}</code></pre></div>
+<table><thead><tr><th scope="col">You get</th><th scope="col">What it does</th></tr></thead><tbody><tr><td data-l="You get"><code>Desk::&lt;M&gt;::velocity_<wbr>signatures()</code></td><td data-l="What it does">each transition's name, its doc comment, a JSON schema of its parameters, and whether it is async or a read</td></tr><tr><td data-l="You get"><code>Desk::&lt;M&gt;::velocity_fits(id, &amp;input)</code></td><td data-l="What it does">says whether the JSON fits, and calls nothing</td></tr><tr><td data-l="You get"><code>desk.velocity_call(monitor, &amp;call, id, input)</code></td><td data-l="What it does">calls it. The output is JSON</td></tr><tr><td data-l="You get"><code>desk.velocity_<wbr>call_<wbr>async(...)</code></td><td data-l="What it does">the same, awaited. Made when one of the transitions is <code class=nb>async</code></td></tr></tbody></table>
+<p>Only an <code class=nb>Option</code> parameter may be left out. JSON that does not fit is refused before the monitor is asked, so nothing is recorded. These came from a component that charges a card:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">card.charge.v1 needs `cents`
+</span><span class="w">card.charge.v1 has no `tip`. It takes cents, note
+</span><span class="w">card.charge.v1 cannot read `cents`: invalid type: string "one", expected u64
+</span><span class="w">there is no transition card.chrge.v1</span></code></pre></div>
+<p>Every parameter type must also be one serde can read, and own its data: <code class=nb>String</code>, not <code class=nb>&amp;str</code>.</p>
+</section>
+<section id="binding">
+<h2>binding</h2>
+<p>On the struct, with arguments, and on its <code class=nb>impl</code> of the port trait, without:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>#[binding(port = PORT, mode = <span class="s">"fake"</span>)]
+pub struct FakeMail;
+
+#[binding]
+impl Mail for FakeMail {
+    fn send(&amp;self, to: &amp;str) -&gt; Result&lt;String, String&gt; {
+        Ok(format!(<span class="s">"queued for {to}"</span>))
+    }
+}</code></pre></div>
+<table><thead><tr><th scope="col">Argument</th><th scope="col">Needed</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td data-l="Argument"><code class=nb>port</code></td><td data-l="Needed">yes</td><td data-l="Default"></td><td data-l="Meaning">the port it answers</td></tr><tr><td data-l="Argument"><code class=nb>mode</code></td><td data-l="Needed">yes</td><td data-l="Default"></td><td data-l="Meaning"><code class=nb>production</code>, <code class=nb>fake</code>, <code class=nb>known-vector</code>, <code class=nb>replay</code> or <code>fault-injecting</code></td></tr><tr><td data-l="Argument"><code class=nb>crate_name</code>, <code class=nb>crate_version</code></td><td data-l="Needed">both or neither</td><td data-l="Default">your own package</td><td data-l="Meaning">the crate that does the work, for the record</td></tr><tr><td data-l="Argument"><code class=nb>features</code></td><td data-l="Needed">no</td><td data-l="Default">empty</td><td data-l="Meaning">the features it was built with, for the record</td></tr><tr><td data-l="Argument"><code class=nb>dispatch</code></td><td data-l="Needed">no</td><td data-l="Default"><code class=nb>static</code></td><td data-l="Meaning"><code class=nb>static</code> or <code class=nb>dynamic</code></td></tr><tr><td data-l="Argument"><code class=nb>lifecycle</code></td><td data-l="Needed">no</td><td data-l="Default"><code class=nb>transient</code></td><td data-l="Meaning"><code class=nb>transient</code> or <code class=nb>singleton</code></td></tr><tr><td data-l="Argument"><code class=nb>thread_safety</code></td><td data-l="Needed">no</td><td data-l="Default"><code class=nb>send-sync</code></td><td data-l="Meaning"><code class=nb>local</code>, <code class=nb>send</code> or <code class=nb>send-sync</code></td></tr></tbody></table>
+<p>These are statements about your code. They are shown in traces, in <code class=nb>describe</code> and in <code class=nb>inspect</code>, and a change to one is a change to the composition. None of them changes how the code runs.</p>
+<p>The one on the <code class=nb>impl</code> does more: it shuts the port. A method called from anywhere but a transition on that port stops the program with a panic that names the port. It also carries the exemption from the project's clippy rules, so this code may use the file system, the clock and the network without an <code class=nb>allow</code> of its own.</p>
+<table><thead><tr><th scope="col">You see</th><th scope="col">The mistake</th></tr></thead><tbody><tr><td data-l="You see"><code><span class="nb">#[</span>binding] is missing `port = "..."`</code>, or <code class=nb>mode</code></td><td data-l="The mistake">as it says</td></tr><tr><td data-l="You see"><code>`mode` must be one of: production, fake, known-vector, replay, fault-injecting</code></td><td data-l="The mistake">another value, such as <code class=nb>prod</code></td></tr><tr><td data-l="You see"><code>`dispatch` must be one of: static, dynamic</code></td><td data-l="The mistake">the same, and so for <code class=nb>lifecycle</code> and <code class=nb>thread_safety</code></td></tr><tr><td data-l="You see"><code><span class="nb">#[</span>binding] needs `crate_name` and `crate_version` together</code></td><td data-l="The mistake">one of the two</td></tr><tr><td data-l="You see"><code>`B` is bound to a port, but the impl of its port trait is not marked `<span class="nb">#[</span>binding]`</code></td><td data-l="The mistake">put <code class=nb>#[binding]</code> on <code>impl Trait for B</code></td></tr><tr><td data-l="You see"><code><span class="nb">#[</span>binding] takes no arguments on an impl block; put them on the struct</code></td><td data-l="The mistake">as it says</td></tr><tr><td data-l="You see"><code><span class="nb">#[</span>binding] goes on a struct, and on the impl block of its port trait</code></td><td data-l="The mistake">it is on something else</td></tr><tr><td data-l="You see"><code>the trait bound `B: Binding` is not satisfied</code></td><td data-l="The mistake">the struct is not marked at all</td></tr><tr><td data-l="You see"><code>component Mailer requires unknown port mail.out</code></td><td data-l="The mistake">the binding names another port than the component does. Found when the tests run</td></tr></tbody></table>
+</section>
+<section id="state">
+<h2>state</h2>
+<p>On an enum of bare names. The monitor keeps the component's state; your code never holds it.</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>#[state(initial = Shut, terminal = [Sealed])]
+pub enum Flap {
+    Shut,
+    Open,
+    Sealed,
+}
+
+#[component]
+pub struct Envelope&lt;M&gt; {
+    #[port(PORT)]
+    pub mail: M,
+}
+
+#[component(state = Flap)]
+impl&lt;M: Mail&gt; Envelope&lt;M&gt; {
+    #[transition(id = <span class="s">"envelope.open.v1"</span>, port = PORT, from = [Shut], to = Open)]
+    pub fn open(&amp;self) -&gt; Result&lt;(), String&gt; {
+        Ok(())
+    }
+
+    #[transition(id = <span class="s">"envelope.seal.v1"</span>, port = PORT, from = [Shut, Open], to = Sealed)]
+    pub fn seal(&amp;self) -&gt; Result&lt;(), String&gt; {
+        Ok(())
+    }
+}</code></pre></div>
+<table><thead><tr><th scope="col">Argument</th><th scope="col">Needed</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td data-l="Argument"><code class=nb>initial</code></td><td data-l="Needed">yes</td><td data-l="Meaning">the state a new component is in</td></tr><tr><td data-l="Argument"><code class=nb>terminal</code></td><td data-l="Needed">no</td><td data-l="Meaning">a list of states that are meant to be the end</td></tr></tbody></table>
+<table><thead><tr><th scope="col">You see</th><th scope="col">The mistake</th></tr></thead><tbody><tr><td data-l="You see"><code>a state enum requires unit variants and no generics</code></td><td data-l="The mistake">a variant that holds data, such as <code class=nb>Ready(u8)</code></td></tr><tr><td data-l="You see"><code><span class="nb">#[</span>state] is missing `initial = "..."`</code></td><td data-l="The mistake">as it says. Write a bare name, <code>initial = Shut</code></td></tr><tr><td data-l="You see"><code>expected `enum`</code></td><td data-l="The mistake">it is on a struct</td></tr></tbody></table>
+<p class=more><em>More: <a href="state.html">State</a>.</em></p>
+</section>
+<section id="composition">
+<h2>composition</h2>
+<p>On the one function that lists the program's parts. It takes no arguments, and the function takes none either.</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>#[velocity::composition]
+pub fn composition() -&gt; velocity::CompositionDescriptor {
+    velocity::CompositionDescriptor::new(<span class="s">"letters"</span>, &amp;policies())
+        .with::&lt;Mailer&lt;FakeMail&gt;&gt;()
+        .with::&lt;Desk&lt;FakeMail&gt;&gt;()
+        .with::&lt;Envelope&lt;FakeMail&gt;&gt;()
+}</code></pre></div>
+<p><b>It makes</b> a test named <code>velocity_composition</code>, which fails when the parts do not fit together and is how <code>cargo velocity</code> finds out what they are. The function itself is left as you wrote it.</p>
+<table><thead><tr><th scope="col">You see</th><th scope="col">The mistake</th></tr></thead><tbody><tr><td data-l="You see"><code><span class="nb">#[</span>composition] takes no arguments</code></td><td data-l="The mistake">as it says</td></tr><tr><td data-l="You see"><code><span class="nb">#[</span>composition] goes on a function with no parameters that returns the composition</code></td><td data-l="The mistake">the function has a parameter</td></tr><tr><td data-l="You see"><code>only one function in a package may be marked <span class="nb">#[</span>velocity::composition]</code></td><td data-l="The mistake">there are two. Mark the one that tests use, not the production one</td></tr></tbody></table>
+</section>
+<section id="test">
+<h2>test</h2>
+<p>On a test function. Ask for a monitor, a session or both, in any order, by writing the parameter.</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>#[velocity::test(composition = composition(), policies = policies())]
+fn a_letter_goes_out(monitor: &amp;mut LocalTransitionMonitor, session: &amp;mut Session) {
+    assert_eq!(send_one(monitor, session), <span class="s">"queued for ada@example.test"</span>);
+}</code></pre></div>
+<table><thead><tr><th scope="col">Argument</th><th scope="col">Needed</th><th scope="col">Default</th></tr></thead><tbody><tr><td data-l="Argument"><code class=nb>composition</code></td><td data-l="Needed">no</td><td data-l="Default"><code>crate::composition::composition()</code></td></tr><tr><td data-l="Argument"><code class=nb>policies</code></td><td data-l="Needed">no</td><td data-l="Default"><code>velocity::policies!()</code></td></tr></tbody></table>
+<p>In a project made by <code>cargo velocity new</code> the defaults are right, and <code><span class="nb">#[</span>velocity::test]</code> is all you write. Each test has a fresh monitor, so no budget or state carries over.</p>
+<p>An <code class=nb>async</code> test keeps its runtime's own attribute, below this one: <code><span class="nb">#[</span>velocity::test]</code>, then <code class=nb>#[tokio::test]</code>.</p>
+<table><thead><tr><th scope="col">You see</th><th scope="col">The mistake</th></tr></thead><tbody><tr><td data-l="You see"><code><span class="nb">#[</span>velocity::test] hands over a `LocalTransitionMonitor` and a `Session`; build anything else in the test</code></td><td data-l="The mistake">a parameter of another type</td></tr><tr><td data-l="You see"><code>this is handed over once</code></td><td data-l="The mistake">two parameters of one type</td></tr><tr><td data-l="You see"><code>an async test needs its runtime's test attribute below <span class="nb">#[</span>velocity::test], for example <span class="nb">#[</span>tokio::test]</code></td><td data-l="The mistake">as it says</td></tr><tr><td data-l="You see"><code>valid composition and policies: ...</code>, as a panic</td><td data-l="The mistake">the program's parts do not fit. The rest of the line says which</td></tr></tbody></table>
+</section>
+<section id="fake">
+<h2>fake</h2>
+<p>On a port trait. It makes <code class=nb>Fake&lt;Trait&gt;</code>, which answers each method with a closure the test gives.</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>#[velocity::fake(port = <span class="s">"clock.now"</span>)]
+pub trait Clock {
+    fn now(&amp;self) -&gt; Result&lt;u64, String&gt;;
+}
+
+#[test]
+fn a_fake_answers_from_a_closure() {
+    let clock = FakeClock::new().on_now(|| Ok(42));
+    let now = velocity::outside_monitor(<span class="s">"clock.now"</span>, || clock.now());
+    assert_eq!(now, Ok(42));
+}</code></pre></div>
+<table><thead><tr><th scope="col">Argument</th><th scope="col">Needed</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td data-l="Argument"><code class=nb>port</code></td><td data-l="Needed">yes</td><td data-l="Default"></td><td data-l="Meaning">the port it answers</td></tr><tr><td data-l="Argument"><code class=nb>name</code></td><td data-l="Needed">no</td><td data-l="Default"><code class=nb>Fake&lt;Trait&gt;</code></td><td data-l="Meaning">the struct's name</td></tr><tr><td data-l="Argument"><code class=nb>mode</code></td><td data-l="Needed">no</td><td data-l="Default"><code class=nb>fake</code></td><td data-l="Meaning">the binding's mode</td></tr></tbody></table>
+<p>For an <code class=nb>async</code> method the closure returns a boxed future: <code>|_| Box::pin(async { Ok(()) })</code>. Use it in tests that stay on one thread. A method you gave no answer for returns an error, or panics where it cannot:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">FakePay::charge was called but no answer was set; give it one with on_charge</span></code></pre></div>
+</section>
+<section id="replay">
+<h2>replay</h2>
+<p>On a port trait. It makes <code class=nb>Replay&lt;Trait&gt;</code>, which expects the calls you wrote down, in that order, with those arguments, and refuses any other.</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>#[velocity::replay(port = <span class="s">"work.files"</span>)]
+pub trait Files {
+    fn save(&amp;self, text: &amp;str) -&gt; Result&lt;u64, String&gt;;
+}
+
+#[test]
+fn a_replay_keeps_to_its_script() {
+    let files = ReplayFiles::new().on_save(<span class="s">"hello"</span>, Ok(5));
+    let saved = velocity::outside_monitor(<span class="s">"work.files"</span>, || files.save(<span class="s">"hello"</span>));
+    assert_eq!(saved, Ok(5));
+    assert_eq!(files.remaining(), 0);
+}</code></pre></div>
+<table><thead><tr><th scope="col">Argument</th><th scope="col">Needed</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td data-l="Argument"><code class=nb>port</code></td><td data-l="Needed">yes</td><td data-l="Default"></td><td data-l="Meaning">the port it answers</td></tr><tr><td data-l="Argument"><code class=nb>name</code></td><td data-l="Needed">no</td><td data-l="Default"><code class=nb>Replay&lt;Trait&gt;</code></td><td data-l="Meaning">the struct's name</td></tr></tbody></table>
+<p>Mark a parameter that cannot be compared with <code><span class="nb">#[</span>replay(skip)]</code>. <code class=nb>remaining()</code> says how many expected calls never came. A call off the script fails with both:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">replay diverged: recorded save {"text":"a"}, but save {"text":"b"} was asked</span></code></pre></div>
+<p>Both makers refuse what they cannot write for you:</p>
+<table><thead><tr><th scope="col">You see</th><th scope="col">The mistake</th></tr></thead><tbody><tr><td data-l="You see"><code><span class="nb">#[</span>fake] cannot generate a binding for a generic trait; write this one by hand</code></td><td data-l="The mistake">the trait has a type parameter</td></tr><tr><td data-l="You see"><code><span class="nb">#[</span>fake] cannot answer a method with generic parameters; write this binding by hand</code></td><td data-l="The mistake">a method has one</td></tr><tr><td data-l="You see"><code><span class="nb">#[</span>fake] needs every required method to take `self`</code></td><td data-l="The mistake">a method without <code class=nb>&amp;self</code></td></tr><tr><td data-l="You see"><code>expected `trait`</code></td><td data-l="The mistake">it is on a struct</td></tr></tbody></table>
+<p>The texts for <code class=nb>#[replay]</code> are close to these. Methods with a body of their own are left as they are, and need no answer. <em>More: <a href="test-it.html">Test it</a>.</em></p>
+</section>
+<section id="policies">
+<h2>policies!</h2>
+<p><code>velocity::policies!()</code> reads every policy file in <code>velocity/policies/</code> of the package while it compiles, and gives the list a composition and a monitor need:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>pub fn policies() -&gt; Vec&lt;velocity::Policy&gt; {
+    velocity::policies!()
+}</code></pre></div>
+<p><code>velocity::policies!("rules")</code> reads another directory, from the package's own. One that is not there stops the build: <code>policies! cannot read .../rules: No such file or directory (os error 2)</code>. A file that is no valid policy stops it too, with the file's name and <a href="policy-files.html#when-the-file-is-wrong">what is wrong</a>.</p>
+<p>Cargo does not notice a file added to the directory or taken from it. A project made with <code>cargo velocity new</code> has a <code class=nb>build.rs</code> that tells it. In another project, write one:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>fn main() {
+    println!(<span class="s">"cargo:rerun-if-changed=velocity/policies"</span>);
+}</code></pre></div>
+<p class=more><em>More: <a href="pieces.html">Pieces</a>, <a href="policy-files.html">Policy files</a>, and the messages of a running program in <a href="refusals.html">Refusals</a>.</em></p>
+</section>
+<div class="turn"><a rel="prev" href="policy-files.html"><small>Before</small>Policy files</a><a rel="next" href="check-report.html"><small>Next</small>Check report</a></div>
+</main>
+</div>
+</div>
+<div class="glass"></div>
+<footer><span id="at">Attributes</span><span id="pc"></span><a href="#top">Top</a></footer>
+<script src="search.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-label="The files of a new project, grouped by who reads them: the compiler, the check, a person, a coding agent">
+<style data-kit>
+svg{--bg:#04110a;--lift:#0a2115;--ink:#8be8ab;--hot:#d4ffe0;--dim:#58a877;--line:#235a3a;--glow:#3dff8855;--bad:#ff9a7a;background:var(--bg)}
+/* The drawing kit: the classes every SVG in a guide's art/ may use. */
+.art text,svg text{font-family:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:15px;fill:var(--ink)}
+svg .h{fill:var(--hot);font-weight:700}
+svg .big{font-size:20px}
+svg .d{fill:var(--dim)}
+svg .s{font-size:13px}
+svg .x{fill:var(--bad)}
+svg .m{text-anchor:middle}
+svg .e{text-anchor:end}
+svg .inv{fill:var(--bg);font-weight:700}
+svg .box{fill:var(--lift);stroke:var(--line);stroke-width:1.5}
+svg .hot{stroke:var(--ink);stroke-width:2;filter:drop-shadow(0 0 5px var(--glow))}
+svg .bad{stroke:var(--bad)}
+svg .fill{fill:var(--ink);stroke:none}
+svg .fillbad{fill:var(--bad);stroke:none}
+svg .dash{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:6 6}
+svg .l{fill:none;stroke:var(--dim);stroke-width:2}
+svg .lh{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg .lx{fill:none;stroke:var(--bad);stroke-width:2}
+svg .tip{fill:var(--dim)}
+svg .tiph{fill:var(--ink)}
+svg .tipx{fill:var(--bad)}
+svg .dot{fill:var(--hot);filter:drop-shadow(0 0 6px var(--ink))}
+svg .flow{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 10;stroke-linecap:round;animation:flow 1.2s linear infinite}
+svg .blink{animation:blink 1.6s steps(1) infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){svg .flow,svg .blink{animation:none}}
+</style>
+<text class="h" x="24" y="34">notices/</text>
+<path class="l" d="M32 46V494M32 72H50M32 232H50M32 358H50M32 494H50"/>
+<rect class="box" x="50" y="46" width="470" height="134"/>
+<text x="66" y="74">src/main.rs</text><text class="s d" x="280" y="74">where it starts</text>
+<text x="66" y="100">src/composition.rs</text><text class="s d" x="280" y="100">what is plugged in where</text>
+<text x="66" y="126">src/greeter.rs</text><text class="s d" x="280" y="126">a sample: port, fake, tests</text>
+<text x="66" y="152">Cargo.toml  build.rs</text><text class="s d" x="280" y="152">the crate and its build</text>
+<rect class="box hot" x="50" y="196" width="470" height="62"/>
+<text x="66" y="220">velocity/policies/</text><text class="s d" x="280" y="220">the rules, one file each</text><text class="s" x="84" y="244">greeting.send.yaml</text>
+<rect class="box" x="50" y="274" width="470" height="92"/>
+<text x="66" y="302">Velocity.toml</text><text class="s d" x="280" y="302">what the check runs</text>
+<text x="66" y="328">clippy.toml</text><text class="s d" x="280" y="328">calls code may not make</text><text class="s d" x="280" y="348">outside a binding</text>
+<rect class="box" x="50" y="382" width="470" height="92"/>
+<text x="66" y="410">AGENTS.md  CLAUDE.md</text><text class="s d" x="280" y="410">where to look for what</text>
+<text x="66" y="436">.claude/skills/</text><text x="84" y="458">velocity/</text><text class="s d" x="280" y="436">how to work here, with</text><text class="s d" x="280" y="456">references and examples</text>
+<rect class="dash" x="50" y="488" width="470" height="48"/>
+<text class="d" x="66" y="518">.velocity-store/</text><text class="s d" x="280" y="518">made by the first check</text>
+<rect class="box" x="720" y="74" width="216" height="76"/><text class="h m" x="828" y="104">cargo and rustc</text><text class="s d m" x="828" y="128">build an ordinary binary</text>
+<rect class="box hot" x="720" y="196" width="216" height="98"/><text class="h m" x="828" y="226">the check</text><text class="s m" x="828" y="250">cargo velocity check</text><text class="s d m" x="828" y="274">runs, compares, records</text>
+<rect class="box" x="720" y="330" width="216" height="62"/><text class="h m" x="828" y="356">you</text><text class="s d m" x="828" y="378">review rules and records</text>
+<rect class="box" x="720" y="428" width="216" height="62"/><text class="h m" x="828" y="454">a coding agent</text><text class="s d m" x="828" y="476">reads before it edits</text>
+<path class="lh" d="M520 112H706"/><path class="tiph" d="M706 105l12 7-12 7z"/>
+<path class="lh" d="M520 218H706"/><path class="tiph" d="M706 211l12 7-12 7z"/>
+<path class="lh" d="M520 310H610V240H706"/><path class="tiph" d="M706 233l12 7-12 7z"/>
+<path class="l" d="M520 236H640V350H706"/><path class="tip" d="M706 343l12 7-12 7z"/>
+<path class="lh" d="M520 440H706"/><path class="tiph" d="M706 433l12 7-12 7z"/>
+<path class="flow" d="M720 270H676V504H534"/><path class="tiph" d="M534 497l-12 7 12 7z"/>
+<path class="l" d="M520 522H690V376H706"/><path class="tip" d="M706 369l12 7-12 7z"/>
+</svg>

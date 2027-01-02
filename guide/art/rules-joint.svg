@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 428" role="img" aria-label="The twelve joint states of Batch and Item drawn three times: with no guards all twelve are reachable, with the right guards six are, and with one wrong word two are and the second is stuck">
+<style data-kit>
+svg{--bg:#04110a;--lift:#0a2115;--ink:#8be8ab;--hot:#d4ffe0;--dim:#58a877;--line:#235a3a;--glow:#3dff8855;--bad:#ff9a7a;background:var(--bg)}
+/* The drawing kit: the classes every SVG in a guide's art/ may use. */
+.art text,svg text{font-family:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:15px;fill:var(--ink)}
+svg .h{fill:var(--hot);font-weight:700}
+svg .big{font-size:20px}
+svg .d{fill:var(--dim)}
+svg .s{font-size:13px}
+svg .x{fill:var(--bad)}
+svg .m{text-anchor:middle}
+svg .e{text-anchor:end}
+svg .inv{fill:var(--bg);font-weight:700}
+svg .box{fill:var(--lift);stroke:var(--line);stroke-width:1.5}
+svg .hot{stroke:var(--ink);stroke-width:2;filter:drop-shadow(0 0 5px var(--glow))}
+svg .bad{stroke:var(--bad)}
+svg .fill{fill:var(--ink);stroke:none}
+svg .fillbad{fill:var(--bad);stroke:none}
+svg .dash{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:6 6}
+svg .l{fill:none;stroke:var(--dim);stroke-width:2}
+svg .lh{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg .lx{fill:none;stroke:var(--bad);stroke-width:2}
+svg .tip{fill:var(--dim)}
+svg .tiph{fill:var(--ink)}
+svg .tipx{fill:var(--bad)}
+svg .dot{fill:var(--hot);filter:drop-shadow(0 0 6px var(--ink))}
+svg .flow{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 10;stroke-linecap:round;animation:flow 1.2s linear infinite}
+svg .blink{animation:blink 1.6s steps(1) infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){svg .flow,svg .blink{animation:none}}
+</style>
+<text class="d s e" x="96" y="137">Closed</text>
+<text class="d s e" x="96" y="201">Ready</text>
+<text class="d s e" x="96" y="265">Loaded</text>
+<text class="d s e" x="96" y="329">Checked</text>
+<text class="h" x="116" y="34">no guards</text>
+<text class="s" x="116" y="56">12 of 12 reachable</text>
+<text class="d s m" x="149" y="98">New</text>
+<text class="d s m" x="233" y="98">Active</text>
+<text class="d s m" x="317" y="98">Done</text>
+<rect class="box" x="116" y="112" width="66" height="40" rx="7"/>
+<rect class="box" x="116" y="176" width="66" height="40" rx="7"/>
+<rect class="box" x="116" y="240" width="66" height="40" rx="7"/>
+<rect class="box" x="116" y="304" width="66" height="40" rx="7"/>
+<rect class="box" x="200" y="112" width="66" height="40" rx="7"/>
+<rect class="box" x="200" y="176" width="66" height="40" rx="7"/>
+<rect class="box" x="200" y="240" width="66" height="40" rx="7"/>
+<rect class="box" x="200" y="304" width="66" height="40" rx="7"/>
+<rect class="box" x="284" y="112" width="66" height="40" rx="7"/>
+<rect class="box" x="284" y="176" width="66" height="40" rx="7"/>
+<rect class="box" x="284" y="240" width="66" height="40" rx="7"/>
+<rect class="box bad" x="284" y="304" width="66" height="40" rx="7"/>
+<path class="l" d="M138 176L138 161"/>
+<path class="tip" d="M138.0 152.0L144.5 164.0L131.5 164.0z"/>
+<path class="l" d="M138 216L138 231"/>
+<path class="tip" d="M138.0 240.0L131.5 228.0L144.5 228.0z"/>
+<path class="l" d="M138 280L138 295"/>
+<path class="tip" d="M138.0 304.0L131.5 292.0L144.5 292.0z"/>
+<path class="l" d="M168 304V282M168 238V225"/><path class="dash" d="M168 279V241" style="stroke-dasharray:3 4"/>
+<path class="tip" d="M168.0 216.0L174.5 228.0L161.5 228.0z"/>
+<path class="l" d="M222 176L222 161"/>
+<path class="tip" d="M222.0 152.0L228.5 164.0L215.5 164.0z"/>
+<path class="l" d="M222 216L222 231"/>
+<path class="tip" d="M222.0 240.0L215.5 228.0L228.5 228.0z"/>
+<path class="l" d="M222 280L222 295"/>
+<path class="tip" d="M222.0 304.0L215.5 292.0L228.5 292.0z"/>
+<path class="l" d="M252 304V282M252 238V225"/><path class="dash" d="M252 279V241" style="stroke-dasharray:3 4"/>
+<path class="tip" d="M252.0 216.0L258.5 228.0L245.5 228.0z"/>
+<path class="l" d="M306 176L306 161"/>
+<path class="tip" d="M306.0 152.0L312.5 164.0L299.5 164.0z"/>
+<path class="l" d="M306 216L306 231"/>
+<path class="tip" d="M306.0 240.0L299.5 228.0L312.5 228.0z"/>
+<path class="l" d="M306 280L306 295"/>
+<path class="tip" d="M306.0 304.0L299.5 292.0L312.5 292.0z"/>
+<path class="l" d="M336 304V282M336 238V225"/><path class="dash" d="M336 279V241" style="stroke-dasharray:3 4"/>
+<path class="tip" d="M336.0 216.0L342.5 228.0L329.5 228.0z"/>
+<path class="l" d="M182 132L191 132"/>
+<path class="tip" d="M200.0 132.0L188.0 138.5L188.0 125.5z"/>
+<path class="l" d="M182 196L191 196"/>
+<path class="tip" d="M200.0 196.0L188.0 202.5L188.0 189.5z"/>
+<path class="l" d="M182 260L191 260"/>
+<path class="tip" d="M200.0 260.0L188.0 266.5L188.0 253.5z"/>
+<path class="l" d="M182 324L191 324"/>
+<path class="tip" d="M200.0 324.0L188.0 330.5L188.0 317.5z"/>
+<path class="l" d="M266 132L275 132"/>
+<path class="tip" d="M284.0 132.0L272.0 138.5L272.0 125.5z"/>
+<path class="l" d="M266 196L275 196"/>
+<path class="tip" d="M284.0 196.0L272.0 202.5L272.0 189.5z"/>
+<path class="l" d="M266 260L275 260"/>
+<path class="tip" d="M284.0 260.0L272.0 266.5L272.0 253.5z"/>
+<path class="l" d="M266 324L275 324"/>
+<path class="tip" d="M284.0 324.0L272.0 330.5L272.0 317.5z"/>
+<text class="s m" x="149" y="201">start</text>
+<text class="s m" x="317" y="137">end</text>
+<text class="s x m" x="317" y="329">open</text>
+<text class="s" x="116" y="384">the report can be sent</text>
+<text class="s x" x="116" y="402">with work still open</text>
+<text class="h" x="406" y="34">while Batch in [Active]</text>
+<text class="s" x="406" y="56">6 of 12 reachable</text>
+<text class="d s m" x="439" y="98">New</text>
+<text class="d s m" x="523" y="98">Active</text>
+<text class="d s m" x="607" y="98">Done</text>
+<rect class="dash" x="406" y="112" width="66" height="40" rx="7" opacity=".55"/>
+<rect class="box" x="406" y="176" width="66" height="40" rx="7"/>
+<rect class="dash" x="406" y="240" width="66" height="40" rx="7" opacity=".55"/>
+<rect class="dash" x="406" y="304" width="66" height="40" rx="7" opacity=".55"/>
+<rect class="box" x="490" y="112" width="66" height="40" rx="7"/>
+<rect class="box" x="490" y="176" width="66" height="40" rx="7"/>
+<rect class="box" x="490" y="240" width="66" height="40" rx="7"/>
+<rect class="box" x="490" y="304" width="66" height="40" rx="7"/>
+<rect class="box" x="574" y="112" width="66" height="40" rx="7"/>
+<rect class="dash" x="574" y="176" width="66" height="40" rx="7" opacity=".55"/>
+<rect class="dash" x="574" y="240" width="66" height="40" rx="7" opacity=".55"/>
+<rect class="dash" x="574" y="304" width="66" height="40" rx="7" opacity=".55"/>
+<path class="l" d="M512 176L512 161"/>
+<path class="tip" d="M512.0 152.0L518.5 164.0L505.5 164.0z"/>
+<path class="l" d="M512 216L512 231"/>
+<path class="tip" d="M512.0 240.0L505.5 228.0L518.5 228.0z"/>
+<path class="l" d="M512 280L512 295"/>
+<path class="tip" d="M512.0 304.0L505.5 292.0L518.5 292.0z"/>
+<path class="l" d="M542 304V282M542 238V225"/><path class="dash" d="M542 279V241" style="stroke-dasharray:3 4"/>
+<path class="tip" d="M542.0 216.0L548.5 228.0L535.5 228.0z"/>
+<path class="l" d="M472 196L481 196"/>
+<path class="tip" d="M490.0 196.0L478.0 202.5L478.0 189.5z"/>
+<path class="l" d="M556 132L565 132"/>
+<path class="tip" d="M574.0 132.0L562.0 138.5L562.0 125.5z"/>
+<text class="s m" x="439" y="201">start</text>
+<text class="s m" x="607" y="137">end</text>
+<text class="s" x="406" y="384">one way in, one way out</text>
+<text class="s" x="406" y="402">through Item=Closed</text>
+<circle class="dot" r="5"><animateMotion dur="9s" repeatCount="indefinite" calcMode="linear" path="M472 196L490 196L512 216L512 240L512 280L512 304L542 304L542 216L512 176L512 152L556 132L574 132" keyPoints="0.0000;0.0000;0.0457;0.0457;0.1211;0.1211;0.1820;0.1820;0.2835;0.2835;0.3444;0.3444;0.4206;0.4206;0.6439;0.6439;0.7708;0.7708;0.8317;0.8317;0.9543;0.9543;1.0000;1.0000" keyTimes="0.0000;0.0556;0.1333;0.1333;0.1667;0.1667;0.2444;0.2444;0.2778;0.2778;0.3556;0.3556;0.4000;0.4000;0.5556;0.5556;0.6000;0.6000;0.6778;0.6778;0.7222;0.7222;0.8000;1.0000"/></circle>
+<text class="h" x="696" y="34">while Batch in [Done]</text>
+<text class="s" x="696" y="56">2 of 12 reachable</text>
+<text class="d s m" x="729" y="98">New</text>
+<text class="d s m" x="813" y="98">Active</text>
+<text class="d s m" x="897" y="98">Done</text>
+<rect class="dash" x="696" y="112" width="66" height="40" rx="7" opacity=".55"/>
+<rect class="box" x="696" y="176" width="66" height="40" rx="7"/>
+<rect class="dash" x="696" y="240" width="66" height="40" rx="7" opacity=".55"/>
+<rect class="dash" x="696" y="304" width="66" height="40" rx="7" opacity=".55"/>
+<rect class="dash" x="780" y="112" width="66" height="40" rx="7" opacity=".55"/>
+<rect class="box bad" x="780" y="176" width="66" height="40" rx="7"/>
+<rect class="dash" x="780" y="240" width="66" height="40" rx="7" opacity=".55"/>
+<rect class="dash" x="780" y="304" width="66" height="40" rx="7" opacity=".55"/>
+<rect class="dash" x="864" y="112" width="66" height="40" rx="7" opacity=".55"/>
+<rect class="dash" x="864" y="176" width="66" height="40" rx="7" opacity=".55"/>
+<rect class="dash" x="864" y="240" width="66" height="40" rx="7" opacity=".55"/>
+<rect class="dash" x="864" y="304" width="66" height="40" rx="7" opacity=".55"/>
+<path class="l" d="M762 196L771 196"/>
+<path class="tip" d="M780.0 196.0L768.0 202.5L768.0 189.5z"/>
+<text class="s m" x="729" y="201">start</text>
+<text class="s x m" x="813" y="201">stuck</text>
+<text class="s" x="696" y="384">Item waits for Done, and</text>
+<text class="s x" x="696" y="402">Done waits for Item</text>
+</svg>

@@ -4,8 +4,10 @@ package = "velocity-skill-examples"
 
 # Policies are every YAML file in velocity/policies/. Nothing lists them here.
 
-# One entry per group of tests. `cargo velocity check` runs `cargo test -p <package>` and
-# reuses the result until the package's sources change.
+# One entry per group of tests. `cargo velocity check` builds the package's tests once
+# (`cargo test -p <package>`, with itself as the runner), starts the test binary and reuses the
+# result until a file that binary was built from changes. A file a test reads while it runs is
+# not one of those: list it under `inputs` in the entry.
 [[tests]]
 id = "examples"
 transition = "mail.send.v1"

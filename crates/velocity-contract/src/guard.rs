@@ -3,6 +3,7 @@
 //! A state contract belongs to one component. A guard says that a transition may run only
 //! while another component is in one of the states it names. The monitor enforces it; the
 //! product built here is what lets the combined behaviour be checked before anything runs.
+// file-kw: model checker deadlock precondition product automaton cross component
 use crate::{Assertion, Contract, Exploration, Rule, Step, Verdict};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
@@ -254,12 +255,17 @@ pub struct Product {
     /// Every allowed step. A step that changes no state, such as a read or a transition of a
     /// stateless component, goes from a joint state to itself.
     pub graph: Contract,
-    /// Guarded transitions that are allowed in no reachable joint state.
+    /// Guarded transitions that are allowed in no reachable joint state. Empty when the graph
+    /// was cut off: one not seen yet may be allowed further on.
     pub never_allowed: Vec<String>,
     /// Set when the graph was cut off at the limit on joint states, so a finding about it is
     /// about part of it.
     pub cut_off: bool,
     pub edges: usize,
+    /// Joint states with a step to one past the limit. Where that leads is not known.
+    open: BTreeSet<String>,
+    /// Transitions of these machines that no step walked takes, when the graph was cut off.
+    unseen: Vec<String>,
 }
 
 /// A joint state's name: `Turn=Cleared, Recipe=Idle`, in the order the machines were given.
@@ -299,7 +305,8 @@ impl Product {
         // (transition, target) to the joint states it is taken from.
         let mut steps: BTreeMap<(String, String), Vec<String>> = BTreeMap::new();
         let mut allowed: BTreeSet<&str> = BTreeSet::new();
-        let (mut edges, mut cut_off) = (0, false);
+        let mut edges = 0;
+        let mut open: BTreeSet<String> = BTreeSet::new();
         while let Some(state) = queue.pop_front() {
             let state_of = |component: &str| {
                 let position = stateful.iter().position(|(m, _)| m.id == component)?;
@@ -327,7 +334,7 @@ impl Product {
                     }
                     if !names.contains_key(&target) {
                         if names.len() >= limit {
-                            cut_off = true;
+                            open.insert(names[&state].clone());
                             continue;
                         }
                         names.insert(target.clone(), joint_name(&stateful, &target));
@@ -342,6 +349,12 @@ impl Product {
                 }
             }
         }
+        let unseen: Vec<String> = machines
+            .iter()
+            .flat_map(|machine| &machine.transitions)
+            .filter(|id| !open.is_empty() && !allowed.contains(id.as_str()))
+            .cloned()
+            .collect();
         // A joint state is terminal when every stateful component is in a terminal of its own.
         let terminal = names
             .iter()
@@ -365,6 +378,7 @@ impl Product {
                     .filter(|id| guards.iter().any(|guard| guard.covers(id, &machine.id)))
             })
             .filter(|id| !allowed.contains(id.as_str()))
+            .filter(|_| open.is_empty())
             .cloned()
             .collect();
         never_allowed.sort();
@@ -384,15 +398,23 @@ impl Product {
                     .collect(),
             },
             never_allowed,
-            cut_off,
+            cut_off: !open.is_empty(),
             edges,
+            open,
+            unseen,
         }
     }
 
     /// The graph without the steps that change no state. A joint state with no way out of it
-    /// here is stuck, even if a read could still run there.
+    /// here is stuck, even if a read could still run there. One with a step past the limit is
+    /// not: it counts as an end, since nothing found here can speak against it.
     fn moves(&self) -> Contract {
         let mut moves = self.graph.clone();
+        for state in &self.open {
+            if !moves.terminal.contains(state) {
+                moves.terminal.push(state.clone());
+            }
+        }
         for rule in &mut moves.rules {
             rule.from.retain(|from| *from != rule.to);
         }
@@ -415,16 +437,29 @@ impl Product {
             Assertion::NoDeadEnds | Assertion::CanFinish => {
                 self.moves().explore_graph(assertion, depth)?
             }
-            Assertion::Requires { .. } => self.graph.explore_graph(assertion, depth)?,
+            Assertion::Requires { .. } if self.unseen.is_empty() => {
+                self.graph.explore_graph(assertion, depth)?
+            }
+            // One that may run past the limit is known, and taken from nowhere walked.
+            Assertion::Requires { .. } => {
+                let mut graph = self.graph.clone();
+                graph.rules.extend(self.unseen.iter().map(|id| Rule {
+                    transition: id.clone(),
+                    from: Vec::new(),
+                    to: graph.initial.clone(),
+                }));
+                graph.explore_graph(assertion, depth)?
+            }
             Assertion::ForbidState { state } => self.together(state)?,
         };
-        if self.cut_off && result.verdict == Verdict::Verified {
+        if self.cut_off && matches!(result.verdict, Verdict::Verified | Verdict::Vacuous) {
             result.verdict = Verdict::Bounded;
             result.reason = Some("the joint graph was cut off at its limit on states".into());
         }
         Ok(result)
     }
 
+    // kw: mutual exclusion race reachable state pair
     /// Whether the states named ever hold together, with a shortest path to where they do.
     fn together(&self, wanted: &str) -> Result<Exploration, String> {
         let wanted: Vec<&str> = wanted.split(',').map(str::trim).collect();
@@ -664,6 +699,67 @@ mod tests {
             small.explore(&both, None).unwrap().verdict,
             Verdict::Bounded
         );
+    }
+
+    /// Four machines of two states each, joined by a guard that always allows: 16 joint states,
+    /// and one of them is final.
+    fn apart() -> ([Machine; 4], [Guard; 3]) {
+        let one = |id: &str, go: &str| {
+            let mut machine = machine(id, "Ready", &[(go, &["Ready"], "Done")]);
+            machine.contract.as_mut().unwrap().terminal = vec!["Done".into()];
+            machine
+        };
+        let any = |go: &str| Guard::on(go).while_in("A", ["Ready", "Done"]);
+        (
+            [
+                one("A", "go.a"),
+                one("B", "go.b"),
+                one("C", "go.c"),
+                one("D", "go.d"),
+            ],
+            [any("go.b"), any("go.c"), any("go.d")],
+        )
+    }
+
+    #[test]
+    fn what_lies_past_the_limit_is_left_open_and_not_called_a_mistake() {
+        let (machines, guards) = apart();
+        validate(&guards, &machines).unwrap();
+        let verdict = |limit: usize, assertion: &Assertion| {
+            let product = Product::of(&machines, &guards, limit);
+            assert_eq!(product.cut_off, limit < 16);
+            assert!(product.never_allowed.is_empty(), "{limit}");
+            product.explore(assertion, None).unwrap().verdict
+        };
+        let last = requires("go.d", "go.a", &[]);
+        for whole in [Assertion::NoDeadEnds, Assertion::CanFinish] {
+            assert_eq!(verdict(16, &whole), Verdict::Verified);
+            // Wherever the walk stops, nothing here is stuck.
+            for limit in 1..16 {
+                assert_eq!(verdict(limit, &whole), Verdict::Bounded, "{limit}");
+            }
+        }
+        // Not reached is not the same as cannot run.
+        assert_eq!(verdict(1, &last), Verdict::Bounded);
+    }
+
+    #[test]
+    fn a_mistake_the_walk_reaches_before_its_limit_is_still_one() {
+        let (mut machines, guards) = apart();
+        // `A` can also go where neither it nor any other can move.
+        let contract = machines[0].contract.as_mut().unwrap();
+        contract.states.push("Lost".into());
+        contract.rules.push(Rule {
+            transition: "lose".into(),
+            from: vec!["Ready".into()],
+            to: "Lost".into(),
+        });
+        machines[0].transitions.push("lose".into());
+        let product = Product::of(&machines, &guards, 8);
+        assert!(product.cut_off);
+        let found = product.explore(&Assertion::NoDeadEnds, None).unwrap();
+        assert_eq!(found.verdict, Verdict::Violated);
+        assert_eq!(path(&found), ["lose"]);
     }
 
     #[test]

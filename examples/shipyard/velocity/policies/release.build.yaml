@@ -1,0 +1,11 @@
+version: v1
+policies:
+  - id: release.build
+    transition: release.build.v1
+    capabilities: [shell.build]
+    requires:
+      approvals: []
+    budgets:
+      requests:
+        limit: 1
+        window: run

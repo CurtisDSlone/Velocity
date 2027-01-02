@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Investigate - Velocity user guide</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="guide.css">
+<script>try{const t=localStorage.getItem('guide-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<div class="themes" role="radiogroup" aria-label="Theme" hidden><input type="radio" name="theme" value="amber" aria-label="amber" data-name="amber" style="--is:#ffa62b"><input type="radio" name="theme" value="green" aria-label="green" data-name="green" style="--is:#3ddc7f" checked><input type="radio" name="theme" value="ice" aria-label="ice" data-name="ice" style="--is:#3dc8ff"><input type="radio" name="theme" value="plasma" aria-label="plasma" data-name="plasma" style="--is:#ff5a2a"><input type="radio" name="theme" value="mono" aria-label="mono" data-name="mono" style="--is:#d3d7de"><input type="radio" name="theme" value="dracula" aria-label="dracula" data-name="dracula" style="--is:#ff79c6"><input type="radio" name="theme" value="nord" aria-label="nord" data-name="nord" style="--is:#88c0d0"><input type="radio" name="theme" value="gruvbox" aria-label="gruvbox" data-name="gruvbox" style="--is:#fabd2f"><input type="radio" name="theme" value="tokyo-night" aria-label="tokyo-night" data-name="tokyo-night" style="--is:#7aa2f7"><input type="radio" name="theme" value="catppuccin" aria-label="catppuccin" data-name="catppuccin" style="--is:#cba6f7"><input type="radio" name="theme" value="paper" aria-label="paper" data-name="paper" style="--is:#f7f4ea"><input type="radio" name="theme" value="solarized-light" aria-label="solarized-light" data-name="solarized-light" style="--is:#eee8d5"></div>
+<div class="wrap">
+<header id="top">
+<a class="home" href="index.html" aria-label="Velocity user guide"><svg viewBox="0 0 740 120" shape-rendering="crispEdges" aria-hidden="true"><path style="fill:color-mix(in srgb,var(--line) 25%,var(--bg))" d="M10 0h20v10h-20zM60 10h10v10h-10zM20 20h20v10h-20zM40 40h10v10h-10zM20 60h20v10h-20zM70 70h10v10h-10zM30 80h20v10h-20zM70 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 50%,var(--bg))" d="M30 0h20v10h-20zM70 10h10v10h-10zM40 20h10v10h-10zM50 40h10v10h-10zM70 50h10v10h-10zM40 60h20v10h-20zM80 70h10v10h-10zM50 80h20v10h-20zM80 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 75%,var(--bg))" d="M50 0h10v10h-10zM50 20h20v10h-20zM90 30h10v10h-10zM60 40h20v10h-20zM80 50h10v10h-10zM60 60h10v10h-10zM70 80h10v10h-10zM90 90h10v10h-10z"/>
+<path style="fill:var(--line)" d="M60 0h20v10h-20zM80 10h10v10h-10zM70 20h10v10h-10zM80 40h10v10h-10zM90 50h10v10h-10zM70 60h20v10h-20zM90 70h10v10h-10zM80 80h20v10h-20zM100 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 25%,var(--line))" d="M80 0h20v10h-20zM90 10h10v10h-10zM80 20h20v10h-20zM90 40h10v10h-10zM90 60h20v10h-20zM100 70h10v10h-10zM100 80h20v10h-20zM110 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 50%,var(--line))" d="M100 0h10v10h-10zM100 10h10v10h-10zM100 20h10v10h-10zM100 30h10v10h-10zM100 40h10v10h-10zM100 50h10v10h-10zM110 60h10v10h-10zM110 70h10v10h-10zM120 80h10v10h-10zM120 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 50%,var(--dim))" d="M110 0h20v10h-20zM170 0h10v10h-10zM110 10h20v10h-20zM170 10h10v10h-10zM110 20h20v10h-20zM170 20h10v10h-10zM110 30h20v10h-20zM170 30h10v10h-10zM110 40h20v10h-20zM170 40h10v10h-10zM110 50h20v10h-20zM170 50h10v10h-10zM120 60h20v10h-20zM160 60h20v10h-20zM120 70h20v10h-20zM160 70h20v10h-20zM130 80h40v10h-40zM130 90h40v10h-40z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 75%,var(--dim))" d="M180 0h10v10h-10zM200 0h70v10h-70zM280 0h20v10h-20zM180 10h10v10h-10zM200 10h70v10h-70zM280 10h20v10h-20zM180 20h10v10h-10zM200 20h20v10h-20zM280 20h20v10h-20zM180 30h10v10h-10zM200 30h20v10h-20zM280 30h20v10h-20zM180 40h10v10h-10zM200 40h50v10h-50zM280 40h20v10h-20zM180 50h10v10h-10zM200 50h50v10h-50zM280 50h20v10h-20zM200 60h20v10h-20zM280 60h20v10h-20zM200 70h20v10h-20zM280 70h20v10h-20zM200 80h70v10h-70zM280 80h20v10h-20zM200 90h70v10h-70zM280 90h20v10h-20z"/>
+<path style="fill:var(--ink)" d="M370 0h60v10h-60zM370 10h60v10h-60zM360 20h20v10h-20zM420 20h10v10h-10zM360 30h20v10h-20zM420 30h10v10h-10zM360 40h20v10h-20zM420 40h10v10h-10zM360 50h20v10h-20zM420 50h10v10h-10zM360 60h20v10h-20zM420 60h10v10h-10zM360 70h20v10h-20zM420 70h10v10h-10zM300 80h50v10h-50zM370 80h60v10h-60zM300 90h50v10h-50zM370 90h60v10h-60z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 33%,var(--ink))" d="M460 0h60v10h-60zM530 0h20v10h-20zM460 10h60v10h-60zM530 10h20v10h-20zM430 20h10v10h-10zM450 20h20v10h-20zM530 20h20v10h-20zM430 30h10v10h-10zM450 30h20v10h-20zM530 30h20v10h-20zM430 40h10v10h-10zM450 40h20v10h-20zM530 40h20v10h-20zM430 50h10v10h-10zM450 50h20v10h-20zM530 50h20v10h-20zM430 60h10v10h-10zM450 60h20v10h-20zM530 60h20v10h-20zM430 70h10v10h-10zM450 70h20v10h-20zM530 70h20v10h-20zM460 80h60v10h-60zM530 80h20v10h-20zM460 90h60v10h-60zM530 90h20v10h-20z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 67%,var(--ink))" d="M560 0h80v10h-80zM650 0h20v10h-20zM560 10h80v10h-80zM650 10h20v10h-20zM590 20h20v10h-20zM660 20h20v10h-20zM590 30h20v10h-20zM660 30h20v10h-20zM590 40h20v10h-20zM670 40h10v10h-10zM590 50h20v10h-20zM670 50h10v10h-10zM590 60h20v10h-20zM590 70h20v10h-20zM590 80h20v10h-20zM590 90h20v10h-20z"/>
+<path style="fill:var(--hot)" d="M710 0h20v10h-20zM710 10h20v10h-20zM700 20h20v10h-20zM700 30h20v10h-20zM680 40h30v10h-30zM680 50h30v10h-30zM680 60h20v10h-20zM680 70h20v10h-20zM680 80h20v10h-20zM680 90h20v10h-20z"/>
+<path style="fill:none;stroke:color-mix(in srgb,var(--dim) 25%,var(--line));stroke-width:1.5" d="M130 6H137V20M130 14H133V20M190 6H197V20M190 14H193V20M270 6H277V20M270 14H273V20M300 6H307V20M300 14H303V20M430 6H437V20M430 14H433V20M520 6H527V20M520 14H523V20M550 6H557V20M550 14H553V20M640 6H647V20M640 14H643V20M670 6H677V20M670 14H673V20M730 6H737V20M730 14H733V20M133 20v20M137 20v20M193 20v20M197 20v20M230 26H223V40M230 34H227V40M230 26h10M230 34h10M240 26h10M240 34h10M250 26h10M250 34h10M260 26h10M260 34h10M270 34H277V20M270 26H273V20M303 20v20M307 20v20M390 26H383V40M390 34H387V40M390 26h10M390 34h10M400 26h10M400 34h10M410 26h10M410 34h10M440 26H447V40M440 34H443V40M480 26H473V40M480 34H477V40M480 26h10M480 34h10M490 26h10M490 34h10M500 26h10M500 34h10M510 26h10M510 34h10M520 34H527V20M520 26H523V20M553 20v20M557 20v20M570 34H563V20M570 26H567V20M570 26h10M570 34h10M580 26h10M580 34h10M620 26H613V40M620 34H617V40M620 26h10M620 34h10M630 26h10M630 34h10M640 34H647V20M640 26H643V20M660 34H653V20M660 26H657V20M680 26H687V40M680 34H683V40M730 26H723V40M730 34H727V40M730 34H737V20M730 26H733V20M133 40v20M137 40v20M193 40v20M197 40v20M250 46H257V60M250 54H253V60M303 40v20M307 40v20M383 40v20M387 40v20M443 40v20M447 40v20M473 40v20M477 40v20M553 40v20M557 40v20M613 40v20M617 40v20M670 54H663V40M670 46H667V40M720 46H713V60M720 54H717V60M720 54H727V40M720 46H723V40M140 66H147V80M140 74H143V80M190 66H183V80M190 74H187V80M190 74H197V60M190 66H193V60M230 66H223V80M230 74H227V80M230 66h10M230 74h10M240 66h10M240 74h10M250 74H257V60M250 66H253V60M303 60v20M307 60v20M383 60v20M387 60v20M443 60v20M447 60v20M473 60v20M477 60v20M553 60v20M557 60v20M613 60v20M617 60v20M680 74H673V60M680 66H677V60M710 66H703V80M710 74H707V80M710 74H717V60M710 66H713V60M180 86H173V100M180 94H177V100M180 94H187V80M180 86H183V80M270 86H277V100M270 94H273V100M350 86H357V100M350 94H353V100M370 94H363V80M370 86H367V80M440 86H433V100M440 94H437V100M440 94H447V80M440 86H443V80M460 94H453V80M460 86H457V80M520 86H527V100M520 94H523V100M553 80v20M557 80v20M613 80v20M617 80v20M703 80v20M707 80v20M140 114H133V100M140 106H137V100M140 106h10M140 114h10M150 106h10M150 114h10M160 106h10M160 114h10M170 114H177V100M170 106H173V100M210 114H203V100M210 106H207V100M210 106h10M210 114h10M220 106h10M220 114h10M230 106h10M230 114h10M240 106h10M240 114h10M250 106h10M250 114h10M260 106h10M260 114h10M270 114H277V100M270 106H273V100M290 114H283V100M290 106H287V100M290 106h10M290 114h10M300 106h10M300 114h10M310 106h10M310 114h10M320 106h10M320 114h10M330 106h10M330 114h10M340 106h10M340 114h10M350 114H357V100M350 106H353V100M380 114H373V100M380 106H377V100M380 106h10M380 114h10M390 106h10M390 114h10M400 106h10M400 114h10M410 106h10M410 114h10M420 106h10M420 114h10M430 114H437V100M430 106H433V100M470 114H463V100M470 106H467V100M470 106h10M470 114h10M480 106h10M480 114h10M490 106h10M490 114h10M500 106h10M500 114h10M510 106h10M510 114h10M520 114H527V100M520 106H523V100M540 114H533V100M540 106H537V100M540 106h10M540 114h10M550 114H557V100M550 106H553V100M600 114H593V100M600 106H597V100M600 106h10M600 114h10M610 114H617V100M610 106H613V100M690 114H683V100M690 106H687V100M690 106h10M690 114h10M700 114H707V100M700 106H703V100"/></svg></a><p class="part">How to</p><h1>Investigate<i></i></h1>
+<p>The check is green, and something is different. Or you are new to an application and want to know what it can do before you touch it. Every check leaves its result in the <a href="store.html">store</a>, and a dozen commands read it, or your source, without changing either. After this page you know which one answers which question.</p>
+<figure><div class="art" tabindex="0" role="group" aria-label="Each command placed over the checks it reads, from all of them on the left to your edited files on the right"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-label="A line in time with three checks on it and your files now at the right end. Each command is drawn over the part of the line it reads: history, log, metrics and report over all checks, diff between two of them, show and inspect at the latest, plan between the latest check and now, and describe, graph, impact and dependencies at now.">
+<style>
+#inv-eye{animation:inv-look 9s ease-in-out infinite}
+@keyframes inv-look{0%,12%{transform:translateX(0)}24%,37%{transform:translateX(-220px)}49%,62%{transform:translateX(-440px)}74%,82%{transform:translateX(-220px)}94%,100%{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){#inv-eye{animation:none}}
+</style>
+<text class="h" x="24" y="34">what the checks stored</text><text class="h" x="692" y="34">your files</text>
+<path class="dash" d="M672 20V404"/>
+<path class="dash" d="M52 112V250M628 112V250"/>
+<rect class="box" x="40" y="54" width="600" height="58"/><text class="h" x="58" y="79">history</text><text class="h" x="148" y="79">log</text><text class="h" x="202" y="79">metrics</text><text class="h" x="292" y="79">report</text><text class="s d" x="58" y="100">every check: what passed, what moved, how long it took</text>
+<path class="lh" d="M120 198V246M340 198V246"/>
+<rect class="box" x="106" y="140" width="248" height="58"/><text class="h" x="122" y="165">diff</text><text class="s d" x="122" y="186">what changed between two</text>
+<path class="lh" d="M560 198V246M780 198V246"/>
+<rect class="box hot" x="546" y="140" width="248" height="58"/><text class="h" x="562" y="165">plan</text><text class="s d" x="562" y="186">what must run again, why</text>
+<path class="l" d="M24 270H900"/><path class="tip" d="M898 263l14 7-14 7z"/>
+<circle class="fill" cx="120" cy="270" r="9"/><circle class="fill" cx="340" cy="270" r="9"/><circle class="fill" cx="560" cy="270" r="9"/><circle class="box hot" cx="780" cy="270" r="10"/>
+<circle id="inv-eye" class="lh" cx="780" cy="270" r="18"/>
+<text class="s d m" x="120" y="308">~2</text><text class="s d m" x="340" y="308">~1</text><text class="s m" x="560" y="308">the latest, ~0</text><text class="s m" x="780" y="308">now, with your edits</text>
+<path class="lh" d="M560 318V340M780 318V340"/>
+<rect class="box" x="400" y="340" width="252" height="60"/><text class="h" x="416" y="365">show</text><text class="h" x="476" y="365">inspect</text><text class="s d" x="416" y="387">each call, each binding</text>
+<rect class="box" x="692" y="340" width="252" height="60"/><text class="h" x="708" y="365">describe</text><text class="h" x="798" y="365">graph</text><text class="h" x="708" y="387">impact</text><text class="h" x="798" y="387">dependencies</text>
+</svg></div><figcaption>Commands on the left read the store and need its path. Commands on the right build your code and read that.</figcaption></figure>
+<table><thead><tr><th scope="col">You ask</th><th scope="col">Command</th></tr></thead><tbody><tr><td data-l="You ask">which checks passed, and why were they run?</td><td data-l="Command"><code>history &lt;store&gt;</code></td></tr><tr><td data-l="You ask">what moved since last time?</td><td data-l="Command"><code>log &lt;store&gt;</code></td></tr><tr><td data-l="You ask">what exactly is different?</td><td data-l="Command"><code>diff &lt;store&gt; &lt;old&gt; &lt;new&gt;</code></td></tr><tr><td data-l="You ask">what did a test make the program do?</td><td data-l="Command"><code>show &lt;store&gt; &lt;test&gt;</code></td></tr><tr><td data-l="You ask">what is connected to what?</td><td data-l="Command"><code>inspect &lt;store&gt;</code></td></tr><tr><td data-l="You ask">what is this transition, and who guards it?</td><td data-l="Command"><code>describe transition &lt;id&gt;</code></td></tr><tr><td data-l="You ask">what could this change break?</td><td data-l="Command"><code>impact &lt;node&gt;</code></td></tr><tr><td data-l="You ask">what does this stand on?</td><td data-l="Command"><code>dependencies &lt;node&gt;</code></td></tr><tr><td data-l="You ask">which steps can follow which?</td><td data-l="Command"><code class=nb>graph</code></td></tr><tr><td data-l="You ask">what will the next check run?</td><td data-l="Command"><code class=nb>plan</code></td></tr><tr><td data-l="You ask">is the check getting slower?</td><td data-l="Command"><code>metrics &lt;store&gt;</code></td></tr><tr><td data-l="You ask">can I have all of it on a page?</td><td data-l="Command"><code>report &lt;store&gt;</code></td></tr></tbody></table>
+<p>All start with <code>cargo velocity</code>. <a href="commands.html">Commands</a> has their options.</p>
+</header>
+<div class="cols">
+<nav aria-label="Guide"><label>Search<input type="search" placeholder="type / to search" autocomplete="off"></label><div class="found" hidden></div><div class="tree"><h3>Start</h3><ol><li><a href="index.html">Velocity user guide</a></li><li><a href="install.html">Install and create a project</a></li><li><a href="first-program.html">Your first program</a></li><li><a href="change-and-accept.html">Change it, and accept what it does</a></li><li><a href="with-an-agent.html">Work with an agent</a></li><li><a href="walkthrough.html">Walk through a real app</a></li></ol><h3>Ideas</h3><ol><li><a href="monitor.html">The monitor</a></li><li><a href="pieces.html">Pieces</a></li><li><a href="policies.html">Policies</a></li><li><a href="traces.html">Traces</a></li><li><a href="checking.html">Checking</a></li><li><a href="state.html">State contracts</a></li><li><a href="rules-between-components.html">Rules between components</a></li><li><a href="store.html">The store</a></li><li><a href="modules.html">Module boundaries</a></li><li><a href="specs.html">Specs</a></li></ol><h3>How to</h3><ol><li><a href="use-a-crate.html">Use a crate</a></li><li><a href="test-it.html">Test it</a></li><li><a href="keep-state.html">Keep state in a component</a></li><li><a href="stream-and-cancel.html">Stream and cancel</a></li><li><a href="investigate.html" aria-current=page>Investigate</a><ol><li><a href="#the-case">The case</a></li><li><a href="#1-see-what-moved">1. See what moved</a></li><li><a href="#2-see-what-is-different">2. See what is different</a></li><li><a href="#3-read-one-tests-calls">3. Read one test's calls</a></li><li><a href="#4-ask-what-it-touches">4. Ask what it touches</a></li><li><a href="#5-look-ahead">5. Look ahead</a></li><li><a href="#6-put-it-on-one-page">6. Put it on one page</a></li><li><a href="#7-watch-the-time">7. Watch the time</a></li><li><a href="#when-it-goes-wrong">When it goes wrong</a></li></ol></li><li><a href="review-and-approve.html">Review and approve</a></li><li><a href="recover.html">Recover</a></li><li><a href="go-to-production.html">Go to production</a></li><li><a href="write-a-spec.html">Write a spec</a></li><li><a href="release.html">Release</a></li></ol><h3>Look up</h3><ol><li><a href="commands.html">Commands</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="policy-files.html">Policy files</a></li><li><a href="attributes.html">Attributes</a></li><li><a href="check-report.html">Check report</a></li><li><a href="refusals.html">Refusals</a></li><li><a href="glossary.html">Glossary</a></li></ol></div></nav>
+<main>
+<section id="the-case">
+<h2>The case</h2>
+<p>Work through one. The Velocity repository has an application with three components, a mailer, a notebook and a task, in <code>skills/velocity/examples</code>. Check it once, then be the careless colleague: raise the limit on mail from 2 to 5, and bend the test until it passes again.</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cd <span class="s">"$checkout/skills/velocity/examples"</span>
+cargo velocity check
+sed -i <span class="s">'s/limit: 2/limit: 5/'</span> velocity/policies/mail.send.yaml
+sed -i <span class="s">'s/for call in 1..=3/for call in 1..=6/'</span> src/mailer.rs
+cargo velocity check</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">...
+</span><span class="w">verification=passed review=available
+</span><span class="w">ran=1 reused=0 failed=0
+</span><span class="w">next: continue
+</span><span class="w">...</span></code></pre></div>
+<p><code class=nb>$checkout</code> is your copy of the repository, as in <a href="install.html">Install</a>. On macOS write <code>sed -i ''</code>. Now forget what you did. All you know is that it passes.</p>
+</section>
+<section id="1-see-what-moved">
+<h2>1. See what moved</h2>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity log .velocity-store</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">composition/current  composition examples: 3 components, 3 bindings  (1 earlier, last moved 2027-01-01 05:52:07Z)
+</span><span class="w">feedback/latest  Checkpoint  (1 earlier, last moved 2027-01-01 05:52:07Z)
+</span><span class="w">verification/examples  result: passed, 9 traces  (1 earlier, last moved 2027-01-01 05:52:07Z)</span></code></pre></div>
+<p>Each line is a <b>ref</b>, a name for the newest value of something, and the store keeps the ones before it. <code>verification/examples</code> is the result of the test entry <code class=nb>examples</code>. <code>composition/current</code> is the whole application as the check saw it: components, bindings and rules. That one moves only when the application itself is put together differently or its rules change, so a tests-only change would have left it alone.</p>
+</section>
+<section id="2-see-what-is-different">
+<h2>2. See what is different</h2>
+<p><code class=nb>~1</code> means one value back:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity diff .velocity-store verification/examples~1 verification/examples</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">composition: "e0a53c87..." -&gt; "d0bd4e1b..."
+</span><span class="w">...
+</span><span class="w">traces.monitor.mailer.tests.the_third_letter_is_past_the_budget:
+</span><span class="w" style="--n:2">  - #3 mail.send.v1 on Mailer.mail.out [FakeMail Fake] capability=mail.send approval=editor -&gt; <span class="no">denied:</span> Budget
+</span><span class="w" style="--n:2">  + #3 mail.send.v1 on Mailer.mail.out [FakeMail Fake] capability=mail.send approval=editor -&gt; applied
+</span><span class="w" style="--n:2">  ...
+</span><span class="w" style="--n:2">  + #6 mail.send.v1 on Mailer.mail.out [FakeMail Fake] capability=mail.send approval=editor -&gt; <span class="no">denied:</span> Budget
+</span><span class="w" style="--n:2">  ...</span></code></pre></div>
+<p>There it is. The third letter used to be refused, and now it goes out, and so do the fourth and fifth. Of nine traces this is the only one that moved. (Hashes are shortened here.)</p>
+<p>Ask the same of the composition, to see whether the code or the rules did it:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity diff .velocity-store composition/current~1 composition/current</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">policy_hash: "187c005c..." -&gt; "eb082144..."</span></code></pre></div>
+<p>Nothing else: no binding was swapped and no component added. A policy file changed.</p>
+</section>
+<section id="3-read-one-tests-calls">
+<h2>3. Read one test's calls</h2>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity show .velocity-store examples \
+  monitor.mailer.tests.the_third_letter_is_past_the_budget</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">== monitor.mailer.tests.the_third_letter_is_past_the_budget (not approved) 5e414828...
+</span><span class="w">#1 mail.send.v1 on Mailer.mail.out [FakeMail Fake] capability=mail.send approval=editor -&gt; applied
+</span><span class="w" style="--n:4">    in  {"to":"reader1@example.test"}
+</span><span class="w" style="--n:4">    out "queued for reader1@example.test"
+</span><span class="w">...
+</span><span class="w">#6 mail.send.v1 on Mailer.mail.out [FakeMail Fake] capability=mail.send approval=editor -&gt; <span class="no">denied:</span> Budget
+</span><span class="w" style="--n:4">    in  {"to":"reader6@example.test"}</span></code></pre></div>
+<p>The name says third and the refusal is at the sixth. Names are not checked by anything. Traces are, and <code>(not approved)</code> tells you why nobody was warned: there is no <a href="review-and-approve.html">baseline</a> to compare with. Without a trace name, <code class=nb>show</code> prints them all.</p>
+</section>
+<section id="4-ask-what-it-touches">
+<h2>4. Ask what it touches</h2>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity impact policy:mail.send</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">{
+</span><span class="w" style="--n:2">  "composition": "examples",
+</span><span class="w" style="--n:2">  "dependents": [
+</span><span class="w" style="--n:4">    "test:examples",
+</span><span class="w" style="--n:4">    "transition:mail.send.v1"
+</span><span class="w" style="--n:2">  ],
+</span><span class="w" style="--n:2">  "node": "policy:mail.send",
+</span><span class="w" style="--n:2">  "scope": "declared dependencies and guards only",
+</span><span class="w" style="--n:2">  "tests": [
+</span><span class="w" style="--n:4">    "examples"
+</span><span class="w" style="--n:2">  ]
+</span><span class="w">}</span></code></pre></div>
+<p>One transition lives under this rule. <code>dependencies transition:mail.send.v1</code> looks the other way:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w" style="--n:2">  "dependencies": [
+</span><span class="w" style="--n:4">    "component:Mailer",
+</span><span class="w" style="--n:4">    "component:Task",
+</span><span class="w" style="--n:4">    "policy:mail.send"
+</span><span class="w" style="--n:2">  ],</span></code></pre></div>
+<figure><div class="art" tabindex="0" role="group" aria-label="The policy, the components, the transition and the test as a graph, with impact going forward and dependencies going back"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" role="img" aria-label="The parts of the example application as a graph. From the policy mail.send, impact follows the arrows to the transition mail.send.v1 and on to the tests. From the transition, dependencies goes one step back, to the policy, the component Mailer and the component Task.">
+<text class="h" x="40" y="34">impact policy:mail.send</text><text class="s d" x="262" y="34">what may notice, all the way down</text>
+<rect class="box hot" x="40" y="58" width="210" height="52"/><text class="h" x="56" y="90">policy:mail.send</text>
+<rect class="box" x="40" y="156" width="210" height="52"/><text x="56" y="188">component:Mailer</text>
+<rect class="box" x="40" y="254" width="210" height="52"/><text x="56" y="286">component:Task</text>
+<rect class="box hot" x="372" y="146" width="256" height="72"/><text class="h" x="390" y="178">transition:mail.send.v1</text><text class="s" x="390" y="201">one letter leaves</text>
+<rect class="box hot" x="742" y="146" width="194" height="72"/><text class="h" x="760" y="178">test:examples</text><text class="s" x="760" y="201">so run these</text>
+<rect class="box" x="372" y="58" width="256" height="52"/><text x="390" y="90">binding:Mailer.mail.out</text>
+<path class="lh" d="M250 84H310V166H358"/><path class="tiph" d="M358 159l13 7-13 7z"/>
+<path class="l" d="M250 182H358"/><path class="tip" d="M358 175l13 7-13 7z"/>
+<path class="l" d="M250 280H310V198H358"/><path class="tip" d="M358 191l13 7-13 7z"/>
+<path class="lh" d="M628 182H728"/><path class="tiph" d="M728 175l13 7-13 7z"/>
+<path class="l" d="M628 84H840V132"/><path class="tip" d="M833 132l7 13 7-13z"/>
+<text class="s d" x="324" y="266">a rule between components:</text><text class="s d" x="324" y="285">mail waits for verified work</text>
+<path class="flow" d="M600 222V346H16V84H28M16 182H28M16 280H28"/><path class="tiph" d="M27 78l11 6-11 6zM27 176l11 6-11 6zM27 274l11 6-11 6z"/>
+<text class="h" x="618" y="332">dependencies</text><text class="h" x="618" y="353">transition:mail.send.v1</text><text class="s d" x="618" y="375">what it stands on, one step back</text>
+</svg></div><figcaption>Impact goes forward to the end. Dependencies goes back one step.</figcaption></figure>
+<p>Why would mail depend on a task? <code>cargo velocity describe transition mail.send.v1</code> prints everything declared about it, and under <code class=nb>guards</code> is the answer: it needs <code class=nb>Task</code> to be <code class=nb>Verified</code> or <code class=nb>Completed</code>. That is a <a href="rules-between-components.html">rule between components</a>.</p>
+<p>A node is <code class=nb>component:&lt;id&gt;</code>, <code>contract:&lt;component&gt;</code> for its states, <code>transition:&lt;id&gt;</code>, <code>binding:&lt;component&gt;.&lt;port&gt;</code>, <code class=nb>policy:&lt;id&gt;</code> or <code class=nb>test:&lt;id&gt;</code>. Mind the <code class=nb>scope</code> line: these commands know what is declared. If two components share a helper function, no command here tells you.</p>
+</section>
+<section id="5-look-ahead">
+<h2>5. Look ahead</h2>
+<p>Put the limit and the test back, and before you check, ask what will run:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>git restore src velocity
+cargo velocity plan</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">Planned commands · 1 run, 0 reuse
+</span><span class="w">test examples  run  inputs_changed</span></code></pre></div>
+<p>After a check the same command says <code>reuse  matching_pass</code>.</p>
+<p>For a component with <a href="state.html">states</a>, <code>cargo velocity graph</code> prints them as a drawing in the Graphviz language:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w" style="--n:4">    c0_s0 -&gt; c0_s1 [label="task.edit.v1"];
+</span><span class="w" style="--n:4">    c0_s1 -&gt; c0_s1 [label="task.edit.v1"];
+</span><span class="w" style="--n:4">    c0_s2 -&gt; c0_s1 [label="task.edit.v1"];
+</span><span class="w" style="--n:4">    c0_s1 -&gt; c0_s2 [label="task.verify.v1"];
+</span><span class="w" style="--n:4">    c0_s2 -&gt; c0_s3 [label="task.complete.v1"];</span></code></pre></div>
+<p>Save it with <code>&gt; states.dot</code> and open that in any Graphviz viewer. <code>graph <span class="nb">--j</span>son</code> adds what was worked out from it: the shortest path to each state, dead ends, and states nothing reaches.</p>
+</section>
+<section id="6-put-it-on-one-page">
+<h2>6. Put it on one page</h2>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity report .velocity-store --config=Velocity.toml</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">wrote velocity-report.html (37108 bytes)</span></code></pre></div>
+<p>One HTML file, with nothing to install and nothing loaded from elsewhere. Open it in a browser:</p>
+<ul><li><b>Policy board.</b> One row for each transition: its policy, who must approve, its limit, how often it was applied and denied, and which tests cross it. The terms come from the files that <code class=nb>--config</code> names. Without that option they read <em>not in this store</em>.</li><li><b>Behavior history.</b> Every check, and what each one changed. A port a component gained or lost is listed first.</li><li><b>State graphs.</b> Each edge with the number of times a test travelled it. An edge marked <em>never</em> is a step nobody tested.</li><li><b>Composition map</b>, which begins with what each component needs, and <b>Traces</b>, and at the end a list of what the page cannot know.</li></ul>
+<p>This is the page to send to a person who has to decide and does not use a terminal. It repeats what the store holds, including inputs and outputs, so treat it as you would treat the store.</p>
+</section>
+<section id="7-watch-the-time">
+<h2>7. Watch the time</h2>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity metrics .velocity-store</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">09d2cd6ce0e7 passed     448 ms  ran 1 reused 0 failed 0
+</span><span class="w" style="--n:12">             checks 9, composition 126, effects 1, evidence 1, inputs 7, ...
+</span><span class="w">0c220c5253bd passed     267 ms  ran 1 reused 0 failed 0
+</span><span class="w" style="--n:12">             checks 11, composition 142, effects 1, evidence 1, inputs 15, ...
+</span><span class="w">
+</span><span class="w">checks: 2
+</span><span class="w">...
+</span><span class="w">median_ms_when_tests_ran: 357
+</span><span class="w">...
+</span><span class="w">reuse_rate: 0.0
+</span><span class="w">...</span></code></pre></div>
+<p>That was on one laptop. The second line of each check says where the milliseconds went. When a check feels slow, compare <code class=nb>tests</code> with the rest: if <code class=nb>tests</code> is most of it, the cure is in your tests. A <code class=nb>reuse_rate</code> near 0 with many test entries means that each edit reruns them all, and splitting the application into <a href="checking.html">packages</a> may help.</p>
+<aside class="agent"><p><b>Agent:</b> An agent has the same commands. <code class=nb>describe</code>, <code class=nb>impact</code> and <code class=nb>plan</code> before an edit are cheaper for it than reading the source, and each takes <code class=nb>--json</code> or prints JSON already.</p></aside>
+<p>When you are done, delete <code>velocity-report.html</code> and <code>.velocity-store</code> in the example.</p>
+</section>
+<section id="when-it-goes-wrong">
+<h2>When it goes wrong</h2>
+<table><thead><tr><th scope="col">You see</th><th scope="col">It means</th></tr></thead><tbody><tr><td data-l="You see"><code>an argument is missing</code></td><td data-l="It means">the command reads a store and wants its path, mostly <code>.velocity-store</code></td></tr><tr><td data-l="You see"><code>there is no store at ..., and show does not create one</code></td><td data-l="It means">wrong directory, or nothing was checked yet</td></tr><tr><td data-l="You see"><code>unknown node "...". Use describe to list declared nodes</code></td><td data-l="It means">a typing error, or a kind of node there is not. A port is none: ask for its binding</td></tr><tr><td data-l="You see"><code>examples has no trace named ...; it has: ...</code></td><td data-l="It means">the full name is needed. The message lists them</td></tr><tr><td data-l="You see"><code>... has only 1 earlier value(s) on record</code></td><td data-l="It means"><code class=nb>~4</code> goes back further than the store does</td></tr><tr><td data-l="You see"><code class=nb>describe</code> and its like take a while</td><td data-l="It means">they build your tests first, since the answer comes from the compiled program</td></tr><tr><td data-l="You see">a limit <code class=nb>used</code> of nothing in the report</td><td data-l="It means">a check's store counts no budget. The <a href="go-to-production.html">ledger of a running program</a> does</td></tr></tbody></table>
+<p class=more><em>More: <a href="commands.html">Commands</a>, <a href="store.html">The store</a>, <a href="checking.html">Checking</a>.</em></p>
+</section>
+<div class="turn"><a rel="prev" href="stream-and-cancel.html"><small>Before</small>Stream and cancel</a><a rel="next" href="review-and-approve.html"><small>Next</small>Review and approve</a></div>
+</main>
+</div>
+</div>
+<div class="glass"></div>
+<footer><span id="at">Investigate</span><span id="pc"></span><a href="#top">Top</a></footer>
+<script src="search.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

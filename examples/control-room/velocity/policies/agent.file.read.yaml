@@ -1,0 +1,11 @@
+version: v1
+policies:
+  - id: agent.file.read
+    transition: agent.file.read.v1
+    capabilities: [file.read]
+    requires:
+      approvals: []
+    budgets:
+      requests:
+        limit: 20
+        window: run

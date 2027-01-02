@@ -1,0 +1,13 @@
+[package]
+name = "velocity-streaming"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+velocity = { path = "../../crates/velocity" }
+tokio = { version = "1", features = ["rt", "sync", "macros", "time", "process", "io-util"] }
+
+[dev-dependencies]
+velocity-test = { path = "../../crates/velocity-test" }

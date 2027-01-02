@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-label="Three checks in time over three files. The first passes and is the last good one. Before the second, notifier.rs and main.rs were edited, and it fails. Recover copies only notifier.rs from the first check to now, keeps the edited main.rs and the policy, and the third check passes. All three stay in the history.">
+<style data-kit>
+svg{--bg:#04110a;--lift:#0a2115;--ink:#8be8ab;--hot:#d4ffe0;--dim:#58a877;--line:#235a3a;--glow:#3dff8855;--bad:#ff9a7a;background:var(--bg)}
+/* The drawing kit: the classes every SVG in a guide's art/ may use. */
+.art text,svg text{font-family:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:15px;fill:var(--ink)}
+svg .h{fill:var(--hot);font-weight:700}
+svg .big{font-size:20px}
+svg .d{fill:var(--dim)}
+svg .s{font-size:13px}
+svg .x{fill:var(--bad)}
+svg .m{text-anchor:middle}
+svg .e{text-anchor:end}
+svg .inv{fill:var(--bg);font-weight:700}
+svg .box{fill:var(--lift);stroke:var(--line);stroke-width:1.5}
+svg .hot{stroke:var(--ink);stroke-width:2;filter:drop-shadow(0 0 5px var(--glow))}
+svg .bad{stroke:var(--bad)}
+svg .fill{fill:var(--ink);stroke:none}
+svg .fillbad{fill:var(--bad);stroke:none}
+svg .dash{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:6 6}
+svg .l{fill:none;stroke:var(--dim);stroke-width:2}
+svg .lh{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg .lx{fill:none;stroke:var(--bad);stroke-width:2}
+svg .tip{fill:var(--dim)}
+svg .tiph{fill:var(--ink)}
+svg .tipx{fill:var(--bad)}
+svg .dot{fill:var(--hot);filter:drop-shadow(0 0 6px var(--ink))}
+svg .flow{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 10;stroke-linecap:round;animation:flow 1.2s linear infinite}
+svg .blink{animation:blink 1.6s steps(1) infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){svg .flow,svg .blink{animation:none}}
+</style>
+<style>
+#rec-copy{offset-path:path("M268 212C268 150 790 150 790 200");animation:rec-fly 5s ease-in-out infinite}
+@keyframes rec-fly{0%,15%{offset-distance:0%;opacity:1}65%,90%{offset-distance:100%;opacity:1}100%{offset-distance:100%;opacity:0}}
+@media(prefers-reduced-motion:reduce){#rec-copy{animation:none;opacity:0}}
+</style>
+<path class="l" d="M24 76H918"/><path class="tip" d="M916 69l14 7-14 7z"/>
+<circle class="fill" cx="268" cy="76" r="11"/><circle class="fillbad" cx="530" cy="76" r="11"/><circle class="fill" cx="790" cy="76" r="11"/>
+<text class="h m" x="268" y="44">check 1, passed</text><text class="x m" x="530" y="44">check 2, failed</text><text class="h m" x="790" y="44">check 3, passed</text>
+<text class="s d m" x="268" y="112">last-good</text><text class="s d m" x="530" y="112">an edit too many</text><text class="s d m" x="790" y="112">a new entry, not an old one</text>
+<path class="flow" d="M268 212C268 150 790 150 790 200"/><path class="tiph" d="M783 200h14l-7 13z"/>
+<text class="h" x="556" y="150">recover</text>
+<text class="s" x="24" y="246">src/notifier.rs</text><text class="s" x="24" y="314">src/main.rs</text><text class="s" x="24" y="382">velocity/policies/</text>
+<rect class="box hot" x="188" y="216" width="160" height="48"/><text class="m" x="268" y="246">as it passed</text>
+<rect class="box bad" x="450" y="216" width="160" height="48"/><text class="m x" x="530" y="246">broken</text>
+<rect class="box hot" x="710" y="216" width="160" height="48"/><text class="m" x="790" y="246">as it passed</text>
+<rect class="box" x="188" y="284" width="160" height="48"/><text class="m" x="268" y="314">old</text>
+<rect class="box" x="450" y="284" width="420" height="48"/><text class="m" x="660" y="314">your other edit, kept</text>
+<rect class="box" x="188" y="352" width="682" height="48"/><text class="m" x="530" y="382">rules are never touched</text>
+<path class="lx" d="M348 240H436"/><path class="tipx" d="M436 233l12 7-12 7z"/>
+<path class="l" d="M348 308H436"/><path class="tip" d="M436 301l12 7-12 7z"/>
+<circle id="rec-copy" class="dot" r="6"/>
+<text class="s d" x="24" y="428">whole files are copied, so a good edit in the broken file goes with the bad one</text>
+</svg>

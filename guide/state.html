@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>State contracts - Velocity user guide</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="guide.css">
+<script>try{const t=localStorage.getItem('guide-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<div class="themes" role="radiogroup" aria-label="Theme" hidden><input type="radio" name="theme" value="amber" aria-label="amber" data-name="amber" style="--is:#ffa62b"><input type="radio" name="theme" value="green" aria-label="green" data-name="green" style="--is:#3ddc7f" checked><input type="radio" name="theme" value="ice" aria-label="ice" data-name="ice" style="--is:#3dc8ff"><input type="radio" name="theme" value="plasma" aria-label="plasma" data-name="plasma" style="--is:#ff5a2a"><input type="radio" name="theme" value="mono" aria-label="mono" data-name="mono" style="--is:#d3d7de"><input type="radio" name="theme" value="dracula" aria-label="dracula" data-name="dracula" style="--is:#ff79c6"><input type="radio" name="theme" value="nord" aria-label="nord" data-name="nord" style="--is:#88c0d0"><input type="radio" name="theme" value="gruvbox" aria-label="gruvbox" data-name="gruvbox" style="--is:#fabd2f"><input type="radio" name="theme" value="tokyo-night" aria-label="tokyo-night" data-name="tokyo-night" style="--is:#7aa2f7"><input type="radio" name="theme" value="catppuccin" aria-label="catppuccin" data-name="catppuccin" style="--is:#cba6f7"><input type="radio" name="theme" value="paper" aria-label="paper" data-name="paper" style="--is:#f7f4ea"><input type="radio" name="theme" value="solarized-light" aria-label="solarized-light" data-name="solarized-light" style="--is:#eee8d5"></div>
+<div class="wrap">
+<header id="top">
+<a class="home" href="index.html" aria-label="Velocity user guide"><svg viewBox="0 0 740 120" shape-rendering="crispEdges" aria-hidden="true"><path style="fill:color-mix(in srgb,var(--line) 25%,var(--bg))" d="M10 0h20v10h-20zM60 10h10v10h-10zM20 20h20v10h-20zM40 40h10v10h-10zM20 60h20v10h-20zM70 70h10v10h-10zM30 80h20v10h-20zM70 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 50%,var(--bg))" d="M30 0h20v10h-20zM70 10h10v10h-10zM40 20h10v10h-10zM50 40h10v10h-10zM70 50h10v10h-10zM40 60h20v10h-20zM80 70h10v10h-10zM50 80h20v10h-20zM80 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 75%,var(--bg))" d="M50 0h10v10h-10zM50 20h20v10h-20zM90 30h10v10h-10zM60 40h20v10h-20zM80 50h10v10h-10zM60 60h10v10h-10zM70 80h10v10h-10zM90 90h10v10h-10z"/>
+<path style="fill:var(--line)" d="M60 0h20v10h-20zM80 10h10v10h-10zM70 20h10v10h-10zM80 40h10v10h-10zM90 50h10v10h-10zM70 60h20v10h-20zM90 70h10v10h-10zM80 80h20v10h-20zM100 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 25%,var(--line))" d="M80 0h20v10h-20zM90 10h10v10h-10zM80 20h20v10h-20zM90 40h10v10h-10zM90 60h20v10h-20zM100 70h10v10h-10zM100 80h20v10h-20zM110 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 50%,var(--line))" d="M100 0h10v10h-10zM100 10h10v10h-10zM100 20h10v10h-10zM100 30h10v10h-10zM100 40h10v10h-10zM100 50h10v10h-10zM110 60h10v10h-10zM110 70h10v10h-10zM120 80h10v10h-10zM120 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 50%,var(--dim))" d="M110 0h20v10h-20zM170 0h10v10h-10zM110 10h20v10h-20zM170 10h10v10h-10zM110 20h20v10h-20zM170 20h10v10h-10zM110 30h20v10h-20zM170 30h10v10h-10zM110 40h20v10h-20zM170 40h10v10h-10zM110 50h20v10h-20zM170 50h10v10h-10zM120 60h20v10h-20zM160 60h20v10h-20zM120 70h20v10h-20zM160 70h20v10h-20zM130 80h40v10h-40zM130 90h40v10h-40z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 75%,var(--dim))" d="M180 0h10v10h-10zM200 0h70v10h-70zM280 0h20v10h-20zM180 10h10v10h-10zM200 10h70v10h-70zM280 10h20v10h-20zM180 20h10v10h-10zM200 20h20v10h-20zM280 20h20v10h-20zM180 30h10v10h-10zM200 30h20v10h-20zM280 30h20v10h-20zM180 40h10v10h-10zM200 40h50v10h-50zM280 40h20v10h-20zM180 50h10v10h-10zM200 50h50v10h-50zM280 50h20v10h-20zM200 60h20v10h-20zM280 60h20v10h-20zM200 70h20v10h-20zM280 70h20v10h-20zM200 80h70v10h-70zM280 80h20v10h-20zM200 90h70v10h-70zM280 90h20v10h-20z"/>
+<path style="fill:var(--ink)" d="M370 0h60v10h-60zM370 10h60v10h-60zM360 20h20v10h-20zM420 20h10v10h-10zM360 30h20v10h-20zM420 30h10v10h-10zM360 40h20v10h-20zM420 40h10v10h-10zM360 50h20v10h-20zM420 50h10v10h-10zM360 60h20v10h-20zM420 60h10v10h-10zM360 70h20v10h-20zM420 70h10v10h-10zM300 80h50v10h-50zM370 80h60v10h-60zM300 90h50v10h-50zM370 90h60v10h-60z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 33%,var(--ink))" d="M460 0h60v10h-60zM530 0h20v10h-20zM460 10h60v10h-60zM530 10h20v10h-20zM430 20h10v10h-10zM450 20h20v10h-20zM530 20h20v10h-20zM430 30h10v10h-10zM450 30h20v10h-20zM530 30h20v10h-20zM430 40h10v10h-10zM450 40h20v10h-20zM530 40h20v10h-20zM430 50h10v10h-10zM450 50h20v10h-20zM530 50h20v10h-20zM430 60h10v10h-10zM450 60h20v10h-20zM530 60h20v10h-20zM430 70h10v10h-10zM450 70h20v10h-20zM530 70h20v10h-20zM460 80h60v10h-60zM530 80h20v10h-20zM460 90h60v10h-60zM530 90h20v10h-20z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 67%,var(--ink))" d="M560 0h80v10h-80zM650 0h20v10h-20zM560 10h80v10h-80zM650 10h20v10h-20zM590 20h20v10h-20zM660 20h20v10h-20zM590 30h20v10h-20zM660 30h20v10h-20zM590 40h20v10h-20zM670 40h10v10h-10zM590 50h20v10h-20zM670 50h10v10h-10zM590 60h20v10h-20zM590 70h20v10h-20zM590 80h20v10h-20zM590 90h20v10h-20z"/>
+<path style="fill:var(--hot)" d="M710 0h20v10h-20zM710 10h20v10h-20zM700 20h20v10h-20zM700 30h20v10h-20zM680 40h30v10h-30zM680 50h30v10h-30zM680 60h20v10h-20zM680 70h20v10h-20zM680 80h20v10h-20zM680 90h20v10h-20z"/>
+<path style="fill:none;stroke:color-mix(in srgb,var(--dim) 25%,var(--line));stroke-width:1.5" d="M130 6H137V20M130 14H133V20M190 6H197V20M190 14H193V20M270 6H277V20M270 14H273V20M300 6H307V20M300 14H303V20M430 6H437V20M430 14H433V20M520 6H527V20M520 14H523V20M550 6H557V20M550 14H553V20M640 6H647V20M640 14H643V20M670 6H677V20M670 14H673V20M730 6H737V20M730 14H733V20M133 20v20M137 20v20M193 20v20M197 20v20M230 26H223V40M230 34H227V40M230 26h10M230 34h10M240 26h10M240 34h10M250 26h10M250 34h10M260 26h10M260 34h10M270 34H277V20M270 26H273V20M303 20v20M307 20v20M390 26H383V40M390 34H387V40M390 26h10M390 34h10M400 26h10M400 34h10M410 26h10M410 34h10M440 26H447V40M440 34H443V40M480 26H473V40M480 34H477V40M480 26h10M480 34h10M490 26h10M490 34h10M500 26h10M500 34h10M510 26h10M510 34h10M520 34H527V20M520 26H523V20M553 20v20M557 20v20M570 34H563V20M570 26H567V20M570 26h10M570 34h10M580 26h10M580 34h10M620 26H613V40M620 34H617V40M620 26h10M620 34h10M630 26h10M630 34h10M640 34H647V20M640 26H643V20M660 34H653V20M660 26H657V20M680 26H687V40M680 34H683V40M730 26H723V40M730 34H727V40M730 34H737V20M730 26H733V20M133 40v20M137 40v20M193 40v20M197 40v20M250 46H257V60M250 54H253V60M303 40v20M307 40v20M383 40v20M387 40v20M443 40v20M447 40v20M473 40v20M477 40v20M553 40v20M557 40v20M613 40v20M617 40v20M670 54H663V40M670 46H667V40M720 46H713V60M720 54H717V60M720 54H727V40M720 46H723V40M140 66H147V80M140 74H143V80M190 66H183V80M190 74H187V80M190 74H197V60M190 66H193V60M230 66H223V80M230 74H227V80M230 66h10M230 74h10M240 66h10M240 74h10M250 74H257V60M250 66H253V60M303 60v20M307 60v20M383 60v20M387 60v20M443 60v20M447 60v20M473 60v20M477 60v20M553 60v20M557 60v20M613 60v20M617 60v20M680 74H673V60M680 66H677V60M710 66H703V80M710 74H707V80M710 74H717V60M710 66H713V60M180 86H173V100M180 94H177V100M180 94H187V80M180 86H183V80M270 86H277V100M270 94H273V100M350 86H357V100M350 94H353V100M370 94H363V80M370 86H367V80M440 86H433V100M440 94H437V100M440 94H447V80M440 86H443V80M460 94H453V80M460 86H457V80M520 86H527V100M520 94H523V100M553 80v20M557 80v20M613 80v20M617 80v20M703 80v20M707 80v20M140 114H133V100M140 106H137V100M140 106h10M140 114h10M150 106h10M150 114h10M160 106h10M160 114h10M170 114H177V100M170 106H173V100M210 114H203V100M210 106H207V100M210 106h10M210 114h10M220 106h10M220 114h10M230 106h10M230 114h10M240 106h10M240 114h10M250 106h10M250 114h10M260 106h10M260 114h10M270 114H277V100M270 106H273V100M290 114H283V100M290 106H287V100M290 106h10M290 114h10M300 106h10M300 114h10M310 106h10M310 114h10M320 106h10M320 114h10M330 106h10M330 114h10M340 106h10M340 114h10M350 114H357V100M350 106H353V100M380 114H373V100M380 106H377V100M380 106h10M380 114h10M390 106h10M390 114h10M400 106h10M400 114h10M410 106h10M410 114h10M420 106h10M420 114h10M430 114H437V100M430 106H433V100M470 114H463V100M470 106H467V100M470 106h10M470 114h10M480 106h10M480 114h10M490 106h10M490 114h10M500 106h10M500 114h10M510 106h10M510 114h10M520 114H527V100M520 106H523V100M540 114H533V100M540 106H537V100M540 106h10M540 114h10M550 114H557V100M550 106H553V100M600 114H593V100M600 106H597V100M600 106h10M600 114h10M610 114H617V100M610 106H613V100M690 114H683V100M690 106H687V100M690 106h10M690 114h10M700 114H707V100M700 106H703V100"/></svg></a><p class="part">Ideas</p><h1>State contracts<i></i></h1>
+<p>Some work has an order. A task is verified before it is completed. A seat is held before it is paid for. A <b>state contract</b> writes that order down in the component: the states it can be in, and which transition leads from where to where. The monitor then refuses a step taken out of order, and <code>cargo velocity</code> can read the whole order as a graph before anything runs.</p>
+<p>After this page you can read a contract, say what happens to a call it does not allow, and use the analysis to find a mistake in the order itself.</p>
+<figure><div class="art" tabindex="0" role="group" aria-label="The states of a task and eight recorded calls that move through them"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 392" role="img" aria-label="The four states of a task with the transitions that join them, beside eight recorded calls: six moved it or kept it, one was rejected by its body, one was refused from the wrong state">
+<path class="l" d="M178 109H270"/>
+<path class="tip" d="M282.0 109.0L270.0 115.5L270.0 102.5z"/>
+<text class="s m" x="230" y="99">edit</text>
+<path class="l" d="M320 126V224"/>
+<path class="tip" d="M320.0 236.0L313.5 224.0L326.5 224.0z"/>
+<text class="s e" x="311" y="186">verify</text>
+<path class="l" d="M380 236V138"/>
+<path class="tip" d="M380.0 126.0L386.5 138.0L373.5 138.0z"/>
+<text class="s" x="390" y="186">edit</text>
+<path class="l" d="M282 279H190"/>
+<path class="tip" d="M178.0 279.0L190.0 272.5L190.0 285.5z"/>
+<text class="s m" x="230" y="269">complete</text>
+<path class="l" d="M326 66C318 24 382 24 375.5 54"/>
+<path class="tip" d="M374.0 66.0L368.8 53.4L381.7 54.7z"/>
+<text class="s" x="392" y="38">edit</text>
+<path class="lx" stroke-dasharray="6 6" d="M288 126L188 226"/>
+<path class="tipx" d="M180 234L193 230L184 221z"/>
+<path class="lx" d="M230 168l16 16M246 168l-16 16"/>
+<text class="s x e" x="222" y="150">complete</text>
+<circle class="tip" cx="20" cy="96" r="6"/>
+<path class="l" d="M26 96H32"/>
+<path class="tip" d="M42.0 96.0L30.0 102.5L30.0 89.5z"/>
+<rect class="box" x="42" y="66" width="136" height="60" rx="10"/>
+<text class="h m" x="110" y="93">Ready</text>
+<rect class="box" x="282" y="66" width="136" height="60" rx="10"/>
+<text class="h m" x="350" y="93">Modified</text>
+<rect class="box" x="282" y="236" width="136" height="60" rx="10"/>
+<text class="h m" x="350" y="263">Verified</text>
+<rect class="box" x="42" y="236" width="136" height="60" rx="10"/>
+<rect fill="none" stroke="var(--dim)" x="47" y="241" width="126" height="50" rx="6"/>
+<text class="h m" x="110" y="263">Completed</text>
+<text class="d s m" x="112" y="322">terminal: nothing leaves</text>
+<text class="d s m" x="350" y="322">complete starts here and</text>
+<text class="d s m" x="350" y="339">nowhere else</text>
+<text class="d" x="520" y="40">what the record says</text>
+<rect x="510" y="52" width="436" height="29" fill="var(--lift)" stroke="var(--line)"><animate attributeName="y" dur="17s" repeatCount="indefinite" calcMode="discrete" values="52;52;84;116;148;180;212;244;276;276" keyTimes="0.0000;0.0294;0.1471;0.2647;0.3824;0.5000;0.6176;0.7353;0.8529;0.9941"/></rect>
+<text class="d s" x="520" y="72">#1</text>
+<text class="s" x="548" y="72">task.edit.v1</text>
+<text class="s" x="686" y="72">applied</text>
+<text class="s d" x="764" y="72">Ready → Modified</text>
+<text class="d s" x="520" y="104">#2</text>
+<text class="s" x="548" y="104">task.verify.v1</text>
+<text class="s x" x="686" y="104">rejected</text>
+<text class="s x" x="764" y="104">Modified stays</text>
+<text class="d s" x="520" y="136">#3</text>
+<text class="s" x="548" y="136">task.edit.v1</text>
+<text class="s" x="686" y="136">applied</text>
+<text class="s d" x="764" y="136">Modified → Modified</text>
+<text class="d s" x="520" y="168">#4</text>
+<text class="s" x="548" y="168">task.verify.v1</text>
+<text class="s" x="686" y="168">applied</text>
+<text class="s d" x="764" y="168">Modified → Verified</text>
+<text class="d s" x="520" y="200">#5</text>
+<text class="s" x="548" y="200">task.edit.v1</text>
+<text class="s" x="686" y="200">applied</text>
+<text class="s d" x="764" y="200">Verified → Modified</text>
+<text class="d s" x="520" y="232">#6</text>
+<text class="s" x="548" y="232">task.complete.v1</text>
+<text class="s x" x="686" y="232">denied</text>
+<text class="s x" x="764" y="232">Modified stays</text>
+<text class="d s" x="520" y="264">#7</text>
+<text class="s" x="548" y="264">task.verify.v1</text>
+<text class="s" x="686" y="264">applied</text>
+<text class="s d" x="764" y="264">Modified → Verified</text>
+<text class="d s" x="520" y="296">#8</text>
+<text class="s" x="548" y="296">task.complete.v1</text>
+<text class="s" x="686" y="296">applied</text>
+<text class="s d" x="764" y="296">Verified → Completed</text>
+<text class="s d" x="520" y="344">#2 ran, and its body said the check did not pass.</text>
+<text class="s x" x="520" y="364">#6 never ran: InvalidState { current: "Modified" }</text>
+<circle class="dot" r="6"><animateMotion dur="17s" repeatCount="indefinite" calcMode="linear" path="M110 109L350 109L332 109L350 109L330 70L326 48L340 34L360 34L374 48L370 70L350 109L320 109L320 279L350 279L380 279L380 109L350 109L300 114L250 164L300 114L350 109L320 109L320 279L350 279L110 279" keyPoints="0.0000;0.0000;0.1463;0.1463;0.1573;0.1573;0.1683;0.1683;0.2853;0.2853;0.4255;0.4255;0.5657;0.5657;0.6396;0.6396;0.7135;0.7135;0.8537;0.8537;1.0000;1.0000" keyTimes="0.0000;0.0294;0.1000;0.1471;0.1765;0.1765;0.2059;0.2647;0.3412;0.3824;0.4588;0.5000;0.5765;0.6176;0.6647;0.6647;0.7059;0.7353;0.8118;0.8529;0.9235;1.0000"/></circle>
+</svg></div><figcaption>Eight calls from one test, as recorded. Call 6 asks to complete a task that was edited after it was verified. Its code never runs.</figcaption></figure>
+</header>
+<div class="cols">
+<nav aria-label="Guide"><label>Search<input type="search" placeholder="type / to search" autocomplete="off"></label><div class="found" hidden></div><div class="tree"><h3>Start</h3><ol><li><a href="index.html">Velocity user guide</a></li><li><a href="install.html">Install and create a project</a></li><li><a href="first-program.html">Your first program</a></li><li><a href="change-and-accept.html">Change it, and accept what it does</a></li><li><a href="with-an-agent.html">Work with an agent</a></li><li><a href="walkthrough.html">Walk through a real app</a></li></ol><h3>Ideas</h3><ol><li><a href="monitor.html">The monitor</a></li><li><a href="pieces.html">Pieces</a></li><li><a href="policies.html">Policies</a></li><li><a href="traces.html">Traces</a></li><li><a href="checking.html">Checking</a></li><li><a href="state.html" aria-current=page>State contracts</a><ol><li><a href="#what-a-contract-looks-like">What a contract looks like</a></li><li><a href="#what-happens-to-a-call">What happens to a call</a></li><li><a href="#what-is-refused-before-anything-runs">What is refused before anything runs</a></li><li><a href="#read-the-graph">Read the graph</a></li><li><a href="#say-what-must-hold">Say what must hold</a></li><li><a href="#a-counterexample">A counterexample</a></li><li><a href="#what-this-does-not-show">What this does not show</a></li><li><a href="#next">Next</a></li></ol></li><li><a href="rules-between-components.html">Rules between components</a></li><li><a href="store.html">The store</a></li><li><a href="modules.html">Module boundaries</a></li><li><a href="specs.html">Specs</a></li></ol><h3>How to</h3><ol><li><a href="use-a-crate.html">Use a crate</a></li><li><a href="test-it.html">Test it</a></li><li><a href="keep-state.html">Keep state in a component</a></li><li><a href="stream-and-cancel.html">Stream and cancel</a></li><li><a href="investigate.html">Investigate</a></li><li><a href="review-and-approve.html">Review and approve</a></li><li><a href="recover.html">Recover</a></li><li><a href="go-to-production.html">Go to production</a></li><li><a href="write-a-spec.html">Write a spec</a></li><li><a href="release.html">Release</a></li></ol><h3>Look up</h3><ol><li><a href="commands.html">Commands</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="policy-files.html">Policy files</a></li><li><a href="attributes.html">Attributes</a></li><li><a href="check-report.html">Check report</a></li><li><a href="refusals.html">Refusals</a></li><li><a href="glossary.html">Glossary</a></li></ol></div></nav>
+<main>
+<section id="what-a-contract-looks-like">
+<h2>What a contract looks like</h2>
+<p>This is the component from the drawing, out of the examples that come with every new project:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>#[state(initial = Ready, terminal = [Completed])]
+pub enum Phase {
+    Ready,
+    Modified,
+    Verified,
+    Completed,
+}
+
+#[component(state = Phase)]
+impl&lt;N: Notes&gt; Task&lt;N&gt; {
+    #[transition(id = EDIT, port = PORT, from = [Ready, Modified, Verified], to = Modified)]
+    pub fn edit(&amp;self, cause: String) -&gt; Result&lt;(), String&gt; { /* ... */ }
+
+    #[transition(id = VERIFY, port = PORT, from = [Modified], to = Verified)]
+    pub fn verify(&amp;self, passed: bool) -&gt; Result&lt;(), String&gt; { /* ... */ }
+
+    #[transition(id = COMPLETE, port = PORT, from = [Verified], to = Completed)]
+    pub fn complete(&amp;self) -&gt; Result&lt;(), String&gt; { /* ... */ }
+}</code></pre></div>
+<table><thead><tr><th scope="col">Part</th><th scope="col">Says</th></tr></thead><tbody><tr><td data-l="Part"><code class=nb>initial</code></td><td data-l="Says">the state it starts in, when the monitor's record is new</td></tr><tr><td data-l="Part"><code class=nb>terminal</code></td><td data-l="Says">states where the work is over. No transition may leave one. Leave it out when the work goes round and never ends</td></tr><tr><td data-l="Part"><code class=nb>from</code></td><td data-l="Says">the states a call may start in</td></tr><tr><td data-l="Part"><code class=nb>to</code></td><td data-l="Says">the one state an applied call leads to</td></tr><tr><td data-l="Part"><code>kind = "read"</code></td><td data-l="Says">in place of <code class=nb>from</code> and <code class=nb>to</code>: runs in every state, a terminal one too, and moves none</td></tr></tbody></table>
+<p>Nothing in the component stores the state. The <b>monitor</b> keeps it, one state for each component ID, and moves it when a call is applied. The body of a transition cannot set it, skip it or forget it. The monitor's record of every call is its <b>ledger</b>. Two things that move on their own, such as two seats or two tasks, need two ledgers or two components.</p>
+</section>
+<section id="what-happens-to-a-call">
+<h2>What happens to a call</h2>
+<table><thead><tr><th scope="col">The call</th><th scope="col">State afterwards</th><th scope="col">In the record</th></tr></thead><tbody><tr><td data-l="The call">is allowed and its body returns <code class=nb>Ok</code></td><td data-l="State afterwards">the one in <code class=nb>to</code></td><td data-l="In the record"><code class=nb>applied</code></td></tr><tr><td data-l="The call">is allowed and its body returns <code class=nb>Err</code></td><td data-l="State afterwards">as it was</td><td data-l="In the record"><code class=nb>rejected</code></td></tr><tr><td data-l="The call">starts from a state not in <code class=nb>from</code></td><td data-l="State afterwards">as it was. The body does not run and no budget is used</td><td data-l="In the record"><code>denied: InvalidState { current: "Modified" }</code></td></tr><tr><td data-l="The call">repeats a request that was already answered</td><td data-l="State afterwards">as it was</td><td data-l="In the record">nothing new: the first answer is returned</td></tr><tr><td data-l="The call">ends without anybody knowing what it did</td><td data-l="State afterwards">not known</td><td data-l="In the record"><code class=nb>unknown</code>, then <code>denied: ReconciliationRequired</code> for each new call, reads too</td></tr><tr><td data-l="The call">is cut off because the program was killed or the body panicked</td><td data-l="State afterwards">as it was</td><td data-l="In the record"><code class=nb>interrupted</code></td></tr></tbody></table>
+<p>The row before the last is the rule for work your program saw cut off: a timeout, a dropped connection, a call somebody stopped. The monitor does not guess. After the last row it does not either: the state is the one from before the call, so look at the world first. See <a href="stream-and-cancel.html">Stream and cancel</a>.</p>
+<p>The policy is asked before the state. A call that has no budget left is denied as <code class=nb>Budget</code>, even when its state is wrong too. <a href="monitor.html">The monitor</a> has the whole order.</p>
+<p>In a trace, each call of a component with a contract has a <code class=nb>state</code> line:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">#5 task.edit.v1 on Task.notes.files [ReplayNotes Replay] capability=task.edit approval=none -&gt; applied
+</span><span class="w" style="--n:4">    state Verified -&gt; Modified
+</span><span class="w" style="--n:4">    in  {"cause":"notes.save"}
+</span><span class="w" style="--n:4">    out null
+</span><span class="w">#6 task.complete.v1 on Task.notes.files [ReplayNotes Replay] capability=task.complete approval=none -&gt; <span class="no">denied:</span> InvalidState { current: "Modified" }
+</span><span class="w" style="--n:4">    state Modified -&gt; Modified
+</span><span class="w" style="--n:4">    in  {}</span></code></pre></div>
+</section>
+<section id="what-is-refused-before-anything-runs">
+<h2>What is refused before anything runs</h2>
+<p>A contract that cannot be right stops the build or the check:</p>
+<table><thead><tr><th scope="col">Mistake</th><th scope="col">You see</th></tr></thead><tbody><tr><td data-l="Mistake">a state that is not in the enum</td><td data-l="You see">a compile error at the misspelt name</td></tr><tr><td data-l="Mistake"><code class=nb>from</code> with no <code class=nb>to</code>, or neither</td><td data-l="You see"><code><span class="nb">#[</span>transition] is missing</code>, and the key it needs</td></tr><tr><td data-l="Mistake"><code class=nb>from</code> or <code class=nb>to</code> on a read</td><td data-l="You see"><code>a read runs in any state and changes none</code>, and what to remove</td></tr><tr><td data-l="Mistake">a transition that leaves a terminal state</td><td data-l="You see"><code>the composition is not valid: component Task: task.verify.v1 leaves terminal state Completed</code></td></tr></tbody></table>
+<p>A contract can be well formed and still be a bad plan. That is what the graph is for.</p>
+</section>
+<section id="read-the-graph">
+<h2>Read the graph</h2>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity graph</code></pre></div>
+<p>It prints every contract in Graphviz DOT, for any viewer of that format. <code class=nb>--json</code> adds an analysis: the shortest path to each state, and three lists that should be empty. To show all three, this task was given states it should not have:</p>
+<figure><div class="art" tabindex="0" role="group" aria-label="A task contract with a dead end, a state that can never finish, and a state nothing reaches"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 352" role="img" aria-label="A contract with three mistakes: a state nothing reaches, a state with no way out, and a state that can move but never end">
+<path class="l" d="M165 90H253"/>
+<path class="tip" d="M265.0 90.0L253.0 96.5L253.0 83.5z"/>
+<text class="s m" x="213" y="80">edit</text>
+<path class="l" d="M395 90H493"/>
+<path class="tip" d="M505.0 90.0L493.0 96.5L493.0 83.5z"/>
+<text class="s m" x="448" y="80">verify</text>
+<path class="l" d="M635 90H733"/>
+<path class="tip" d="M745.0 90.0L733.0 96.5L733.0 83.5z"/>
+<text class="s m" x="688" y="80">complete</text>
+<path class="lx" d="M300 112C280 170 200 170 175 207"/>
+<path class="tipx" d="M168.0 218.0L167.9 204.4L179.4 210.5z"/>
+<text class="s e x" x="168" y="176">abandon</text>
+<path class="lx" d="M345 112C350 160 400 170 426 207"/>
+<path class="tipx" d="M434.0 218.0L422.1 211.3L433.2 204.4z"/>
+<text class="s x" x="416" y="166">park</text>
+<path class="lx" d="M500 226C548 204 548 268 511 254"/>
+<path class="tipx" d="M500.0 250.0L513.5 248.0L509.1 260.2z"/>
+<text class="s x" x="546" y="244">poke</text>
+<rect class="box" x="35" y="68" width="130" height="44" rx="10"/>
+<text class="h m" x="100" y="95">Ready</text>
+<rect class="box" x="265" y="68" width="130" height="44" rx="10"/>
+<text class="h m" x="330" y="95">Modified</text>
+<rect class="box" x="505" y="68" width="130" height="44" rx="10"/>
+<text class="h m" x="570" y="95">Verified</text>
+<rect class="box" x="745" y="68" width="130" height="44" rx="10"/>
+<rect fill="none" stroke="var(--dim)" x="750" y="73" width="120" height="34" rx="6"/>
+<text class="h m" x="810" y="95">Completed</text>
+<rect class="box bad" x="80" y="218" width="130" height="44" rx="10"/>
+<text class="x m" x="145" y="245">Abandoned</text>
+<rect class="box bad" x="370" y="218" width="130" height="44" rx="10"/>
+<text class="x m" x="435" y="245">Parked</text>
+<rect class="dash" x="745" y="218" width="130" height="44" rx="10"/>
+<text class="d m" x="810" y="245">Archived</text>
+<text class="h s m" x="145" y="292">dead_ends</text>
+<text class="s m" x="145" y="312">no way out, and</text>
+<text class="s m" x="145" y="329">not terminal</text>
+<text class="h s m" x="435" y="292">cannot_finish</text>
+<text class="s m" x="435" y="312">it can move, but no</text>
+<text class="s m" x="435" y="329">move ends the work</text>
+<text class="h s m" x="810" y="292">unreachable</text>
+<text class="s m" x="810" y="312">declared, and no</text>
+<text class="s m" x="810" y="329">edge leads to it</text>
+</svg></div><figcaption>Three different mistakes. <code class=nb>Parked</code> is not a dead end, because it has a way out: back to itself.</figcaption></figure>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">"cannot_finish": [
+</span><span class="w" style="--n:2">  "Abandoned",
+</span><span class="w" style="--n:2">  "Parked"
+</span><span class="w">],
+</span><span class="w">"dead_ends": [
+</span><span class="w" style="--n:2">  "Abandoned"
+</span><span class="w">],
+</span><span class="w">"unreachable": [
+</span><span class="w" style="--n:2">  "Archived"
+</span><span class="w">]</span></code></pre></div>
+<p>These lists report. They fail nothing by themselves, because only you know whether a state was meant that way: make <code class=nb>Abandoned</code> terminal and it leaves both lists. What must never happen is for you to say, as an invariant.</p>
+</section>
+<section id="say-what-must-hold">
+<h2>Say what must hold</h2>
+<p>An <b>invariant</b> is a statement about every path through the graph, kept in <code class=nb>Velocity.toml</code>, apart from the code it is about. Someone who changes the transitions then has to meet a rule they did not write in the same edit.</p>
+<div class="code"><div class="bar"><span>toml</span><button type="button">Copy</button></div><pre tabindex=0><code>[[invariants]]
+id = <span class="s">"fresh_verification"</span>
+component = <span class="s">"Task"</span>
+assertion = { kind = <span class="s">"requires"</span>, transition = <span class="s">"task.complete.v1"</span>, prerequisite = <span class="s">"task.verify.v1"</span>, invalidated_by = [<span class="s">"task.edit.v1"</span>] }
+
+[[invariants]]
+id = <span class="s">"can_finish"</span>
+component = <span class="s">"Task"</span>
+assertion = { kind = <span class="s">"can_finish"</span> }</code></pre></div>
+<table><thead><tr><th scope="col"><code class=nb>kind</code></th><th scope="col">Holds when</th></tr></thead><tbody><tr><td data-l="kind"><code class=nb>requires</code></td><td data-l="Holds when">on every path, <code class=nb>prerequisite</code> was applied before <code class=nb>transition</code>, and nothing in <code class=nb>invalidated_by</code> was applied since</td></tr><tr><td data-l="kind"><code class=nb>forbid_state</code></td><td data-l="Holds when">the state named in <code class=nb>state</code> is never reached</td></tr><tr><td data-l="kind"><code class=nb>no_dead_ends</code></td><td data-l="Holds when">every state that can be reached is terminal or has a way out</td></tr><tr><td data-l="kind"><code class=nb>can_finish</code></td><td data-l="Holds when">every state that can be reached has some path to a terminal one. The contract needs a terminal state</td></tr></tbody></table>
+<p><code class=nb>explore</code> checks them all:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity explore</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">verified — Declared applied transitions per component, and across the components an invariant or a guard names together. Excludes policy, budgets, values and external effects.
+</span><span class="w">Task / can_finish Verified (4 visited, 5 edges, depth 3)
+</span><span class="w">Task / fresh_verification Verified (4 visited, 5 edges, depth 3)
+</span><span class="w">...</span></code></pre></div>
+<p><code class=nb>check</code> does the same on every run, even when it reuses every test, and fails on a violation.</p>
+</section>
+<section id="a-counterexample">
+<h2>A counterexample</h2>
+<p>Now suppose somebody wants to close small changes without a check, and adds one word: <code>from = [Modified, Verified]</code> on <code class=nb>complete</code>. It compiles. The graph has no dead end and the work still finishes. The invariant does not hold:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity counterexample</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">Task / fresh_verification Violated (2 visited, 4 edges, depth 2) — task.complete.v1 requires a current task.verify.v1 — Ready <span class="nb">--t</span>ask.edit.v1--&gt; Modified <span class="nb">--t</span>ask.complete.v1--&gt; Completed
+</span><span class="w">...</span></code></pre></div>
+<figure><div class="art" tabindex="0" role="group" aria-label="The search goes from Ready to Modified to Completed in two steps, and nothing on that path was a verification"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-label="A search from Ready in steps: after one step the task is Modified, after two it is Completed by a path on which nothing was verified">
+<text class="d" x="30" y="38">one word is added:</text>
+<text class="s" x="30" y="62">COMPLETE from = [</text>
+<text class="s x" x="164.11" y="62">Modified</text>
+<text class="s" x="226.75" y="62">, Verified], to = Completed</text>
+<text class="d m" x="150" y="96">after 0 steps</text>
+<text class="d m" x="450" y="96">after 1 step</text>
+<text class="d m" x="780" y="96">after 2 steps</text>
+<path class="lh" d="M215 196H373"/>
+<path class="tiph" d="M385.0 196.0L373.0 202.5L373.0 189.5z"/>
+<text class="s m" x="300" y="186">task.edit.v1</text>
+<path class="l" d="M515 186C590 176 620 140 703 138"/>
+<path class="tip" d="M715.0 137.0L703.0 143.5L703.0 130.5z"/>
+<text class="s m" x="588" y="138">task.verify.v1</text>
+<path class="lx" d="M515 206C590 216 620 252 703 254"/>
+<path class="tipx" d="M715.0 255.0L703.0 261.5L703.0 248.5z"/>
+<text class="s x m" x="588" y="268">task.complete.v1</text>
+<rect class="box" x="85" y="174" width="130" height="44" rx="10"/>
+<text class="h m" x="150" y="201">Ready</text>
+<rect class="box hot" x="385" y="174" width="130" height="44" rx="10"/>
+<text class="h m" x="450" y="201">Modified</text>
+<rect class="box" x="715" y="114" width="130" height="44" rx="10"/>
+<text class="h m" x="780" y="141">Verified</text>
+<rect class="box bad" x="715" y="234" width="130" height="44" rx="10"/>
+<text class="x m" x="780" y="261">Completed</text>
+<text class="s m d" x="150" y="240">verified since the last edit? no</text>
+<text class="s m d" x="450" y="240">verified since the last edit? no</text>
+<text class="s m" x="780" y="180">verified since the last edit? yes</text>
+<text class="s x m" x="780" y="300">completed, and never verified</text>
+<text class="s" x="30" y="338">Ready --task.edit.v1--&gt; Modified --task.complete.v1--&gt; Completed</text>
+<circle class="dot" r="6"><animateMotion dur="4.2s" repeatCount="indefinite" calcMode="linear" path="M215 196L385 196L515 206L590 221L640 246L715 255" keyPoints="0.0000;0.0000;0.3344;0.3344;0.5909;0.5909;1.0000;1.0000" keyTimes="0.0000;0.0952;0.3571;0.3571;0.4762;0.4762;0.7619;1.0000"/></circle>
+</svg></div><figcaption>The search goes one step further at a time, so the first path that breaks the rule is a shortest one. At each state it also carries the answer to the invariant's own question.</figcaption></figure>
+<p>The path is the whole argument: edit, then complete. No test was needed to find it. <code class=nb>counterexample</code> prints only what does not hold and exits 1; with nothing to show it exits 0.</p>
+<p><code class=nb>--depth=4</code> on <code class=nb>explore</code> or <code class=nb>counterexample</code> stops the search after four steps. An invariant it could not settle in that many is <code class=nb>Bounded</code>, and the exit code is 2. A <code class=nb>requires</code> whose transition can never run is <code class=nb>Vacuous</code>, and fails a check too: the rule is about something that cannot happen, so nothing was shown.</p>
+<div class="demo" id="demo-states">
+<style>
+#demo-states{container-type:inline-size}
+#demo-states .two{display:grid;grid-template-columns:330px minmax(0,1fr);gap:22px;align-items:start}
+#demo-states svg{display:block;width:100%;max-width:330px;height:auto;margin:auto}
+#demo-states svg text{font-size:15px}
+#demo-states svg .e{text-anchor:start;fill:var(--dim);font-size:14px}
+#demo-states svg .st{fill:var(--lift);stroke:var(--line);stroke-width:2}
+#demo-states svg .at .st{fill:var(--ink);stroke:var(--hot);filter:drop-shadow(0 0 8px var(--glow))}
+#demo-states svg .at text{fill:var(--bg);font-weight:700}
+#demo-states svg .w{fill:none;stroke:var(--dim);stroke-width:2;marker-end:url(#states-tip)}
+#demo-states svg .open .w{stroke:var(--ink);marker-end:url(#states-tiph)}
+#demo-states svg .open .e{fill:var(--ink)}
+#demo-states svg .loose .w{stroke:var(--bad);stroke-dasharray:7 5;marker-end:url(#states-tipx)}
+#demo-states svg .loose .e{fill:var(--bad)}
+#demo-states svg .walk .w{stroke:var(--hot);stroke-width:3.5;marker-end:url(#states-tiph)}
+#demo-states svg [hidden]{display:none}
+#demo-states .act{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+#demo-states .act button{border:1px solid var(--line);min-height:38px;padding:4px 12px}
+#demo-states .act button.can{border-color:var(--ink);color:var(--hot)}
+#demo-states .act button.can:hover{color:var(--bg)}
+#demo-states .said{border-left:4px solid var(--ink);padding:2px 14px;margin:0 0 14px;min-height:5.4em}
+#demo-states .said p{margin:0 0 4px}
+#demo-states .said.ref{border-color:var(--bad)}
+#demo-states .log{border:1px solid var(--line);background:var(--lift);padding:10px 14px;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;height:132px;overflow:auto}
+#demo-states .log div{padding-left:2ch;text-indent:-2ch}
+#demo-states fieldset{border:1px solid var(--line);margin:22px 0 14px;padding:10px 16px 12px}
+#demo-states legend{color:var(--hot);padding:0 8px;font-weight:700}
+#demo-states label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;cursor:pointer;line-height:1.45}
+#demo-states input{width:18px;height:18px;flex:none;margin:3px 0 0;accent-color:var(--ink)}
+#demo-states .find{border:1px solid var(--line);background:var(--lift);padding:12px 14px;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+#demo-states .path{display:flex;flex-wrap:wrap;gap:6px 0;align-items:center;margin:14px 0 0;padding:0;list-style:none}
+#demo-states .path li{margin:0;display:flex;align-items:center}
+#demo-states .path b{border:1px solid var(--line);padding:3px 9px}
+#demo-states .path li:last-child b{border-color:var(--bad);color:var(--bad)}
+#demo-states .path span{color:var(--dim);padding:0 8px;font-size:14px}
+#demo-states .path .now b{background:var(--ink);color:var(--bg)}
+#demo-states .path .now:last-child b{background:var(--bad);color:var(--bg)}
+#demo-states .more{margin:14px 0 0;color:var(--ink)}
+@container(max-width:640px){#demo-states .two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<p><b>Walk a task through its states.</b> Bright steps are legal from where it stands. Try one that is not.</p>
+<div class="two">
+<svg viewBox="0 0 330 372" role="img" aria-label="The states of a task and the steps between them">
+<defs><marker id="states-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="tip" d="M0 0L10 5L0 10z"/></marker><marker id="states-tiph" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="tiph" d="M0 0L10 5L0 10z"/></marker><marker id="states-tipx" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="tipx" d="M0 0L10 5L0 10z"/></marker></defs>
+<g data-e="edit Ready"><path class="w" d="M165 62V102"/><text class="e" x="176" y="88">edit</text></g>
+<g data-e="edit Modified"><path class="w" d="M225 112C272 104 272 142 228 136"/><text class="e" x="270" y="129">edit</text></g>
+<g data-e="verify Modified"><path class="w" d="M178 148V200"/><text class="e" x="188" y="180">verify</text></g>
+<g data-e="edit Verified"><path class="w" d="M142 204V152"/><text class="e" x="96" y="180">edit</text></g>
+<g data-e="revise Verified" class="loose"><path class="w" d="M225 212C272 204 272 242 228 236"/><text class="e" x="268" y="229">revise</text></g>
+<g data-e="complete Verified"><path class="w" d="M165 248V302"/><text class="e" x="176" y="280">complete</text></g>
+<g data-e="complete Modified" class="loose"><path class="w" d="M104 130C26 146 22 300 100 324"/><text class="e" x="22" y="124">complete</text></g>
+<g data-s="Ready"><rect class="st" x="105" y="24" width="120" height="36"/><text class="m" x="165" y="47">Ready</text></g>
+<g data-s="Modified"><rect class="st" x="105" y="106" width="120" height="40"/><text class="m" x="165" y="131">Modified</text></g>
+<g data-s="Verified"><rect class="st" x="105" y="206" width="120" height="40"/><text class="m" x="165" y="231">Verified</text></g>
+<g data-s="Completed"><rect class="st" x="105" y="306" width="120" height="40"/><rect class="st" style="fill:none" x="100" y="301" width="130" height="50"/><text class="m" x="165" y="331">Completed</text></g>
+</svg>
+<div>
+<div class="act"><button type="button" data-do="edit">task.edit.v1</button><button type="button" data-do="verify">task.verify.v1</button><button type="button" data-do="revise" hidden>task.revise.v1</button><button type="button" data-do="complete">task.complete.v1</button><button type="button" data-do="reset">New task</button></div>
+<div class="said" aria-live="polite"></div>
+<div class="log" tabindex="0" role="log" aria-label="Trace"></div>
+</div>
+</div>
+<fieldset><legend>Loosen a rule, and look for a way round it</legend>
+<label><input type="radio" name="states-rule" value="" checked><span>The rules as written</span></label>
+<label><input type="radio" name="states-rule" value="skip"><span>Let <code>task.complete.v1</code> start from Modified too</span></label>
+<label><input type="radio" name="states-rule" value="revise"><span>Add <code>task.revise.v1</code>, a change that leaves the task Verified</span></label>
+</fieldset>
+<p>The invariant <code>fresh_verification</code>: before every <code>task.complete.v1</code> there is a <code>task.verify.v1</code> with no change since.</p>
+<div class="find" aria-live="polite"></div>
+<ol class="path"></ol>
+<p class="more"></p>
+<div class="act" style="margin:14px 0 0"><button type="button" data-do="play" hidden>Walk the path</button></div>
+<script>
+{
+const box=document.getElementById('demo-states'),$=s=>box.querySelector(s),all=s=>[...box.querySelectorAll(s)],said=$('.said'),log=$('.log');
+let rule='',state,n,run=0,found;
+// A contract as the monitor holds it: the order of the rules is the order in the source.
+const rules=()=>[{id:'edit',from:['Ready','Modified','Verified'],to:'Modified'},{id:'verify',from:['Modified'],to:'Verified'},
+  ...(rule==='revise'?[{id:'revise',from:['Verified'],to:'Verified'}]:[]),{id:'complete',from:rule==='skip'?['Modified','Verified']:['Verified'],to:'Completed'}];
+const full=t=>`task.${t}.v1`;
+// Contract::explore for a `requires` assertion: breadth first over the state and one bit of history.
+function explore(){const R=rules(),spoil=rule==='revise'?['edit','revise']:['edit'],nodes=[{s:'Ready',ok:false,d:0,p:null}],seen=new Set(['Ready false']);let visited=0,edges=0,depth=0;
+  const back=i=>{const w=[];while(nodes[i].p){const[p,t]=nodes[i].p;w.unshift([nodes[p].s,t,nodes[i].s]);i=p}return w};
+  for(let i=0;i<nodes.length;i++){const{s,ok,d}=nodes[i];visited++;depth=d;
+    for(const r of R.filter(r=>r.from.includes(s))){edges++;
+      if(r.id==='complete'&&!ok)return{visited,edges,depth:d+1,path:[...back(i),[s,r.id,r.to]]};
+      const next=r.id==='verify'?true:spoil.includes(r.id)?false:ok,key=r.to+' '+next;
+      if(!seen.has(key)){seen.add(key);nodes.push({s:r.to,ok:next,d:d+1,p:[i,r.id]})}}}
+  return{visited,edges,depth}}
+function draw(){
+  all('[data-s]').forEach(g=>g.classList.toggle('at',g.dataset.s===state));
+  all('[data-e]').forEach(g=>{const[t,from]=g.dataset.e.split(' ');g.toggleAttribute('hidden',!rules().some(r=>r.id===t&&r.from.includes(from)));g.classList.toggle('open',from===state);g.classList.remove('walk')});
+  all('[data-do]').forEach(b=>{const t=b.dataset.do;if(t==='revise')b.hidden=rule!=='revise';b.classList.toggle('can',rules().some(r=>r.id===t&&r.from.includes(state)))})}
+function look(){found=explore();const f=found,head='Task / fresh_verification ';
+  $('.find').innerHTML=f.path?`${head}<span class="no">Violated</span> (${f.visited} visited, ${f.edges} edges, depth ${f.depth}) — task.complete.v1 requires a current task.verify.v1 — ${f.path.map(([a,t],i)=>(i?'':a)+` --${full(t)}--> ${f.path[i][2]}`).join('')}`:`${head}Verified (${f.visited} visited, ${f.edges} edges, depth ${f.depth})`;
+  $('.path').innerHTML=f.path?`<li data-at="0"><b>${f.path[0][0]}</b></li>`+f.path.map(([,t,to],i)=>`<li data-at="${i+1}"><span>${t} -></span><b>${to}</b></li>`).join(''):'';
+  $('.more').textContent=!f.path?'Every path was looked at, not a sample of them. That is what cargo velocity explore prints, and check runs it too.':rule==='skip'?'Two steps, and work is finished that nobody checked. This is the shortest such path: a shorter one does not exist.':'The state says Verified, and it no longer means it. No single step is illegal, so no test of one step finds this.';
+  $('[data-do=play]').hidden=!f.path}
+function step(t){const r=rules().find(r=>r.id===t),legal=r.from.includes(state),was=state;if(legal)state=r.to;n++;
+  const line=`#${n} ${full(t)} on Task.notes.files [ReplayNotes Replay] capability=task.${t} approval=none -> ${legal?'applied':`denied: InvalidState { current: "${was}" }`}\n    state ${was} -> ${state}\n`;
+  if(n===1)log.textContent='';const e=document.createElement('div');e.textContent=line;e.innerHTML=e.innerHTML.replace(/(denied: [^\n]*)/,'<span class="no">$1</span>');log.append(e);log.scrollTop=log.scrollHeight;
+  said.className='said'+(legal?'':' ref');
+  said.innerHTML=legal?`<p><b>applied</b></p><p>${was===state?`Still ${state}. Another change is allowed, and the check is still owed.`:{Modified:was==='Verified'?'The verification is out of date, so the task goes back. It must be verified again.':'There is a change nobody has checked yet.',Verified:'The check covers the task as it is now.',Completed:'A terminal state. Nothing leads out of it.'}[state]}</p>`
+   :`<p><b>transition denied: InvalidState { current: "${was}" }</b></p><p>${full(t)} starts from ${r.from.join(' or ')}. The body did not run, and the task is still ${was}.</p>`;
+  if(legal&&t==='revise')said.lastChild.textContent='A change was made, and the task still says Verified.';
+  draw()}
+function fresh(){run++;state='Ready';n=0;log.textContent='Nothing has happened to this task.';said.className='said';said.innerHTML='<p>The task is Ready. Press <b>task.complete.v1</b> to try to finish it at once.</p>';all('.path li').forEach(l=>l.classList.remove('now'));draw()}
+async function play(){fresh();const mine=run,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const mark=i=>all('.path li').forEach((l,k)=>l.classList.toggle('now',k===i));mark(0);
+  for(const[i,[from,t]]of found.path.entries()){if(!still)await new Promise(r=>setTimeout(r,700));if(mine!==run)return;step(t);mark(i+1);$(`[data-e="${t} ${from}"]`).classList.add('walk')}
+  said.className='said ref';said.innerHTML='<p><b>Completed, without a current verification.</b></p><p>The monitor allowed every step, because the contract does. The invariant is what objects, and every check looks at it.</p>'}
+box.addEventListener('click',e=>{const t=e.target.closest('[data-do]')?.dataset.do;if(!t)return;if(t==='reset')fresh();else if(t==='play')play();else{run++;step(t)}});
+box.addEventListener('change',e=>{rule=e.target.value;look();fresh()});
+box.querySelector('input').checked=true;look();fresh();
+}
+</script>
+</div>
+</section>
+<section id="what-this-does-not-show">
+<h2>What this does not show</h2>
+<p>The search follows the edges as declared. It runs no code, and knows nothing of policies, budgets, inputs or what the world does. <code class=nb>Verified</code> means that no order of applied transitions breaks the rule. It does not mean that <code class=nb>verify</code> checks the right thing: the body decides that, and <a href="test-it.html">tests</a> show it.</p>
+<p>A read is taken at its word. The monitor does not know whether its body changes something.</p>
+</section>
+<section id="next">
+<h2>Next</h2>
+<ul><li>Add a contract to a component of your own, with tests: <a href="keep-state.html">Keep state in a component</a>.</li><li>A rule about two components, such as "mail goes out only for verified work": <a href="rules-between-components.html">Rules between components</a>.</li><li>Change the contract of a program that already has a ledger: <a href="go-to-production.html#4-decide-what-happens-when-the-rules-change">Go to production</a>.</li></ul>
+<p class=more><em>More: <a href="https://github.com/CurtisDSlone/Velocity/blob/main/docs/contracts.md">contracts.md</a>, the page for people who change Velocity itself.</em></p>
+</section>
+<div class="turn"><a rel="prev" href="checking.html"><small>Before</small>Checking</a><a rel="next" href="rules-between-components.html"><small>Next</small>Rules between components</a></div>
+</main>
+</div>
+</div>
+<div class="glass"></div>
+<footer><span id="at">State contracts</span><span id="pc"></span><a href="#top">Top</a></footer>
+<script src="search.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

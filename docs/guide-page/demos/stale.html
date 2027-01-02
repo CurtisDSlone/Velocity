@@ -1,0 +1,94 @@
+<style>
+#demo-stale{container-type:inline-size}
+#demo-stale .grid{--side:104px;display:grid;grid-template-columns:minmax(0,1fr) var(--side) var(--side);margin:14px 0 0}
+#demo-stale .top{color:var(--dim);font-size:14px;padding:0 6px 6px;text-align:center;align-self:end;line-height:1.35}
+#demo-stale .top:first-child{text-align:left;padding-left:0}
+#demo-stale .file{border:1px solid var(--line);text-align:left;min-height:40px;padding:6px 12px;margin:3px 0;line-height:1.35;overflow-wrap:anywhere}
+#demo-stale .file small{display:block;color:var(--dim);font-size:13px}
+#demo-stale .file[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+#demo-stale .file[aria-pressed=true] small,#demo-stale .file:hover small{color:inherit}
+#demo-stale .x{position:relative}
+#demo-stale .x::before,#demo-stale .x::after{content:"";position:absolute}
+#demo-stale .x::before{left:0;right:0;top:calc(50% - 1px);border-top:2px solid var(--line)}
+#demo-stale .x::after{top:0;bottom:0;left:calc(50% - 1px);width:2px;background:var(--line)}
+#demo-stale .x.b::before{right:50%}
+#demo-stale .x.none::before{display:none}
+#demo-stale .x i{position:absolute;left:calc(50% - 7px);top:calc(50% - 7px);width:14px;height:14px;border:2px solid var(--dim);background:var(--bg);z-index:1;transform:rotate(45deg)}
+#demo-stale .x.hot::before{border-color:var(--hot);box-shadow:0 0 8px var(--glow)}
+#demo-stale .x.hot i{background:var(--hot);border-color:var(--hot);box-shadow:0 0 12px var(--ink)}
+#demo-stale .x.pass::before{border-color:var(--hot)}
+#demo-stale .x.fall::after{background:linear-gradient(var(--line) 50%,var(--hot) 50%)}
+#demo-stale .x.on::after{background:var(--hot);box-shadow:0 0 8px var(--glow)}
+#demo-stale .x.cut i{border-style:dashed;border-color:var(--bad);background:var(--bg)}
+#demo-stale .lamp{border:2px solid var(--line);text-align:center;padding:8px 4px;margin:0 5px;font-size:14px;line-height:1.35;color:var(--dim)}
+#demo-stale .lamp b{display:block;font-size:16px}
+#demo-stale .lamp.run{border-color:var(--hot);color:var(--ink);box-shadow:0 0 12px var(--glow)}
+#demo-stale .foot{color:var(--dim);align-self:center}
+#demo-stale .why{border-left:4px solid var(--ink);padding:2px 14px;margin:18px 0;min-height:5.2em}
+#demo-stale .why p{margin:0 0 6px}
+#demo-stale .act{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 14px}
+#demo-stale .act button{border:1px solid var(--ink);color:var(--hot);font-weight:700}
+#demo-stale .act button:hover{color:var(--bg)}
+#demo-stale label{display:flex;gap:10px;align-items:center;cursor:pointer;line-height:1.35}
+#demo-stale input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--ink)}
+#demo-stale .out{border:1px solid var(--line);background:var(--lift);padding:12px 14px;font-size:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;min-height:8.5em}
+@container(max-width:520px){#demo-stale .grid{--side:66px}#demo-stale .file small{display:none}#demo-stale .top{font-size:13px;padding-inline:0}#demo-stale .lamp{margin:0 2px;padding:8px 0;font-size:13px}#demo-stale .lamp b{font-size:13px}#demo-stale .file{padding:6px 8px;font-size:14px}}
+</style>
+<p><b>Edit a file and see which tests have to run.</b> The project has three packages: <code>shop</code>, and <code>reports</code> and <code>text</code> that it uses. A mark on a wire means the test group's last pass depends on that file.</p>
+<div class="grid"></div>
+<div class="why" aria-live="polite"></div>
+<div class="act"><button type="button" data-go="check">cargo velocity check</button><label><input type="checkbox" checked><span>List <code>reports/fixtures</code> under <code>inputs</code></span></label></div>
+<div class="out" tabindex="0" role="log" aria-label="What the check prints"></div>
+<script>
+{
+const box=document.getElementById('demo-stale'),$=s=>box.querySelector(s),grid=$('.grid'),why=$('.why'),out=$('.out'),tick=$('input');
+// The dependencies, the words and the quirks are those of a project of this shape, run.
+const FILES=[['README.md','nothing is built from it'],['src/lib.rs','the mailer',1],['text/src/lib.rs','used by both others',1,1],['reports/src/lib.rs','used by shop',1,1],
+ ['reports/fixtures/q3.txt','a test opens it while it runs',0,1],['velocity/policies/mail.send.yaml','the policy of mail.send.v1',1],['Cargo.lock','the exact crates',1,1]];
+const GROUPS=['shop','reports'],Q3=4,POLICY=5,LOCK=6;
+const hash={shop:'1a1f39c051da...',reports:'a3151afb765f...',broken:'702cee082e1b...'};
+let edited,broken,failed,relisted,about;
+grid.innerHTML='<div class="top">click a file to edit it</div>'+GROUPS.map(g=>`<div class="top">test group<br>${g}</div>`).join('')
+ +FILES.map((f,n)=>`<button type="button" class="file" data-f="${n}" aria-pressed="false">${f[0]}<small>${f[1]}</small></button><div class="x" data-x="${n}0"></div><div class="x b" data-x="${n}1"></div>`).join('')
+ +'<div class="foot">the next check</div><div class="lamp"><b></b></div><div class="lamp"><b></b></div>';
+const buttons=[...box.querySelectorAll('.file')],lamps=[...box.querySelectorAll('.lamp')];
+const linked=(f,g)=>!!FILES[f][2+g]&&!(f===Q3&&!tick.checked);
+const changes=g=>FILES.map((f,n)=>n).filter(n=>edited.has(n)&&linked(n,g));
+const runs=g=>changes(g).length>0||g===1&&(failed||relisted);
+function draw(){
+  FILES.forEach((f,n)=>{buttons[n].setAttribute('aria-pressed',edited.has(n));
+    for(const g of[0,1]){const x=box.querySelector(`[data-x="${n}${g}"]`),hot=edited.has(n)&&linked(n,g),above=changes(g).some(m=>m<n);
+      x.className='x'+(g?' b':'')+(hot?' hot':'')+(hot||above?' fall':'')+(above?' on':'')+(!FILES[n][2]&&!FILES[n][3]||g&&!FILES[n][3]?' none':'')+(n===Q3&&g&&!tick.checked?' cut':'')+(!g&&n===Q3&&edited.has(n)&&linked(n,1)?' pass':'');
+      x.innerHTML=FILES[n][2+g]?'<i></i>':''}});
+  lamps.forEach((l,g)=>{const r=runs(g);l.className='lamp'+(r?' run':'');l.innerHTML=`<b>${r?'runs':'reused'}</b>${r?'again':'last pass'}`});
+  why.innerHTML='<p>'+words()+'</p>'}
+function words(){
+  if(about==='inputs')return tick.checked?'<b>inputs = ["reports/fixtures"]</b> puts the fixtures on the list of what <code>reports</code> depends on. Changing the list is itself a reason to run again.':'<b>Now nothing ties the fixture to the test.</b> The compiler never read it, so the check cannot know. Edit <code>q3.txt</code> and see what the check says.';
+  if(failed&&!edited.size)return'<b>A failure is never reused.</b> Nothing changed since, and <code>reports</code> runs again all the same. Click <code>q3.txt</code> to put the file right.';
+  const n=about;if(n==null||!edited.size)return'Nothing has changed since the last check, so both passes are reused. Change something above.';
+  if(!edited.has(n))return'Put back as it was, by its contents and not its date. What is left decides.';
+  return[
+   '<b>README.md</b> is not one of the files either test binary was built from. Both passes stand.',
+   '<b>src/lib.rs</b> was compiled into <code>shop</code> and into nothing else. <code>reports</code> cannot behave otherwise than before.',
+   '<b>text</b> is used by both packages, so both binaries would be built anew.',
+   '<b>reports</b> is tested on its own, and <code>shop</code> uses it, so both run.',
+   !broken?'<b>q3.txt</b> is right again, so the test would pass.':tick.checked?'<b>q3.txt</b> is what the test compares with, and your edit makes it wrong. It is listed under <code>inputs</code>, so the check notices.':'<b>The check is about to miss this.</b> Your edit makes the test wrong, and the old pass is reused. That is what <code>inputs</code> is for.',
+   '<b>The policy</b> governs <code>mail.send.v1</code>, which the group <code>shop</code> names, and its file is read when <code>shop</code> is built. <code>reports</code> is under another policy.',
+   '<b>Cargo.lock</b> is part of every key: another version of a crate is another program.'][n]}
+function check(){let t='',ran=0,bad=0;
+  GROUPS.forEach((name,g)=>{if(!runs(g)){t+=`reused ${name}: result=${hash[name]} passed=true\n`;return}
+    ran++;t+=`running ${name}: cargo test -p ${name}\n...\n`;
+    const c=changes(g).filter(n=>n!==LOCK).flatMap(n=>n===Q3?['reports/fixtures']:n===POLICY?['velocity/policies',FILES[n][0]]:[FILES[n][0]]);
+    if(g&&relisted&&!c.includes('reports/fixtures'))c.push('reports/fixtures');
+    if(c.length)t+=`  changed: ${c.sort().join(', ')}\n`;
+    const fails=g===1&&broken;if(g)failed=fails;bad+=fails;t+=`result=${fails?hash.broken:'...'} passed=${!fails}\n`});
+  t+=`verification=${bad?'failed':'passed'} review=available\n...\nran=${ran} reused=${2-ran} failed=${bad}\nnext: ${bad?'repair\nnext: fix the failing test reports; its output is in this report':'continue'}\n...`;
+  if(!tick.checked)t+='\nnext: a test names reports/fixtures/q3.txt at reports/src/lib.rs:6 to read while it runs, and neither the build of the test binary nor `inputs` covers it, so a pass is reused after it changes: add "reports/fixtures/q3.txt" to `inputs` in the [[tests]] entry reports of Velocity.toml';
+  edited.clear();relisted=false;about=null;out.textContent=t;out.innerHTML=out.innerHTML.replace(/(verification=failed|passed=false)/g,'<span class="no">$1</span>');draw();
+  if(ran===0)why.innerHTML=broken?'<p><b>Passed, and wrong.</b> The test would fail if it ran. The last <code>next</code> line says what to add.</p>':'<p><b>Nothing ran.</b> Both answers come from the last time, because nothing they depend on has changed.</p>'}
+grid.addEventListener('click',e=>{const b=e.target.closest('.file');if(!b)return;const n=+b.dataset.f;edited.has(n)?edited.delete(n):edited.add(n);if(n===Q3)broken=!broken;about=n;draw()});
+tick.addEventListener('change',()=>{relisted=!relisted;about='inputs';draw()});
+$('[data-go]').addEventListener('click',check);
+edited=new Set;broken=failed=relisted=false;about=null;out.textContent='Press cargo velocity check.';draw();
+}
+</script>

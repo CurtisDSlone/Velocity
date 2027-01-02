@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="One call in a trace, with each part named and the place it comes from: the transition, the component and port, the binding, the capability, the approval and the outcome, then the input and the output.">
+<style data-kit>
+svg{--bg:#04110a;--lift:#0a2115;--ink:#8be8ab;--hot:#d4ffe0;--dim:#58a877;--line:#235a3a;--glow:#3dff8855;--bad:#ff9a7a;background:var(--bg)}
+/* The drawing kit: the classes every SVG in a guide's art/ may use. */
+.art text,svg text{font-family:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:15px;fill:var(--ink)}
+svg .h{fill:var(--hot);font-weight:700}
+svg .big{font-size:20px}
+svg .d{fill:var(--dim)}
+svg .s{font-size:13px}
+svg .x{fill:var(--bad)}
+svg .m{text-anchor:middle}
+svg .e{text-anchor:end}
+svg .inv{fill:var(--bg);font-weight:700}
+svg .box{fill:var(--lift);stroke:var(--line);stroke-width:1.5}
+svg .hot{stroke:var(--ink);stroke-width:2;filter:drop-shadow(0 0 5px var(--glow))}
+svg .bad{stroke:var(--bad)}
+svg .fill{fill:var(--ink);stroke:none}
+svg .fillbad{fill:var(--bad);stroke:none}
+svg .dash{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:6 6}
+svg .l{fill:none;stroke:var(--dim);stroke-width:2}
+svg .lh{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg .lx{fill:none;stroke:var(--bad);stroke-width:2}
+svg .tip{fill:var(--dim)}
+svg .tiph{fill:var(--ink)}
+svg .tipx{fill:var(--bad)}
+svg .dot{fill:var(--hot);filter:drop-shadow(0 0 6px var(--ink))}
+svg .flow{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 10;stroke-linecap:round;animation:flow 1.2s linear infinite}
+svg .blink{animation:blink 1.6s steps(1) infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){svg .flow,svg .blink{animation:none}}
+</style>
+<rect class="box hot" x="18" y="40" width="924" height="62"/>
+<text class="h" x="36" y="78" xml:space="preserve">#7</text>
+<path class="l" d="M36 88V94H54V88M48 94V178"/>
+<text class="s" x="38" y="196" xml:space="preserve">seventh decision</text>
+<text class="s d" x="38" y="214" xml:space="preserve">of this monitor</text>
+<text class="h" x="66" y="78" xml:space="preserve">mail.send.v1</text>
+<path class="l" d="M66 88V94H174V88M78 94V132"/>
+<text class="s" x="68" y="150" xml:space="preserve">what was asked</text>
+<text class="s d" x="68" y="168" xml:space="preserve">#[transition(..)]</text>
+<text x="183" y="78" xml:space="preserve">on</text>
+<text class="h" x="210" y="78" xml:space="preserve">Mailer</text>
+<path class="l" d="M210 88V94H264V88M222 94V224"/>
+<text class="s" x="212" y="242" xml:space="preserve">whose action it is</text>
+<text class="s d" x="212" y="260" xml:space="preserve">#[component]</text>
+<text x="264" y="78" xml:space="preserve">.</text>
+<text class="h" x="273" y="78" xml:space="preserve">mail.out</text>
+<path class="l" d="M273 88V94H345V88M285 94V178"/>
+<text class="s" x="275" y="196" xml:space="preserve">through which port</text>
+<text class="s d" x="275" y="214" xml:space="preserve">#[port(PORT)]</text>
+<text class="h" x="354" y="78" xml:space="preserve">[FakeMail Fake]</text>
+<path class="l" d="M354 88V94H489V88M366 94V132"/>
+<text class="s" x="356" y="150" xml:space="preserve">what is wired</text>
+<text class="s d" x="356" y="168" xml:space="preserve">the composition</text>
+<text class="h" x="498" y="78" xml:space="preserve">capability=mail.send</text>
+<path class="l" d="M498 88V94H679V88M510 94V132"/>
+<text class="s" x="500" y="150" xml:space="preserve">what it asks to use</text>
+<text class="s d" x="500" y="168" xml:space="preserve">matched to the policy</text>
+<text class="h" x="687" y="78" xml:space="preserve">approval=editor</text>
+<path class="l" d="M687 88V94H822V88M699 94V132"/>
+<text class="s" x="689" y="150" xml:space="preserve">the word shown</text>
+<text class="s d" x="689" y="168" xml:space="preserve">.approved_by(..)</text>
+<text class="h" x="831" y="78" xml:space="preserve">-&gt;</text>
+<text class="h" x="858" y="78" xml:space="preserve">applied</text>
+<path class="l" d="M858 88V94H921V88M870 94V132"/>
+<text class="s" x="860" y="150" xml:space="preserve">how it</text>
+<text class="s d" x="860" y="168" xml:space="preserve">ended</text>
+<rect class="box" x="18" y="286" width="600" height="92"/>
+<text class="d" x="36" y="318" xml:space="preserve">in </text>
+<text class="h" x="72" y="318" xml:space="preserve">{"text":"Hello","to":"ada@example.test"}</text>
+<text class="d" x="36" y="352" xml:space="preserve">out</text>
+<text class="h" x="72" y="352" xml:space="preserve">"queued for ada@example.test"</text>
+<text class="s" x="640" y="312" xml:space="preserve">the arguments, by name, sorted</text>
+<text class="s" x="640" y="330" xml:space="preserve">what the body returned</text>
+<text class="s d" x="640" y="356" xml:space="preserve">Both as JSON. Over 200 letters,</text>
+<text class="s d" x="640" y="374" xml:space="preserve">cut, with a hash of the whole.</text>
+<text class="d" x="30" y="422" xml:space="preserve">and where an action has states, one line more</text>
+<rect class="box" x="18" y="436" width="924" height="82"/>
+<text class="s" x="36" y="466" xml:space="preserve">#2 letter.check.v1 on Letter.letter.file [FakeLetters Fake] capability=letter.check approval=none -&gt; applied</text>
+<text class="h" x="54" y="494" xml:space="preserve">    state Draft -&gt; Checked</text>
+<text class="s d" x="350" y="494" xml:space="preserve">where the component stood, and where it stands now</text>
+</svg>

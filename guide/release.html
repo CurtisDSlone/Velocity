@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Release - Velocity user guide</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="guide.css">
+<script>try{const t=localStorage.getItem('guide-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<div class="themes" role="radiogroup" aria-label="Theme" hidden><input type="radio" name="theme" value="amber" aria-label="amber" data-name="amber" style="--is:#ffa62b"><input type="radio" name="theme" value="green" aria-label="green" data-name="green" style="--is:#3ddc7f" checked><input type="radio" name="theme" value="ice" aria-label="ice" data-name="ice" style="--is:#3dc8ff"><input type="radio" name="theme" value="plasma" aria-label="plasma" data-name="plasma" style="--is:#ff5a2a"><input type="radio" name="theme" value="mono" aria-label="mono" data-name="mono" style="--is:#d3d7de"><input type="radio" name="theme" value="dracula" aria-label="dracula" data-name="dracula" style="--is:#ff79c6"><input type="radio" name="theme" value="nord" aria-label="nord" data-name="nord" style="--is:#88c0d0"><input type="radio" name="theme" value="gruvbox" aria-label="gruvbox" data-name="gruvbox" style="--is:#fabd2f"><input type="radio" name="theme" value="tokyo-night" aria-label="tokyo-night" data-name="tokyo-night" style="--is:#7aa2f7"><input type="radio" name="theme" value="catppuccin" aria-label="catppuccin" data-name="catppuccin" style="--is:#cba6f7"><input type="radio" name="theme" value="paper" aria-label="paper" data-name="paper" style="--is:#f7f4ea"><input type="radio" name="theme" value="solarized-light" aria-label="solarized-light" data-name="solarized-light" style="--is:#eee8d5"></div>
+<div class="wrap">
+<header id="top">
+<a class="home" href="index.html" aria-label="Velocity user guide"><svg viewBox="0 0 740 120" shape-rendering="crispEdges" aria-hidden="true"><path style="fill:color-mix(in srgb,var(--line) 25%,var(--bg))" d="M10 0h20v10h-20zM60 10h10v10h-10zM20 20h20v10h-20zM40 40h10v10h-10zM20 60h20v10h-20zM70 70h10v10h-10zM30 80h20v10h-20zM70 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 50%,var(--bg))" d="M30 0h20v10h-20zM70 10h10v10h-10zM40 20h10v10h-10zM50 40h10v10h-10zM70 50h10v10h-10zM40 60h20v10h-20zM80 70h10v10h-10zM50 80h20v10h-20zM80 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 75%,var(--bg))" d="M50 0h10v10h-10zM50 20h20v10h-20zM90 30h10v10h-10zM60 40h20v10h-20zM80 50h10v10h-10zM60 60h10v10h-10zM70 80h10v10h-10zM90 90h10v10h-10z"/>
+<path style="fill:var(--line)" d="M60 0h20v10h-20zM80 10h10v10h-10zM70 20h10v10h-10zM80 40h10v10h-10zM90 50h10v10h-10zM70 60h20v10h-20zM90 70h10v10h-10zM80 80h20v10h-20zM100 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 25%,var(--line))" d="M80 0h20v10h-20zM90 10h10v10h-10zM80 20h20v10h-20zM90 40h10v10h-10zM90 60h20v10h-20zM100 70h10v10h-10zM100 80h20v10h-20zM110 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 50%,var(--line))" d="M100 0h10v10h-10zM100 10h10v10h-10zM100 20h10v10h-10zM100 30h10v10h-10zM100 40h10v10h-10zM100 50h10v10h-10zM110 60h10v10h-10zM110 70h10v10h-10zM120 80h10v10h-10zM120 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 50%,var(--dim))" d="M110 0h20v10h-20zM170 0h10v10h-10zM110 10h20v10h-20zM170 10h10v10h-10zM110 20h20v10h-20zM170 20h10v10h-10zM110 30h20v10h-20zM170 30h10v10h-10zM110 40h20v10h-20zM170 40h10v10h-10zM110 50h20v10h-20zM170 50h10v10h-10zM120 60h20v10h-20zM160 60h20v10h-20zM120 70h20v10h-20zM160 70h20v10h-20zM130 80h40v10h-40zM130 90h40v10h-40z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 75%,var(--dim))" d="M180 0h10v10h-10zM200 0h70v10h-70zM280 0h20v10h-20zM180 10h10v10h-10zM200 10h70v10h-70zM280 10h20v10h-20zM180 20h10v10h-10zM200 20h20v10h-20zM280 20h20v10h-20zM180 30h10v10h-10zM200 30h20v10h-20zM280 30h20v10h-20zM180 40h10v10h-10zM200 40h50v10h-50zM280 40h20v10h-20zM180 50h10v10h-10zM200 50h50v10h-50zM280 50h20v10h-20zM200 60h20v10h-20zM280 60h20v10h-20zM200 70h20v10h-20zM280 70h20v10h-20zM200 80h70v10h-70zM280 80h20v10h-20zM200 90h70v10h-70zM280 90h20v10h-20z"/>
+<path style="fill:var(--ink)" d="M370 0h60v10h-60zM370 10h60v10h-60zM360 20h20v10h-20zM420 20h10v10h-10zM360 30h20v10h-20zM420 30h10v10h-10zM360 40h20v10h-20zM420 40h10v10h-10zM360 50h20v10h-20zM420 50h10v10h-10zM360 60h20v10h-20zM420 60h10v10h-10zM360 70h20v10h-20zM420 70h10v10h-10zM300 80h50v10h-50zM370 80h60v10h-60zM300 90h50v10h-50zM370 90h60v10h-60z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 33%,var(--ink))" d="M460 0h60v10h-60zM530 0h20v10h-20zM460 10h60v10h-60zM530 10h20v10h-20zM430 20h10v10h-10zM450 20h20v10h-20zM530 20h20v10h-20zM430 30h10v10h-10zM450 30h20v10h-20zM530 30h20v10h-20zM430 40h10v10h-10zM450 40h20v10h-20zM530 40h20v10h-20zM430 50h10v10h-10zM450 50h20v10h-20zM530 50h20v10h-20zM430 60h10v10h-10zM450 60h20v10h-20zM530 60h20v10h-20zM430 70h10v10h-10zM450 70h20v10h-20zM530 70h20v10h-20zM460 80h60v10h-60zM530 80h20v10h-20zM460 90h60v10h-60zM530 90h20v10h-20z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 67%,var(--ink))" d="M560 0h80v10h-80zM650 0h20v10h-20zM560 10h80v10h-80zM650 10h20v10h-20zM590 20h20v10h-20zM660 20h20v10h-20zM590 30h20v10h-20zM660 30h20v10h-20zM590 40h20v10h-20zM670 40h10v10h-10zM590 50h20v10h-20zM670 50h10v10h-10zM590 60h20v10h-20zM590 70h20v10h-20zM590 80h20v10h-20zM590 90h20v10h-20z"/>
+<path style="fill:var(--hot)" d="M710 0h20v10h-20zM710 10h20v10h-20zM700 20h20v10h-20zM700 30h20v10h-20zM680 40h30v10h-30zM680 50h30v10h-30zM680 60h20v10h-20zM680 70h20v10h-20zM680 80h20v10h-20zM680 90h20v10h-20z"/>
+<path style="fill:none;stroke:color-mix(in srgb,var(--dim) 25%,var(--line));stroke-width:1.5" d="M130 6H137V20M130 14H133V20M190 6H197V20M190 14H193V20M270 6H277V20M270 14H273V20M300 6H307V20M300 14H303V20M430 6H437V20M430 14H433V20M520 6H527V20M520 14H523V20M550 6H557V20M550 14H553V20M640 6H647V20M640 14H643V20M670 6H677V20M670 14H673V20M730 6H737V20M730 14H733V20M133 20v20M137 20v20M193 20v20M197 20v20M230 26H223V40M230 34H227V40M230 26h10M230 34h10M240 26h10M240 34h10M250 26h10M250 34h10M260 26h10M260 34h10M270 34H277V20M270 26H273V20M303 20v20M307 20v20M390 26H383V40M390 34H387V40M390 26h10M390 34h10M400 26h10M400 34h10M410 26h10M410 34h10M440 26H447V40M440 34H443V40M480 26H473V40M480 34H477V40M480 26h10M480 34h10M490 26h10M490 34h10M500 26h10M500 34h10M510 26h10M510 34h10M520 34H527V20M520 26H523V20M553 20v20M557 20v20M570 34H563V20M570 26H567V20M570 26h10M570 34h10M580 26h10M580 34h10M620 26H613V40M620 34H617V40M620 26h10M620 34h10M630 26h10M630 34h10M640 34H647V20M640 26H643V20M660 34H653V20M660 26H657V20M680 26H687V40M680 34H683V40M730 26H723V40M730 34H727V40M730 34H737V20M730 26H733V20M133 40v20M137 40v20M193 40v20M197 40v20M250 46H257V60M250 54H253V60M303 40v20M307 40v20M383 40v20M387 40v20M443 40v20M447 40v20M473 40v20M477 40v20M553 40v20M557 40v20M613 40v20M617 40v20M670 54H663V40M670 46H667V40M720 46H713V60M720 54H717V60M720 54H727V40M720 46H723V40M140 66H147V80M140 74H143V80M190 66H183V80M190 74H187V80M190 74H197V60M190 66H193V60M230 66H223V80M230 74H227V80M230 66h10M230 74h10M240 66h10M240 74h10M250 74H257V60M250 66H253V60M303 60v20M307 60v20M383 60v20M387 60v20M443 60v20M447 60v20M473 60v20M477 60v20M553 60v20M557 60v20M613 60v20M617 60v20M680 74H673V60M680 66H677V60M710 66H703V80M710 74H707V80M710 74H717V60M710 66H713V60M180 86H173V100M180 94H177V100M180 94H187V80M180 86H183V80M270 86H277V100M270 94H273V100M350 86H357V100M350 94H353V100M370 94H363V80M370 86H367V80M440 86H433V100M440 94H437V100M440 94H447V80M440 86H443V80M460 94H453V80M460 86H457V80M520 86H527V100M520 94H523V100M553 80v20M557 80v20M613 80v20M617 80v20M703 80v20M707 80v20M140 114H133V100M140 106H137V100M140 106h10M140 114h10M150 106h10M150 114h10M160 106h10M160 114h10M170 114H177V100M170 106H173V100M210 114H203V100M210 106H207V100M210 106h10M210 114h10M220 106h10M220 114h10M230 106h10M230 114h10M240 106h10M240 114h10M250 106h10M250 114h10M260 106h10M260 114h10M270 114H277V100M270 106H273V100M290 114H283V100M290 106H287V100M290 106h10M290 114h10M300 106h10M300 114h10M310 106h10M310 114h10M320 106h10M320 114h10M330 106h10M330 114h10M340 106h10M340 114h10M350 114H357V100M350 106H353V100M380 114H373V100M380 106H377V100M380 106h10M380 114h10M390 106h10M390 114h10M400 106h10M400 114h10M410 106h10M410 114h10M420 106h10M420 114h10M430 114H437V100M430 106H433V100M470 114H463V100M470 106H467V100M470 106h10M470 114h10M480 106h10M480 114h10M490 106h10M490 114h10M500 106h10M500 114h10M510 106h10M510 114h10M520 114H527V100M520 106H523V100M540 114H533V100M540 106H537V100M540 106h10M540 114h10M550 114H557V100M550 106H553V100M600 114H593V100M600 106H597V100M600 106h10M600 114h10M610 114H617V100M610 106H613V100M690 114H683V100M690 106H687V100M690 106h10M690 114h10M700 114H707V100M700 106H703V100"/></svg></a><p class="part">How to</p><h1>Release<i></i></h1>
+<p>The behavior is approved and the program runs. One more question before others get it: is it safe to hand out? A dependency may have a known hole or a licence you cannot accept, and somebody may have pasted a token into a test. <code>cargo velocity secure</code> looks for these, and keeps what it found in the same <a href="store.html">store</a> as your checks. After this page it passes, each exception has a name and an end date, and a build server can repeat it.</p>
+<p>It is separate from <code class=nb>check</code>. Run it before a push or a release, not after every edit.</p>
+<figure><div class="art" tabindex="0" role="group" aria-label="Scanners put findings on a ladder of severity, and those above the fail_on line stop the release"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-label="Findings on a ladder of severity with a line across it, fail_on. A token in the source sits above the line and stops the release. A duplicate crate below it does not. Raising the bar to medium puts the duplicate above the line, and a waiver with a date lets it through.">
+<style>
+#rel-line{animation:rel-move 9s ease-in-out infinite}
+@keyframes rel-move{0%,40%{transform:translateY(0)}52%,90%{transform:translateY(64px)}100%{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#rel-line{animation:none}}
+</style>
+<text class="h" x="24" y="34">scanners</text><text class="h" x="312" y="34">findings, by severity</text><text class="h" x="764" y="34">secure answers</text>
+<rect class="box" x="24" y="54" width="206" height="336"/>
+<text class="s" x="42" y="84">advisories</text><text class="s" x="42" y="112">supply-chain</text><text class="s" x="42" y="140">secrets-source</text><text class="s" x="42" y="168">secrets-traces</text><text class="s" x="42" y="196">crypto  unsafe</text><text class="s" x="42" y="224">profile  posture</text><text class="s" x="42" y="252">sbom  binaries  vet</text>
+<path class="dash" d="M42 276H212"/><text class="s" x="42" y="304">your own tools,</text><text class="s" x="42" y="323">once a person has</text><text class="s" x="42" y="342">accepted them</text>
+<path class="lh" d="M230 222H290"/><path class="tiph" d="M288 215l12 7-12 7z"/>
+<path class="l" d="M424 58V390"/>
+<text class="s d e" x="412" y="86">critical</text><text class="s d e" x="412" y="150">high</text><text class="s d e" x="412" y="214">medium</text><text class="s d e" x="412" y="278">low</text><text class="s d e" x="412" y="342">info</text>
+<path class="l" d="M418 82h12M418 146h12M418 210h12M418 274h12M418 338h12"/>
+<circle class="fillbad" cx="450" cy="146" r="8"/><text class="s x" x="468" y="150">a token in notifier.rs</text>
+<circle class="fill" cx="450" cy="210" r="8"/><text class="s" x="468" y="214">two versions of syn</text>
+<circle class="fill" cx="450" cy="274" r="8"/><text class="s" x="468" y="278">overflow is not checked</text>
+<circle class="fill" cx="450" cy="338" r="8"/><text class="s" x="468" y="342">no toolchain file</text>
+<g id="rel-line"><path class="lx" d="M300 178H720" stroke-dasharray="10 6"/><text class="s x" x="646" y="170">fail_on</text></g>
+<path class="lx" d="M660 146H750"/><path class="tipx" d="M748 139l12 7-12 7z"/>
+<rect class="box bad" x="764" y="112" width="172" height="66"/><text class="x" x="780" y="140">failed</text><text class="s x" x="780" y="162">exit 1</text>
+<path class="lh" d="M672 274H750"/><path class="tiph" d="M748 267l12 7-12 7z"/>
+<rect class="box hot" x="764" y="240" width="172" height="66"/><text class="h" x="780" y="268">passed</text><text class="s" x="780" y="290">exit 0</text>
+<text class="s d" x="312" y="412">a person may waive one finding above the line, with a reason and a date</text>
+<text class="s d" x="312" y="431">and may move the line in Velocity.toml</text>
+</svg></div><figcaption>The line starts under <code class=nb>high</code>.</figcaption></figure>
+</header>
+<div class="cols">
+<nav aria-label="Guide"><label>Search<input type="search" placeholder="type / to search" autocomplete="off"></label><div class="found" hidden></div><div class="tree"><h3>Start</h3><ol><li><a href="index.html">Velocity user guide</a></li><li><a href="install.html">Install and create a project</a></li><li><a href="first-program.html">Your first program</a></li><li><a href="change-and-accept.html">Change it, and accept what it does</a></li><li><a href="with-an-agent.html">Work with an agent</a></li><li><a href="walkthrough.html">Walk through a real app</a></li></ol><h3>Ideas</h3><ol><li><a href="monitor.html">The monitor</a></li><li><a href="pieces.html">Pieces</a></li><li><a href="policies.html">Policies</a></li><li><a href="traces.html">Traces</a></li><li><a href="checking.html">Checking</a></li><li><a href="state.html">State contracts</a></li><li><a href="rules-between-components.html">Rules between components</a></li><li><a href="store.html">The store</a></li><li><a href="modules.html">Module boundaries</a></li><li><a href="specs.html">Specs</a></li></ol><h3>How to</h3><ol><li><a href="use-a-crate.html">Use a crate</a></li><li><a href="test-it.html">Test it</a></li><li><a href="keep-state.html">Keep state in a component</a></li><li><a href="stream-and-cancel.html">Stream and cancel</a></li><li><a href="investigate.html">Investigate</a></li><li><a href="review-and-approve.html">Review and approve</a></li><li><a href="recover.html">Recover</a></li><li><a href="go-to-production.html">Go to production</a></li><li><a href="write-a-spec.html">Write a spec</a></li><li><a href="release.html" aria-current=page>Release</a><ol><li><a href="#1-run-it-once">1. Run it once</a></li><li><a href="#2-say-which-licences-are-fine">2. Say which licences are fine</a></li><li><a href="#3-read-a-finding-and-repair-it">3. Read a finding and repair it</a></li><li><a href="#4-waive-what-you-cannot-repair">4. Waive what you cannot repair</a></li><li><a href="#5-set-your-own-bar">5. Set your own bar</a></li><li><a href="#6-repeat-it-on-a-build-server">6. Repeat it on a build server</a></li><li><a href="#7-release">7. Release</a></li><li><a href="#what-a-pass-does-not-say">What a pass does not say</a></li><li><a href="#when-it-goes-wrong">When it goes wrong</a></li></ol></li></ol><h3>Look up</h3><ol><li><a href="commands.html">Commands</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="policy-files.html">Policy files</a></li><li><a href="attributes.html">Attributes</a></li><li><a href="check-report.html">Check report</a></li><li><a href="refusals.html">Refusals</a></li><li><a href="glossary.html">Glossary</a></li></ol></div></nav>
+<main>
+<section id="1-run-it-once">
+<h2>1. Run it once</h2>
+<p>Two of the scanners are programs of their own. Install them, and run the gate:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo install cargo-deny cargo-cyclonedx
+cargo velocity secure</code></pre></div>
+<p>(<code class=nb>cargo-deny</code> wants a newer Rust than the 1.92 that Velocity needs.) The steps use the <code class=nb>notices</code> program of <a href="first-program.html">Your first program</a>:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">security=passed complete=yes accepted=yes fail_on=high ssdf=1.1
+</span><span class="w">...
+</span><span class="w">scanner supply-chain: findings [cargo-deny 0.22.3]
+</span><span class="w">...
+</span><span class="w">scanner secrets-source: clean
+</span><span class="w">scanner secrets-traces: clean
+</span><span class="w">...
+</span><span class="w">finding d4a455bc3369414c medium supply-chain b:duplicate at Cargo.toml:1: Detected two or more versions of the same crate [open]
+</span><span class="w">finding 56b21a4bd4aea80f low profile overflow-checks at profile:release: Release builds do not check integer overflow [open]
+</span><span class="w">2 info findings: `cargo velocity findings .velocity-store <span class="nb">--a</span>ll` lists them
+</span><span class="w">revision=9ceca69f...
+</span><span class="w">next: continue</span></code></pre></div>
+<p>It passes, with findings. Only those at or above <code class=nb>fail_on</code> stop it. In the first line, <code class=nb>complete=yes</code> matters as much as <code class=nb>passed</code>: every scanner that applies did run.</p>
+</section>
+<section id="2-say-which-licences-are-fine">
+<h2>2. Say which licences are fine</h2>
+<p>Every crate you depend on comes under a licence, and the gate refuses one that nobody has allowed. The list is in <code class=nb>deny.toml</code>, beside <code class=nb>Cargo.toml</code>, where <code class=nb>cargo-deny</code> reads it. A new project starts with this one:</p>
+<div class="code"><div class="bar"><span>toml</span><button type="button">Copy</button></div><pre tabindex=0><code>[licenses]
+allow = [<span class="s">"MIT"</span>, <span class="s">"Apache-2.0"</span>, <span class="s">"BSD-3-Clause"</span>, <span class="s">"Unicode-3.0"</span>]
+
+[licenses.private]
+ignore = true</code></pre></div>
+<p>These four cover what a new project uses. They are a starting point and not advice: read them, and change them to what you may distribute. The last two lines leave your own crate out of it, for as long as <code class=nb>Cargo.toml</code> says <code>publish = false</code>. Before you publish it, give it a <code class=nb>license</code> and take that line out.</p>
+<p>When you <a href="use-a-crate.html">add a crate</a>, it may bring a licence that is not listed. The gate then fails and names it:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">finding 7acde55a123eafdb high supply-chain l:rejected at .../unicode-ident-1.0.27/Cargo.toml:35: A license was not explicitly accepted [open]</span></code></pre></div>
+<p>Add the licence to the list, or use another crate. That is a decision about what you may distribute and how. A person makes it, not the one who wants the crate.</p>
+<aside class="note"><p><b>Note:</b> A project made inside a workspace that has a <code class=nb>deny.toml</code> gets none of its own: the workspace has decided. A project made before Velocity wrote this file has none either, and then every licence is refused. <code class=nb>next</code> says so: <code>there is no deny.toml</code>. Write the file above.</p></aside>
+</section>
+<section id="3-read-a-finding-and-repair-it">
+<h2>3. Read a finding and repair it</h2>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity findings .velocity-store</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">run 9ceca69f... fail_on=high
+</span><span class="w">finding d4a455bc3369414c medium supply-chain b:duplicate at Cargo.toml:1: Detected two or more versions of the same crate [open]
+</span><span class="w" style="--n:4">    found 2 duplicate entries for crate 'syn'
+</span><span class="w" style="--n:4">    repair: Fix what the tool reports. Do not silence it with an ignore comment or an ignore file. ...
+</span><span class="w">...
+</span><span class="w">finding 56b21a4bd4aea80f low profile overflow-checks at profile:release: Release builds do not check integer overflow [open]
+</span><span class="w" style="--n:4">    [profile.release] does not set overflow-checks = true, so arithmetic that overflows wraps silently in a release build.
+</span><span class="w" style="--n:4">    repair: Set `overflow-checks = true` under `[profile.release]` in the workspace's Cargo.toml. ...
+</span><span class="w">...</span></code></pre></div>
+<p><code class=nb>findings</code> runs nothing and shows the last run again, with the repair for each. Take the easy one and add to <code class=nb>Cargo.toml</code>:</p>
+<div class="code"><div class="bar"><span>toml</span><button type="button">Copy</button></div><pre tabindex=0><code>[profile.release]
+overflow-checks = true</code></pre></div>
+<p>If there is one named <code>composition-unaccepted</code> as well, nobody has accepted the composition yet. It goes away when <a href="review-and-approve.html#6-accept-a-changed-composition">a person does</a>, which you want before a release in any case.</p>
+<p>What a serious one looks like, if a token gets into the source:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">security=failed complete=yes accepted=yes fail_on=high ssdf=1.1
+</span><span class="w">...
+</span><span class="w">finding 2b9b30b00bddf7c6 high secrets-source github-pat at src/notifier.rs:5: A GitHub personal access token [open]</span></code></pre></div>
+<p>The report names the place and never prints the token. Deleting the line is half the repair. If it was ever pushed, revoke it where it was issued. <code class=nb>secrets-traces</code> looks for the same in the traces of your tests, where a secret can arrive without being in any source file.</p>
+</section>
+<section id="4-waive-what-you-cannot-repair">
+<h2>4. Waive what you cannot repair</h2>
+<p>The two versions of <code class=nb>syn</code> come from other people's crates, and you cannot merge them. If such a finding is in your way, a person may let it pass for a time:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity waive .velocity-store d4a455bc3369414c --by=Ada \
+  --reason=<span class="s">"two versions of syn, both only run while building"</span> --until=30d</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">waived d4a455bc3369414c (medium supply-chain: b:duplicate) by Ada until 2027-01-31 05:59:42Z
+</span><span class="w">security/waiver/d4a455bc3369414c=460cfa5d...
+</span><span class="w">the next `cargo velocity secure` counts it</span></code></pre></div>
+<ul><li><b>It has a name, a reason and an end.</b> <code class=nb>--until</code> takes a date, days or hours. For a <code class=nb>high</code> or <code class=nb>critical</code> finding the end is at most 180 days away. When it is over, the finding is open again.</li><li><b>It covers one finding.</b> The ID stays the same when lines move or a patch version changes, and another finding of the same kind is not covered.</li><li><b>It is listed.</b> The finding shows as <code class=nb>[waived]</code>, and <code class=nb>findings</code> names who waived it and why.</li><li><b>It can be taken back</b>, with <code>waive .velocity-store &lt;id&gt; <span class="nb">--r</span>evoke <span class="nb">--b</span>y=Ada</code>.</li></ul>
+<p>Do not use a tool's own way of looking away, such as an <code class=nb>ignore</code> list in <code class=nb>deny.toml</code> or a comment in the code. Those have no end date and nobody's name.</p>
+</section>
+<section id="5-set-your-own-bar">
+<h2>5. Set your own bar</h2>
+<p><code class=nb>[secure]</code> in <code class=nb>Velocity.toml</code> moves the line and adds scanners of your own. Here the line goes to <code class=nb>medium</code>, the built program is included, and a small script looks for <code class=nb>FIXME</code>:</p>
+<div class="code"><div class="bar"><span>toml</span><button type="button">Copy</button></div><pre tabindex=0><code>[secure]
+fail_on = <span class="s">"medium"</span>
+binaries = [<span class="s">"target/release/notices"</span>]
+
+[[secure.tools]]
+id = <span class="s">"fixme"</span>
+command = [<span class="s">"sh"</span>, <span class="s">"todo.sh"</span>]
+format = <span class="s">"jsonl"</span>
+ssdf = [<span class="s">"PW.7.2"</span>]
+offline = []</code></pre></div>
+<p>And <code class=nb>todo.sh</code>, which prints one JSON object for each line it finds:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>grep -rn FIXME src | while IFS=: read -r file line rest; do
+  printf <span class="s">'{"rule":"fixme","message":"marked FIXME","file":"%s","line":%s}\n'</span> <span class="s">"$file"</span> <span class="s">"$line"</span>
+done</code></pre></div>
+<p><code>format = "sarif"</code> is for scanners that speak SARIF, the common format for findings, and many do. <code class=nb>ssdf</code> says which task of NIST's Secure Software Development Framework the tool gives evidence for. <code class=nb>offline</code> lists the arguments to add under <code class=nb>--offline</code>; an empty list says that the tool needs no network.</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo build --release
+cargo velocity secure</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">security=passed complete=no accepted=no fail_on=medium ssdf=1.1
+</span><span class="w">...
+</span><span class="w">scanner fixme: not_run (not_accepted)
+</span><span class="w">...</span></code></pre></div>
+<p>The stricter line counts at once, and only the waiver keeps the two versions of <code class=nb>syn</code> from stopping it. The new command does not run, because what the gate starts on your machine, and what would make it more lenient, wait for a person:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity bootstrap .velocity-store Velocity.toml</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">...
+</span><span class="w">accepted as the baseline
+</span><span class="w">from now on a crate that is used outside a binding and is not under [[effect_free]] fails the check
+</span><span class="w">accepted rules: 48 in force
+</span><span class="w">accepted [secure]: fail_on = medium
+</span><span class="w">accepted tool: fixme: sh todo.sh
+</span><span class="w">composition=76c3b9ae...</span></code></pre></div>
+<p>Now <code class=nb>secure</code> runs it, and a <code class=nb>FIXME</code> in the source is a finding like any other. All keys are in <a href="configuration.html">Configuration</a>.</p>
+</section>
+<section id="6-repeat-it-on-a-build-server">
+<h2>6. Repeat it on a build server</h2>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity secure --strict --sarif=security.sarif</code></pre></div>
+<table><thead><tr><th scope="col">Option</th><th scope="col">What it does</th></tr></thead><tbody><tr><td data-l="Option"><code class=nb>--strict</code></td><td data-l="What it does">also fails when a scanner could not run, or when <code class=nb>[secure]</code> is not what a person accepted. Without it, a missing tool leaves a pass with <code class=nb>complete=no</code></td></tr><tr><td data-l="Option"><code class=nb>--sarif=&lt;file&gt;</code></td><td data-l="What it does">writes the findings as one SARIF file, for a page that shows such files. A waived one is marked as suppressed</td></tr><tr><td data-l="Option"><code class=nb>--json</code></td><td data-l="What it does">prints the whole report for a program</td></tr><tr><td data-l="Option"><code class=nb>--offline</code></td><td data-l="What it does">uses the advisories already on the machine and says so. For a train, not for a release</td></tr><tr><td data-l="Option"><code><span class="nb">--o</span>nly=&lt;id,...&gt;</code></td><td data-l="What it does">runs some scanners, for a quick look. The result is never <code class=nb>complete</code></td></tr></tbody></table>
+<p>It exits with 0 when the gate stands, 1 when it does not, and 2 for a wrong command line.</p>
+<p>Waivers and what was accepted are in the store, which is on your machine and not in Git. A server that starts with an empty store knows none of them. Give it a copy of the store, or run the strict gate where the store is. (<code class=nb>secure</code> and <code class=nb>verify</code> read a copied store. <code class=nb>check</code> refuses one that was made for a <code class=nb>Velocity.toml</code> at another path.)</p>
+</section>
+<section id="7-release">
+<h2>7. Release</h2>
+<p>With everything committed, in the working copy whose store holds the approvals:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo build --release
+cargo velocity check
+cargo velocity verify .velocity-store --full
+cargo velocity secure --strict</code></pre></div>
+<p>Each has to pass, and then the tag is yours to set. Afterwards <code>cargo velocity log .velocity-store security/run</code> lists each run with its time. A run holds the list of dependencies, known as an SBOM, and the SHA-256 of each file under <code class=nb>binaries</code>. So months later you can say what was in the file you gave out.</p>
+</section>
+<section id="what-a-pass-does-not-say">
+<h2>What a pass does not say</h2>
+<p>It says that these scanners found nothing above the line, on that day. It does not say that the program is secure, and it does not make you compliant with the framework it cites. Most of that is about people and not about tools. Nor does it confine anything: an accepted tool runs with your account, as the programs do that you start yourself.</p>
+</section>
+<section id="when-it-goes-wrong">
+<h2>When it goes wrong</h2>
+<table><thead><tr><th scope="col">You see</th><th scope="col">It means</th></tr></thead><tbody><tr><td data-l="You see"><code>there is no deny.toml, so cargo-deny accepts no licence</code></td><td data-l="It means">nobody has said which licences are allowed. See step 2</td></tr><tr><td data-l="You see"><code class=nb>l:rejected</code>, with a <code class=nb>deny.toml</code> there</td><td data-l="It means">a crate brought a licence the file does not list</td></tr><tr><td data-l="You see"><code class=nb>complete=no</code>, and a scanner is <code>not_run (not_installed)</code></td><td data-l="It means">the program it needs is not there. See step 1</td></tr><tr><td data-l="You see"><code>not_run (not_applicable)</code></td><td data-l="It means">there is nothing for it to look at. That is not a gap</td></tr><tr><td data-l="You see"><code class=nb>binary-missing</code></td><td data-l="It means">build first, with <code>cargo build <span class="nb">--r</span>elease</code>. If <code>CARGO_TARGET_DIR</code> is set, the program is there and not in <code class=nb>target/</code></td></tr><tr><td data-l="You see"><code>waive must be run by a person at a terminal</code></td><td data-l="It means">run it yourself, in a terminal</td></tr><tr><td data-l="You see"><code>a waiver takes <span class="nb">--r</span>eason=&lt;text&gt; and <span class="nb">--u</span>ntil=&lt;date|Nd|Nh&gt;</code></td><td data-l="It means">one of the two is missing</td></tr><tr><td data-l="You see"><code>the latest gate run reported no finding ...</code></td><td data-l="It means">the ID is from an older run, or it is repaired. Look at <code class=nb>findings</code></td></tr><tr><td data-l="You see"><code>[secure] in Velocity.toml is not what a person accepted</code></td><td data-l="It means">read the change it names, and accept it with <code class=nb>bootstrap</code> or put it back</td></tr></tbody></table>
+<aside class="agent"><p><b>Agent:</b> An agent may run <code class=nb>secure</code> and <code class=nb>findings</code> and repair what they show. It does not waive, and it does not get past the gate by editing <code class=nb>[secure]</code> or <code class=nb>deny.toml</code>.</p></aside>
+<p class=more><em>More: <a href="commands.html">Commands</a>, <a href="configuration.html">Configuration</a>, <a href="go-to-production.html">Go to production</a>.</em></p>
+</section>
+<div class="turn"><a rel="prev" href="write-a-spec.html"><small>Before</small>Write a spec</a><a rel="next" href="commands.html"><small>Next</small>Commands</a></div>
+</main>
+</div>
+</div>
+<div class="glass"></div>
+<footer><span id="at">Release</span><span id="pc"></span><a href="#top">Top</a></footer>
+<script src="search.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

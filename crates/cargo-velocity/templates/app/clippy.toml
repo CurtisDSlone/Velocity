@@ -1,12 +1,15 @@
 # What this application's own code may not do directly. Each of these reaches the outside
 # world, so it belongs in a binding, called through a port from inside a transition. The `lint`
-# check in Velocity.toml fails on any use elsewhere.
+# check in Velocity.toml fails on any use elsewhere, and `cargo velocity check` fails on its own
+# for the standard library's and tokio's file, network, process and clock calls, and for
+# environment variables and standard input anywhere but in `main.rs`.
 #
 # A binding needs no exemption: `#[binding]` carries its own. `cargo velocity check` fails on an
 # `allow` of these lists anywhere else, unless a person has declared the file under
 # `[[outside]]` in Velocity.toml. Removing a line here loosens a rule, and check says so.
 #
-# Clippy matches whole paths, with no wildcards. When you add a crate that reaches the outside
+# `cargo velocity check` names a crate that is used outside a binding. Clippy can refuse it, and
+# matches whole paths, with no wildcards. When you add a crate that reaches the outside
 # world (an HTTP client, a database driver), list the functions and types that open it, such as
 # { path = "reqwest::Client::new", reason = "..." }. Clippy sees only this application's code:
 # what a dependency does inside itself is not covered.

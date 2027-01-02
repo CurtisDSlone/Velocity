@@ -40,7 +40,12 @@ fn graph_and_cache_follow_contract_changes_without_source_changes() {
         config.replace("to=\"Done\"", "to=\"Ready\""),
     )
     .unwrap();
+    let planned = cli("plan");
     let changed = cli("check");
+    assert_eq!(
+        planned["tests"][0]["changed_inputs"],
+        changed["tests"][0]["changed_inputs"]
+    );
     assert_eq!(changed["ran"], 1);
     assert_eq!(
         changed["diagnosis"]["classification"],
@@ -444,10 +449,96 @@ fn reused_passing_test_cannot_hide_invariant_failure() {
     let report = check(&cfg, false);
     assert_eq!(report["reused"], 1);
     assert_eq!(report["failed"], 0);
+    assert!(
+        report["diagnostics"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|d| d["code"] == "invariant_unverified" && d["subject"] == "invariant:blocked")
+    );
     assert_eq!(report["diagnosis"]["classification"], "invariant_violation");
     assert_eq!(
         report["invariants"]["blocked"]["counterexample"][0]["transition"],
         "stream.run.v1"
     );
     assert_eq!(check(&cfg, false)["ok"], false);
+}
+
+#[test]
+fn plan_predicts_commands_without_running_or_publishing() {
+    let tmp = tempfile::tempdir().unwrap();
+    let root = tmp.path();
+    fs::create_dir_all(root.join("velocity/policies")).unwrap();
+    fs::write(
+        root.join("velocity/policies/stream.yaml"),
+        include_str!("fixtures/stream.yaml"),
+    )
+    .unwrap();
+    let cfg = CONFIG.replace(
+        "command=[\"true\"]",
+        r#"command=["sh","-c","echo ran >> test.log && grep -q good input.txt"]"#,
+    );
+    let checks = r#"
+[[checks]]
+id="lint"
+command=["sh","-c","echo ran >> check.log"]
+inputs=["input.txt"]
+"#;
+    fs::write(root.join("Velocity.toml"), format!("{cfg}{checks}")).unwrap();
+    fs::write(root.join("input.txt"), "good").unwrap();
+    let cli = |cmd: &str, pass: bool| {
+        let out = Command::new(env!("CARGO_BIN_EXE_cargo-velocity"))
+            .current_dir(root)
+            .args([cmd, "--json"])
+            .output()
+            .unwrap();
+        assert_eq!(out.status.success(), pass, "{out:?}");
+        serde_json::from_slice::<Value>(&out.stdout).unwrap()
+    };
+    let cold = cli("plan", true);
+    assert_eq!(cold["run"], 2);
+    assert!(cold.get("ok").is_none());
+    for path in ["test.log", "check.log", ".velocity-store"] {
+        assert!(!root.join(path).exists())
+    }
+    let first = cli("check", true);
+    assert!(
+        first["diagnostics"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|d| d["code"] == "uncovered_transition" && d["severity"] == "review")
+    );
+    assert_eq!(cli("plan", true)["reuse"], 2);
+    let second = cli("check", true);
+    assert_eq!(second["previous"], first["revision"]);
+    assert_eq!(second["reused"], 1);
+    assert_eq!(second["checks"][0]["status"], "reused");
+    fs::write(root.join("input.txt"), "bad").unwrap();
+    let edit = cli("plan", true);
+    assert_eq!(edit["run"], 2);
+    assert_eq!(
+        edit["tests"][0]["changed_inputs"],
+        serde_json::json!(["input.txt"])
+    );
+    for path in ["test.log", "check.log"] {
+        assert_eq!(fs::read_to_string(root.join(path)).unwrap(), "ran\n")
+    }
+    let failed = cli("check", false);
+    assert_eq!(failed["diagnostics"][0]["code"], "failed_test");
+    for report in [&first, &failed] {
+        for item in report["diagnostics"].as_array().unwrap() {
+            assert!(report.pointer(item["evidence"].as_str().unwrap()).is_some());
+        }
+    }
+    assert_eq!(cli("plan", true)["tests"][0]["reason"], "previous_failure");
+    fs::write(
+        root.join("Velocity.toml"),
+        checks.replace("inputs=[\"input.txt\"]", ""),
+    )
+    .unwrap();
+    assert_eq!(
+        cli("plan", true)["checks"][0]["reason"],
+        "no_declared_inputs"
+    );
 }

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-label="The file notifier.rs cut into port, fake binding, real binding, component and tests, with the path a check takes on the left and the path a real run takes on the right">
+<style data-kit>
+svg{--bg:#04110a;--lift:#0a2115;--ink:#8be8ab;--hot:#d4ffe0;--dim:#58a877;--line:#235a3a;--glow:#3dff8855;--bad:#ff9a7a;background:var(--bg)}
+/* The drawing kit: the classes every SVG in a guide's art/ may use. */
+.art text,svg text{font-family:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:15px;fill:var(--ink)}
+svg .h{fill:var(--hot);font-weight:700}
+svg .big{font-size:20px}
+svg .d{fill:var(--dim)}
+svg .s{font-size:13px}
+svg .x{fill:var(--bad)}
+svg .m{text-anchor:middle}
+svg .e{text-anchor:end}
+svg .inv{fill:var(--bg);font-weight:700}
+svg .box{fill:var(--lift);stroke:var(--line);stroke-width:1.5}
+svg .hot{stroke:var(--ink);stroke-width:2;filter:drop-shadow(0 0 5px var(--glow))}
+svg .bad{stroke:var(--bad)}
+svg .fill{fill:var(--ink);stroke:none}
+svg .fillbad{fill:var(--bad);stroke:none}
+svg .dash{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:6 6}
+svg .l{fill:none;stroke:var(--dim);stroke-width:2}
+svg .lh{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg .lx{fill:none;stroke:var(--bad);stroke-width:2}
+svg .tip{fill:var(--dim)}
+svg .tiph{fill:var(--ink)}
+svg .tipx{fill:var(--bad)}
+svg .dot{fill:var(--hot);filter:drop-shadow(0 0 6px var(--ink))}
+svg .flow{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 10;stroke-linecap:round;animation:flow 1.2s linear infinite}
+svg .blink{animation:blink 1.6s steps(1) infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){svg .flow,svg .blink{animation:none}}
+</style>
+<text class="h" x="226" y="26">src/notifier.rs</text>
+<rect class="box" x="226" y="38" width="500" height="80"/>
+<rect class="box" x="226" y="118" width="500" height="72"/>
+<rect class="box" x="226" y="190" width="500" height="72"/>
+<rect class="box" x="226" y="290" width="500" height="118"/>
+<rect class="box" x="226" y="436" width="500" height="104"/>
+<text class="s d e" x="714" y="58">port</text><text class="s" x="240" y="78">pub trait Notices {</text><text class="s" x="256" y="98">fn post(&amp;self, text: &amp;str) -> Result&lt;usize, ..>;</text>
+<text class="s d e" x="714" y="138">fake binding</text><text class="s" x="240" y="156">#[binding(port = PORT, mode = "fake")]</text><text class="s h" x="240" y="176">pub struct FakeNotices;</text>
+<text class="s d e" x="714" y="210">real binding</text><text class="s" x="240" y="228">#[binding(port = PORT, mode = "production")]</text><text class="s h" x="240" y="248">pub struct FileNotices { .. }</text>
+<rect class="box hot" x="226" y="290" width="500" height="118"/>
+<text class="s d e" x="714" y="310">component</text><text class="s" x="240" y="328">#[transition(id = NOTICE_POST, port = PORT)]</text><text class="s h" x="240" y="348">pub fn notice_post(&amp;self, text: String)</text><text class="s" x="256" y="372">if text.trim().is_empty() .. return Err(..)</text><text class="s" x="256" y="392">self.notices.post(&amp;text)</text>
+<text class="s d e" x="714" y="456">tests</text><text class="s" x="240" y="476">an_editor_posts_a_notice</text><text class="s h" x="480" y="476">applied</text><text class="s" x="240" y="498">an_empty_notice_is_rejected</text><text class="s x" x="480" y="498">rejected</text><text class="s" x="240" y="520">nobody_else_does</text><text class="s x" x="480" y="520">denied</text>
+<path class="l" id="nf-t" d="M226 486H190V362H212"/><path class="tip" d="M212 355l12 7-12 7z"/>
+<path class="l" d="M226 332H190V160H212"/><path class="tip" d="M212 153l12 7-12 7z"/>
+<path class="lh" d="M790 362H740"/><path class="tiph" d="M740 355l-12 7 12 7z"/>
+<path class="lh" d="M726 332H764V232H740"/><path class="tiph" d="M740 225l-12 7 12 7z"/>
+<text class="s h" x="20" y="430">cargo velocity</text><text class="s h" x="20" y="448">check</text><text class="s d" x="20" y="470">every test calls</text><text class="s d" x="20" y="488">the component</text>
+<text class="s d" x="20" y="236">and reaches</text><text class="s d" x="20" y="254">the fake</text>
+<rect class="box" x="790" y="334" width="150" height="56"/><text class="s h m" x="865" y="358">src/main.rs</text><text class="s d m" x="865" y="378">cargo run</text>
+<text class="s d" x="780" y="236">and reaches</text><text class="s d" x="780" y="254">the real board</text><text class="s x" x="780" y="280">no test ran this</text>
+<circle class="tiph" r="4"><animateMotion dur="5s" repeatCount="indefinite" path="M226 486H190V362H218V332H190V160H218" keyPoints="0;1;1" keyTimes="0;.8;1" calcMode="linear"/></circle>
+<circle class="dot" r="6"><animateMotion dur="5s" begin="-2.5s" repeatCount="indefinite" path="M790 362H734V332H764V232H734" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="linear"/></circle>
+<text class="s" x="240" y="427">every call meets the monitor before this body runs</text>
+</svg>

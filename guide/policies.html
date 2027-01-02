@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Policies - Velocity user guide</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="guide.css">
+<script>try{const t=localStorage.getItem('guide-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<div class="themes" role="radiogroup" aria-label="Theme" hidden><input type="radio" name="theme" value="amber" aria-label="amber" data-name="amber" style="--is:#ffa62b"><input type="radio" name="theme" value="green" aria-label="green" data-name="green" style="--is:#3ddc7f" checked><input type="radio" name="theme" value="ice" aria-label="ice" data-name="ice" style="--is:#3dc8ff"><input type="radio" name="theme" value="plasma" aria-label="plasma" data-name="plasma" style="--is:#ff5a2a"><input type="radio" name="theme" value="mono" aria-label="mono" data-name="mono" style="--is:#d3d7de"><input type="radio" name="theme" value="dracula" aria-label="dracula" data-name="dracula" style="--is:#ff79c6"><input type="radio" name="theme" value="nord" aria-label="nord" data-name="nord" style="--is:#88c0d0"><input type="radio" name="theme" value="gruvbox" aria-label="gruvbox" data-name="gruvbox" style="--is:#fabd2f"><input type="radio" name="theme" value="tokyo-night" aria-label="tokyo-night" data-name="tokyo-night" style="--is:#7aa2f7"><input type="radio" name="theme" value="catppuccin" aria-label="catppuccin" data-name="catppuccin" style="--is:#cba6f7"><input type="radio" name="theme" value="paper" aria-label="paper" data-name="paper" style="--is:#f7f4ea"><input type="radio" name="theme" value="solarized-light" aria-label="solarized-light" data-name="solarized-light" style="--is:#eee8d5"></div>
+<div class="wrap">
+<header id="top">
+<a class="home" href="index.html" aria-label="Velocity user guide"><svg viewBox="0 0 740 120" shape-rendering="crispEdges" aria-hidden="true"><path style="fill:color-mix(in srgb,var(--line) 25%,var(--bg))" d="M10 0h20v10h-20zM60 10h10v10h-10zM20 20h20v10h-20zM40 40h10v10h-10zM20 60h20v10h-20zM70 70h10v10h-10zM30 80h20v10h-20zM70 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 50%,var(--bg))" d="M30 0h20v10h-20zM70 10h10v10h-10zM40 20h10v10h-10zM50 40h10v10h-10zM70 50h10v10h-10zM40 60h20v10h-20zM80 70h10v10h-10zM50 80h20v10h-20zM80 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 75%,var(--bg))" d="M50 0h10v10h-10zM50 20h20v10h-20zM90 30h10v10h-10zM60 40h20v10h-20zM80 50h10v10h-10zM60 60h10v10h-10zM70 80h10v10h-10zM90 90h10v10h-10z"/>
+<path style="fill:var(--line)" d="M60 0h20v10h-20zM80 10h10v10h-10zM70 20h10v10h-10zM80 40h10v10h-10zM90 50h10v10h-10zM70 60h20v10h-20zM90 70h10v10h-10zM80 80h20v10h-20zM100 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 25%,var(--line))" d="M80 0h20v10h-20zM90 10h10v10h-10zM80 20h20v10h-20zM90 40h10v10h-10zM90 60h20v10h-20zM100 70h10v10h-10zM100 80h20v10h-20zM110 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 50%,var(--line))" d="M100 0h10v10h-10zM100 10h10v10h-10zM100 20h10v10h-10zM100 30h10v10h-10zM100 40h10v10h-10zM100 50h10v10h-10zM110 60h10v10h-10zM110 70h10v10h-10zM120 80h10v10h-10zM120 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 50%,var(--dim))" d="M110 0h20v10h-20zM170 0h10v10h-10zM110 10h20v10h-20zM170 10h10v10h-10zM110 20h20v10h-20zM170 20h10v10h-10zM110 30h20v10h-20zM170 30h10v10h-10zM110 40h20v10h-20zM170 40h10v10h-10zM110 50h20v10h-20zM170 50h10v10h-10zM120 60h20v10h-20zM160 60h20v10h-20zM120 70h20v10h-20zM160 70h20v10h-20zM130 80h40v10h-40zM130 90h40v10h-40z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 75%,var(--dim))" d="M180 0h10v10h-10zM200 0h70v10h-70zM280 0h20v10h-20zM180 10h10v10h-10zM200 10h70v10h-70zM280 10h20v10h-20zM180 20h10v10h-10zM200 20h20v10h-20zM280 20h20v10h-20zM180 30h10v10h-10zM200 30h20v10h-20zM280 30h20v10h-20zM180 40h10v10h-10zM200 40h50v10h-50zM280 40h20v10h-20zM180 50h10v10h-10zM200 50h50v10h-50zM280 50h20v10h-20zM200 60h20v10h-20zM280 60h20v10h-20zM200 70h20v10h-20zM280 70h20v10h-20zM200 80h70v10h-70zM280 80h20v10h-20zM200 90h70v10h-70zM280 90h20v10h-20z"/>
+<path style="fill:var(--ink)" d="M370 0h60v10h-60zM370 10h60v10h-60zM360 20h20v10h-20zM420 20h10v10h-10zM360 30h20v10h-20zM420 30h10v10h-10zM360 40h20v10h-20zM420 40h10v10h-10zM360 50h20v10h-20zM420 50h10v10h-10zM360 60h20v10h-20zM420 60h10v10h-10zM360 70h20v10h-20zM420 70h10v10h-10zM300 80h50v10h-50zM370 80h60v10h-60zM300 90h50v10h-50zM370 90h60v10h-60z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 33%,var(--ink))" d="M460 0h60v10h-60zM530 0h20v10h-20zM460 10h60v10h-60zM530 10h20v10h-20zM430 20h10v10h-10zM450 20h20v10h-20zM530 20h20v10h-20zM430 30h10v10h-10zM450 30h20v10h-20zM530 30h20v10h-20zM430 40h10v10h-10zM450 40h20v10h-20zM530 40h20v10h-20zM430 50h10v10h-10zM450 50h20v10h-20zM530 50h20v10h-20zM430 60h10v10h-10zM450 60h20v10h-20zM530 60h20v10h-20zM430 70h10v10h-10zM450 70h20v10h-20zM530 70h20v10h-20zM460 80h60v10h-60zM530 80h20v10h-20zM460 90h60v10h-60zM530 90h20v10h-20z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 67%,var(--ink))" d="M560 0h80v10h-80zM650 0h20v10h-20zM560 10h80v10h-80zM650 10h20v10h-20zM590 20h20v10h-20zM660 20h20v10h-20zM590 30h20v10h-20zM660 30h20v10h-20zM590 40h20v10h-20zM670 40h10v10h-10zM590 50h20v10h-20zM670 50h10v10h-10zM590 60h20v10h-20zM590 70h20v10h-20zM590 80h20v10h-20zM590 90h20v10h-20z"/>
+<path style="fill:var(--hot)" d="M710 0h20v10h-20zM710 10h20v10h-20zM700 20h20v10h-20zM700 30h20v10h-20zM680 40h30v10h-30zM680 50h30v10h-30zM680 60h20v10h-20zM680 70h20v10h-20zM680 80h20v10h-20zM680 90h20v10h-20z"/>
+<path style="fill:none;stroke:color-mix(in srgb,var(--dim) 25%,var(--line));stroke-width:1.5" d="M130 6H137V20M130 14H133V20M190 6H197V20M190 14H193V20M270 6H277V20M270 14H273V20M300 6H307V20M300 14H303V20M430 6H437V20M430 14H433V20M520 6H527V20M520 14H523V20M550 6H557V20M550 14H553V20M640 6H647V20M640 14H643V20M670 6H677V20M670 14H673V20M730 6H737V20M730 14H733V20M133 20v20M137 20v20M193 20v20M197 20v20M230 26H223V40M230 34H227V40M230 26h10M230 34h10M240 26h10M240 34h10M250 26h10M250 34h10M260 26h10M260 34h10M270 34H277V20M270 26H273V20M303 20v20M307 20v20M390 26H383V40M390 34H387V40M390 26h10M390 34h10M400 26h10M400 34h10M410 26h10M410 34h10M440 26H447V40M440 34H443V40M480 26H473V40M480 34H477V40M480 26h10M480 34h10M490 26h10M490 34h10M500 26h10M500 34h10M510 26h10M510 34h10M520 34H527V20M520 26H523V20M553 20v20M557 20v20M570 34H563V20M570 26H567V20M570 26h10M570 34h10M580 26h10M580 34h10M620 26H613V40M620 34H617V40M620 26h10M620 34h10M630 26h10M630 34h10M640 34H647V20M640 26H643V20M660 34H653V20M660 26H657V20M680 26H687V40M680 34H683V40M730 26H723V40M730 34H727V40M730 34H737V20M730 26H733V20M133 40v20M137 40v20M193 40v20M197 40v20M250 46H257V60M250 54H253V60M303 40v20M307 40v20M383 40v20M387 40v20M443 40v20M447 40v20M473 40v20M477 40v20M553 40v20M557 40v20M613 40v20M617 40v20M670 54H663V40M670 46H667V40M720 46H713V60M720 54H717V60M720 54H727V40M720 46H723V40M140 66H147V80M140 74H143V80M190 66H183V80M190 74H187V80M190 74H197V60M190 66H193V60M230 66H223V80M230 74H227V80M230 66h10M230 74h10M240 66h10M240 74h10M250 74H257V60M250 66H253V60M303 60v20M307 60v20M383 60v20M387 60v20M443 60v20M447 60v20M473 60v20M477 60v20M553 60v20M557 60v20M613 60v20M617 60v20M680 74H673V60M680 66H677V60M710 66H703V80M710 74H707V80M710 74H717V60M710 66H713V60M180 86H173V100M180 94H177V100M180 94H187V80M180 86H183V80M270 86H277V100M270 94H273V100M350 86H357V100M350 94H353V100M370 94H363V80M370 86H367V80M440 86H433V100M440 94H437V100M440 94H447V80M440 86H443V80M460 94H453V80M460 86H457V80M520 86H527V100M520 94H523V100M553 80v20M557 80v20M613 80v20M617 80v20M703 80v20M707 80v20M140 114H133V100M140 106H137V100M140 106h10M140 114h10M150 106h10M150 114h10M160 106h10M160 114h10M170 114H177V100M170 106H173V100M210 114H203V100M210 106H207V100M210 106h10M210 114h10M220 106h10M220 114h10M230 106h10M230 114h10M240 106h10M240 114h10M250 106h10M250 114h10M260 106h10M260 114h10M270 114H277V100M270 106H273V100M290 114H283V100M290 106H287V100M290 106h10M290 114h10M300 106h10M300 114h10M310 106h10M310 114h10M320 106h10M320 114h10M330 106h10M330 114h10M340 106h10M340 114h10M350 114H357V100M350 106H353V100M380 114H373V100M380 106H377V100M380 106h10M380 114h10M390 106h10M390 114h10M400 106h10M400 114h10M410 106h10M410 114h10M420 106h10M420 114h10M430 114H437V100M430 106H433V100M470 114H463V100M470 106H467V100M470 106h10M470 114h10M480 106h10M480 114h10M490 106h10M490 114h10M500 106h10M500 114h10M510 106h10M510 114h10M520 114H527V100M520 106H523V100M540 114H533V100M540 106H537V100M540 106h10M540 114h10M550 114H557V100M550 106H553V100M600 114H593V100M600 106H597V100M600 106h10M600 114h10M610 114H617V100M610 106H613V100M690 114H683V100M690 106H687V100M690 106h10M690 114h10M700 114H707V100M700 106H703V100"/></svg></a><p class="part">Ideas</p><h1>Policies<i></i></h1>
+<p>A policy says under which conditions one action may run: with whose approval, with what input and how many times. It is a small file beside the code, and the monitor enforces it on every call. This page explains what each part is for, how the parts work together, and what happens when somebody loosens one. Every field and its exact form is in <a href="policy-files.html">Policy files</a>.</p>
+</header>
+<div class="cols">
+<nav aria-label="Guide"><label>Search<input type="search" placeholder="type / to search" autocomplete="off"></label><div class="found" hidden></div><div class="tree"><h3>Start</h3><ol><li><a href="index.html">Velocity user guide</a></li><li><a href="install.html">Install and create a project</a></li><li><a href="first-program.html">Your first program</a></li><li><a href="change-and-accept.html">Change it, and accept what it does</a></li><li><a href="with-an-agent.html">Work with an agent</a></li><li><a href="walkthrough.html">Walk through a real app</a></li></ol><h3>Ideas</h3><ol><li><a href="monitor.html">The monitor</a></li><li><a href="pieces.html">Pieces</a></li><li><a href="policies.html" aria-current=page>Policies</a><ol><li><a href="#why-a-file-and-not-an-if">Why a file and not an <code class=nb>if</code></a></li><li><a href="#a-policy-that-says-more">A policy that says more</a></li><li><a href="#approvals">Approvals</a></li><li><a href="#denied-input">Denied input</a></li><li><a href="#budgets">Budgets</a></li><li><a href="#keep-a-value-out-of-the-record">Keep a value out of the record</a></li><li><a href="#when-there-is-no-policy">When there is no policy</a></li><li><a href="#when-somebody-loosens-one">When somebody loosens one</a></li></ol></li><li><a href="traces.html">Traces</a></li><li><a href="checking.html">Checking</a></li><li><a href="state.html">State contracts</a></li><li><a href="rules-between-components.html">Rules between components</a></li><li><a href="store.html">The store</a></li><li><a href="modules.html">Module boundaries</a></li><li><a href="specs.html">Specs</a></li></ol><h3>How to</h3><ol><li><a href="use-a-crate.html">Use a crate</a></li><li><a href="test-it.html">Test it</a></li><li><a href="keep-state.html">Keep state in a component</a></li><li><a href="stream-and-cancel.html">Stream and cancel</a></li><li><a href="investigate.html">Investigate</a></li><li><a href="review-and-approve.html">Review and approve</a></li><li><a href="recover.html">Recover</a></li><li><a href="go-to-production.html">Go to production</a></li><li><a href="write-a-spec.html">Write a spec</a></li><li><a href="release.html">Release</a></li></ol><h3>Look up</h3><ol><li><a href="commands.html">Commands</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="policy-files.html">Policy files</a></li><li><a href="attributes.html">Attributes</a></li><li><a href="check-report.html">Check report</a></li><li><a href="refusals.html">Refusals</a></li><li><a href="glossary.html">Glossary</a></li></ol></div></nav>
+<main>
+<section id="why-a-file-and-not-an-if">
+<h2>Why a file and not an <code class=nb>if</code></h2>
+<p>You could write <code>if approved { send() }</code>. The rule would then live in one caller, and the next caller would have to know about it. A policy belongs to the action instead. Whoever calls <code class=nb>mail.send.v1</code>, from wherever, meets the same rule.</p>
+<p>Being a file also makes a rule something you can look at. A reviewer reads ten lines of YAML instead of the code around every call, and a change to a rule shows up as a change to a rule.</p>
+<p>There is one file for each transition, in <code>velocity/policies/</code>. Every file there is loaded and nothing lists them. The smallest names its transition and asks for nothing:</p>
+<div class="code"><div class="bar"><span>yaml</span><button type="button">Copy</button></div><pre tabindex=0><code>version: v1
+policies:
+  - transition: letter.check.v1</code></pre></div>
+<p>That is a decision too: this action may run as often as the program likes, with nobody asked.</p>
+</section>
+<section id="a-policy-that-says-more">
+<h2>A policy that says more</h2>
+<figure><div class="art" tabindex="0" role="group" aria-label="A policy file with each part tied to the question it answers, and three letters that meet those questions in order"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 508" role="img" aria-label="A policy file on the left. Each group of lines answers one question, asked in order. Three letters are followed down: one is denied by its address, one lacks an approval, one is allowed.">
+<style>.policies-v{stroke:var(--dim);stroke-width:1.5;fill:none}</style>
+<text class="d" x="30" y="34" xml:space="preserve">velocity/policies/mail.send.yaml</text>
+<text class="d" x="396" y="34" xml:space="preserve">asked in this order</text>
+<rect class="box" x="30" y="48" width="330" height="440"/>
+<text class="s d" x="46" y="78" xml:space="preserve">version: v1</text>
+<text class="s d" x="46" y="104" xml:space="preserve">policies:</text>
+<text class="s h" x="46" y="130" xml:space="preserve">  - transition: mail.send.v1</text>
+<text class="s x" x="46" y="156" xml:space="preserve">    denies:</text>
+<text class="s x" x="46" y="182" xml:space="preserve">      - input: to</text>
+<text class="s x" x="46" y="208" xml:space="preserve">        equals:</text>
+<text class="s x" x="46" y="234" xml:space="preserve">          everyone@example.test</text>
+<text class="s" x="46" y="260" xml:space="preserve">    requires:</text>
+<text class="s" x="46" y="286" xml:space="preserve">      approvals: [editor]</text>
+<text class="s" x="46" y="312" xml:space="preserve">      unless:</text>
+<text class="s" x="46" y="338" xml:space="preserve">        - input: to</text>
+<text class="s" x="46" y="364" xml:space="preserve">          starts_with: "team-"</text>
+<text class="s h" x="46" y="390" xml:space="preserve">    budgets:</text>
+<text class="s h" x="46" y="416" xml:space="preserve">      requests:</text>
+<text class="s h" x="46" y="442" xml:space="preserve">        limit: 2</text>
+<text class="s h" x="46" y="468" xml:space="preserve">        window: run</text>
+<text class="m s h" x="716" y="34" xml:space="preserve">everyone@</text>
+<text class="m s d" x="716" y="52" xml:space="preserve">editor</text>
+<text class="m s h" x="806" y="34" xml:space="preserve">ada@</text>
+<text class="m s d" x="806" y="52" xml:space="preserve">none</text>
+<text class="m s h" x="896" y="34" xml:space="preserve">team-b@</text>
+<text class="m s d" x="896" y="52" xml:space="preserve">none</text>
+<rect class="box" x="396" y="64" width="262" height="56"/>
+<text class="s" x="412" y="97" xml:space="preserve">Is there one for this action?</text>
+<rect class="box" x="396" y="150" width="262" height="56"/>
+<text class="s" x="412" y="183" xml:space="preserve">Is this input denied?</text>
+<rect class="box" x="396" y="236" width="262" height="56"/>
+<text class="s" x="412" y="260" xml:space="preserve">Is the approval there,</text>
+<rect class="box" x="396" y="322" width="262" height="56"/>
+<text class="s" x="412" y="355" xml:space="preserve">Is any budget left?</text>
+<text class="s" x="412" y="278" xml:space="preserve">or does unless waive it?</text>
+<path class="l" d="M364 118H369V134H364M369 126H375V92H382"/>
+<path class="tip" d="M381 84l14 8-14 8z"/>
+<path class="lx" d="M364 144H369V238H364M369 191H375V178H382"/>
+<path class="tipx" d="M381 170l14 8-14 8z"/>
+<path class="l" d="M364 248H369V368H364M369 308H375V264H382"/>
+<path class="tip" d="M381 256l14 8-14 8z"/>
+<path class="l" d="M364 378H369V472H364M369 425H375V350H382"/>
+<path class="tip" d="M381 342l14 8-14 8z"/>
+<path class="lx" d="M716 62V164"/>
+<path class="lx" d="M806 62V250"/>
+<path class="lh" d="M896 62V420"/>
+<path class="policies-v" d="M664 92H700"/>
+<path class="policies-v" d="M732 92H790"/>
+<path class="policies-v" d="M822 92H880"/>
+<path class="policies-v" d="M912 92H930"/>
+<path class="policies-v" d="M664 178H790"/>
+<path class="policies-v" d="M822 178H880"/>
+<path class="policies-v" d="M912 178H930"/>
+<path class="policies-v" d="M664 264H880"/>
+<path class="policies-v" d="M912 264H930"/>
+<path class="policies-v" d="M664 350H880"/>
+<path class="policies-v" d="M912 350H930"/>
+<path class="lx" d="M700 178H732" style="stroke-width:5"/>
+<path class="lx" d="M790 264H822" style="stroke-width:5"/>
+<text class="s x m" x="716" y="204" xml:space="preserve">denied:</text>
+<text class="s x m" x="716" y="222" xml:space="preserve">InputDenied</text>
+<text class="s x m" x="806" y="290" xml:space="preserve">denied:</text>
+<text class="s x m" x="806" y="308" xml:space="preserve">Approval</text>
+<path class="tiph" d="M888 420l8 14 8-14z"/>
+<text class="s m" x="896" y="454" xml:space="preserve">applied</text>
+<text class="s" x="396" y="420" xml:space="preserve">The first no ends it. An approval does</text>
+<text class="s" x="396" y="440" xml:space="preserve">not lift a deny: everyone@ had one.</text>
+<circle class="dot" r="6"><animateMotion dur="4s" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.85;1" repeatCount="indefinite" path="M896 62V420"/></circle>
+</svg></div><figcaption>Each letter goes down its own line until a question stops it.</figcaption></figure>
+<p>The file in full:</p>
+<div class="code"><div class="bar"><span>yaml</span><button type="button">Copy</button></div><pre tabindex=0><code>version: v1
+policies:
+  - transition: mail.send.v1
+    denies:
+      - input: to
+        equals: everyone@example.test
+    requires:
+      approvals: [editor]
+      unless:
+        - input: to
+          starts_with: <span class="s">"team-"</span>
+    budgets:
+      requests:
+        limit: 2
+        window: run</code></pre></div>
+<p>Six calls against it, one after the other, and what came back:</p>
+<table><thead><tr><th scope="col">To</th><th scope="col">Approval</th><th scope="col">Answer</th></tr></thead><tbody><tr><td data-l="To"><code>team-b@example.test</code></td><td data-l="Approval">none</td><td data-l="Answer"><code>queued for team-b@example.test</code></td></tr><tr><td data-l="To"><code>ada@example.test</code></td><td data-l="Approval">none</td><td data-l="Answer"><code>transition denied: Approval</code></td></tr><tr><td data-l="To"><code>ada@example.test</code></td><td data-l="Approval"><code class=nb>intern</code></td><td data-l="Answer"><code>transition denied: Approval</code></td></tr><tr><td data-l="To"><code>everyone@example.test</code></td><td data-l="Approval"><code class=nb>editor</code></td><td data-l="Answer"><code>transition denied: InputDenied { condition: "to equals \"everyone@example.test\"" }</code></td></tr><tr><td data-l="To"><code>ada@example.test</code></td><td data-l="Approval"><code class=nb>editor</code></td><td data-l="Answer"><code>queued for ada@example.test</code></td></tr><tr><td data-l="To"><code>gone@example.test</code></td><td data-l="Approval"><code class=nb>editor</code></td><td data-l="Answer"><code>transition denied: Budget</code></td></tr></tbody></table>
+<p>The order in the file does not matter. The monitor always asks about the denied input first, then the approval, then the budget.</p>
+</section>
+<section id="approvals">
+<h2>Approvals</h2>
+<p><code>approvals: [editor]</code> means the call must carry the word <code class=nb>editor</code>. Your program puts it there:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>let call = session.invocation(monitor, <span class="s">"send"</span>).approved_by(<span class="s">"editor"</span>);</code></pre></div>
+<p>The monitor checks that the word is there and writes it in the record. It does not know who said yes, or whether anyone was asked. So the line before that one, the one that asks a person, is a part of your program worth testing. A policy takes at most one approval.</p>
+<p>Asking about everything teaches people to say yes without reading. <code class=nb>unless</code> names the calls that need no approval, and all of its conditions must hold. Code that is about to ask can put the same question to the policy, with <code>Policy::approval_for(&amp;input)</code>, and stay quiet when the answer is nobody.</p>
+<aside class="note"><p><b>Note:</b> These approvals are for an action while the program runs. Approving a <em>trace</em>, which says "this is how a test should behave", is another thing with a similar name. See <a href="review-and-approve.html">Review and approve</a>.</p></aside>
+</section>
+<section id="denied-input">
+<h2>Denied input</h2>
+<p><code class=nb>denies</code> lists inputs that are never allowed. One match is enough, and no approval lifts it.</p>
+<p>A condition reads the input as the trace shows it: a parameter's name, then a path into the value, such as <code class=nb>command.0</code>. It can test that a value equals something, is one of a list or starts with some text. There are no patterns on purpose. A rule you can misread is a rule you cannot rely on. What you cannot say this way, such as "any address outside the company", belongs in the binding.</p>
+<p>A misspelt parameter fails on the safe side. If <code class=nb>denies</code> names a parameter the action does not have, every call is denied. If <code class=nb>unless</code> does, no call is excused:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">transition <span class="no">denied:</span> InputDenied { condition: "recipient equals \"everyone@example.test\"" }</span></code></pre></div>
+<p>Only the parameter's name is checked in this way. A mistake after the first dot of a path, or in the value, matches nothing, and under <code class=nb>denies</code> that lets the call through. So give each <code class=nb>denies</code> a test with an input it must stop.</p>
+</section>
+<section id="budgets">
+<h2>Budgets</h2>
+<p>A budget is how many calls the monitor lets through. It stops a loop that has gone wrong, and it puts a ceiling on what one approval can lead to.</p>
+<figure><div class="art" tabindex="0" role="group" aria-label="Four calls and two tokens. A denied call takes no token, a sent letter takes one, a rejected letter takes one, and the last call finds none"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 318" role="img" aria-label="A budget of two calls, drawn as two tokens. A denied call takes none. A sent letter takes one and a letter the port rejected takes the other. The fourth call finds none.">
+<text class="h" x="30" y="40" xml:space="preserve">limit: 2, window: run</text>
+<text class="d e" x="930" y="40" xml:space="preserve">time</text>
+<rect class="box bad" x="30" y="62" width="210" height="96"/>
+<text class="s" x="44" y="88" xml:space="preserve">#1 ada@example.test</text>
+<text class="s d" x="44" y="110" xml:space="preserve">approval: none</text>
+<text class="s x" x="44" y="140" xml:space="preserve">denied: Approval</text>
+<circle cx="102" cy="216" r="22" fill="var(--ink)" filter="drop-shadow(0 0 5px var(--glow))"/>
+<text class="inv m" x="102" y="221" xml:space="preserve">1</text>
+<circle cx="168" cy="216" r="22" fill="var(--ink)" filter="drop-shadow(0 0 5px var(--glow))"/>
+<text class="inv m" x="168" y="221" xml:space="preserve">2</text>
+<text class="s m" x="135" y="268" xml:space="preserve">2 left</text>
+<text class="s d m" x="135" y="290" xml:space="preserve">it never ran</text>
+<rect class="box hot" x="260" y="62" width="210" height="96"/>
+<text class="s" x="274" y="88" xml:space="preserve">#2 ada@example.test</text>
+<text class="s d" x="274" y="110" xml:space="preserve">approval: editor</text>
+<text class="s h" x="274" y="140" xml:space="preserve">applied</text>
+<path class="l" d="M240 110H254"/>
+<path class="tip" d="M244 102l14 8-14 8z"/>
+<circle cx="332" cy="216" r="22" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 5"/>
+<text class="s d m" x="332" y="221" xml:space="preserve">used</text>
+<circle cx="398" cy="216" r="22" fill="var(--ink)" filter="drop-shadow(0 0 5px var(--glow))"/>
+<text class="inv m" x="398" y="221" xml:space="preserve">2</text>
+<path class="flow" d="M332 188V164"/>
+<text class="s m" x="365" y="268" xml:space="preserve">1 left</text>
+<text class="s d m" x="365" y="290" xml:space="preserve">it ran</text>
+<rect class="box bad" x="490" y="62" width="210" height="96"/>
+<text class="s" x="504" y="88" xml:space="preserve">#3 gone@example.test</text>
+<text class="s d" x="504" y="110" xml:space="preserve">approval: editor</text>
+<text class="s x" x="504" y="140" xml:space="preserve">rejected</text>
+<path class="l" d="M470 110H484"/>
+<path class="tip" d="M474 102l14 8-14 8z"/>
+<circle cx="562" cy="216" r="22" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 5"/>
+<text class="s d m" x="562" y="221" xml:space="preserve">used</text>
+<circle cx="628" cy="216" r="22" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 5"/>
+<text class="s d m" x="628" y="221" xml:space="preserve">used</text>
+<path class="flow" d="M628 188V164"/>
+<text class="s m" x="595" y="268" xml:space="preserve">0 left</text>
+<text class="s d m" x="595" y="290" xml:space="preserve">it ran, and failed</text>
+<rect class="box bad" x="720" y="62" width="210" height="96"/>
+<text class="s" x="734" y="88" xml:space="preserve">#4 bob@example.test</text>
+<text class="s d" x="734" y="110" xml:space="preserve">approval: editor</text>
+<text class="s x" x="734" y="140" xml:space="preserve">denied: Budget</text>
+<path class="l" d="M700 110H714"/>
+<path class="tip" d="M704 102l14 8-14 8z"/>
+<circle cx="792" cy="216" r="22" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 5"/>
+<text class="s d m" x="792" y="221" xml:space="preserve">used</text>
+<circle cx="858" cy="216" r="22" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 5"/>
+<text class="s d m" x="858" y="221" xml:space="preserve">used</text>
+<text class="s m" x="825" y="268" xml:space="preserve">0 left</text>
+<text class="s d m" x="825" y="290" xml:space="preserve">nothing to take</text>
+</svg></div><figcaption>Tokens are spent on attempts. The third letter was refused by the mail system, but the program did try.</figcaption></figure>
+<p><code>window: run</code> is the only window. A run is the life of the monitor's record. In memory that is one run of the program. Over a <a href="store.html">store</a> it is the life of the store: the budget does not fill up again when the program restarts, and there is no daily or hourly reset.</p>
+<p>Leave <code class=nb>budgets</code> out when there is no limit. An invented large number says something untrue to the next reader.</p>
+</section>
+<section id="keep-a-value-out-of-the-record">
+<h2>Keep a value out of the record</h2>
+<p>The monitor writes down what went in and what came out. For an action that handles a password or a private letter, <code>trace: hashes</code> writes a fingerprint instead:</p>
+<div class="code"><div class="bar"><span>yaml</span><button type="button">Copy</button></div><pre tabindex=0><code>version: v1
+policies:
+  - transition: mail.send.v1
+    trace: hashes</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">#1 mail.send.v1 on Mailer.mail.out [FakeMail Fake] capability=mail.send approval=editor -&gt; applied
+</span><span class="w" style="--n:4">    in  sha256:483fb98b21bf
+</span><span class="w" style="--n:4">    out sha256:77e2d78f251d</span></code></pre></div>
+<p>You can still see <em>that</em> a value changed. <a href="traces.html#secrets">Traces</a> says what this does not cover.</p>
+</section>
+<section id="when-there-is-no-policy">
+<h2>When there is no policy</h2>
+<p>Nothing runs without one. The monitor denies a transition it has no policy for, and <code>cargo velocity check</code> fails before you get that far. Here <code>velocity/policies/letter.check.yaml</code> was deleted:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">no policy: transition letter.check.v1 is governed by no policy file
+</span><span class="w">...
+</span><span class="w">next: no policy file governs transition letter.check.v1: put one in velocity/policies/ (`cargo velocity add transition letter.check.v1 <span class="nb">--p</span>ort=&lt;id&gt; <span class="nb">--c</span>apability=&lt;id&gt;` creates it), or list a policy kept elsewhere under [[policies]] in Velocity.toml and have your policies() load that file too</span></code></pre></div>
+<p>The missing file made the monitor answer <code>UnknownTransition</code>. A new action is shut until somebody decides about it.</p>
+</section>
+<section id="when-somebody-loosens-one">
+<h2>When somebody loosens one</h2>
+<p>A policy is a text file. Anyone who can edit the code can edit it, a coding agent included, and nothing stops them. What Velocity does is make the edit loud.</p>
+<figure><div class="art" tabindex="0" role="group" aria-label="One number changes in a policy. A test fails, its trace is CHANGED, and the composition is no longer the accepted one"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 424" role="img" aria-label="One number is edited in a policy. The next check reports it in three places: a test that fails, a trace that differs, and a composition nobody accepted. Only a person can clear the last two.">
+<text class="d" x="30" y="36" xml:space="preserve">somebody edits one number</text>
+<text class="d" x="340" y="36" xml:space="preserve">the next check says so three times</text>
+<text class="d e" x="930" y="36" xml:space="preserve">who can settle it</text>
+<rect class="box" x="30" y="150" width="230" height="120"/>
+<text class="s d" x="46" y="178" xml:space="preserve">mail.send.yaml</text>
+<text class="x" x="46" y="206" xml:space="preserve">- limit: 2</text>
+<text class="h" x="46" y="230" xml:space="preserve">+ limit: 99</text>
+<text class="s d" x="46" y="256" xml:space="preserve">window: run</text>
+<path class="flow" d="M262 210H296V106H324"/>
+<path class="tiph" d="M324 98l14 8-14 8z"/>
+<path class="flow" d="M262 210H296V222H324"/>
+<path class="tiph" d="M324 214l14 8-14 8z"/>
+<path class="flow" d="M262 210H296V338H324"/>
+<path class="tiph" d="M324 330l14 8-14 8z"/>
+<rect class="box bad" x="340" y="56" width="400" height="100"/>
+<text class="h" x="356" y="82" xml:space="preserve">a test fails</text>
+<text class="s" x="356" y="108" xml:space="preserve">every_gate expected a refusal and</text>
+<text class="s" x="356" y="126" xml:space="preserve">got a receipt</text>
+<text class="s x" x="356" y="146" xml:space="preserve">verification=failed</text>
+<rect class="box" x="340" y="172" width="400" height="100"/>
+<text class="h" x="356" y="198" xml:space="preserve">its trace is CHANGED</text>
+<text class="s x" x="356" y="224" xml:space="preserve">- #10 .. -&gt; denied: Budget</text>
+<text class="s" x="356" y="242" xml:space="preserve">+ #10 .. -&gt; applied</text>
+<text class="s d" x="356" y="262" xml:space="preserve">(approved by sam)</text>
+<rect class="box" x="340" y="288" width="400" height="100"/>
+<text class="h" x="356" y="314" xml:space="preserve">the composition changed</text>
+<text class="s" x="356" y="340" xml:space="preserve">policy_hash: "aa843401.." -&gt; "219d16ea.."</text>
+<text class="s d" x="356" y="360" xml:space="preserve">composition changed, not accepted yet</text>
+<path class="l" d="M742 106H766"/>
+<path class="tip" d="M766 98l14 8-14 8z"/>
+<text class="s" x="790" y="102" xml:space="preserve">whoever wrote</text>
+<text class="s h" x="790" y="122" xml:space="preserve">the code</text>
+<path class="l" d="M742 222H766"/>
+<path class="tip" d="M766 214l14 8-14 8z"/>
+<text class="s" x="790" y="218" xml:space="preserve">a person, with</text>
+<text class="s h" x="790" y="238" xml:space="preserve">approve</text>
+<path class="l" d="M742 338H766"/>
+<path class="tip" d="M766 330l14 8-14 8z"/>
+<text class="s" x="790" y="334" xml:space="preserve">a person, with</text>
+<text class="s h" x="790" y="354" xml:space="preserve">bootstrap</text>
+<text class="s d" x="340" y="412" xml:space="preserve">With no test that spends the budget, only the last one speaks.</text>
+</svg></div><figcaption>All three are from one real check, after <code>limit: 2</code> became <code>limit: 99</code>.</figcaption></figure>
+<ul><li>The <b>test</b> fails because it expected a refusal. This needs a test that goes to the limit, so write one for every refusal you care about.</li><li>The <b>trace</b> differs from the approved one. This needs an approved trace.</li><li>The <b>composition</b> holds a hash of every policy, so any edit changes it. This needs no test at all, only a person who accepted the composition once, with <code>cargo velocity bootstrap</code>.</li></ul>
+<p>The last two are reported again on every check until the edit is undone or a person accepts it at a terminal. An agent cannot: the commands refuse to run without one. The strict form, <code>cargo velocity verify &lt;store&gt; <span class="nb">--f</span>ull</code>, stops at once:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo-velocity: Velocity.toml does not describe the composition selected in this store; run `cargo-velocity bootstrap` to select it</span></code></pre></div>
+<aside class="agent"><p><b>Agent:</b> A limit, an approval, an <code class=nb>unless</code> or a <code class=nb>denies</code> is a rule a person set. When a call is refused, change the caller. If you think the rule is wrong, say so and leave it as it is.</p></aside>
+<p class=more><em>More: <a href="policy-files.html">Policy files</a> for every field, <a href="review-and-approve.html">Review and approve</a> for the person's side.</em></p>
+</section>
+<div class="turn"><a rel="prev" href="pieces.html"><small>Before</small>Pieces</a><a rel="next" href="traces.html"><small>Next</small>Traces</a></div>
+</main>
+</div>
+</div>
+<div class="glass"></div>
+<footer><span id="at">Policies</span><span id="pc"></span><a href="#top">Top</a></footer>
+<script src="search.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

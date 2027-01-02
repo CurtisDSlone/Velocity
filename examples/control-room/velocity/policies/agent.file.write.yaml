@@ -1,0 +1,11 @@
+version: v1
+policies:
+  - id: agent.file.write
+    transition: agent.file.write.v1
+    capabilities: [file.write]
+    requires:
+      approvals: [operator]
+    budgets:
+      requests:
+        limit: 5
+        window: run

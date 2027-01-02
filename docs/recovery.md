@@ -2,7 +2,8 @@
 
 `check` keeps a history of every run. With source capture switched on, each entry also holds
 the source it ran against, so a failing change can be traced to the files that caused it and
-those files put back. Nothing here needs git.
+those files put back. Nothing here needs git. The guide's [Recover](../guide/recover.md) walks
+through it with a broken change.
 
 | Section | What it covers |
 |---|---|
@@ -26,8 +27,8 @@ cargo velocity diff .velocity-store feedback/latest~1 feedback/latest --json
 cargo velocity restore .velocity-store feedback/latest~1
 ```
 
-The last command previews changes. To apply a selected path, use the full
-revision ID returned by history and a filename relative to the source root.
+The last command previews changes. To apply a selected path, name the revision, by
+its ID or as a ref, and a filename relative to the source root.
 
 ```sh
 cargo velocity restore .velocity-store "$revision" --path=src/lib.rs --apply
@@ -121,8 +122,10 @@ cargo velocity recover .velocity-store --from="$revision" --path=src/task.rs --a
 
 | Field | Meaning |
 |---|---|
-| classification | passed, observed_regression, failure_without_baseline, configuration_failure, obligations_changed or recovered |
-| failures | Per-test transition, binding, first observed failure in the current streak, preceding pass, changed inputs and candidate files |
+| classification | passed, observed_regression, failure_without_baseline, configuration_failure, obligations_changed, invariant_violation, invariant_inconclusive or recovered |
+| revision, reason | The check this diagnosis is of, and the reason given with it |
+| failures | Per-test transition, binding, first observed failure in the current streak (`first_observed`), `preceding_pass`, `changed_inputs` and `candidates` |
+| invariants | Each invariant's finding at that check, whether it held or not |
 | baseline | Most recent passing native source checkpoint within the same uninterrupted requirements history, when available for a failed test |
 | candidates | Union of eligible files across the failed tests |
 | obligation_changes | Configuration hash, policy, composition and contract differences against the parent, including previous and current rule values |

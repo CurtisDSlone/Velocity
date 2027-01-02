@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 512" role="img" aria-label="One check as four lanes over time. Lint starts first and runs beside everything else. The test binary is built once, asked for the composition and then run if its inputs changed. Traces are compared, the source is read, and the verdict is written to the store.">
+<style data-kit>
+svg{--bg:#04110a;--lift:#0a2115;--ink:#8be8ab;--hot:#d4ffe0;--dim:#58a877;--line:#235a3a;--glow:#3dff8855;--bad:#ff9a7a;background:var(--bg)}
+/* The drawing kit: the classes every SVG in a guide's art/ may use. */
+.art text,svg text{font-family:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:15px;fill:var(--ink)}
+svg .h{fill:var(--hot);font-weight:700}
+svg .big{font-size:20px}
+svg .d{fill:var(--dim)}
+svg .s{font-size:13px}
+svg .x{fill:var(--bad)}
+svg .m{text-anchor:middle}
+svg .e{text-anchor:end}
+svg .inv{fill:var(--bg);font-weight:700}
+svg .box{fill:var(--lift);stroke:var(--line);stroke-width:1.5}
+svg .hot{stroke:var(--ink);stroke-width:2;filter:drop-shadow(0 0 5px var(--glow))}
+svg .bad{stroke:var(--bad)}
+svg .fill{fill:var(--ink);stroke:none}
+svg .fillbad{fill:var(--bad);stroke:none}
+svg .dash{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:6 6}
+svg .l{fill:none;stroke:var(--dim);stroke-width:2}
+svg .lh{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg .lx{fill:none;stroke:var(--bad);stroke-width:2}
+svg .tip{fill:var(--dim)}
+svg .tiph{fill:var(--ink)}
+svg .tipx{fill:var(--bad)}
+svg .dot{fill:var(--hot);filter:drop-shadow(0 0 6px var(--ink))}
+svg .flow{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 10;stroke-linecap:round;animation:flow 1.2s linear infinite}
+svg .blink{animation:blink 1.6s steps(1) infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){svg .flow,svg .blink{animation:none}}
+</style>
+<path class="dash" d="M30 118H930"/>
+<path class="dash" d="M30 238H930"/>
+<path class="dash" d="M30 376H930"/>
+<text class="d" x="52" y="40" xml:space="preserve">your [[checks]]</text>
+<rect class="box" x="52" y="54" width="648" height="44"/>
+<text class="s" x="70" y="81" xml:space="preserve">cargo clippy .. -D warnings</text>
+<text class="s d e" x="682" y="81" xml:space="preserve">runs beside all the rest</text>
+<text class="d" x="716" y="172" xml:space="preserve">cargo and</text>
+<text class="d" x="716" y="192" xml:space="preserve">your tests</text>
+<rect class="box" x="152" y="146" width="124" height="64"/>
+<text class="s m" x="214" y="173" xml:space="preserve">build the test</text>
+<text class="s m" x="214" y="193" xml:space="preserve">binary, once</text>
+<rect class="box" x="296" y="146" width="124" height="64"/>
+<text class="s m" x="358" y="173" xml:space="preserve">it prints the</text>
+<text class="s m" x="358" y="193" xml:space="preserve">composition</text>
+<rect class="box hot" x="560" y="146" width="134" height="64"/>
+<text class="s m" x="627" y="173" xml:space="preserve">run the tests</text>
+<text class="s m d" x="627" y="193" xml:space="preserve">5 passed</text>
+<text class="d" x="154" y="272" xml:space="preserve">cargo velocity</text>
+<text class="d" x="154" y="292" xml:space="preserve">check</text>
+<rect class="box" x="52" y="262" width="88" height="88"/>
+<text class="s h" x="62" y="288" xml:space="preserve">1 read</text>
+<text class="s" x="62" y="312" xml:space="preserve">Velocity</text>
+<text class="s" x="62" y="331" xml:space="preserve">.toml</text>
+<rect class="box" x="296" y="262" width="124" height="88"/>
+<text class="s h" x="306" y="288" xml:space="preserve">2 wiring</text>
+<text class="s" x="306" y="312" xml:space="preserve">do policies</text>
+<text class="s" x="306" y="331" xml:space="preserve">fit actions?</text>
+<rect class="box" x="440" y="262" width="112" height="88"/>
+<text class="s h" x="450" y="288" xml:space="preserve">3 same</text>
+<text class="s" x="450" y="312" xml:space="preserve">inputs as</text>
+<text class="s" x="450" y="331" xml:space="preserve">last time?</text>
+<rect class="box" x="576" y="262" width="116" height="88"/>
+<text class="s h" x="586" y="288" xml:space="preserve">4 compare</text>
+<text class="s" x="586" y="312" xml:space="preserve">each trace</text>
+<text class="s" x="586" y="331" xml:space="preserve">to its base</text>
+<rect class="box" x="706" y="262" width="100" height="88"/>
+<text class="s h" x="716" y="288" xml:space="preserve">5 read</text>
+<text class="s" x="716" y="312" xml:space="preserve">the source</text>
+<text class="s" x="716" y="331" xml:space="preserve">for effects</text>
+<rect class="box hot" x="820" y="262" width="110" height="88"/>
+<text class="s h" x="830" y="288" xml:space="preserve">6 verdict</text>
+<text class="s" x="830" y="312" xml:space="preserve">passed?</text>
+<text class="s" x="830" y="331" xml:space="preserve">what next?</text>
+<path class="l" d="M80 260V114"/>
+<path class="tip" d="M72 114l8-14 8 14z"/>
+<path class="l" d="M112 260V178H136"/>
+<path class="tip" d="M136 170l14 8-14 8z"/>
+<path class="l" d="M277 178H282"/>
+<path class="tip" d="M281 170l14 8-14 8z"/>
+<path class="l" d="M358 212V246"/>
+<path class="tip" d="M350 246l8 14 8-14z"/>
+<path class="l" d="M142 322H280"/>
+<path class="tip" d="M280 314l14 8-14 8z"/>
+<path class="l" d="M421 306H426"/>
+<path class="tip" d="M425 298l14 8-14 8z"/>
+<path class="l" d="M553 306H562"/>
+<path class="tip" d="M561 298l14 8-14 8z"/>
+<path class="l" d="M692 306H693"/>
+<path class="tip" d="M695 300l10 6-10 6z"/>
+<path class="l" d="M806 306H807"/>
+<path class="tip" d="M809 300l10 6-10 6z"/>
+<path class="flow" d="M500 260V178H542"/>
+<path class="tiph" d="M544 170l14 8-14 8z"/>
+<text class="s e h" x="490" y="226" xml:space="preserve">no</text>
+<path class="flow" d="M634 212V244"/>
+<path class="tiph" d="M626 246l8 14 8-14z"/>
+<path class="l" d="M702 76H875V246"/>
+<path class="tip" d="M867 246l8 14 8-14z"/>
+<text class="d" x="52" y="420" xml:space="preserve">.velocity-store/</text>
+<rect class="box" x="434" y="414" width="118" height="66"/>
+<text class="s" x="444" y="441" xml:space="preserve">last result</text>
+<text class="s" x="444" y="461" xml:space="preserve">and its key</text>
+<rect class="box" x="566" y="414" width="86" height="66"/>
+<text class="s" x="576" y="451" xml:space="preserve">baselines</text>
+<rect class="box" x="664" y="414" width="110" height="66"/>
+<text class="s" x="674" y="441" xml:space="preserve">new result</text>
+<text class="s" x="674" y="461" xml:space="preserve">and traces</text>
+<rect class="box" x="790" y="414" width="140" height="66"/>
+<text class="s" x="800" y="441" xml:space="preserve">this check,</text>
+<text class="s" x="800" y="461" xml:space="preserve">in the history</text>
+<path class="l" d="M496 412V368"/>
+<path class="tip" d="M488 366l8-14 8 14z"/>
+<path class="l" d="M609 412V368"/>
+<path class="tip" d="M601 366l8-14 8 14z"/>
+<path class="flow" d="M678 352V396"/>
+<path class="tiph" d="M670 398l8 14 8-14z"/>
+<path class="flow" d="M875 352V396"/>
+<path class="tiph" d="M867 398l8 14 8-14z"/>
+<circle class="dot" r="6"><animateMotion dur="2.4s" repeatCount="indefinite" path="M500 260V178H542"/></circle>
+</svg>

@@ -339,6 +339,34 @@ impl Timekeeper {
     }
 }
 
+#[component]
+struct Wide {
+    #[port(exported_names::PORT)]
+    #[allow(dead_code)]
+    clock: FixedClock,
+}
+
+#[component]
+impl Wide {
+    /// Six parameters and `self` are within Clippy's limit of seven as written. Weaving adds the
+    /// monitor and the invocation, and `cargo clippy -- -D warnings` must still pass.
+    #[transition(
+        id = "clock.wide.v1",
+        port = exported_names::PORT,
+        policy = "clock.wide",
+        capability = "clock.wide"
+    )]
+    fn sum(&self, a: u64, b: u64, c: u64, d: u64, e: u64, f: u64) -> Result<u64, String> {
+        let _clock = &self.clock;
+        Ok(a + b + c + d + e + f)
+    }
+}
+
+#[test]
+fn a_transition_within_the_argument_limit_as_written_stays_within_it_once_woven() {
+    assert_eq!(Wide::velocity_component().transitions, ["clock.wide.v1"]);
+}
+
 #[test]
 fn attribute_names_can_be_constants() {
     assert_eq!(Timekeeper::VELOCITY_PORTS, ["clock.source"]);
@@ -486,6 +514,82 @@ mod by_type {
             mailer
                 .send(&mut monitor, &second, "bob".to_owned())
                 .is_err()
+        );
+    }
+
+    /// Hands on to another binding of its own port.
+    #[velocity::binding(port = "mail.out", mode = "production")]
+    pub struct Stamped<M: Mail>(M);
+
+    #[velocity::binding]
+    impl<M: Mail> Mail for Stamped<M> {
+        fn send(&self, to: &str) -> Result<String, String> {
+            self.0.send(to).map(|sent| format!("{sent}, stamped"))
+        }
+    }
+
+    #[test]
+    fn the_record_names_the_binding_that_ran_and_not_the_one_the_composition_promised() {
+        use velocity::TransitionMonitor;
+        let composition =
+            CompositionDescriptor::new("mail", &[policy(9)]).with::<Mailer<FakeMail>>();
+        let mut monitor =
+            velocity::LocalTransitionMonitor::new(&composition, vec![policy(9)]).expect("valid");
+        let mut session = velocity::Session::new("mail", "test");
+        let retries = 0;
+        let (fake, stamped) = (
+            Mailer {
+                mail: FakeMail,
+                retries,
+            },
+            Mailer {
+                mail: Stamped(FakeMail),
+                retries,
+            },
+        );
+        let first = session.invocation(&monitor, "send");
+        fake.send(&mut monitor, &first, "ada".into()).expect("sent");
+        let second = session.invocation(&monitor, "send");
+        let sent = stamped
+            .send(&mut monitor, &second, "ada".into())
+            .expect("sent");
+        // The outer one is what the component was built with.
+        assert_eq!(sent.output, "sent:ada, stamped");
+        assert_eq!(
+            sent.binding,
+            Stamped::<FakeMail>::velocity_binding("Mailer")
+        );
+        // A retry runs nothing and is told the same.
+        let again = stamped
+            .send(&mut monitor, &second, "ada".into())
+            .expect("replayed");
+        assert_eq!(again, sent);
+        // A call that failed names it as well.
+        let real = Mailer {
+            mail: RealMail,
+            retries,
+        };
+        let third = session.invocation(&monitor, "send");
+        assert!(real.send(&mut monitor, &third, "ada".into()).is_err());
+
+        let hashes: Vec<_> = monitor
+            .events()
+            .iter()
+            .map(|event| event.request.binding_hash.clone())
+            .collect();
+        assert_eq!(hashes.len(), 3);
+        assert!(hashes[0] != hashes[1] && hashes[1] != hashes[2] && hashes[0] != hashes[2]);
+        monitor.verify(&monitor.checkpoint()).expect("verifies");
+        let trace = monitor.trace();
+        let outline = trace["outline"].as_str().expect("text");
+        let shown: Vec<&str> = outline
+            .lines()
+            .filter_map(|line| line.split_once('[')?.1.split_once(']'))
+            .map(|(binding, _)| binding)
+            .collect();
+        assert_eq!(
+            shown,
+            ["FakeMail Fake", "Stamped Production", "RealMail Production"]
         );
     }
 
@@ -953,6 +1057,58 @@ mod faked {
                 return output;
             }
         }
+    }
+
+    /// Answers a forecast on the second poll.
+    #[velocity::binding(port = PORT, mode = "production")]
+    pub struct Distant;
+
+    #[velocity::binding]
+    impl Station for Distant {
+        fn reading(&self, _: &str) -> Result<i32, String> {
+            Ok(0)
+        }
+        async fn forecast(&self, place: &str, _: &[u8]) -> Result<String, String> {
+            let mut asked = false;
+            std::future::poll_fn(|_| {
+                if std::mem::replace(&mut asked, true) {
+                    Poll::Ready(())
+                } else {
+                    Poll::Pending
+                }
+            })
+            .await;
+            Ok(format!("rain in {place}"))
+        }
+        fn serial(&self) -> u32 {
+            7
+        }
+    }
+
+    #[test]
+    fn an_async_call_names_the_binding_that_ran_when_it_ends_and_when_it_is_dropped() {
+        let mut monitor = LocalTransitionMonitor::new(&composition(), policies()).expect("valid");
+        let mut session = Session::new("weather", "test");
+        let weather = Weather { station: Distant };
+        let first = session.invocation(&monitor, "forecast");
+        let receipt = block_on(weather.forecast(&mut monitor, &first, "Oslo".into(), vec![1]))
+            .expect("answered");
+        assert_eq!(receipt.binding, Distant::velocity_binding("Weather"));
+
+        let second = session.invocation(&monitor, "forecast");
+        {
+            let mut waiting = pin!(weather.forecast(&mut monitor, &second, "Oslo".into(), vec![1]));
+            let mut context = Context::from_waker(Waker::noop());
+            assert!(waiting.as_mut().poll(&mut context).is_pending());
+        }
+        let trace = monitor.trace();
+        let outline = trace["outline"].as_str().expect("text");
+        assert_eq!(
+            outline.matches("[Distant Production]").count(),
+            2,
+            "{outline}"
+        );
+        assert!(outline.contains("-> unknown"), "{outline}");
     }
 
     #[test]

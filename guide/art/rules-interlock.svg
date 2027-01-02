@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 452" role="img" aria-label="Two state graphs, Batch above and Item below. Item can move only while Batch is Active, and Batch can report only while Item is Closed">
+<style data-kit>
+svg{--bg:#04110a;--lift:#0a2115;--ink:#8be8ab;--hot:#d4ffe0;--dim:#58a877;--line:#235a3a;--glow:#3dff8855;--bad:#ff9a7a;background:var(--bg)}
+/* The drawing kit: the classes every SVG in a guide's art/ may use. */
+.art text,svg text{font-family:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:15px;fill:var(--ink)}
+svg .h{fill:var(--hot);font-weight:700}
+svg .big{font-size:20px}
+svg .d{fill:var(--dim)}
+svg .s{font-size:13px}
+svg .x{fill:var(--bad)}
+svg .m{text-anchor:middle}
+svg .e{text-anchor:end}
+svg .inv{fill:var(--bg);font-weight:700}
+svg .box{fill:var(--lift);stroke:var(--line);stroke-width:1.5}
+svg .hot{stroke:var(--ink);stroke-width:2;filter:drop-shadow(0 0 5px var(--glow))}
+svg .bad{stroke:var(--bad)}
+svg .fill{fill:var(--ink);stroke:none}
+svg .fillbad{fill:var(--bad);stroke:none}
+svg .dash{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:6 6}
+svg .l{fill:none;stroke:var(--dim);stroke-width:2}
+svg .lh{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg .lx{fill:none;stroke:var(--bad);stroke-width:2}
+svg .tip{fill:var(--dim)}
+svg .tiph{fill:var(--ink)}
+svg .tipx{fill:var(--bad)}
+svg .dot{fill:var(--hot);filter:drop-shadow(0 0 6px var(--ink))}
+svg .flow{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 10;stroke-linecap:round;animation:flow 1.2s linear infinite}
+svg .blink{animation:blink 1.6s steps(1) infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){svg .flow,svg .blink{animation:none}}
+</style>
+<text class="h" x="30" y="76">Batch</text>
+<text class="d s" x="30" y="96">the whole job</text>
+<path class="l" d="M275 80H403"/>
+<path class="tip" d="M415.0 80.0L403.0 86.5L403.0 73.5z"/>
+<text class="s m" x="343" y="69">open</text>
+<path class="l" d="M545 80H763"/>
+<path class="tip" d="M775.0 80.0L763.0 86.5L763.0 73.5z"/>
+<text class="s m" x="600" y="69">report</text>
+<path d="M180 184H850V424H180z" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+<path d="M180 184H850V424H180z" fill="none" stroke="var(--ink)" stroke-width="2.5" opacity=".75"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.1467;0.8667"/></path>
+<text class="h" x="30" y="212">Item</text>
+<text class="d s" x="30" y="232">one file of it</text>
+<path class="dash" d="M480 102V172"/>
+<path class="tiph" d="M480.0 184.0L473.5 172.0L486.5 172.0z"/>
+<text class="s e" x="470" y="134">every transition of Item</text>
+<text class="s e" x="470" y="152">while Batch in [Active]</text>
+<path class="l" d="M415 240H337"/>
+<path class="tip" d="M325.0 240.0L337.0 233.5L337.0 246.5z"/>
+<text class="s m" x="371" y="230">read</text>
+<path class="l" d="M268 262C274 320 284 356 295 364"/>
+<path class="tip" d="M305.0 368.0L291.4 368.8L296.9 357.0z"/>
+<text class="s e" x="262" y="326">validate</text>
+<path class="l" d="M435 370C474 364 478 320 480 274"/>
+<path class="tip" d="M480.0 262.0L486.5 274.0L473.5 274.0z"/>
+<text class="s" x="484" y="334">save or skip</text>
+<path class="l" d="M545 240H658"/>
+<path class="tip" d="M670.0 240.0L658.0 246.5L658.0 233.5z"/>
+<text class="s m" x="606" y="230">close</text>
+<path class="dash" d="M735 218V112"/>
+<path class="tiph" d="M735.0 100.0L741.5 112.0L728.5 112.0z"/>
+<text class="s e" x="725" y="134">batch.report.v1</text>
+<text class="s e" x="725" y="152">while Item in [Closed]</text>
+<path class="lx" stroke-width="5" d="M735 66V94"><animate attributeName="opacity" dur="15s" repeatCount="indefinite" calcMode="discrete" values="1;0;1" keyTimes="0;0.6933;0.9067"/></path>
+<rect class="box" x="145" y="58" width="130" height="44" rx="10"/>
+<text class="h m" x="210" y="85">New</text>
+<rect class="box" x="415" y="58" width="130" height="44" rx="10"/>
+<text class="h m" x="480" y="85">Active</text>
+<rect class="box" x="775" y="58" width="130" height="44" rx="10"/>
+<rect fill="none" stroke="var(--dim)" x="780" y="63" width="120" height="34" rx="6"/>
+<text class="h m" x="840" y="85">Done</text>
+<rect class="box" x="415" y="218" width="130" height="44" rx="10"/>
+<text class="h m" x="480" y="245">Ready</text>
+<rect class="box" x="195" y="218" width="130" height="44" rx="10"/>
+<text class="h m" x="260" y="245">Loaded</text>
+<rect class="box" x="305" y="348" width="130" height="44" rx="10"/>
+<text class="h m" x="370" y="375">Checked</text>
+<rect class="box" x="670" y="218" width="130" height="44" rx="10"/>
+<rect fill="none" stroke="var(--dim)" x="675" y="223" width="120" height="34" rx="6"/>
+<text class="h m" x="735" y="245">Closed</text>
+<text class="d s" x="606" y="300">Item has nowhere to go until</text>
+<text class="d s" x="606" y="318">Batch opens, and Batch cannot</text>
+<text class="d s" x="606" y="336">finish until Item is closed.</text>
+<circle class="dot" r="6"><animateMotion dur="15s" repeatCount="indefinite" calcMode="linear" path="M275 80L415 80L545 80L775 80" keyPoints="0.0000;0.0000;0.2800;0.2800;0.5400;0.5400;1.0000;1.0000" keyTimes="0.0000;0.0667;0.1467;0.7600;0.7733;0.7733;0.8667;1.0000"/></circle>
+<circle class="dot" r="6"><animateMotion dur="15s" repeatCount="indefinite" calcMode="linear" path="M415 240L325 240L268 262L276 326L305 368L435 370L468 346L480 262L545 240L670 240" keyPoints="0.0000;0.0000;0.1257;0.1257;0.3724;0.3724;0.7296;0.7296;0.8254;0.8254;1.0000;1.0000" keyTimes="0.0000;0.2000;0.2667;0.2867;0.3733;0.4000;0.4933;0.5067;0.5200;0.5733;0.6667;1.0000"/></circle>
+</svg>

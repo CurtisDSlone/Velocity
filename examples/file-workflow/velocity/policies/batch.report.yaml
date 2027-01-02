@@ -1,0 +1,3 @@
+version: v1
+policies:
+  - transition: batch.report.v1

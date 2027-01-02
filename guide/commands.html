@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Commands - Velocity user guide</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="guide.css">
+<script>try{const t=localStorage.getItem('guide-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<div class="themes" role="radiogroup" aria-label="Theme" hidden><input type="radio" name="theme" value="amber" aria-label="amber" data-name="amber" style="--is:#ffa62b"><input type="radio" name="theme" value="green" aria-label="green" data-name="green" style="--is:#3ddc7f" checked><input type="radio" name="theme" value="ice" aria-label="ice" data-name="ice" style="--is:#3dc8ff"><input type="radio" name="theme" value="plasma" aria-label="plasma" data-name="plasma" style="--is:#ff5a2a"><input type="radio" name="theme" value="mono" aria-label="mono" data-name="mono" style="--is:#d3d7de"><input type="radio" name="theme" value="dracula" aria-label="dracula" data-name="dracula" style="--is:#ff79c6"><input type="radio" name="theme" value="nord" aria-label="nord" data-name="nord" style="--is:#88c0d0"><input type="radio" name="theme" value="gruvbox" aria-label="gruvbox" data-name="gruvbox" style="--is:#fabd2f"><input type="radio" name="theme" value="tokyo-night" aria-label="tokyo-night" data-name="tokyo-night" style="--is:#7aa2f7"><input type="radio" name="theme" value="catppuccin" aria-label="catppuccin" data-name="catppuccin" style="--is:#cba6f7"><input type="radio" name="theme" value="paper" aria-label="paper" data-name="paper" style="--is:#f7f4ea"><input type="radio" name="theme" value="solarized-light" aria-label="solarized-light" data-name="solarized-light" style="--is:#eee8d5"></div>
+<div class="wrap">
+<header id="top">
+<a class="home" href="index.html" aria-label="Velocity user guide"><svg viewBox="0 0 740 120" shape-rendering="crispEdges" aria-hidden="true"><path style="fill:color-mix(in srgb,var(--line) 25%,var(--bg))" d="M10 0h20v10h-20zM60 10h10v10h-10zM20 20h20v10h-20zM40 40h10v10h-10zM20 60h20v10h-20zM70 70h10v10h-10zM30 80h20v10h-20zM70 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 50%,var(--bg))" d="M30 0h20v10h-20zM70 10h10v10h-10zM40 20h10v10h-10zM50 40h10v10h-10zM70 50h10v10h-10zM40 60h20v10h-20zM80 70h10v10h-10zM50 80h20v10h-20zM80 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 75%,var(--bg))" d="M50 0h10v10h-10zM50 20h20v10h-20zM90 30h10v10h-10zM60 40h20v10h-20zM80 50h10v10h-10zM60 60h10v10h-10zM70 80h10v10h-10zM90 90h10v10h-10z"/>
+<path style="fill:var(--line)" d="M60 0h20v10h-20zM80 10h10v10h-10zM70 20h10v10h-10zM80 40h10v10h-10zM90 50h10v10h-10zM70 60h20v10h-20zM90 70h10v10h-10zM80 80h20v10h-20zM100 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 25%,var(--line))" d="M80 0h20v10h-20zM90 10h10v10h-10zM80 20h20v10h-20zM90 40h10v10h-10zM90 60h20v10h-20zM100 70h10v10h-10zM100 80h20v10h-20zM110 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 50%,var(--line))" d="M100 0h10v10h-10zM100 10h10v10h-10zM100 20h10v10h-10zM100 30h10v10h-10zM100 40h10v10h-10zM100 50h10v10h-10zM110 60h10v10h-10zM110 70h10v10h-10zM120 80h10v10h-10zM120 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 50%,var(--dim))" d="M110 0h20v10h-20zM170 0h10v10h-10zM110 10h20v10h-20zM170 10h10v10h-10zM110 20h20v10h-20zM170 20h10v10h-10zM110 30h20v10h-20zM170 30h10v10h-10zM110 40h20v10h-20zM170 40h10v10h-10zM110 50h20v10h-20zM170 50h10v10h-10zM120 60h20v10h-20zM160 60h20v10h-20zM120 70h20v10h-20zM160 70h20v10h-20zM130 80h40v10h-40zM130 90h40v10h-40z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 75%,var(--dim))" d="M180 0h10v10h-10zM200 0h70v10h-70zM280 0h20v10h-20zM180 10h10v10h-10zM200 10h70v10h-70zM280 10h20v10h-20zM180 20h10v10h-10zM200 20h20v10h-20zM280 20h20v10h-20zM180 30h10v10h-10zM200 30h20v10h-20zM280 30h20v10h-20zM180 40h10v10h-10zM200 40h50v10h-50zM280 40h20v10h-20zM180 50h10v10h-10zM200 50h50v10h-50zM280 50h20v10h-20zM200 60h20v10h-20zM280 60h20v10h-20zM200 70h20v10h-20zM280 70h20v10h-20zM200 80h70v10h-70zM280 80h20v10h-20zM200 90h70v10h-70zM280 90h20v10h-20z"/>
+<path style="fill:var(--ink)" d="M370 0h60v10h-60zM370 10h60v10h-60zM360 20h20v10h-20zM420 20h10v10h-10zM360 30h20v10h-20zM420 30h10v10h-10zM360 40h20v10h-20zM420 40h10v10h-10zM360 50h20v10h-20zM420 50h10v10h-10zM360 60h20v10h-20zM420 60h10v10h-10zM360 70h20v10h-20zM420 70h10v10h-10zM300 80h50v10h-50zM370 80h60v10h-60zM300 90h50v10h-50zM370 90h60v10h-60z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 33%,var(--ink))" d="M460 0h60v10h-60zM530 0h20v10h-20zM460 10h60v10h-60zM530 10h20v10h-20zM430 20h10v10h-10zM450 20h20v10h-20zM530 20h20v10h-20zM430 30h10v10h-10zM450 30h20v10h-20zM530 30h20v10h-20zM430 40h10v10h-10zM450 40h20v10h-20zM530 40h20v10h-20zM430 50h10v10h-10zM450 50h20v10h-20zM530 50h20v10h-20zM430 60h10v10h-10zM450 60h20v10h-20zM530 60h20v10h-20zM430 70h10v10h-10zM450 70h20v10h-20zM530 70h20v10h-20zM460 80h60v10h-60zM530 80h20v10h-20zM460 90h60v10h-60zM530 90h20v10h-20z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 67%,var(--ink))" d="M560 0h80v10h-80zM650 0h20v10h-20zM560 10h80v10h-80zM650 10h20v10h-20zM590 20h20v10h-20zM660 20h20v10h-20zM590 30h20v10h-20zM660 30h20v10h-20zM590 40h20v10h-20zM670 40h10v10h-10zM590 50h20v10h-20zM670 50h10v10h-10zM590 60h20v10h-20zM590 70h20v10h-20zM590 80h20v10h-20zM590 90h20v10h-20z"/>
+<path style="fill:var(--hot)" d="M710 0h20v10h-20zM710 10h20v10h-20zM700 20h20v10h-20zM700 30h20v10h-20zM680 40h30v10h-30zM680 50h30v10h-30zM680 60h20v10h-20zM680 70h20v10h-20zM680 80h20v10h-20zM680 90h20v10h-20z"/>
+<path style="fill:none;stroke:color-mix(in srgb,var(--dim) 25%,var(--line));stroke-width:1.5" d="M130 6H137V20M130 14H133V20M190 6H197V20M190 14H193V20M270 6H277V20M270 14H273V20M300 6H307V20M300 14H303V20M430 6H437V20M430 14H433V20M520 6H527V20M520 14H523V20M550 6H557V20M550 14H553V20M640 6H647V20M640 14H643V20M670 6H677V20M670 14H673V20M730 6H737V20M730 14H733V20M133 20v20M137 20v20M193 20v20M197 20v20M230 26H223V40M230 34H227V40M230 26h10M230 34h10M240 26h10M240 34h10M250 26h10M250 34h10M260 26h10M260 34h10M270 34H277V20M270 26H273V20M303 20v20M307 20v20M390 26H383V40M390 34H387V40M390 26h10M390 34h10M400 26h10M400 34h10M410 26h10M410 34h10M440 26H447V40M440 34H443V40M480 26H473V40M480 34H477V40M480 26h10M480 34h10M490 26h10M490 34h10M500 26h10M500 34h10M510 26h10M510 34h10M520 34H527V20M520 26H523V20M553 20v20M557 20v20M570 34H563V20M570 26H567V20M570 26h10M570 34h10M580 26h10M580 34h10M620 26H613V40M620 34H617V40M620 26h10M620 34h10M630 26h10M630 34h10M640 34H647V20M640 26H643V20M660 34H653V20M660 26H657V20M680 26H687V40M680 34H683V40M730 26H723V40M730 34H727V40M730 34H737V20M730 26H733V20M133 40v20M137 40v20M193 40v20M197 40v20M250 46H257V60M250 54H253V60M303 40v20M307 40v20M383 40v20M387 40v20M443 40v20M447 40v20M473 40v20M477 40v20M553 40v20M557 40v20M613 40v20M617 40v20M670 54H663V40M670 46H667V40M720 46H713V60M720 54H717V60M720 54H727V40M720 46H723V40M140 66H147V80M140 74H143V80M190 66H183V80M190 74H187V80M190 74H197V60M190 66H193V60M230 66H223V80M230 74H227V80M230 66h10M230 74h10M240 66h10M240 74h10M250 74H257V60M250 66H253V60M303 60v20M307 60v20M383 60v20M387 60v20M443 60v20M447 60v20M473 60v20M477 60v20M553 60v20M557 60v20M613 60v20M617 60v20M680 74H673V60M680 66H677V60M710 66H703V80M710 74H707V80M710 74H717V60M710 66H713V60M180 86H173V100M180 94H177V100M180 94H187V80M180 86H183V80M270 86H277V100M270 94H273V100M350 86H357V100M350 94H353V100M370 94H363V80M370 86H367V80M440 86H433V100M440 94H437V100M440 94H447V80M440 86H443V80M460 94H453V80M460 86H457V80M520 86H527V100M520 94H523V100M553 80v20M557 80v20M613 80v20M617 80v20M703 80v20M707 80v20M140 114H133V100M140 106H137V100M140 106h10M140 114h10M150 106h10M150 114h10M160 106h10M160 114h10M170 114H177V100M170 106H173V100M210 114H203V100M210 106H207V100M210 106h10M210 114h10M220 106h10M220 114h10M230 106h10M230 114h10M240 106h10M240 114h10M250 106h10M250 114h10M260 106h10M260 114h10M270 114H277V100M270 106H273V100M290 114H283V100M290 106H287V100M290 106h10M290 114h10M300 106h10M300 114h10M310 106h10M310 114h10M320 106h10M320 114h10M330 106h10M330 114h10M340 106h10M340 114h10M350 114H357V100M350 106H353V100M380 114H373V100M380 106H377V100M380 106h10M380 114h10M390 106h10M390 114h10M400 106h10M400 114h10M410 106h10M410 114h10M420 106h10M420 114h10M430 114H437V100M430 106H433V100M470 114H463V100M470 106H467V100M470 106h10M470 114h10M480 106h10M480 114h10M490 106h10M490 114h10M500 106h10M500 114h10M510 106h10M510 114h10M520 114H527V100M520 106H523V100M540 114H533V100M540 106H537V100M540 106h10M540 114h10M550 114H557V100M550 106H553V100M600 114H593V100M600 106H597V100M600 106h10M600 114h10M610 114H617V100M610 106H613V100M690 114H683V100M690 106H687V100M690 106h10M690 114h10M700 114H707V100M700 106H703V100"/></svg></a><p class="part">Look up</p><h1>Commands<i></i></h1>
+<figure><div class="art cover" tabindex="0" role="group" aria-label="A cabinet of small drawers. One is pulled out, and one card stands up from the rest"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 260" role="img" aria-label="A cabinet of small drawers. One is pulled out, and one card stands up from the rest">
+<style>.cvl-o{fill:var(--hot);font-weight:700}.cvl-m{fill:var(--bg);stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}.cvl-d{fill:var(--bg);stroke:var(--dim);stroke-width:1.4}.cvl-p{fill:var(--lift);stroke:var(--hot);stroke-width:2.2;filter:drop-shadow(0 0 6px var(--ink))}.cvl-l{fill:var(--lift);stroke:var(--dim);stroke-width:1}.cvl-l.hot{stroke:var(--hot)}.cvl-h{fill:var(--bg);stroke:var(--ink);stroke-width:1.3}.cvl-v{fill:var(--panel,var(--lift));stroke:var(--line)}.cvl-i{fill:var(--bg);stroke:var(--dim);stroke-width:1.2}.cvl-c{fill:var(--bg);stroke:var(--ink);stroke-width:1.1}.cvl-c.hot{fill:var(--lift);stroke:var(--hot);stroke-width:2;filter:drop-shadow(0 0 5px var(--ink))}.cvl-t{fill:var(--lift);stroke:var(--ink);stroke-width:1}</style>
+<path class="cvl-m" d="M-205.8 13.7L988.9 -25.3L835.9 -48.6L-78.8 -26.1Z"/><path class="cvl-m" d="M-205.8 13.7L988.9 -25.3L986.9 -16.1L-202.8 26Z"/><path class="cvl-m" d="M-183.2 23.5L972.8 -16.9L927.7 197.1L-116.7 298.3Z"/><path class="cvl-d" d="M-125.5 240.9L-1.3 230.5L8.3 282.5L-112.8 294.1Z"/><path class="cvl-l" d="M-103 247.7L-20.4 240.6L-17 258.1L-98.9 265.5Z"/><path class="cvl-h" d="M-71.1 272.9L-40 270.1L-45.1 283.5L-69.2 285.8Z"/><path class="cvl-d" d="M10.5 229.5L127.3 219.7L133.9 270.4L19.8 281.4Z"/><path class="cvl-l" d="M31.4 236.1L109.1 229.5L111.5 246.6L34.4 253.5Z"/><path class="cvl-h" d="M60 260.8L89.4 258.1L85.4 271.1L62.6 273.3Z"/><path class="cvl-d" d="M138.4 218.8L248.6 209.5L252.4 259L144.7 269.4Z"/><path class="cvl-l" d="M157.9 225.3L231.2 219L232.6 235.7L159.9 242.2Z"/><path class="cvl-h" d="M183.6 249.4L211.3 246.9L208.3 259.4L186.9 261.4Z"/><path class="cvl-d" d="M259.1 208.7L363.1 199.9L364.4 248.3L262.7 258Z"/><path class="cvl-l" d="M277.3 215L346.5 209.1L347 225.4L278.3 231.6Z"/><path class="cvl-h" d="M300.3 238.7L326.5 236.3L324.4 248.3L304.1 250.3Z"/><path class="cvl-d" d="M373 199.1L471.4 190.8L470.5 238.1L374.2 247.3Z"/><path class="cvl-l" d="M390 205.3L455.5 199.7L455.3 215.7L390.3 221.5Z"/><path class="cvl-h" d="M410.7 228.5L435.4 226.2L434.1 237.9L415 239.7Z"/><path class="cvl-d" d="M480.7 190L573.9 182.2L571.1 228.4L479.7 237.2Z"/><path class="cvl-l" d="M496.7 196.2L558.7 190.9L557.8 206.4L496.2 212Z"/><path class="cvl-h" d="M515.1 218.9L538.6 216.7L538.1 228L519.9 229.7Z"/><path class="cvl-d" d="M582.8 181.5L671.2 174.1L666.6 219.2L579.9 227.6Z"/><path class="cvl-l" d="M597.7 187.5L656.6 182.5L655.1 197.7L596.7 202.9Z"/><path class="cvl-h" d="M614.2 209.7L636.5 207.7L636.6 218.6L619.4 220.3Z"/><path class="cvl-d" d="M679.7 173.3L763.6 166.3L757.5 210.5L674.9 218.4Z"/><path class="cvl-l" d="M693.7 179.3L749.5 174.5L747.5 189.4L692 194.4Z"/><path class="cvl-h" d="M708.3 201.1L729.5 199.1L730.2 209.7L713.9 211.3Z"/><path class="cvl-d" d="M771.7 165.6L851.5 158.9L843.9 202.2L765.4 209.7Z"/><path class="cvl-l" d="M784.8 171.4L838 166.9L835.5 181.5L782.6 186.2Z"/><path class="cvl-h" d="M797.8 192.8L818 191L819.2 201.3L803.7 202.7Z"/><path class="cvl-d" d="M859.2 158.3L935.2 151.9L926.3 194.3L851.4 201.5Z"/><path class="cvl-l" d="M871.5 164L922.1 159.6L919.2 173.9L868.8 178.5Z"/><path class="cvl-h" d="M883 185L902.2 183.2L904 193.2L889.1 194.6Z"/><path class="cvl-d" d="M-141.4 174.6L-13.4 165.8L-3.2 220.6L-127.9 230.8Z"/><path class="cvl-l" d="M-118.2 182L-33 175.9L-29.4 194.5L-113.8 200.8Z"/><path class="cvl-h" d="M-85.1 209.1L-53 206.7L-58.4 220L-83.3 222Z"/><path class="cvl-d" d="M-1.2 164.9L119.1 156.6L126.1 210.1L8.7 219.7Z"/><path class="cvl-l" d="M20.4 172.2L100.4 166.5L102.9 184.5L23.6 190.5Z"/><path class="cvl-h" d="M50 198.7L80.2 196.3L76 209.1L52.6 211Z"/><path class="cvl-d" d="M130.6 155.8L243.8 148L247.8 200.1L137.2 209.2Z"/><path class="cvl-l" d="M150.7 162.9L226 157.6L227.5 175.2L152.7 180.8Z"/><path class="cvl-h" d="M177.2 188.8L205.6 186.6L202.5 199L180.5 200.7Z"/><path class="cvl-d" d="M254.6 147.3L361.4 140L362.8 190.7L258.4 199.3Z"/><path class="cvl-l" d="M273.3 154.2L344.3 149.2L344.9 166.3L274.4 171.6Z"/><path class="cvl-h" d="M297 179.5L323.9 177.4L321.7 189.4L300.9 191.1Z"/><path class="cvl-d" d="M371.5 139.2L472.4 132.3L471.5 181.9L372.8 189.9Z"/><path class="cvl-l" d="M389 146L456.1 141.3L455.9 158L389.3 163Z"/><path class="cvl-h" d="M410.2 170.7L435.5 168.8L434.2 180.3L414.6 181.9Z"/><path class="cvl-d" d="M482 131.6L577.4 125.1L574.5 173.5L480.9 181.1Z"/><path class="cvl-l" d="M498.3 138.3L561.8 133.8L560.9 150.1L497.8 154.9Z"/><path class="cvl-h" d="M517.2 162.4L541.2 160.6L540.7 171.8L522.1 173.3Z"/><path class="cvl-d" d="M586.5 124.4L676.9 118.2L672.1 165.5L583.4 172.7Z"/><path class="cvl-l" d="M601.7 131L661.9 126.7L660.4 142.6L600.6 147.1Z"/><path class="cvl-h" d="M618.6 154.6L641.3 152.8L641.5 163.6L623.9 165.1Z"/><path class="cvl-d" d="M685.5 117.6L771.2 111.7L764.8 157.9L680.6 164.8Z"/><path class="cvl-l" d="M699.8 124L756.9 120L754.8 135.5L698 139.8Z"/><path class="cvl-h" d="M714.7 147.1L736.3 145.4L737.1 156L720.4 157.3Z"/><path class="cvl-d" d="M779.4 111.2L860.9 105.5L853 150.7L772.8 157.3Z"/><path class="cvl-l" d="M792.8 117.4L847.1 113.6L844.5 128.8L790.5 132.8Z"/><path class="cvl-h" d="M806 140L826.6 138.4L827.9 148.6L812 149.9Z"/><path class="cvl-d" d="M868.7 105L946.2 99.7L936.9 143.9L860.6 150.1Z"/><path class="cvl-l" d="M881.3 111.1L932.8 107.5L929.8 122.4L878.5 126.2Z"/><path class="cvl-h" d="M892.9 133.3L912.5 131.8L914.3 141.7L899.2 142.9Z"/><path class="cvl-d" d="M-158.3 104.3L-26 97.3L-15.3 155.3L-144 163.9Z"/><path class="cvl-l" d="M-134.2 112.5L-46.3 107.6L-42.5 127.2L-129.6 132.4Z"/><path class="cvl-h" d="M-99.9 141.7L-66.8 139.6L-72.4 152.8L-98.1 154.4Z"/><path class="cvl-d" d="M-13.5 96.6L110.5 90.1L117.8 146.5L-3.1 154.5Z"/><path class="cvl-l" d="M8.8 104.6L91.3 100L93.9 119.1L12.1 124Z"/><path class="cvl-h" d="M39.4 133L70.5 131.1L66.2 143.8L42.1 145.3Z"/><path class="cvl-d" d="M122.3 89.4L238.8 83.3L243.1 138.1L129.3 145.7Z"/><path class="cvl-l" d="M143 97.2L220.5 92.9L222.1 111.4L145.2 116Z"/><path class="cvl-h" d="M170.3 124.9L199.6 123.1L196.3 135.3L173.7 136.8Z"/><path class="cvl-d" d="M249.9 82.7L359.6 76.8L361.1 130.3L253.9 137.4Z"/><path class="cvl-l" d="M269.1 90.2L342.1 86.2L342.7 104.2L270.3 108.6Z"/><path class="cvl-h" d="M293.5 117.2L321.1 115.5L318.9 127.3L297.5 128.7Z"/><path class="cvl-d" d="M483.3 70.3L581 65.1L578 115.9L482.2 122.3Z"/><path class="cvl-l" d="M500 77.5L565 73.9L564.1 91L499.5 94.9Z"/><path class="cvl-h" d="M519.4 103.2L544 101.7L543.4 112.7L524.4 114Z"/><path class="cvl-d" d="M590.3 64.6L682.8 59.7L677.8 109.3L587.1 115.3Z"/><path class="cvl-l" d="M605.9 71.6L667.5 68.2L665.9 85L604.7 88.6Z"/><path class="cvl-h" d="M623.1 96.8L646.4 95.3L646.6 106L628.6 107.2Z"/><path class="cvl-d" d="M691.6 59.2L779.2 54.6L772.5 103L686.4 108.7Z"/><path class="cvl-l" d="M706.2 66.1L764.5 62.9L762.3 79.2L704.4 82.7Z"/><path class="cvl-h" d="M721.4 90.6L743.5 89.3L744.3 99.7L727.2 100.8Z"/><path class="cvl-d" d="M787.6 54.1L870.7 49.7L862.4 97L780.7 102.4Z"/><path class="cvl-l" d="M801.2 60.9L856.6 57.8L853.9 73.7L798.8 77Z"/><path class="cvl-h" d="M814.6 84.9L835.6 83.6L837 93.6L820.8 94.7Z"/><path class="cvl-d" d="M878.6 49.3L957.6 45.1L947.9 91.3L870.2 96.5Z"/><path class="cvl-l" d="M891.5 55.9L944 53L940.8 68.6L888.5 71.7Z"/><path class="cvl-h" d="M903.2 79.4L923.1 78.1L925.1 87.9L909.7 88.9Z"/><path class="cvl-d" d="M-176.2 29.8L-39.5 24.8L-28.1 86.3L-161 93Z"/><path class="cvl-l" d="M-151.2 38.7L-60.4 35.2L-56.3 56L-146.3 59.9Z"/><path class="cvl-h" d="M-115.6 70.2L-81.4 68.7L-87.3 81.6L-113.9 82.9Z"/><path class="cvl-d" d="M-26.5 24.3L101.4 19.7L109.1 79.3L-15.5 85.6Z"/><path class="cvl-l" d="M-3.5 33L81.6 29.7L84.4 49.9L0 53.6Z"/><path class="cvl-h" d="M28.2 63.6L60.3 62.1L55.7 74.6L30.9 75.8Z"/><path class="cvl-d" d="M113.5 19.3L233.5 14.9L238 72.8L121 78.7Z"/><path class="cvl-l" d="M134.9 27.7L214.7 24.6L216.3 44.2L137.2 47.6Z"/><path class="cvl-h" d="M163.1 57.4L193.2 56L189.9 68.1L166.5 69.2Z"/><path class="cvl-d" d="M244.9 14.5L357.7 10.4L359.3 66.7L249.1 72.3Z"/><path class="cvl-l" d="M264.7 22.7L339.7 19.8L340.4 38.8L266 42Z"/><path class="cvl-h" d="M289.8 51.6L318.2 50.3L315.9 61.9L293.9 63Z"/><path class="cvl-d" d="M368.4 10L474.6 6.1L473.6 60.9L369.8 66.2Z"/><path class="cvl-l" d="M386.8 18L457.4 15.2L457.2 33.8L387.1 36.8Z"/><path class="cvl-h" d="M409.1 46.1L435.8 44.9L434.5 56.1L413.8 57.1Z"/><path class="cvl-d" d="M484.7 5.7L584.8 2.1L581.6 55.5L483.5 60.4Z"/><path class="cvl-l" d="M501.8 13.5L568.5 11L567.5 29L501.3 31.8Z"/><path class="cvl-h" d="M521.6 41L546.8 39.8L546.3 50.7L526.8 51.6Z"/><path class="cvl-d" d="M594.4 1.8L689 -1.7L683.7 50.3L591 55Z"/><path class="cvl-l" d="M610.4 9.3L673.3 6.9L671.6 24.5L609.1 27.2Z"/><path class="cvl-h" d="M627.9 36.1L651.7 35L651.9 45.5L633.5 46.4Z"/><path class="cvl-d" d="M698 -2L787.6 -5.3L780.5 45.4L692.6 49.9Z"/><path class="cvl-l" d="M712.9 5.4L772.5 3.1L770.2 20.2L711 22.8Z"/><path class="cvl-h" d="M728.4 31.5L751 30.4L751.8 40.7L734.4 41.5Z"/><path class="cvl-d" d="M796.1 -5.6L881 -8.7L872.3 40.8L788.9 45Z"/><path class="cvl-l" d="M810.1 1.6L866.5 -0.5L863.7 16.1L807.5 18.6Z"/><path class="cvl-h" d="M823.6 27.1L845 26.1L846.5 36L830 36.8Z"/><path class="cvl-d" d="M889.1 -9L969.6 -11.9L959.5 36.4L880.2 40.4Z"/><path class="cvl-l" d="M902.1 -1.9L955.7 -4L952.4 12.3L899.1 14.6Z"/><path class="cvl-h" d="M914 22.9L934.3 22L936.4 31.6L920.6 32.4Z"/><path class="cvl-v" d="M369.8 75.8L472.9 70.3L472 122.3L371 129Z"/><path class="cvl-i" d="M374 125.9L469.2 119.6L541.2 211.1L413.1 222.7Z"/><path class="cvl-i" d="M469.8 79.3L543.7 158L541.2 211.1L469.2 119.6Z"/><path class="cvl-c" d="M377.2 78.7L466.2 73.9L467.3 120.5L379.2 126.3Z"/><path class="cvl-t" d="M379.3 78.5L382 68L398.5 67.2L401.9 77.3Z"/><path class="cvl-c" d="M378.6 81.3L468.6 76.4L469.7 123.5L380.5 129.5Z"/><path class="cvl-t" d="M398.3 80.2L401.2 69.6L417.7 68.8L421 79Z"/><path class="cvl-c" d="M379.9 84L471.1 79L472.1 126.7L381.9 132.7Z"/><path class="cvl-t" d="M417.7 81.9L420.6 71.2L437.2 70.4L440.5 80.6Z"/><path class="cvl-c" d="M381.3 86.7L473.5 81.6L474.6 129.9L383.3 136.1Z"/><path class="cvl-t" d="M437.4 83.6L440.3 72.9L457 72L460.2 82.3Z"/><path class="cvl-c" d="M382.8 89.6L476.1 84.3L477.1 133.1L384.7 139.5Z"/><path class="cvl-t" d="M402.2 88.5L405.2 77.5L422.3 76.6L425.7 87.2Z"/><path class="cvl-c" d="M384.2 92.5L478.7 87.1L479.7 136.5L386.2 143.1Z"/><path class="cvl-t" d="M422.4 90.3L425.4 79.3L442.6 78.3L446 89Z"/><path class="cvl-c" d="M385.8 95.5L481.4 89.9L482.4 139.9L387.8 146.7Z"/><path class="cvl-t" d="M442.8 92.2L445.9 81L463.2 80.1L466.5 90.8Z"/><path class="cvl-c" d="M387.3 98.5L484.2 92.8L485.2 143.5L389.3 150.4Z"/><path class="cvl-t" d="M406.4 97.4L409.5 86L427.3 85L430.8 96Z"/><path class="cvl-c" d="M388.9 101.7L487 95.8L488 147.1L390.9 154.2Z"/><path class="cvl-t" d="M427.4 99.4L430.5 87.9L448.4 86.9L451.9 97.9Z"/><path class="cvl-c" d="M390.6 104.9L489.9 98.9L490.9 150.8L392.6 158.1Z"/><path class="cvl-t" d="M448.7 101.4L452 89.8L469.9 88.8L473.3 99.9Z"/><path class="cvl-c" d="M392.2 108.3L492.9 102.1L493.8 154.6L394.3 162.1Z"/><path class="cvl-t" d="M410.9 107.1L414.1 95.3L432.7 94.2L436.3 105.5Z"/><path class="cvl-c" d="M394 111.7L496 105.3L496.9 158.5L396 166.2Z"/><path class="cvl-t" d="M432.8 109.2L436.1 97.3L454.7 96.2L458.3 107.7Z"/><path class="cvl-c" d="M395.8 115.2L499.1 108.6L500 162.6L397.8 170.5Z"/><path class="cvl-t" d="M455.2 111.4L458.5 99.4L477.2 98.3L480.7 109.8Z"/><path class="cvl-c hot" d="M396.8 58.7L504.1 53.4L503.2 166.7L399.7 174.8Z"/><path class="cvl-c" d="M399.5 122.5L505.7 115.6L506.5 171L401.6 179.3Z"/><path class="cvl-t" d="M438.8 120L442.2 107.5L461.6 106.3L465.3 118.2Z"/><path class="cvl-c" d="M401.4 126.4L509.1 119.2L509.9 175.4L403.5 183.9Z"/><path class="cvl-t" d="M462.1 122.3L465.6 109.8L485.1 108.6L488.8 120.6Z"/><path class="cvl-c" d="M403.4 130.3L512.6 123L513.4 179.9L405.5 188.7Z"/><path class="cvl-t" d="M421.2 129.1L424.7 116.2L444.9 115L448.8 127.3Z"/><path class="cvl-c" d="M405.5 134.4L516.3 126.8L517 184.5L407.6 193.6Z"/><path class="cvl-t" d="M445.2 131.7L448.9 118.7L469.1 117.4L473 129.8Z"/><path class="cvl-c" d="M407.6 138.6L520 130.8L520.7 189.3L409.7 198.7Z"/><path class="cvl-t" d="M469.7 134.3L473.4 121.2L493.7 119.8L497.6 132.3Z"/><path class="cvl-c" d="M409.8 142.9L523.9 134.9L524.6 194.2L411.9 203.9Z"/><path class="cvl-t" d="M427.1 141.7L430.8 128.2L451.9 126.8L456 139.6Z"/><path class="cvl-c" d="M412.1 147.4L527.9 139.1L528.5 199.3L414.2 209.3Z"/><path class="cvl-t" d="M452.3 144.5L456.1 130.9L477.3 129.5L481.3 142.4Z"/><path class="cvl-c" d="M414.4 152L532 143.4L532.6 204.5L416.5 214.8Z"/><path class="cvl-t" d="M478.1 147.3L482 133.6L503.2 132.2L507.2 145.2Z"/><path class="cvl-m" d="M373.1 84.6L412.7 168L413.1 222.7L374 125.9Z"/><path class="cvl-p" d="M408.4 156.3L548.2 146L544.8 214.4L409 226.9Z"/><path class="cvl-l hot" d="M432.6 165.7L525.6 158.6L524.7 181.8L432.6 189.4Z"/><path class="cvl-h" d="M461.4 199.9L496.4 196.9L495.1 213.4L468 215.8Z"/><text class="cvl-s" transform="matrix(0.997 -0.082 0 1 442.7 181.6)">commands</text><text class="cvl-s" transform="matrix(0.999 -0.049 0 1 405.8 76.3)">velocity</text><text class="cvl-o" transform="matrix(0.999 -0.049 0 1 405.8 95.3)">check</text>
+</svg></div></figure>
+<p>Every <code>cargo velocity</code> command: what it is for, its options, what it touches and what it prints. Most days need one of them, <a href="#check"><code class=nb>check</code></a>. The rest are for starting, for looking, for undoing, and for the few decisions that are a person's.</p>
+<figure><div class="art" tabindex="0" role="group" aria-label="The commands placed in the work: start, the loop of edit and check, a desk where a person decides, and the release. Below hang the commands that look at the program, the past and a failure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 672" role="img" aria-label="The commands placed in the work: start, the loop of edit and check, a desk where a person decides, and the release. Below hang the commands that look: at the program, at the past, and at a failure.">
+<text class="h" x="30" y="62" xml:space="preserve">START</text>
+<rect class="box" x="30" y="78" width="170" height="140"/>
+<circle class="fill" cx="52" cy="103" r="5"/>
+<text x="66" y="108" xml:space="preserve">new</text>
+<circle class="fill" cx="52" cy="132" r="5"/>
+<text x="66" y="137" xml:space="preserve">add</text>
+<circle class="fill" cx="52" cy="161" r="5"/>
+<text x="66" y="166" xml:space="preserve">skill</text>
+<circle class="fill" cx="52" cy="190" r="5"/>
+<text x="66" y="195" xml:space="preserve">init</text>
+<path class="lh" d="M200 148H268"/>
+<path class="tiph" d="M260 141l13 7-13 7z"/>
+<circle class="l" cx="390" cy="178" r="104"/>
+<circle class="flow" cx="390" cy="178" r="104"/>
+<text class="m h" x="390" y="172" xml:space="preserve">every edit</text>
+<text class="m d s" x="390" y="194" xml:space="preserve">agent or you</text>
+<rect class="box" x="340.0" y="57" width="100" height="34"/>
+<text class="m" x="390" y="79" xml:space="preserve">edit</text>
+<rect class="box" x="452.0" y="161" width="84" height="34"/>
+<text class="m" x="494" y="183" xml:space="preserve">plan</text>
+<rect class="box hot" x="335.0" y="265" width="110" height="34"/>
+<text class="m h" x="390" y="287" xml:space="preserve">check</text>
+<rect class="box" x="244.0" y="161" width="84" height="34"/>
+<text class="m" x="286" y="183" xml:space="preserve">next:</text>
+<circle class="dot" r="6"><animateMotion dur="7s" begin="0s" repeatCount="indefinite" path="M390 74A104 104 0 1 1 389.9 74"/></circle>
+<path class="lh" d="M540 148H606"/>
+<path class="tiph" d="M598 141l13 7-13 7z"/>
+<text class="m s d" x="575" y="134" xml:space="preserve">passes</text>
+<text class="h x" x="612" y="62" xml:space="preserve">A PERSON DECIDES</text>
+<rect class="box bad" x="612" y="78" width="150" height="200"/>
+<rect class="fillbad" x="629" y="102" width="10" height="10"/>
+<text x="648" y="112" xml:space="preserve">bootstrap</text>
+<rect class="fillbad" x="629" y="137" width="10" height="10"/>
+<text x="648" y="147" xml:space="preserve">approve</text>
+<rect class="fillbad" x="629" y="172" width="10" height="10"/>
+<text x="648" y="182" xml:space="preserve">approvals</text>
+<rect class="fillbad" x="629" y="207" width="10" height="10"/>
+<text x="648" y="217" xml:space="preserve">rollback</text>
+<rect class="fillbad" x="629" y="242" width="10" height="10"/>
+<text x="648" y="252" xml:space="preserve">waive</text>
+<path class="lh" d="M762 148H800"/>
+<path class="tiph" d="M792 141l13 7-13 7z"/>
+<text class="h" x="806" y="62" xml:space="preserve">RELEASE</text>
+<rect class="box" x="806" y="78" width="124" height="200"/>
+<circle class="fill" cx="824" cy="115" r="5"/>
+<text x="838" y="120" xml:space="preserve">verify</text>
+<circle class="fill" cx="824" cy="157" r="5"/>
+<text x="838" y="162" xml:space="preserve">secure</text>
+<circle class="lh" cx="824" cy="199" r="4.5"/>
+<text x="838" y="204" xml:space="preserve">findings</text>
+<circle class="fill" cx="824" cy="241" r="5"/>
+<text x="838" y="246" xml:space="preserve">report</text>
+<path class="dash" d="M390 299V350M160 350H800M160 350V380M390 350V380M800 350V380"/>
+<text class="s d" x="404" y="338" xml:space="preserve">stop and look</text>
+<rect class="box" x="30" y="386" width="312" height="176"/>
+<text class="h" x="48" y="412" xml:space="preserve">What is in the program?</text>
+<circle class="lh" cx="58" cy="437" r="4.5"/>
+<text x="72" y="442" xml:space="preserve">describe</text>
+<circle class="lh" cx="192" cy="437" r="4.5"/>
+<text x="206" y="442" xml:space="preserve">graph</text>
+<circle class="lh" cx="58" cy="463" r="4.5"/>
+<text x="72" y="468" xml:space="preserve">dependencies</text>
+<circle class="lh" cx="192" cy="463" r="4.5"/>
+<text x="206" y="468" xml:space="preserve">modules</text>
+<circle class="lh" cx="58" cy="489" r="4.5"/>
+<text x="72" y="494" xml:space="preserve">impact</text>
+<circle class="lh" cx="192" cy="489" r="4.5"/>
+<text x="206" y="494" xml:space="preserve">invariants</text>
+<circle class="lh" cx="58" cy="515" r="4.5"/>
+<text x="72" y="520" xml:space="preserve">affected</text>
+<circle class="lh" cx="192" cy="515" r="4.5"/>
+<text x="206" y="520" xml:space="preserve">explore</text>
+<circle class="fill" cx="58" cy="541" r="5"/>
+<text x="72" y="546" xml:space="preserve">test</text>
+<circle class="lh" cx="192" cy="541" r="4.5"/>
+<text x="206" y="546" xml:space="preserve">counterexample</text>
+<rect class="box" x="356" y="386" width="244" height="176"/>
+<text class="h" x="374" y="412" xml:space="preserve">What happened?</text>
+<circle class="lh" cx="384" cy="437" r="4.5"/>
+<text x="398" y="442" xml:space="preserve">show</text>
+<circle class="lh" cx="480" cy="437" r="4.5"/>
+<text x="494" y="442" xml:space="preserve">history</text>
+<circle class="lh" cx="384" cy="463" r="4.5"/>
+<text x="398" y="468" xml:space="preserve">log</text>
+<circle class="lh" cx="480" cy="463" r="4.5"/>
+<text x="494" y="468" xml:space="preserve">metrics</text>
+<circle class="lh" cx="384" cy="489" r="4.5"/>
+<text x="398" y="494" xml:space="preserve">diff</text>
+<circle class="lh" cx="480" cy="489" r="4.5"/>
+<text x="494" y="494" xml:space="preserve">inspect</text>
+<text class="s d" x="374" y="526" xml:space="preserve">these read the store,</text>
+<text class="s d" x="374" y="544" xml:space="preserve">and start nothing</text>
+<rect class="box" x="614" y="386" width="316" height="176"/>
+<text class="h" x="632" y="412" xml:space="preserve">It broke, and stays broken</text>
+<circle class="fill" cx="642" cy="437" r="5"/>
+<text x="656" y="442" xml:space="preserve">checkpoint</text>
+<circle class="lh" cx="642" cy="463" r="4.5"/>
+<text x="656" y="468" xml:space="preserve">diagnose</text>
+<circle class="fill" cx="642" cy="489" r="5"/>
+<text x="656" y="494" xml:space="preserve">recover</text>
+<circle class="fill" cx="642" cy="515" r="5"/>
+<text x="656" y="520" xml:space="preserve">restore</text>
+<circle class="lh" cx="642" cy="541" r="4.5"/>
+<text x="656" y="546" xml:space="preserve">last-good</text>
+<text class="s d" x="768" y="442" xml:space="preserve">before you try</text>
+<text class="s d" x="768" y="468" xml:space="preserve">what changed?</text>
+<text class="s d" x="768" y="494" xml:space="preserve">put those files back</text>
+<text class="s d" x="768" y="520" xml:space="preserve">any earlier revision</text>
+<text class="s d" x="768" y="546" xml:space="preserve">its id</text>
+<circle class="fill" cx="40" cy="617" r="5"/>
+<text class="s" x="54" y="622" xml:space="preserve">writes files or the store</text>
+<circle class="lh" cx="290" cy="617" r="4.5"/>
+<text class="s" x="304" y="622" xml:space="preserve">only reads</text>
+<rect class="fillbad" x="425" y="612" width="10" height="10"/>
+<text class="s" x="444" y="622" xml:space="preserve">refuses to change anything without a terminal</text>
+<text class="s d" x="40" y="650" xml:space="preserve">recover and restore write only with --apply. approvals lists without a terminal.</text>
+</svg></div><figcaption>Find the moment you are in, then the command. Square marks are the ones that need a person.</figcaption></figure>
+<table><thead><tr><th scope="col">You want to</th><th scope="col">Command</th></tr></thead><tbody><tr><td data-l="You want to">start a project, or add a piece to one</td><td data-l="Command"><a href="#new"><code class=nb>new</code></a>, <a href="#add"><code class=nb>add</code></a>, <a href="#init"><code class=nb>init</code></a>, <a href="#skill"><code class=nb>skill</code></a></td></tr><tr><td data-l="You want to">know whether the program still holds</td><td data-l="Command"><a href="#check"><code class=nb>check</code></a>, <a href="#plan"><code class=nb>plan</code></a>, <a href="#test"><code class=nb>test</code></a></td></tr><tr><td data-l="You want to">see what the program is made of</td><td data-l="Command"><a href="#describe"><code class=nb>describe</code></a>, <a href="#dependencies"><code class=nb>dependencies</code></a>, <a href="#impact"><code class=nb>impact</code></a>, <a href="#affected"><code class=nb>affected</code></a>, <a href="#inspect"><code class=nb>inspect</code></a>, <a href="#modules"><code class=nb>modules</code></a></td></tr><tr><td data-l="You want to">see its states and the rules over them</td><td data-l="Command"><a href="#graph"><code class=nb>graph</code></a>, <a href="#invariants"><code class=nb>invariants</code></a>, <a href="#explore"><code class=nb>explore</code></a>, <a href="#counterexample"><code class=nb>counterexample</code></a></td></tr><tr><td data-l="You want to">read what happened</td><td data-l="Command"><a href="#show"><code class=nb>show</code></a>, <a href="#log"><code class=nb>log</code></a>, <a href="#diff"><code class=nb>diff</code></a>, <a href="#history"><code class=nb>history</code></a>, <a href="#metrics"><code class=nb>metrics</code></a>, <a href="#report"><code class=nb>report</code></a></td></tr><tr><td data-l="You want to">agree on what to build, and compare</td><td data-l="Command"><a href="#spec"><code class=nb>spec</code></a></td></tr><tr><td data-l="You want to">get back to something that worked</td><td data-l="Command"><a href="#checkpoint"><code class=nb>checkpoint</code></a>, <a href="#diagnose"><code class=nb>diagnose</code></a>, <a href="#recover"><code class=nb>recover</code></a>, <a href="#restore"><code class=nb>restore</code></a>, <a href="#last-good"><code class=nb>last-good</code></a></td></tr><tr><td data-l="You want to">decide, as a person</td><td data-l="Command"><a href="#approve"><code class=nb>approve</code></a>, <a href="#approvals"><code class=nb>approvals</code></a>, <a href="#bootstrap"><code class=nb>bootstrap</code></a>, <a href="#rollback"><code class=nb>rollback</code></a>, <a href="#waive"><code class=nb>waive</code></a></td></tr><tr><td data-l="You want to">let something out of the door</td><td data-l="Command"><a href="#verify"><code class=nb>verify</code></a>, <a href="#secure"><code class=nb>secure</code></a>, <a href="#findings"><code class=nb>findings</code></a></td></tr></tbody></table>
+</header>
+<div class="cols">
+<nav aria-label="Guide"><label>Search<input type="search" placeholder="type / to search" autocomplete="off"></label><div class="found" hidden></div><div class="tree"><h3>Start</h3><ol><li><a href="index.html">Velocity user guide</a></li><li><a href="install.html">Install and create a project</a></li><li><a href="first-program.html">Your first program</a></li><li><a href="change-and-accept.html">Change it, and accept what it does</a></li><li><a href="with-an-agent.html">Work with an agent</a></li><li><a href="walkthrough.html">Walk through a real app</a></li></ol><h3>Ideas</h3><ol><li><a href="monitor.html">The monitor</a></li><li><a href="pieces.html">Pieces</a></li><li><a href="policies.html">Policies</a></li><li><a href="traces.html">Traces</a></li><li><a href="checking.html">Checking</a></li><li><a href="state.html">State contracts</a></li><li><a href="rules-between-components.html">Rules between components</a></li><li><a href="store.html">The store</a></li><li><a href="modules.html">Module boundaries</a></li><li><a href="specs.html">Specs</a></li></ol><h3>How to</h3><ol><li><a href="use-a-crate.html">Use a crate</a></li><li><a href="test-it.html">Test it</a></li><li><a href="keep-state.html">Keep state in a component</a></li><li><a href="stream-and-cancel.html">Stream and cancel</a></li><li><a href="investigate.html">Investigate</a></li><li><a href="review-and-approve.html">Review and approve</a></li><li><a href="recover.html">Recover</a></li><li><a href="go-to-production.html">Go to production</a></li><li><a href="write-a-spec.html">Write a spec</a></li><li><a href="release.html">Release</a></li></ol><h3>Look up</h3><ol><li><a href="commands.html" aria-current=page>Commands</a><ol><li><a href="#what-all-of-them-share">What all of them share</a></li><li><a href="#start">Start</a></li><li><a href="#check-the-work">Check the work</a></li><li><a href="#look-at-the-program">Look at the program</a></li><li><a href="#read-what-happened">Read what happened</a></li><li><a href="#get-back-to-something-that-worked">Get back to something that worked</a></li><li><a href="#decide-as-a-person">Decide, as a person</a></li><li><a href="#let-it-out-of-the-door">Let it out of the door</a></li></ol></li><li><a href="configuration.html">Configuration</a></li><li><a href="policy-files.html">Policy files</a></li><li><a href="attributes.html">Attributes</a></li><li><a href="check-report.html">Check report</a></li><li><a href="refusals.html">Refusals</a></li><li><a href="glossary.html">Glossary</a></li></ol></div></nav>
+<main>
+<section id="what-all-of-them-share">
+<h2>What all of them share</h2>
+<p>The examples come from a small program called <code class=nb>mailroom</code>, checked from its own directory.</p>
+<p><b>The store.</b> The record of checks lives in a directory, the <a href="store.html">store</a>, which is <code>.velocity-store</code> beside <code class=nb>Velocity.toml</code> unless you say otherwise. <code class=nb>check</code>, <code class=nb>checkpoint</code>, <code class=nb>plan</code>, <code class=nb>secure</code> and <code class=nb>spec</code> take it as an option, <code class=nb>--store=&lt;dir&gt;</code>. Every other command that needs it takes it as the first word.</p>
+<p><b>The project file.</b> <code><span class="nb">--c</span>onfig=&lt;file&gt;</code> names a <code class=nb>Velocity.toml</code> other than the one in the current directory. Commands that take it as a last word say so in their usage line.</p>
+<p><b>Options.</b> They are written <code class=nb>--name=value</code>, with the <code class=nb>=</code>. One exception: <code class=nb>approve</code> takes <code><span class="nb">--b</span>y &lt;name&gt;</code> with a space. An option given twice, or one the command does not know, stops it before anything is read.</p>
+<p><b><code class=nb>--json</code>.</b> One JSON document on standard output. Where a command builds something first, cargo's own lines go to standard error.</p>
+<p><b><code class=nb>--version</code>.</b> <code>cargo velocity <span class="nb">--v</span>ersion</code> prints which one you have, such as <code>cargo-velocity 0.2.0</code>. Say it when you report a problem.</p>
+<p><b>Exit codes.</b></p>
+<table><thead><tr><th scope="col">Code</th><th scope="col">Means</th></tr></thead><tbody><tr><td data-l="Code">0</td><td data-l="Means">it did what you asked, and for a verdict: it passed</td></tr><tr><td data-l="Code">1</td><td data-l="Means">it was refused, or the verdict is a failure</td></tr><tr><td data-l="Code">2</td><td data-l="Means">the command line is wrong, or the store named is not there. The usage is printed, or with <code class=nb>--json</code> a document with the <code class=nb>error</code></td></tr></tbody></table>
+<p><code class=nb>explore</code> and <code class=nb>counterexample</code> also use 2 for "could not be settled", and <code>test <span class="nb">--a</span>ffected</code> for "nothing ran". There is no <code class=nb>--help</code> and no <code class=nb>--version</code>: any unknown word prints the full list.</p>
+<p><b>What a command touches.</b> Each entry below says so in one line. "Builds" means it builds the package's tests and starts the test binary once to ask what the program is made of. Your tests do not run then, but your code is compiled and started, so use it on code you trust.</p>
+</section>
+<section id="start">
+<h2>Start</h2>
+<h3 id="new">new</h3>
+<p>Makes a project that builds, passes its tests and passes <code class=nb>check</code> as it is.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity new &lt;name&gt; [<span class="nb">--d</span>ir=&lt;parent&gt;] [<span class="nb">--v</span>elocity=&lt;path or git URL&gt; [<span class="nb">--t</span>ag=&lt;tag&gt;]] [<span class="nb">--j</span>son]</span></code></pre></div>
+<table><thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td data-l="Option"><code class=nb>&lt;name&gt;</code></td><td data-l="Default">required</td><td data-l="Meaning">lower-case letters, digits, <code class=nb>_</code> and <code class=nb>-</code>, starting with a letter</td></tr><tr><td data-l="Option"><code class=nb>--dir</code></td><td data-l="Default"><code class=nb>.</code></td><td data-l="Meaning">the directory to make it in</td></tr><tr><td data-l="Option"><code class=nb>--velocity</code></td><td data-l="Default">the public repository, at this version's tag</td><td data-l="Meaning">where the project gets the <code class=nb>velocity</code> crate. Inside a checkout of Velocity the default is that checkout</td></tr><tr><td data-l="Option"><code class=nb>--tag</code></td><td data-l="Default">none</td><td data-l="Meaning">a tag of the git URL. Ignored with a path</td></tr></tbody></table>
+<p><em>Writes <code class=nb>&lt;name&gt;/</code> and nothing else. Refuses if it exists.</em></p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity new shop</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">created ./shop/Cargo.toml
+</span><span class="w">created ./shop/build.rs
+</span><span class="w">...
+</span><span class="w">next: cd ./shop
+</span><span class="w">next: cargo fmt (names change line lengths, so generated files may need it)
+</span><span class="w">next: cargo velocity check</span></code></pre></div>
+<p class=more><em>More: <a href="first-program.html">Your first program</a>.</em></p>
+<h3 id="add">add</h3>
+<p>Writes the files for one more component, or the policy for one more transition.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity add component &lt;Name&gt; <span class="nb">--p</span>ort=&lt;id&gt; <span class="nb">--t</span>ransition=&lt;id&gt; <span class="nb">--c</span>apability=&lt;id&gt;
+</span><span class="w" style="--n:4">    [<span class="nb">--p</span>olicy=&lt;id&gt;] [<span class="nb">--a</span>pproval=&lt;role&gt;] [<span class="nb">--l</span>imit=&lt;n&gt;] [<span class="nb">--d</span>ir=&lt;project&gt;] [<span class="nb">--j</span>son]
+</span><span class="w">cargo velocity add transition &lt;id&gt; <span class="nb">--p</span>ort=&lt;id&gt; <span class="nb">--c</span>apability=&lt;id&gt;
+</span><span class="w" style="--n:4">    [<span class="nb">--p</span>olicy=&lt;id&gt;] [<span class="nb">--a</span>pproval=&lt;role&gt;] [<span class="nb">--l</span>imit=&lt;n&gt;] [<span class="nb">--d</span>ir=&lt;project&gt;] [<span class="nb">--j</span>son]</span></code></pre></div>
+<table><thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td data-l="Option"><code class=nb>--port</code></td><td data-l="Default">required</td><td data-l="Meaning">the port the action goes out through, such as <code class=nb>pay.out</code></td></tr><tr><td data-l="Option"><code class=nb>--transition</code></td><td data-l="Default">required for a component</td><td data-l="Meaning">the action, ending in a version: <code class=nb>card.charge.v1</code></td></tr><tr><td data-l="Option"><code class=nb>--capability</code></td><td data-l="Default">required</td><td data-l="Meaning">usually the transition without its version</td></tr><tr><td data-l="Option"><code class=nb>--policy</code></td><td data-l="Default">the transition without its version</td><td data-l="Meaning">the policy's name</td></tr><tr><td data-l="Option"><code class=nb>--approval</code></td><td data-l="Default">none</td><td data-l="Meaning">the role that must approve each call</td></tr><tr><td data-l="Option"><code class=nb>--limit</code></td><td data-l="Default">none</td><td data-l="Meaning">calls allowed for each monitor</td></tr><tr><td data-l="Option"><code class=nb>--dir</code></td><td data-l="Default"><code class=nb>.</code></td><td data-l="Meaning">the project</td></tr></tbody></table>
+<p><em>Writes new files only. It never edits one: the lines to add by hand are in <code class=nb>next</code>.</em></p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity add component Till --port=pay.out --transition=card.charge.v1 \
+  --capability=card.charge --approval=cashier --limit=5</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">created ./src/till.rs
+</span><span class="w">created ./velocity/policies/card.charge.yaml
+</span><span class="w">next: add `mod till;` beside the other `mod` lines in src/main.rs
+</span><span class="w">next: add `.with::&lt;crate::till::Till&lt;crate::till::FakeTillPort&gt;&gt;()` to the chain in `composition()` in src/composition.rs
+</span><span class="w">next: replace `TillPort::call` and the fake's answer in src/till.rs with the real capability
+</span><span class="w">...</span></code></pre></div>
+<p><code>add transition</code> writes the policy and prints a method for you to paste into the component.</p>
+<h3 id="init">init</h3>
+<p>Writes an example <code class=nb>Velocity.toml</code> for a project that has none.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity init [Velocity.toml]</span></code></pre></div>
+<p><em>Writes that one file. Refuses to overwrite.</em></p>
+<h3 id="skill">skill</h3>
+<p>Puts the coding agent's instructions for Velocity into a project that was not made with <code class=nb>new</code>.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity skill [project-dir]</span></code></pre></div>
+<p><em>Writes <code>.claude/skills/velocity/</code> under the directory, <code class=nb>.</code> by default. Refuses if it is there.</em></p>
+<p class=more><em>More: <a href="with-an-agent.html">Work with an agent</a>.</em></p>
+</section>
+<section id="check-the-work">
+<h2>Check the work</h2>
+<h3 id="check">check</h3>
+<p>Runs what your last change affects and prints what it found. This is the loop.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity check [<span class="nb">--r</span>eason=&lt;text&gt;] [<span class="nb">--s</span>tore=&lt;dir&gt;] [<span class="nb">--c</span>onfig=&lt;Velocity.toml&gt;]
+</span><span class="w" style="--n:4">    [<span class="nb">--o</span>bjective=&lt;text&gt;] [<span class="nb">--j</span>son]</span></code></pre></div>
+<table><thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td data-l="Option"><code class=nb>--reason</code></td><td data-l="Default">none</td><td data-l="Meaning">why you changed something. It is kept with the revision</td></tr><tr><td data-l="Option"><code class=nb>--objective</code></td><td data-l="Default">none</td><td data-l="Meaning">the larger aim, kept the same way</td></tr><tr><td data-l="Option"><code class=nb>--store</code></td><td data-l="Default"><code>.velocity-store</code> beside the config file</td><td data-l="Meaning">made if it is not there</td></tr><tr><td data-l="Option"><code class=nb>--config</code></td><td data-l="Default"><code class=nb>Velocity.toml</code></td><td data-l="Meaning"></td></tr><tr><td data-l="Option"><code class=nb>--json</code></td><td data-l="Default">off</td><td data-l="Meaning">the whole <a href="check-report.html">report</a></td></tr></tbody></table>
+<p><em>Builds, runs the tests and the <code class=nb>[[checks]]</code> commands that need it, and writes a revision to the store. Exit 0 when the run stands, 1 when it does not.</em></p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w" style="--n:2">  changed: src/greeter.rs
+</span><span class="w">result=622c8971e5d330536bc351e8e0770895c2cf67cb06d94efd12e0d3c1c6acd675 passed=true
+</span><span class="w">...
+</span><span class="w" style="--n:2">  trace monitor.greeter.tests.greeting_send_runs_through_the_monitor: CHANGED from ef269de53bbcb81b37906e0207839d6841b05c9d277d1e4cdf2dba11f12e8eec (approved by ada) to 9c10df7d62b1ffef493a3df5dd9343bfab23dedc0eaeab1096a36aea16eb33f5
+</span><span class="w" style="--n:4">    outline:
+</span><span class="w" style="--n:6">      @ #1 greeting.send.v1 on Greeter.greeting.out [FakeGreeterPort Fake] capability=greeting.send approval=none -&gt; applied
+</span><span class="w" style="--n:6">      - out "fake:hello"
+</span><span class="w" style="--n:6">      + out "posted:hello"
+</span><span class="w">...
+</span><span class="w">check lint: passed
+</span><span class="w">Greeter needs greeting.out
+</span><span class="w">verification=passed review=available
+</span><span class="w">ran=1 reused=0 failed=0
+</span><span class="w">next: continue
+</span><span class="w">next: mailroom differs from what was approved. Inspect the diff and repair unintended changes. Intended changes can proceed in development.</span></code></pre></div>
+<p>The line before the verdict says which <a href="pieces.html">ports</a> each component needs.</p>
+<p><code class=nb>ran</code>, <code class=nb>reused</code> and <code class=nb>failed</code> count groups of tests, one for each <code class=nb>[[tests]]</code> entry. A failed <code class=nb>[[checks]]</code> command is not among them, so look at <code class=nb>verification</code>.</p>
+<p class=more><em>More: <a href="checking.html">Checking</a>, and every field in <a href="check-report.html">Check report</a>.</em></p>
+<h3 id="plan">plan</h3>
+<p>Says what <code class=nb>check</code> would run and why, without running it.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity plan [<span class="nb">--c</span>onfig=&lt;Velocity.toml&gt;] [<span class="nb">--s</span>tore=&lt;dir&gt;] [<span class="nb">--j</span>son]</span></code></pre></div>
+<p><em>Builds. Writes nothing. Exit 0 whatever it finds: a plan is not a verdict.</em></p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">Planned commands · 1 run, 1 reuse
+</span><span class="w">test mailroom  run  previous_failure
+</span><span class="w">check lint  reuse  matching_pass</span></code></pre></div>
+<table><thead><tr><th scope="col">Reason</th><th scope="col">Means</th></tr></thead><tbody><tr><td data-l="Reason"><code class=nb>matching_pass</code></td><td data-l="Means">nothing it depends on has changed since it passed</td></tr><tr><td data-l="Reason"><code class=nb>inputs_changed</code></td><td data-l="Means">a file it was built from, or lists, changed</td></tr><tr><td data-l="Reason"><code class=nb>key_changed</code></td><td data-l="Means">its command, policy, fixture, toolchain or another part of its key changed</td></tr><tr><td data-l="Reason"><code>previous_failure</code></td><td data-l="Means">a failure is never reused</td></tr><tr><td data-l="Reason"><code>previous_<wbr>not_<wbr>reusable</code></td><td data-l="Means">the last result was not one that can be reused</td></tr><tr><td data-l="Reason"><code>no_stored_result</code>, <code class=nb>no_cached_pass</code></td><td data-l="Means">it has not run here, or its pass was not kept</td></tr><tr><td data-l="Reason"><code>no_declared_inputs</code></td><td data-l="Means">the entry names no package and no <code class=nb>inputs</code>, so it always runs</td></tr></tbody></table>
+<h3 id="test">test</h3>
+<p>Runs only the test groups that depend on one part of the program.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity test &lt;store&gt; <span class="nb">--a</span>ffected &lt;node&gt; [Velocity.toml]</span></code></pre></div>
+<p>A <b>node</b> is a part written <code class=nb>kind:name</code>, such as <code>transition:mail.send.v1</code>. <a href="#describe"><code class=nb>describe</code></a> lists them.</p>
+<p><em>Builds, runs the selected groups, stores their results. Records no revision and starts no <code class=nb>[[checks]]</code> command, so it does not replace <code class=nb>check</code>. Refuses when the program's parts are not the ones selected in the store.</em></p>
+<p>When no group depends on the part, nothing runs. It says so on standard error and exits 2:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo-velocity: nothing ran: no [[tests]] entry depends on transition:mail.send.v1. An entry is selected by the `transition` and the `binding` it names, and may cross others. `cargo velocity check` runs every entry whose inputs changed</span></code></pre></div>
+</section>
+<section id="look-at-the-program">
+<h2>Look at the program</h2>
+<p>These answer from the code as it is now. None of them writes to a store.</p>
+<h3 id="describe">describe</h3>
+<p>Lists the parts: components, ports, bindings, rules between components and every node name.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity describe [component &lt;id&gt; | transition &lt;id&gt;] [<span class="nb">--c</span>onfig=&lt;Velocity.toml&gt;] [<span class="nb">--j</span>son]</span></code></pre></div>
+<p><em>Builds. Prints JSON either way; <code class=nb>--json</code> makes it one line.</em></p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity describe transition mail.send.v1</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">{
+</span><span class="w" style="--n:2">  "bindings": [
+</span><span class="w" style="--n:4">    {
+</span><span class="w" style="--n:6">      "component": "Mailer",
+</span><span class="w">...
+</span><span class="w" style="--n:6">      "implementation": "FakeMailerPort",
+</span><span class="w">...
+</span><span class="w" style="--n:6">      "mode": "Fake",
+</span><span class="w" style="--n:6">      "port": "mail.out",
+</span><span class="w">...
+</span><span class="w" style="--n:2">  "dependencies": [
+</span><span class="w" style="--n:4">    "component:Mailer",
+</span><span class="w" style="--n:4">    "policy:mail.send"
+</span><span class="w" style="--n:2">  ],
+</span><span class="w" style="--n:2">  "guards": [],
+</span><span class="w" style="--n:2">  "node": "transition:mail.send.v1",
+</span><span class="w" style="--n:2">  "read_only": false
+</span><span class="w">}</span></code></pre></div>
+<h3 id="dependencies">dependencies</h3>
+<p>What one node stands on, one step away.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity dependencies &lt;node&gt; [<span class="nb">--c</span>onfig=&lt;Velocity.toml&gt;] [<span class="nb">--j</span>son]</span></code></pre></div>
+<p><em>Builds.</em> A node is one word, <code class=nb>test:mailroom</code>, or two, <code>test mailroom</code>.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">{
+</span><span class="w" style="--n:2">  "composition": "mailroom",
+</span><span class="w" style="--n:2">  "dependencies": [
+</span><span class="w" style="--n:4">    "binding:Greeter.greeting.out",
+</span><span class="w" style="--n:4">    "transition:greeting.send.v1"
+</span><span class="w" style="--n:2">  ],
+</span><span class="w" style="--n:2">  "node": "test:mailroom"
+</span><span class="w">}</span></code></pre></div>
+<p>The kinds are <code class=nb>component:&lt;id&gt;</code>, <code>transition:&lt;id&gt;</code>, <code>binding:&lt;component&gt;.&lt;port&gt;</code>, <code class=nb>policy:&lt;id&gt;</code>, <code>contract:&lt;component&gt;</code>, <code class=nb>fixture:&lt;id&gt;</code> and <code class=nb>test:&lt;id&gt;</code>.</p>
+<h3 id="impact">impact</h3>
+<p>What stands on one node, all the way up, and the tests among it.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity impact &lt;node&gt; [<span class="nb">--c</span>onfig=&lt;Velocity.toml&gt;] [<span class="nb">--j</span>son]</span></code></pre></div>
+<p><em>Builds.</em></p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">{
+</span><span class="w" style="--n:2">  "composition": "mailroom",
+</span><span class="w" style="--n:2">  "dependents": [
+</span><span class="w" style="--n:4">    "transition:mail.send.v1"
+</span><span class="w" style="--n:2">  ],
+</span><span class="w" style="--n:2">  "node": "component:Mailer",
+</span><span class="w" style="--n:2">  "scope": "declared dependencies and guards only",
+</span><span class="w" style="--n:2">  "tests": []
+</span><span class="w">}</span></code></pre></div>
+<p>An empty <code class=nb>tests</code> does not mean the change is safe. It means no <code class=nb>[[tests]]</code> entry names it.</p>
+<h3 id="affected">affected</h3>
+<p>The same question, asked of the composition selected in a store.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity affected &lt;store&gt; &lt;node&gt; [Velocity.toml]</span></code></pre></div>
+<p><em>Reads the store. Where there is a <code class=nb>Velocity.toml</code>, it also builds, adds the tests to the answer, and refuses when the program's parts are not the ones the store has selected. Prints one node to a line, in order of name, the one you asked about among them.</em></p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">component:Mailer
+</span><span class="w">transition:mail.send.v1</span></code></pre></div>
+<h3 id="find">find</h3>
+<p>Where the code does a thing, when you do not know what it is called. For files in any language.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity find &lt;words...&gt; [<span class="nb">--i</span>n=&lt;path&gt;] [<span class="nb">--s</span>cope=code|docs|all] [<span class="nb">--l</span>imit=&lt;n&gt;] [<span class="nb">--e</span>xplain] [<span class="nb">--j</span>son]
+</span><span class="w">cargo velocity find <span class="nb">--c</span>allers=&lt;name&gt; | <span class="nb">--u</span>ses=&lt;name&gt; | <span class="nb">--i</span>mpact=&lt;name&gt; [<span class="nb">--d</span>epth=&lt;n&gt;] [<span class="nb">--i</span>n=&lt;path&gt;] [<span class="nb">--l</span>imit=&lt;n&gt;] [<span class="nb">--j</span>son]</span></code></pre></div>
+<table><thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td data-l="Option"><code class=nb>&lt;words...&gt;</code></td><td data-l="Default"></td><td data-l="Meaning">what it does, in a few words</td></tr><tr><td data-l="Option"><code class=nb>--explain</code></td><td data-l="Default">off</td><td data-l="Meaning">shows the code of the 3 best answers, what uses each and what each uses</td></tr><tr><td data-l="Option"><code class=nb>--callers</code></td><td data-l="Default"></td><td data-l="Meaning">what uses the thing with this name</td></tr><tr><td data-l="Option"><code class=nb>--uses</code></td><td data-l="Default"></td><td data-l="Meaning">what the thing with this name uses</td></tr><tr><td data-l="Option"><code class=nb>--impact</code></td><td data-l="Default"></td><td data-l="Meaning">everything a change to it can reach, and how many of those are tests</td></tr><tr><td data-l="Option"><code class=nb>--depth</code></td><td data-l="Default">3</td><td data-l="Meaning">how many steps <code class=nb>--impact</code> follows</td></tr><tr><td data-l="Option"><code class=nb>--in</code></td><td data-l="Default"><code class=nb>.</code></td><td data-l="Meaning">the file or directory to look in</td></tr><tr><td data-l="Option"><code class=nb>--scope</code></td><td data-l="Default"><code class=nb>code</code></td><td data-l="Meaning"><code class=nb>docs</code> for prose such as Markdown, <code class=nb>all</code> for data files too</td></tr><tr><td data-l="Option"><code class=nb>--limit</code></td><td data-l="Default">10</td><td data-l="Meaning">the most places to print</td></tr></tbody></table>
+<p><em>Reads the files. Builds nothing, and needs no <code class=nb>Velocity.toml</code> and no store. Exits with 1 when nothing matches.</em></p>
+<p>With a Python file that has one function:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">$ cargo velocity find send a letter
+</span><span class="w">app/mail.py:1-3  def send
+</span><span class="w" style="--n:4">    Sends one letter.</span></code></pre></div>
+<p>Each place is a file with its first and last line. The best is first. When nothing fits, use another word for the same thing, or add the words in a comment: <code>kw: post mail</code> above a function.</p>
+<p>Once you know the name, ask what uses it:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">$ cargo velocity find <span class="nb">--c</span>allers=send
+</span><span class="w">app/mail.py:1-3  def send
+</span><span class="w" style="--n:4">    app/news.py:3-4  def publish  at line 4</span></code></pre></div>
+<p>Say <code class=nb>Type.name</code> or <code class=nb>file:name</code> when several things have the name. These links come from matching names, not from a compiler. One that starts with <code class=nb>?</code> is only possible, because other things have that name too.</p>
+<h3 id="inspect">inspect</h3>
+<p>Which binding is plugged into which port, in the composition the store has selected.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity inspect &lt;store&gt;</span></code></pre></div>
+<p><em>Reads the store.</em></p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">composition=mailroom
+</span><span class="w">components=3
+</span><span class="w">bindings=3
+</span><span class="w">binding Greeter.greeting.out -&gt; FakeGreeterPort [mailroom@0.1.0 Fake]
+</span><span class="w">binding Mailer.mail.out -&gt; FakeMailerPort [mailroom@0.1.0 Fake]
+</span><span class="w">binding Task.work.files -&gt; ReplayFiles [mailroom@0.1.0 Replay]</span></code></pre></div>
+<h3 id="modules">modules</h3>
+<p>Writes down which module uses which, as entries you can paste into <code class=nb>Velocity.toml</code>.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity modules [<span class="nb">--c</span>onfig=&lt;Velocity.toml&gt;] [<span class="nb">--j</span>son]</span></code></pre></div>
+<p><em>Reads the source. Builds nothing.</em></p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">[[modules]]
+</span><span class="w">name = "composition"
+</span><span class="w">uses = ["greeter", "mailer", "task"]
+</span><span class="w">
+</span><span class="w">[[modules]]
+</span><span class="w">name = "crate"
+</span><span class="w">uses = ["composition", "greeter"]
+</span><span class="w">...</span></code></pre></div>
+<p class=more><em>More: <a href="modules.html">Modules</a>.</em></p>
+<h3 id="graph">graph</h3>
+<p>The states each component moves through.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity graph [<span class="nb">--c</span>onfig=&lt;Velocity.toml&gt;] [<span class="nb">--j</span>son]</span></code></pre></div>
+<p><em>Builds.</em> The plain form is Graphviz, so <code>cargo velocity graph | dot -Tsvg &gt; states.svg</code> draws it if Graphviz is installed. <code class=nb>--json</code> adds what the command worked out: <code class=nb>paths</code> to each state, <code class=nb>unreachable</code> states, <code class=nb>dead_ends</code>, and states that <code class=nb>cannot_finish</code>.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">digraph velocity {
+</span><span class="w">...
+</span><span class="w" style="--n:4">    c0_s0 [label="Ready",shape=ellipse,color=black];
+</span><span class="w">...
+</span><span class="w" style="--n:4">    c0_s0 -&gt; c0_s1 [label="task.edit.v1"];
+</span><span class="w">...</span></code></pre></div>
+<p class=more><em>More: <a href="state.html">State</a>.</em></p>
+<h3 id="spec">spec</h3>
+<p>Says whether the <a href="specs.html">specs</a> in <code>velocity/specs/</code> hold together, and whether the program is what they say.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity spec [&lt;component&gt;|app] [<span class="nb">--d</span>esign] [<span class="nb">--d</span>raft=&lt;name&gt; [<span class="nb">--s</span>ave]] [<span class="nb">--c</span>ontext|<span class="nb">--b</span>uild|<span class="nb">--d</span>ot]
+</span><span class="w" style="--n:12">                    [<span class="nb">--c</span>onfig=&lt;Velocity.toml&gt;] [<span class="nb">--s</span>tore=&lt;dir&gt;] [<span class="nb">--j</span>son]</span></code></pre></div>
+<table><thead><tr><th scope="col">Option</th><th scope="col">Means</th></tr></thead><tbody><tr><td data-l="Option"><code class=nb>&lt;component&gt;</code> or <code class=nb>app</code></td><td data-l="Means">only that spec. Without it, all of them</td></tr><tr><td data-l="Option"><code class=nb>--design</code></td><td data-l="Means">only ask whether the specs hold together. Needs no code</td></tr><tr><td data-l="Option"><code class=nb>--draft=&lt;name&gt;</code></td><td data-l="Means">read a spec on standard input in place of <code>velocity/<wbr>specs/&lt;name&gt;.yaml</code></td></tr><tr><td data-l="Option"><code class=nb>--save</code></td><td data-l="Means">with <code class=nb>--draft</code>: write it there if it is sound</td></tr><tr><td data-l="Option"><code class=nb>--context</code></td><td data-l="Means">print what there is to know of a component: specs, policies, source, composition</td></tr><tr><td data-l="Option"><code class=nb>--build</code></td><td data-l="Means">take source files on standard input, and keep them only if <code class=nb>check</code> and the comparison pass</td></tr><tr><td data-l="Option"><code class=nb>--dot</code></td><td data-l="Means">the states of the specs as Graphviz</td></tr></tbody></table>
+<p><code class=nb>--context</code>, <code class=nb>--build</code>, <code class=nb>--dot</code> and <code class=nb>--draft</code> are each used alone.</p>
+<p><em>Builds, except with <code class=nb>--design</code>, <code class=nb>--save</code> or <code class=nb>--dot</code>. Reads the traces of the last check and runs no test. Exit 0 when the specs are sound and the program matches, 1 when not. Only <code class=nb>--save</code> and <code class=nb>--build</code> write: one the spec, the other source files, which it puts back when the check fails.</em></p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">holds: Order: order.ship.v1 needs order.pay.v1 before it
+</span><span class="w">shown: Order: example "an order ships once, after it is paid" by orders/monitor.order.tests.an_order_ships_once_after_it_is_paid
+</span><span class="w">matches. the app has what the specs state. `intent` and `does` are compared with nothing</span></code></pre></div>
+<p><code class=nb>--context</code> and <code class=nb>--build</code> are for a caller with one reply and no tools, such as a step of a recipe. <code class=nb>--build</code> reads each file after a line <code>=== &lt;path&gt;</code>. It accepts Rust under <code class=nb>src/</code> and <code class=nb>tests/</code> and policies for transitions that have none. It refuses a change to a policy that exists, a test that went missing and <code class=nb>todo!()</code>.</p>
+<p class=more><em>More: <a href="write-a-spec.html">Write a spec</a>.</em></p>
+<h3 id="invariants">invariants</h3>
+<p>Lists the <code class=nb>[[invariants]]</code> rules <code class=nb>Velocity.toml</code> declares. It does not test them.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity invariants [<span class="nb">--c</span>onfig=&lt;Velocity.toml&gt;] [<span class="nb">--j</span>son]</span></code></pre></div>
+<p><em>Builds.</em></p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">Task / fresh_verification Requires { transition: "task.complete.v1", prerequisite: "task.verify.v1", invalidated_by: ["task.edit.v1"] }</span></code></pre></div>
+<h3 id="explore">explore</h3>
+<p>Follows every path through the declared states and says whether each rule holds.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity explore [<span class="nb">--d</span>epth=&lt;n&gt;] [<span class="nb">--c</span>onfig=&lt;Velocity.toml&gt;] [<span class="nb">--j</span>son]</span></code></pre></div>
+<p><em>Builds. Exit 0 when every rule holds, 1 when one is broken, 2 when there are no rules or the answer is not certain.</em> <code class=nb>--depth</code> stops after that many steps; without it every path is followed.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">verified — Declared applied transitions per component, and across the components an invariant or a guard names together. Excludes policy, budgets, values and external effects.
+</span><span class="w">Task / fresh_verification Verified (4 visited, 5 edges, depth 3)</span></code></pre></div>
+<h3 id="counterexample">counterexample</h3>
+<p>The same work and exit codes as <code class=nb>explore</code>, listing only the rules that do not hold, each with the path that breaks it.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity counterexample [<span class="nb">--d</span>epth=&lt;n&gt;] [<span class="nb">--c</span>onfig=&lt;Velocity.toml&gt;] [<span class="nb">--j</span>son]</span></code></pre></div>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity counterexample --depth=1</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">inconclusive — Declared applied transitions per component, and across the components an invariant or a guard names together. Excludes policy, budgets, values and external effects.
+</span><span class="w">Task / fresh_verification Bounded (2 visited, 1 edges, depth 1) — depth limit left obligations unexplored</span></code></pre></div>
+</section>
+<section id="read-what-happened">
+<h2>Read what happened</h2>
+<p>These read the store and start nothing. They are safe while a check is running.</p>
+<p>A <b>revision</b> in these commands is one of three things: a name from <code class=nb>log</code>, such as <code>feedback/latest</code>; that name and a number of steps back, <code>feedback/latest~2</code>; or a full object ID.</p>
+<h3 id="show">show</h3>
+<p>The traces of a test group's latest result, in full.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity show &lt;store&gt; &lt;test&gt; [trace]</span></code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">== monitor.greeter.tests.greeting_send_runs_through_the_monitor (differs from the one ada approved) 9c10df7d62b1ffef493a3df5dd9343bfab23dedc0eaeab1096a36aea16eb33f5
+</span><span class="w">#1 greeting.send.v1 on Greeter.greeting.out [FakeGreeterPort Fake] capability=greeting.send approval=none -&gt; applied
+</span><span class="w" style="--n:4">    in  {"input":"hello"}
+</span><span class="w" style="--n:4">    out "posted:hello"</span></code></pre></div>
+<p class=more><em>More: <a href="traces.html">Traces</a>.</em></p>
+<h3 id="log">log</h3>
+<p>Every name in the store, or the past values of one.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity log &lt;store&gt; [name]</span></code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">composition/current  composition mailroom: 3 components, 3 bindings  (1 earlier, last moved 2027-01-01 05:38:38Z)
+</span><span class="w">feedback/latest  Checkpoint  (1 earlier, last moved 2027-01-01 05:38:38Z)
+</span><span class="w">verification/mailroom  result: passed, 5 traces  (1 earlier, last moved 2027-01-01 05:38:38Z)</span></code></pre></div>
+<h3 id="diff">diff</h3>
+<p>What differs between two revisions: results, traces, policies, composition and cost.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity diff &lt;store&gt; &lt;revision&gt; &lt;revision&gt; [<span class="nb">--j</span>son]</span></code></pre></div>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity diff .velocity-store feedback/latest~1 feedback/latest</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">metrics.elapsed_ms: 55 -&gt; 380
+</span><span class="w">...
+</span><span class="w">reason: null -&gt; "say posted"
+</span><span class="w">...
+</span><span class="w">traces.mailroom.monitor.greeter.tests.greeting_send_runs_through_the_monitor:
+</span><span class="w" style="--n:2">  @ #1 greeting.send.v1 on Greeter.greeting.out [FakeGreeterPort Fake] capability=greeting.send approval=none -&gt; applied
+</span><span class="w" style="--n:2">  - out "fake:hello"
+</span><span class="w" style="--n:2">  + out "posted:hello"</span></code></pre></div>
+<p>Between two compositions, what the components need comes first: <code>Pricing now needs files.in</code>. Both revisions must be the same kind of thing. Two equal ones print <code>no difference</code>.</p>
+<h3 id="history">history</h3>
+<p>Every check, newest first, as JSON: whether it passed, its reason, its objective and its parent.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity history &lt;store&gt; [<span class="nb">--j</span>son]</span></code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">[
+</span><span class="w" style="--n:2">  {
+</span><span class="w" style="--n:4">    "objective": null,
+</span><span class="w" style="--n:4">    "parent": "bd917efec73d3cdf2546ce72ce0acd3021f514206348508bec974c81c2be4e06",
+</span><span class="w" style="--n:4">    "passed": true,
+</span><span class="w" style="--n:4">    "reason": null,
+</span><span class="w" style="--n:4">    "recovery": null,
+</span><span class="w" style="--n:4">    "review": "available",
+</span><span class="w" style="--n:4">    "revision": "46f08b358838221319b83d2fb8a8431ff9e33219e4c0476c15c80f5550ca43e9",
+</span><span class="w" style="--n:4">    "source": null
+</span><span class="w" style="--n:2">  },
+</span><span class="w">...</span></code></pre></div>
+<h3 id="metrics">metrics</h3>
+<p>How long each check took and where the time went, then totals over the history.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity metrics &lt;store&gt; [<span class="nb">--j</span>son]</span></code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">bd917efec73d passed    7788 ms  ran 1 reused 0 failed 0
+</span><span class="w" style="--n:12">             checks 452, composition 6699, effects 1, evidence 1, inputs 7, invariants 0, metadata 430, modules 0, parse 1, provenance 14, reads 0, selection 63, snapshot 0, tests 15, traces 100
+</span><span class="w">...
+</span><span class="w">checks: 2
+</span><span class="w">failed: 0
+</span><span class="w">...
+</span><span class="w">reuse_rate: 0.0
+</span><span class="w">...</span></code></pre></div>
+<p>Here <code class=nb>failed</code> counts failed <code class=nb>[[checks]]</code> commands too, which the line from <code class=nb>check</code> does not.</p>
+<h3 id="report">report</h3>
+<p>One HTML page a person can read the whole store from. It fetches nothing and needs no server.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity report &lt;store&gt; [<span class="nb">--o</span>ut=&lt;file&gt;] [<span class="nb">--c</span>onfig=&lt;Velocity.toml&gt;] [<span class="nb">--l</span>imit=&lt;n&gt;]
+</span><span class="w" style="--n:4">    [<span class="nb">--s</span>tamp] [<span class="nb">--j</span>son]</span></code></pre></div>
+<table><thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td data-l="Option"><code class=nb>--out</code></td><td data-l="Default"><code>velocity-report.html</code></td><td data-l="Meaning">where to write it. Not inside the store, and not over a file that is not an earlier report</td></tr><tr><td data-l="Option"><code class=nb>--config</code></td><td data-l="Default">none</td><td data-l="Meaning">also shows the terms of each policy file</td></tr><tr><td data-l="Option"><code class=nb>--limit</code></td><td data-l="Default">200</td><td data-l="Meaning">how many revisions or records to show</td></tr><tr><td data-l="Option"><code class=nb>--stamp</code></td><td data-l="Default">off</td><td data-l="Meaning">writes the time into the page. Without it the same store gives the same bytes</td></tr><tr><td data-l="Option"><code class=nb>--json</code></td><td data-l="Default">off</td><td data-l="Meaning">the page's content as JSON on standard output. Not with <code class=nb>--out</code></td></tr></tbody></table>
+<p><em>Reads the store, writes one file. Exit 0 whether or not the last check passed.</em></p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">wrote velocity-report.html (136289 bytes)</span></code></pre></div>
+<aside class="warning"><p><b>Warning:</b> The page repeats the inputs and outputs the store holds. Send it only where you would send the store.</p></aside>
+<p class=more><em>More: <a href="investigate.html">Investigate</a>.</em></p>
+</section>
+<section id="get-back-to-something-that-worked">
+<h2>Get back to something that worked</h2>
+<h3 id="checkpoint">checkpoint</h3>
+<p>A <code class=nb>check</code> that also keeps a copy of the source. Once a store has one, every later <code class=nb>check</code> keeps the source too.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity checkpoint [<span class="nb">--r</span>eason=&lt;text&gt;] [<span class="nb">--s</span>tore=&lt;dir&gt;] [<span class="nb">--c</span>onfig=&lt;Velocity.toml&gt;]
+</span><span class="w" style="--n:4">    [<span class="nb">--o</span>bjective=&lt;text&gt;] [<span class="nb">--j</span>son]</span></code></pre></div>
+<p><em>As <code class=nb>check</code>.</em></p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">verification=passed review=available
+</span><span class="w">checkpoint=c2a08e69e0a0afd519128373b9ed5c99569326cf562f0cc680f8d39dac899187
+</span><span class="w">last-good=c2a08e69e0a0afd519128373b9ed5c99569326cf562f0cc680f8d39dac899187
+</span><span class="w">ran=1 reused=0 failed=0
+</span><span class="w">next: continue</span></code></pre></div>
+<h3 id="diagnose">diagnose</h3>
+<p>Says what kind of failure the latest check was, and which files changed since it last passed.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity diagnose &lt;store&gt; [<span class="nb">--j</span>son]</span></code></pre></div>
+<p><em>Reads the store. Exit 0 even when the diagnosis is bad news.</em></p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">{
+</span><span class="w" style="--n:2">  "actions": [
+</span><span class="w" style="--n:4">    "repair",
+</span><span class="w" style="--n:4">    "recover"
+</span><span class="w" style="--n:2">  ],
+</span><span class="w" style="--n:2">  "baseline": "c2a08e69e0a0afd519128373b9ed5c99569326cf562f0cc680f8d39dac899187",
+</span><span class="w" style="--n:2">  "candidates": [
+</span><span class="w" style="--n:4">    "src/mailer.rs"
+</span><span class="w" style="--n:2">  ],
+</span><span class="w" style="--n:2">  "classification": "observed_regression",
+</span><span class="w">...
+</span><span class="w" style="--n:2">  "revision": "2950f65e9685ee8b23be66d41ef844b0a6d163875b25d389b4659619d726a37f"
+</span><span class="w">}</span></code></pre></div>
+<table><thead><tr><th scope="col"><code class=nb>classification</code></th><th scope="col">Means</th></tr></thead><tbody><tr><td data-l="classification"><code class=nb>passed</code>, <code class=nb>recovered</code></td><td data-l="Means">nothing to do</td></tr><tr><td data-l="classification"><code>observed_regression</code></td><td data-l="Means">it passed before, under the same rules. <code class=nb>candidates</code> are the source files that changed since, when the store has a copy of the source</td></tr><tr><td data-l="classification"><code>failure_<wbr>without_<wbr>baseline</code></td><td data-l="Means">the failing test has no earlier pass under the same rules</td></tr><tr><td data-l="classification"><code>configuration_<wbr>failure</code></td><td data-l="Means">no test failed, and something else did: a <code class=nb>[[checks]]</code> command, a missing policy, an effect with no port</td></tr><tr><td data-l="classification"><code>invariant_violation</code>, <code>invariant_<wbr>inconclusive</code></td><td data-l="Means">a rule over states is broken, or not settled</td></tr><tr><td data-l="classification"><code>obligations_changed</code></td><td data-l="Means">policies, composition, rules or <code class=nb>Velocity.toml</code> changed, so the two checks do not ask the same. A check that passed can have it too</td></tr></tbody></table>
+<h3 id="recover">recover</h3>
+<p>Puts the files that broke a test back as they were at the last pass.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity recover &lt;store&gt; [<span class="nb">--p</span>ath=&lt;file&gt;]... [<span class="nb">--a</span>pply <span class="nb">--f</span>rom=&lt;revision&gt;] [<span class="nb">--j</span>son]</span></code></pre></div>
+<table><thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td data-l="Option"><code class=nb>--path</code></td><td data-l="Default">the candidate, when there is exactly one</td><td data-l="Meaning">a file to put back. May be repeated</td></tr><tr><td data-l="Option"><code class=nb>--apply</code></td><td data-l="Default">off</td><td data-l="Meaning">do it. Without it the command prints what it would do</td></tr><tr><td data-l="Option"><code class=nb>--from</code></td><td data-l="Default">needed with <code class=nb>--apply</code></td><td data-l="Meaning">the <code class=nb>revision</code> that <code class=nb>diagnose</code> printed: the <b>failed</b> check, not the good one</td></tr></tbody></table>
+<p><em>Without <code class=nb>--apply</code> it only reads. With it, it changes your files and runs a check.</em></p>
+<p class=more><em>More: <a href="recover.html">Recover</a>.</em></p>
+<h3 id="restore">restore</h3>
+<p>Puts files back from any revision that has a copy of the source.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity restore &lt;store&gt; &lt;revision&gt; [<span class="nb">--p</span>ath=&lt;file&gt;]... [<span class="nb">--a</span>pply] [<span class="nb">--j</span>son]</span></code></pre></div>
+<p><em>Without <code class=nb>--apply</code> it only reads. With it, it changes your files. It runs no check.</em></p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">{
+</span><span class="w" style="--n:2">  "applied": false,
+</span><span class="w" style="--n:2">  "from": "d41bb8e95abc278348dfb33d1ccb79d7759dc408fa4fcb80501c4e9d4e4a4bcd",
+</span><span class="w" style="--n:2">  "next": "check",
+</span><span class="w" style="--n:2">  "paths": [
+</span><span class="w" style="--n:4">    "src/mailer.rs"
+</span><span class="w" style="--n:2">  ],
+</span><span class="w" style="--n:2">  "to": "c2a08e69e0a0afd519128373b9ed5c99569326cf562f0cc680f8d39dac899187"
+</span><span class="w">}</span></code></pre></div>
+<h3 id="last-good">last-good</h3>
+<p>The revision of the latest pass that has a copy of the source.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity last-good &lt;store&gt; [<span class="nb">--j</span>son]</span></code></pre></div>
+<p><em>Reads the store. Exit 1 when there is none.</em></p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">{
+</span><span class="w" style="--n:2">  "revision": "c2a08e69e0a0afd519128373b9ed5c99569326cf562f0cc680f8d39dac899187"
+</span><span class="w">}</span></code></pre></div>
+</section>
+<section id="decide-as-a-person">
+<h2>Decide, as a person</h2>
+<p>These settle what counts as right. They refuse when there is no terminal to type at, so that an agent or a script does not settle it by accident.</p>
+<aside class="agent"><p><b>Agent:</b> Do not run these, and do not look for a way round the refusal. Say which command is needed, and show the person the trace or the change it would accept.</p></aside>
+<h3 id="approve">approve</h3>
+<p>Makes the traces of a group's latest result the expected ones.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity approve &lt;store&gt; &lt;test&gt; <span class="nb">--b</span>y &lt;name&gt; [trace...]</span></code></pre></div>
+<p><code class=nb>--by</code> takes its name after a space. Name traces to approve only those; with none, all of them.</p>
+<p><em>Writes the store. Needs a terminal.</em></p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">...
+</span><span class="w">monitor.greeter.tests.greeting_send_runs_through_the_monitor: approved 9c10df7d62b1ffef493a3df5dd9343bfab23dedc0eaeab1096a36aea16eb33f5 by ada (approval=2de2e8128abac1ef2ea14a76cc8427522ab24e86598b0a0b72e0329a624161f3, from result 622c8971e5d330536bc351e8e0770895c2cf67cb06d94efd12e0d3c1c6acd675)
+</span><span class="w">monitor.mailer.tests.mail_send_is_refused_once_its_budget_is_spent: already approved (26240b1380f80eb632edce48a3bdf5e79723409b03719b2eb694d236205cc9b5)
+</span><span class="w">...</span></code></pre></div>
+<h3 id="approvals">approvals</h3>
+<p>Lists who approved what. The other two forms change a setting or retire a baseline.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity approvals &lt;store&gt; [<span class="nb">--j</span>son]
+</span><span class="w">cargo velocity approvals &lt;store&gt; <span class="nb">--a</span>uto=on|off <span class="nb">--b</span>y=&lt;name&gt;
+</span><span class="w">cargo velocity approvals &lt;store&gt; <span class="nb">--r</span>etire=&lt;test&gt;[/&lt;trace&gt;] <span class="nb">--b</span>y=&lt;name&gt;</span></code></pre></div>
+<ul><li><code class=nb>--auto=on</code> lets a passing check set the baselines no person has approved. <code class=nb>Velocity.toml</code> must ask for it as well, with <a href="configuration.html#approval"><code>[approval] mode = "auto"</code></a>.</li><li><code class=nb>--retire</code> takes away the baseline of a test that no longer exists. Without a trace name it covers the whole group. It refuses while the test still runs.</li></ul>
+<p><em>The list only reads. The other two write the store and need a terminal.</em></p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">automatic approval: on for this store, set by ada 2027-01-01 05:45:43Z
+</span><span class="w">approved automatically, not confirmed by a person: 1
+</span><span class="w" style="--n:2">  mailroom/monitor.mailer.more.no_approval_no_letter  2027-01-01 05:45:45Z  from check b9a59a1f7c428062ee15eac878f595bed163cf1b37e14b3d7fade7ad26c98250  1 automatic approval(s) since it had none
+</span><span class="w" style="--n:4">    read:    cargo velocity show .velocity-store mailroom monitor.mailer.more.no_approval_no_letter
+</span><span class="w" style="--n:4">    confirm: cargo velocity approve .velocity-store mailroom <span class="nb">--b</span>y &lt;name&gt; monitor.mailer.more.no_approval_no_letter
+</span><span class="w">approved by a person: 5
+</span><span class="w">...</span></code></pre></div>
+<h3 id="bootstrap">bootstrap</h3>
+<p>Accepts the program's parts as they are now, with its <code class=nb>[[outside]]</code> places, its <code>[[effect_free]]</code> crates, the rules in <code class=nb>clippy.toml</code> and <code class=nb>[[checks]]</code>, and its <code class=nb>[secure]</code> settings. A rule that is gone since you last accepted is printed as <code>accepted without: ...</code>. If you did not expect one, put it back and accept again.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity bootstrap &lt;store&gt; &lt;Velocity.toml&gt;</span></code></pre></div>
+<p><em>Builds and writes the store, which it makes if needed.</em> At a terminal it accepts:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">accepted as the baseline
+</span><span class="w">accepted outside: src/host.rs: draws on the terminal
+</span><span class="w">accepted effect free: serde_json: turns values into text and back
+</span><span class="w">from now on a crate that is used outside a binding and is not under [[effect_free]] fails the check
+</span><span class="w">accepted rules: 48 in force
+</span><span class="w">accepted [secure]: fail_on = high
+</span><span class="w">composition=60a3e4a3b41ffd74ae7e61660fa503741b0a4cc514a54b4453fadadff09d8483</span></code></pre></div>
+<p>Settle the crates the last check named as unclassified first, or the next check fails on them.</p>
+<p>Without a terminal, in a store where nobody has accepted anything, it selects the composition and prints only the last line: that is not an acceptance. Once a person has accepted one, replacing it with another needs a terminal. A file with only <code class=nb>[[checks]]</code> has no composition, so only its <code class=nb>[secure]</code> is accepted, and that always needs a terminal.</p>
+<h3 id="rollback">rollback</h3>
+<p>Moves a name in the store back to an earlier value, such as a baseline you approved by mistake.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity rollback &lt;store&gt; &lt;name&gt; [~&lt;n&gt; | &lt;object-id&gt;]</span></code></pre></div>
+<p><em>Writes the store. Needs a terminal.</em> The default is one step back. <code>composition/accepted</code> and <code>composition/current</code> move together. The record of checks, <code>feedback/latest</code>, does not move back, and neither do the names a running program keeps its <a href="store.html#the-other-store-a-programs-ledger">record</a> under.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">approved-trace/mailroom/monitor.greeter.tests.greeting_send_runs_through_the_monitor: 2de2e8128abac1ef2ea14a76cc8427522ab24e86598b0a0b72e0329a624161f3 -&gt; 714a1e9162b0b37ec7635abb0381e3c8b32e7d1b9062eacf834da62b7db31c56  (approved by ada)</span></code></pre></div>
+<h3 id="waive">waive</h3>
+<p>Lets one finding of the security gate stand, for a reason and until a date.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity waive &lt;store&gt; &lt;finding&gt; <span class="nb">--b</span>y=&lt;name&gt; <span class="nb">--r</span>eason=&lt;text&gt; <span class="nb">--u</span>ntil=&lt;when&gt;
+</span><span class="w">cargo velocity waive &lt;store&gt; &lt;finding&gt; <span class="nb">--r</span>evoke <span class="nb">--b</span>y=&lt;name&gt; [<span class="nb">--r</span>eason=&lt;text&gt;]</span></code></pre></div>
+<p><code class=nb>--until</code> is a span, <code class=nb>30d</code> or <code class=nb>12h</code>; a date, <code class=nb>2027-03-01</code>; or <code class=nb>never</code>, which is refused for a <code class=nb>high</code> or <code class=nb>critical</code> finding. The longest span is 180 days.</p>
+<p><em>Writes the store. Needs a terminal.</em></p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">waived d4a455bc3369414c (medium supply-chain: b:duplicate) by ada until 2027-01-31 05:45:08Z
+</span><span class="w">security/waiver/d4a455bc3369414c=3895543ab99311b084ec23f9a6b4c55e5bcd863c06b169a28fb97c7ee937ae18
+</span><span class="w">the next `cargo velocity secure` counts it</span></code></pre></div>
+<p class=more><em>More: <a href="review-and-approve.html">Review and approve</a>.</em></p>
+</section>
+<section id="let-it-out-of-the-door">
+<h2>Let it out of the door</h2>
+<h3 id="verify">verify</h3>
+<p>Runs everything again and accepts nothing that has moved.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity verify &lt;store&gt; <span class="nb">--f</span>ull [Velocity.toml]</span></code></pre></div>
+<p><em>Builds, runs every test group and every <code class=nb>[[checks]]</code> command, and stores the results. Records no revision.</em> It differs from <code class=nb>check</code> in four ways:</p>
+<ul><li>No pass is reused.</li><li>A person must have accepted the composition, the <code class=nb>[[outside]]</code> places and the <code>[[effect_free]]</code> crates. The rules must not be less than the ones they accepted.</li><li>A trace that is changed, missing or not approved fails it.</li><li>A result that contradicts a stored one with the same inputs is reported as flaky.</li></ul>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">...
+</span><span class="w" style="--n:2">  trace monitor.task.tests.a_task_is_verified_before_it_is_completed: unchanged (13f49fec180b3f6c2b1a01a20b680141d7ed0a62e6b8659d8e36a1fd1d673dfa)
+</span><span class="w">check lint: passed
+</span><span class="w">Mailer needs mail.out
+</span><span class="w">Notebook needs notes.files
+</span><span class="w">Task needs notes.files
+</span><span class="w">verification=passed review=clear
+</span><span class="w">ran=1 reused=0 failed=0</span></code></pre></div>
+<h3 id="secure">secure</h3>
+<p>Runs the security scanners over the project, its dependencies and its stored traces.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity secure [<span class="nb">--c</span>onfig=&lt;Velocity.toml&gt;] [<span class="nb">--s</span>tore=&lt;dir&gt;] [<span class="nb">--o</span>nly=&lt;id,...&gt;]
+</span><span class="w" style="--n:4">    [<span class="nb">--o</span>ffline] [<span class="nb">--s</span>trict] [<span class="nb">--s</span>arif=&lt;file&gt;] [<span class="nb">--j</span>son]</span></code></pre></div>
+<table><thead><tr><th scope="col">Option</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td data-l="Option"><code class=nb>--only</code></td><td data-l="Default">every scanner</td><td data-l="Meaning">run these. The rest count as not run</td></tr><tr><td data-l="Option"><code class=nb>--offline</code></td><td data-l="Default">off</td><td data-l="Meaning">do not refresh the advisory database, and leave out tools that need the network</td></tr><tr><td data-l="Option"><code class=nb>--strict</code></td><td data-l="Default">off</td><td data-l="Meaning">also fail when a scanner did not run or <code class=nb>[secure]</code> is not accepted. For a pipeline</td></tr><tr><td data-l="Option"><code class=nb>--sarif</code></td><td data-l="Default">none</td><td data-l="Meaning">also write the findings as a SARIF file, which code hosts can read</td></tr></tbody></table>
+<p><em>Runs <code class=nb>cargo-deny</code>, <code>cargo-cyclonedx</code> and <code class=nb>cargo-vet</code> where installed, and the tools a person accepted. Writes the store, which it makes if needed. Exit 0 when the gate stands, 1 when it does not.</em></p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">security=passed complete=yes accepted=yes fail_on=high ssdf=1.1
+</span><span class="w">scanner advisories: clean [cargo-deny 0.22.3]: run offline: the advisory database was not refreshed
+</span><span class="w">scanner supply-chain: findings [cargo-deny 0.22.3]
+</span><span class="w">...
+</span><span class="w">finding d4a455bc3369414c medium supply-chain b:duplicate at Cargo.toml:1: Detected two or more versions of the same crate [open]
+</span><span class="w">finding 56b21a4bd4aea80f low profile overflow-checks at profile:release: Release builds do not check integer overflow [open]
+</span><span class="w">2 info findings: `cargo velocity findings .velocity-store <span class="nb">--a</span>ll` lists them
+</span><span class="w">revision=ff593e9d5a74553ccaf7a84aeff1c10961c9af0807f7a26f1940131aeda9268f
+</span><span class="w">next: continue</span></code></pre></div>
+<aside class="note"><p><b>Note:</b> The licences it accepts are in <code class=nb>deny.toml</code>. A new project starts with four, and which to allow is a person's choice: see <a href="release.html">Release</a>. With no such file cargo-deny accepts no licence, so nearly every dependency is a <code class=nb>high</code> finding, and <code class=nb>next</code> says why.</p></aside>
+<p>A pass says these scanners found nothing at or above the threshold. It does not say the program is secure. <em>More: <a href="release.html">Release</a>.</em></p>
+<h3 id="findings">findings</h3>
+<p>What the last <code class=nb>secure</code> run left open, with the place and the repair for each.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo velocity findings &lt;store&gt; [<span class="nb">--a</span>ll] [<span class="nb">--j</span>son]</span></code></pre></div>
+<p><em>Reads the store. Exit 0 also when there are findings.</em> <code class=nb>--all</code> adds the waived ones and those of <code class=nb>info</code> severity.</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">run e80eb94251ae7eaed3b1ddb4f60396af330f8359172378b9cee4b3e88a2b9810 fail_on=high
+</span><span class="w">finding 56b21a4bd4aea80f low profile overflow-checks at profile:release: Release builds do not check integer overflow [open]
+</span><span class="w" style="--n:4">    [profile.release] does not set overflow-checks = true, so arithmetic that overflows wraps silently in a release build.
+</span><span class="w" style="--n:4">    repair: Set `overflow-checks = true` under `[profile.release]` in the workspace's Cargo.toml. It costs a little at run time, which is why a project may accept this.
+</span><span class="w">3 more are waived or of info severity: <span class="nb">--a</span>ll lists them
+</span><span class="w">...</span></code></pre></div>
+<p class=more><em>More: when a command says no, <a href="refusals.html">Refusals</a> has its words.</em></p>
+</section>
+<div class="turn"><a rel="prev" href="release.html"><small>Before</small>Release</a><a rel="next" href="configuration.html"><small>Next</small>Configuration</a></div>
+</main>
+</div>
+</div>
+<div class="glass"></div>
+<footer><span id="at">Commands</span><span id="pc"></span><a href="#top">Top</a></footer>
+<script src="search.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

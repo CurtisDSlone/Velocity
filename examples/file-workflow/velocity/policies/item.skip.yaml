@@ -1,0 +1,3 @@
+version: v1
+policies:
+  - transition: item.skip.v1

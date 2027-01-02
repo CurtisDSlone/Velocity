@@ -1,0 +1,25 @@
+name: Task
+intent: Work on the notes that can only be completed once its latest change is verified.
+ports: [notes.files]
+states: {initial: Ready, others: [Modified, Verified], terminal: [Completed]}
+transitions:
+  task.edit.v1: {from: [Ready, Modified, Verified], to: Modified, does: Records what changed the notes.}
+  task.verify.v1: {from: [Modified], to: Verified, does: Refuses when the check did not pass.}
+  task.complete.v1: {from: [Verified], to: Completed}
+always:
+  - {kind: requires, transition: task.complete.v1, prerequisite: task.verify.v1, invalidated_by: [task.edit.v1]}
+  - {kind: can_finish}
+examples:
+  - name: it cannot be completed before it is verified
+    steps:
+      - task.complete.v1: denied
+  - name: a change after verification must be verified again
+    steps:
+      - task.edit.v1: applied
+      - task.verify.v1: rejected
+      - task.edit.v1: applied
+      - task.verify.v1: applied
+      - task.edit.v1: applied
+      - task.complete.v1: denied
+      - task.verify.v1: applied
+      - task.complete.v1: applied

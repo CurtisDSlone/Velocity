@@ -1,0 +1,11 @@
+version: v1
+policies:
+  - id: release.sign
+    transition: release.sign.v1
+    capabilities: [crypto.sign]
+    requires:
+      approvals: [release-manager]
+    budgets:
+      requests:
+        limit: 1
+        window: run

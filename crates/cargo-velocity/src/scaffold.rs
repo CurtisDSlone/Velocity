@@ -2,7 +2,9 @@
 //! it never builds, runs or edits, and it refuses to write over a file that exists. Whatever
 //! wiring is left is returned as next steps for the person or agent to do, and
 //! `cargo velocity check` is what tells them whether they did it.
+// file-kw: boilerplate generator bootstrap starter template new project add component
 
+use crate::secure::scanners::deny_config;
 use serde::Serialize;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -29,6 +31,9 @@ const APP: &[(&str, &str)] = &[
         include_str!("../templates/app/src/composition.rs"),
     ),
 ];
+/// The licences a new project starts with. A workspace that has decided on its own keeps them:
+/// cargo-deny reads the nearest file, and this one would be nearer.
+const LICENCES: &[(&str, &str)] = &[("deny.toml", include_str!("../templates/app/deny.toml"))];
 const COMPONENT_FILE: (&str, &str) = (
     "src/{{module}}.rs",
     include_str!("../templates/component/component.rs"),
@@ -38,7 +43,7 @@ const POLICY_FILE: (&str, &str) = (
     include_str!("../templates/component/policy.yaml"),
 );
 /// What routes an agent to the skill: `AGENTS.md` for agents that read it, and a `CLAUDE.md`
-/// that includes it. Written with the skill, so a workspace that already has one keeps its own.
+/// that includes it. Written beside the skill, unless one of them is there already.
 const ROUTERS: &[(&str, &str)] = &[
     ("AGENTS.md", include_str!("../templates/app/AGENTS.md")),
     ("CLAUDE.md", include_str!("../templates/app/CLAUDE.md")),
@@ -68,6 +73,8 @@ pub const SKILL: &[(&str, &str)] = &[
     skill_file!("references/state.md"),
     skill_file!("references/testing.md"),
     skill_file!("references/refusals.md"),
+    skill_file!("references/security.md"),
+    skill_file!("references/specs.md"),
     skill_file!("examples/Velocity.toml"),
     skill_file!("examples/src/main.rs"),
     skill_file!("examples/src/composition.rs"),
@@ -80,6 +87,9 @@ pub const SKILL: &[(&str, &str)] = &[
     skill_file!("examples/velocity/policies/task.complete.yaml"),
     skill_file!("examples/velocity/policies/task.edit.yaml"),
     skill_file!("examples/velocity/policies/task.verify.yaml"),
+    skill_file!("examples/velocity/specs/Mailer.yaml"),
+    skill_file!("examples/velocity/specs/Task.yaml"),
+    skill_file!("examples/velocity/specs/app.yaml"),
 ];
 
 /// The skill's files as paths under a project's root.
@@ -384,8 +394,10 @@ pub fn velocity_beside(parent: &Path) -> Option<String> {
         .then(|| found.display().to_string())
 }
 
+// kw: bootstrap boilerplate create project init
 /// Creates `<parent>/<name>/`: a project that builds, passes its tests and passes
-/// `cargo velocity check` as generated.
+/// `cargo velocity check` as generated. Inside a cargo workspace with no agent skill it also
+/// writes that, once, at the workspace's root.
 pub fn new_app(parent: &Path, name: &str, velocity: &Source) -> Result<Created, String> {
     let plain = |c: char| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_' || c == '-';
     if !name.starts_with(|c: char| c.is_ascii_lowercase()) || !name.chars().all(plain) {
@@ -409,24 +421,58 @@ pub fn new_app(parent: &Path, name: &str, velocity: &Source) -> Result<Created, 
     values.push(("name", name.to_owned()));
     values.push(("velocity", velocity.written()));
     let mut files = rendered(APP, &values)?;
-    files.extend(action.files(&[COMPONENT_FILE, POLICY_FILE])?);
-    // The skill is prose with its own braces, so it is copied as it is. A workspace that
-    // already has it needs no second copy.
-    let has_skill = workspace.as_ref().is_some_and(|workspace| {
-        workspace.join(SKILL_PATH).exists() || workspace.join("skills/velocity/SKILL.md").exists()
-    });
-    if !has_skill {
-        files.extend(rendered(ROUTERS, &values)?);
-        files.extend(skill_files());
+    if workspace.is_none() || deny_config(parent).is_none() {
+        files.extend(rendered(LICENCES, &values)?);
     }
+    files.extend(action.files(&[COMPONENT_FILE, POLICY_FILE])?);
     if root.exists() {
         return Err(format!(
             "{} already exists; nothing was written",
             root.display()
         ));
     }
-    let created = write_all(&root, &files)?;
-    let next = match &workspace {
+    // The skill is prose with its own braces, so it is copied as it is. A workspace has one
+    // copy at its root, which every project in it shares.
+    let keep = [
+        ("alone", workspace.is_none()),
+        ("workspace", workspace.is_some()),
+    ];
+    let mut shared = Vec::new();
+    let mut route = None;
+    match &workspace {
+        None => {
+            files.extend(rendered(ROUTERS, &values)?);
+            files.extend(skill_files());
+        }
+        Some(at) if at.join(SKILL_PATH).exists() => {}
+        Some(at) if at.join("skills/velocity/SKILL.md").exists() => {}
+        Some(at) => {
+            shared = skill_files();
+            match ROUTERS.iter().find(|(path, _)| at.join(path).exists()) {
+                Some((path, _)) => {
+                    route = Some(format!(
+                        "point {} at {SKILL_PATH}, so an agent reads it first",
+                        at.join(path).display()
+                    ));
+                }
+                None => {
+                    let name = at.file_name().unwrap_or_default().to_string_lossy();
+                    shared.extend(rendered(ROUTERS, &[("name", name.into_owned())])?);
+                }
+            }
+        }
+    }
+    for (_, text) in files.iter_mut().chain(&mut shared) {
+        if text.contains("velocity:if ") {
+            *text = sections(text, &keep);
+        }
+    }
+    let mut created = match &workspace {
+        Some(workspace) => write_all(workspace, &shared)?,
+        None => Vec::new(),
+    };
+    created.extend(write_all(&root, &files)?);
+    let mut next = match &workspace {
         Some(workspace) => {
             let here = fs::canonicalize(&root).map_err(|e| format!("{}: {e}", root.display()))?;
             let member = relative(workspace, &here);
@@ -446,11 +492,12 @@ pub fn new_app(parent: &Path, name: &str, velocity: &Source) -> Result<Created, 
             "cargo velocity check".into(),
         ],
     };
+    next.extend(route);
     Ok(Created { created, next })
 }
 
 /// The nearest directory at or above `start` whose `Cargo.toml` declares a workspace.
-fn workspace_above(start: &Path) -> Option<PathBuf> {
+pub fn workspace_above(start: &Path) -> Option<PathBuf> {
     let start = fs::canonicalize(start).ok()?;
     start.ancestors().find_map(|directory| {
         let manifest = fs::read_to_string(directory.join("Cargo.toml")).ok()?;
@@ -585,12 +632,13 @@ mod tests {
         let made = new_app(&parent, "demo-app", &velocity).expect("scaffold");
         assert_eq!(
             made.created.len(),
-            APP.len() + 2 + ROUTERS.len() + SKILL.len()
+            APP.len() + LICENCES.len() + 2 + ROUTERS.len() + SKILL.len()
         );
         let root = parent.join("demo-app");
         for file in [
             "Cargo.toml",
             "build.rs",
+            "deny.toml",
             ".gitignore",
             "Velocity.toml",
             "src/main.rs",
@@ -721,6 +769,87 @@ mod tests {
             made.next
         );
         fs::remove_dir_all(&workspace).expect("clean up");
+    }
+
+    #[test]
+    fn a_workspace_gets_one_copy_of_the_skill_at_its_root() {
+        let source = Source::Path("/velocity".into());
+        let workspace = fs::canonicalize(scratch("one-skill")).expect("canonical");
+        fs::write(workspace.join("Cargo.toml"), "[workspace]\nmembers = []\n").expect("write");
+        let first = new_app(&workspace, "first", &source).expect("new");
+        let second = new_app(&workspace, "second", &source).expect("new");
+        for file in [SKILL_PATH, "AGENTS.md", "CLAUDE.md"] {
+            let path = workspace.join(file).display().to_string();
+            assert!(first.created.contains(&path), "{file}");
+            for project in ["first", "second"] {
+                assert!(!workspace.join(project).join(file).exists(), "{file}");
+            }
+        }
+        assert!(second.created.iter().all(|path| path.contains("/second/")));
+
+        // What it says is true of a workspace, and every file it links to is there.
+        let agents = fs::read_to_string(workspace.join("AGENTS.md")).expect("routes");
+        assert!(agents.contains("--config=<application>/Velocity.toml"));
+        assert!(!agents.contains("velocity:"), "{agents}");
+        for link in agents.split("](").skip(1) {
+            let target = link.split(')').next().unwrap();
+            assert!(workspace.join(target).exists(), "{target}");
+        }
+        let readme = fs::read_to_string(workspace.join("first/README.md")).expect("read");
+        assert!(!readme.contains("AGENTS.md") && !readme.contains("velocity:if"));
+        fs::remove_dir_all(&workspace).expect("clean up");
+
+        // A workspace with its own AGENTS.md keeps it, and is told what to add.
+        fs::create_dir_all(&workspace).expect("create");
+        fs::write(workspace.join("Cargo.toml"), "[workspace]\nmembers = []\n").expect("write");
+        fs::write(workspace.join("AGENTS.md"), "ours").expect("write");
+        let made = new_app(&workspace, "first", &source).expect("new");
+        assert_eq!(
+            fs::read_to_string(workspace.join("AGENTS.md")).unwrap(),
+            "ours"
+        );
+        assert!(!workspace.join("CLAUDE.md").exists());
+        let last = made.next.last().unwrap();
+        assert!(
+            last.starts_with("point ") && last.contains(SKILL_PATH),
+            "{last}"
+        );
+        fs::remove_dir_all(&workspace).expect("clean up");
+
+        // On its own, a project has all three and no word of a workspace.
+        let parent = scratch("own-skill");
+        new_app(&parent, "alone", &source).expect("new");
+        let root = parent.join("alone");
+        let agents = fs::read_to_string(root.join("AGENTS.md")).expect("routes");
+        assert!(!agents.contains("velocity:") && !agents.contains("<application>"));
+        let readme = fs::read_to_string(root.join("README.md")).expect("read");
+        assert!(readme.contains("AGENTS.md") && !readme.contains("velocity:if"));
+        assert!(root.join(SKILL_PATH).exists());
+        fs::remove_dir_all(&parent).expect("clean up");
+    }
+
+    #[test]
+    fn a_new_app_starts_with_licences_unless_its_workspace_has_decided_on_some() {
+        let source = Source::Path("/velocity".into());
+        let parent = fs::canonicalize(scratch("licences")).expect("canonical");
+        new_app(&parent, "alone", &source).expect("new");
+        let file = fs::read_to_string(parent.join("alone/deny.toml")).expect("licences");
+        let file: toml::Value = toml::from_str(&file).expect("toml");
+        let allowed = file["licenses"]["allow"].as_array().expect("a list");
+        assert_eq!(allowed.len(), 4, "a longer list is a person's decision");
+        // The project's own crate has no licence yet. It is left out only while it is private.
+        assert_eq!(file["licenses"]["private"]["ignore"].as_bool(), Some(true));
+        let manifest = fs::read_to_string(parent.join("alone/Cargo.toml")).expect("manifest");
+        let manifest: toml::Value = toml::from_str(&manifest).expect("toml");
+        assert_eq!(manifest["package"]["publish"].as_bool(), Some(false));
+
+        fs::write(parent.join("Cargo.toml"), "[workspace]\nmembers = []\n").expect("write");
+        new_app(&parent, "undecided", &source).expect("new");
+        assert!(parent.join("undecided/deny.toml").exists());
+        fs::write(parent.join("deny.toml"), "").expect("write");
+        new_app(&parent, "member", &source).expect("new");
+        assert!(!parent.join("member/deny.toml").exists());
+        fs::remove_dir_all(&parent).expect("clean up");
     }
 
     #[test]

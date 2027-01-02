@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 346" role="img" aria-label="The same program run on three days. With the monitor in memory each run starts from nothing. With the one over a store the third run is denied, because the first two used the budget.">
+<style data-kit>
+svg{--bg:#04110a;--lift:#0a2115;--ink:#8be8ab;--hot:#d4ffe0;--dim:#58a877;--line:#235a3a;--glow:#3dff8855;--bad:#ff9a7a;background:var(--bg)}
+/* The drawing kit: the classes every SVG in a guide's art/ may use. */
+.art text,svg text{font-family:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:15px;fill:var(--ink)}
+svg .h{fill:var(--hot);font-weight:700}
+svg .big{font-size:20px}
+svg .d{fill:var(--dim)}
+svg .s{font-size:13px}
+svg .x{fill:var(--bad)}
+svg .m{text-anchor:middle}
+svg .e{text-anchor:end}
+svg .inv{fill:var(--bg);font-weight:700}
+svg .box{fill:var(--lift);stroke:var(--line);stroke-width:1.5}
+svg .hot{stroke:var(--ink);stroke-width:2;filter:drop-shadow(0 0 5px var(--glow))}
+svg .bad{stroke:var(--bad)}
+svg .fill{fill:var(--ink);stroke:none}
+svg .fillbad{fill:var(--bad);stroke:none}
+svg .dash{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:6 6}
+svg .l{fill:none;stroke:var(--dim);stroke-width:2}
+svg .lh{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg .lx{fill:none;stroke:var(--bad);stroke-width:2}
+svg .tip{fill:var(--dim)}
+svg .tiph{fill:var(--ink)}
+svg .tipx{fill:var(--bad)}
+svg .dot{fill:var(--hot);filter:drop-shadow(0 0 6px var(--ink))}
+svg .flow{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 10;stroke-linecap:round;animation:flow 1.2s linear infinite}
+svg .blink{animation:blink 1.6s steps(1) infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){svg .flow,svg .blink{animation:none}}
+</style>
+<text class="d m" x="340" y="34" xml:space="preserve">monday</text>
+<text class="d m" x="580" y="34" xml:space="preserve">tuesday</text>
+<text class="d m" x="820" y="34" xml:space="preserve">wednesday</text>
+<text class="h" x="30" y="82" xml:space="preserve">Local</text>
+<text class="s d" x="30" y="104" xml:space="preserve">in memory</text>
+<text class="h" x="30" y="232" xml:space="preserve">Store</text>
+<text class="s d" x="30" y="254" xml:space="preserve">in a directory</text>
+<rect class="box" x="230" y="54" width="220" height="92"/>
+<text class="s" x="246" y="82" xml:space="preserve">#1 mail.send.v1</text>
+<text class="s" x="246" y="102" xml:space="preserve">-&gt; applied</text>
+<text class="s d" x="246" y="128" xml:space="preserve">1 of 2 used</text>
+<text class="x m" x="460" y="106" xml:space="preserve">×</text>
+<rect class="box" x="470" y="54" width="220" height="92"/>
+<text class="s" x="486" y="82" xml:space="preserve">#1 mail.send.v1</text>
+<text class="s" x="486" y="102" xml:space="preserve">-&gt; applied</text>
+<text class="s d" x="486" y="128" xml:space="preserve">1 of 2 used</text>
+<text class="x m" x="700" y="106" xml:space="preserve">×</text>
+<rect class="box" x="710" y="54" width="220" height="92"/>
+<text class="s" x="726" y="82" xml:space="preserve">#1 mail.send.v1</text>
+<text class="s" x="726" y="102" xml:space="preserve">-&gt; applied</text>
+<text class="s d" x="726" y="128" xml:space="preserve">1 of 2 used</text>
+<rect class="box hot" x="230" y="204" width="700" height="92"/>
+<text class="s" x="246" y="232" xml:space="preserve">#1 mail.send.v1</text>
+<text class="s" x="246" y="252" xml:space="preserve">-&gt; applied</text>
+<text class="s d" x="246" y="278" xml:space="preserve">1 of 2 used</text>
+<text class="s" x="486" y="232" xml:space="preserve">#2 mail.send.v1</text>
+<text class="s" x="486" y="252" xml:space="preserve">-&gt; applied</text>
+<text class="s d" x="486" y="278" xml:space="preserve">2 of 2 used</text>
+<path class="flow" d="M374 242H446"/>
+<path class="tiph" d="M446 234l14 8-14 8z"/>
+<text class="s" x="726" y="232" xml:space="preserve">#3 mail.send.v1</text>
+<text class="s x" x="726" y="252" xml:space="preserve">-&gt; denied: Budget</text>
+<text class="s d" x="726" y="278" xml:space="preserve">2 of 2 used</text>
+<path class="flow" d="M614 242H686"/>
+<path class="tiph" d="M686 234l14 8-14 8z"/>
+<text class="s d m" x="580" y="324" xml:space="preserve">each run opens the same store and carries on from the last line</text>
+<text class="s x" x="450" y="176" xml:space="preserve">× the record ends with the run</text>
+</svg>

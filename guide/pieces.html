@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pieces - Velocity user guide</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="guide.css">
+<script>try{const t=localStorage.getItem('guide-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<div class="themes" role="radiogroup" aria-label="Theme" hidden><input type="radio" name="theme" value="amber" aria-label="amber" data-name="amber" style="--is:#ffa62b"><input type="radio" name="theme" value="green" aria-label="green" data-name="green" style="--is:#3ddc7f" checked><input type="radio" name="theme" value="ice" aria-label="ice" data-name="ice" style="--is:#3dc8ff"><input type="radio" name="theme" value="plasma" aria-label="plasma" data-name="plasma" style="--is:#ff5a2a"><input type="radio" name="theme" value="mono" aria-label="mono" data-name="mono" style="--is:#d3d7de"><input type="radio" name="theme" value="dracula" aria-label="dracula" data-name="dracula" style="--is:#ff79c6"><input type="radio" name="theme" value="nord" aria-label="nord" data-name="nord" style="--is:#88c0d0"><input type="radio" name="theme" value="gruvbox" aria-label="gruvbox" data-name="gruvbox" style="--is:#fabd2f"><input type="radio" name="theme" value="tokyo-night" aria-label="tokyo-night" data-name="tokyo-night" style="--is:#7aa2f7"><input type="radio" name="theme" value="catppuccin" aria-label="catppuccin" data-name="catppuccin" style="--is:#cba6f7"><input type="radio" name="theme" value="paper" aria-label="paper" data-name="paper" style="--is:#f7f4ea"><input type="radio" name="theme" value="solarized-light" aria-label="solarized-light" data-name="solarized-light" style="--is:#eee8d5"></div>
+<div class="wrap">
+<header id="top">
+<a class="home" href="index.html" aria-label="Velocity user guide"><svg viewBox="0 0 740 120" shape-rendering="crispEdges" aria-hidden="true"><path style="fill:color-mix(in srgb,var(--line) 25%,var(--bg))" d="M10 0h20v10h-20zM60 10h10v10h-10zM20 20h20v10h-20zM40 40h10v10h-10zM20 60h20v10h-20zM70 70h10v10h-10zM30 80h20v10h-20zM70 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 50%,var(--bg))" d="M30 0h20v10h-20zM70 10h10v10h-10zM40 20h10v10h-10zM50 40h10v10h-10zM70 50h10v10h-10zM40 60h20v10h-20zM80 70h10v10h-10zM50 80h20v10h-20zM80 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 75%,var(--bg))" d="M50 0h10v10h-10zM50 20h20v10h-20zM90 30h10v10h-10zM60 40h20v10h-20zM80 50h10v10h-10zM60 60h10v10h-10zM70 80h10v10h-10zM90 90h10v10h-10z"/>
+<path style="fill:var(--line)" d="M60 0h20v10h-20zM80 10h10v10h-10zM70 20h10v10h-10zM80 40h10v10h-10zM90 50h10v10h-10zM70 60h20v10h-20zM90 70h10v10h-10zM80 80h20v10h-20zM100 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 25%,var(--line))" d="M80 0h20v10h-20zM90 10h10v10h-10zM80 20h20v10h-20zM90 40h10v10h-10zM90 60h20v10h-20zM100 70h10v10h-10zM100 80h20v10h-20zM110 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 50%,var(--line))" d="M100 0h10v10h-10zM100 10h10v10h-10zM100 20h10v10h-10zM100 30h10v10h-10zM100 40h10v10h-10zM100 50h10v10h-10zM110 60h10v10h-10zM110 70h10v10h-10zM120 80h10v10h-10zM120 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 50%,var(--dim))" d="M110 0h20v10h-20zM170 0h10v10h-10zM110 10h20v10h-20zM170 10h10v10h-10zM110 20h20v10h-20zM170 20h10v10h-10zM110 30h20v10h-20zM170 30h10v10h-10zM110 40h20v10h-20zM170 40h10v10h-10zM110 50h20v10h-20zM170 50h10v10h-10zM120 60h20v10h-20zM160 60h20v10h-20zM120 70h20v10h-20zM160 70h20v10h-20zM130 80h40v10h-40zM130 90h40v10h-40z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 75%,var(--dim))" d="M180 0h10v10h-10zM200 0h70v10h-70zM280 0h20v10h-20zM180 10h10v10h-10zM200 10h70v10h-70zM280 10h20v10h-20zM180 20h10v10h-10zM200 20h20v10h-20zM280 20h20v10h-20zM180 30h10v10h-10zM200 30h20v10h-20zM280 30h20v10h-20zM180 40h10v10h-10zM200 40h50v10h-50zM280 40h20v10h-20zM180 50h10v10h-10zM200 50h50v10h-50zM280 50h20v10h-20zM200 60h20v10h-20zM280 60h20v10h-20zM200 70h20v10h-20zM280 70h20v10h-20zM200 80h70v10h-70zM280 80h20v10h-20zM200 90h70v10h-70zM280 90h20v10h-20z"/>
+<path style="fill:var(--ink)" d="M370 0h60v10h-60zM370 10h60v10h-60zM360 20h20v10h-20zM420 20h10v10h-10zM360 30h20v10h-20zM420 30h10v10h-10zM360 40h20v10h-20zM420 40h10v10h-10zM360 50h20v10h-20zM420 50h10v10h-10zM360 60h20v10h-20zM420 60h10v10h-10zM360 70h20v10h-20zM420 70h10v10h-10zM300 80h50v10h-50zM370 80h60v10h-60zM300 90h50v10h-50zM370 90h60v10h-60z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 33%,var(--ink))" d="M460 0h60v10h-60zM530 0h20v10h-20zM460 10h60v10h-60zM530 10h20v10h-20zM430 20h10v10h-10zM450 20h20v10h-20zM530 20h20v10h-20zM430 30h10v10h-10zM450 30h20v10h-20zM530 30h20v10h-20zM430 40h10v10h-10zM450 40h20v10h-20zM530 40h20v10h-20zM430 50h10v10h-10zM450 50h20v10h-20zM530 50h20v10h-20zM430 60h10v10h-10zM450 60h20v10h-20zM530 60h20v10h-20zM430 70h10v10h-10zM450 70h20v10h-20zM530 70h20v10h-20zM460 80h60v10h-60zM530 80h20v10h-20zM460 90h60v10h-60zM530 90h20v10h-20z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 67%,var(--ink))" d="M560 0h80v10h-80zM650 0h20v10h-20zM560 10h80v10h-80zM650 10h20v10h-20zM590 20h20v10h-20zM660 20h20v10h-20zM590 30h20v10h-20zM660 30h20v10h-20zM590 40h20v10h-20zM670 40h10v10h-10zM590 50h20v10h-20zM670 50h10v10h-10zM590 60h20v10h-20zM590 70h20v10h-20zM590 80h20v10h-20zM590 90h20v10h-20z"/>
+<path style="fill:var(--hot)" d="M710 0h20v10h-20zM710 10h20v10h-20zM700 20h20v10h-20zM700 30h20v10h-20zM680 40h30v10h-30zM680 50h30v10h-30zM680 60h20v10h-20zM680 70h20v10h-20zM680 80h20v10h-20zM680 90h20v10h-20z"/>
+<path style="fill:none;stroke:color-mix(in srgb,var(--dim) 25%,var(--line));stroke-width:1.5" d="M130 6H137V20M130 14H133V20M190 6H197V20M190 14H193V20M270 6H277V20M270 14H273V20M300 6H307V20M300 14H303V20M430 6H437V20M430 14H433V20M520 6H527V20M520 14H523V20M550 6H557V20M550 14H553V20M640 6H647V20M640 14H643V20M670 6H677V20M670 14H673V20M730 6H737V20M730 14H733V20M133 20v20M137 20v20M193 20v20M197 20v20M230 26H223V40M230 34H227V40M230 26h10M230 34h10M240 26h10M240 34h10M250 26h10M250 34h10M260 26h10M260 34h10M270 34H277V20M270 26H273V20M303 20v20M307 20v20M390 26H383V40M390 34H387V40M390 26h10M390 34h10M400 26h10M400 34h10M410 26h10M410 34h10M440 26H447V40M440 34H443V40M480 26H473V40M480 34H477V40M480 26h10M480 34h10M490 26h10M490 34h10M500 26h10M500 34h10M510 26h10M510 34h10M520 34H527V20M520 26H523V20M553 20v20M557 20v20M570 34H563V20M570 26H567V20M570 26h10M570 34h10M580 26h10M580 34h10M620 26H613V40M620 34H617V40M620 26h10M620 34h10M630 26h10M630 34h10M640 34H647V20M640 26H643V20M660 34H653V20M660 26H657V20M680 26H687V40M680 34H683V40M730 26H723V40M730 34H727V40M730 34H737V20M730 26H733V20M133 40v20M137 40v20M193 40v20M197 40v20M250 46H257V60M250 54H253V60M303 40v20M307 40v20M383 40v20M387 40v20M443 40v20M447 40v20M473 40v20M477 40v20M553 40v20M557 40v20M613 40v20M617 40v20M670 54H663V40M670 46H667V40M720 46H713V60M720 54H717V60M720 54H727V40M720 46H723V40M140 66H147V80M140 74H143V80M190 66H183V80M190 74H187V80M190 74H197V60M190 66H193V60M230 66H223V80M230 74H227V80M230 66h10M230 74h10M240 66h10M240 74h10M250 74H257V60M250 66H253V60M303 60v20M307 60v20M383 60v20M387 60v20M443 60v20M447 60v20M473 60v20M477 60v20M553 60v20M557 60v20M613 60v20M617 60v20M680 74H673V60M680 66H677V60M710 66H703V80M710 74H707V80M710 74H717V60M710 66H713V60M180 86H173V100M180 94H177V100M180 94H187V80M180 86H183V80M270 86H277V100M270 94H273V100M350 86H357V100M350 94H353V100M370 94H363V80M370 86H367V80M440 86H433V100M440 94H437V100M440 94H447V80M440 86H443V80M460 94H453V80M460 86H457V80M520 86H527V100M520 94H523V100M553 80v20M557 80v20M613 80v20M617 80v20M703 80v20M707 80v20M140 114H133V100M140 106H137V100M140 106h10M140 114h10M150 106h10M150 114h10M160 106h10M160 114h10M170 114H177V100M170 106H173V100M210 114H203V100M210 106H207V100M210 106h10M210 114h10M220 106h10M220 114h10M230 106h10M230 114h10M240 106h10M240 114h10M250 106h10M250 114h10M260 106h10M260 114h10M270 114H277V100M270 106H273V100M290 114H283V100M290 106H287V100M290 106h10M290 114h10M300 106h10M300 114h10M310 106h10M310 114h10M320 106h10M320 114h10M330 106h10M330 114h10M340 106h10M340 114h10M350 114H357V100M350 106H353V100M380 114H373V100M380 106H377V100M380 106h10M380 114h10M390 106h10M390 114h10M400 106h10M400 114h10M410 106h10M410 114h10M420 106h10M420 114h10M430 114H437V100M430 106H433V100M470 114H463V100M470 106H467V100M470 106h10M470 114h10M480 106h10M480 114h10M490 106h10M490 114h10M500 106h10M500 114h10M510 106h10M510 114h10M520 114H527V100M520 106H523V100M540 114H533V100M540 106H537V100M540 106h10M540 114h10M550 114H557V100M550 106H553V100M600 114H593V100M600 106H597V100M600 106h10M600 114h10M610 114H617V100M610 106H613V100M690 114H683V100M690 106H687V100M690 106h10M690 114h10M700 114H707V100M700 106H703V100"/></svg></a><p class="part">Ideas</p><h1>Pieces<i></i></h1>
+<p>A Velocity program is ordinary Rust with five kinds of piece in it: ports, bindings, components, transitions and a composition. This page builds one small program from all five, says why each is there, and shows how the same code runs with a fake in a test and with the real thing in production. After it you can read any Velocity program and say where its effects are.</p>
+<p>The program sends a letter. Each block below is part of a file, and <a href="#run-it-yourself">the end of the page</a> has the rest, so you can run it.</p>
+</header>
+<div class="cols">
+<nav aria-label="Guide"><label>Search<input type="search" placeholder="type / to search" autocomplete="off"></label><div class="found" hidden></div><div class="tree"><h3>Start</h3><ol><li><a href="index.html">Velocity user guide</a></li><li><a href="install.html">Install and create a project</a></li><li><a href="first-program.html">Your first program</a></li><li><a href="change-and-accept.html">Change it, and accept what it does</a></li><li><a href="with-an-agent.html">Work with an agent</a></li><li><a href="walkthrough.html">Walk through a real app</a></li></ol><h3>Ideas</h3><ol><li><a href="monitor.html">The monitor</a></li><li><a href="pieces.html" aria-current=page>Pieces</a><ol><li><a href="#port-what-you-need-from-outside">Port: what you need from outside</a></li><li><a href="#component-who-may-use-it">Component: who may use it</a></li><li><a href="#binding-what-is-really-there">Binding: what is really there</a></li><li><a href="#composition-what-is-plugged-into-what">Composition: what is plugged into what</a></li><li><a href="#one-component-several-bindings">One component, several bindings</a></li><li><a href="#what-the-compiler-holds-you-to">What the compiler holds you to</a></li><li><a href="#run-it-yourself">Run it yourself</a></li></ol></li><li><a href="policies.html">Policies</a></li><li><a href="traces.html">Traces</a></li><li><a href="checking.html">Checking</a></li><li><a href="state.html">State contracts</a></li><li><a href="rules-between-components.html">Rules between components</a></li><li><a href="store.html">The store</a></li><li><a href="modules.html">Module boundaries</a></li><li><a href="specs.html">Specs</a></li></ol><h3>How to</h3><ol><li><a href="use-a-crate.html">Use a crate</a></li><li><a href="test-it.html">Test it</a></li><li><a href="keep-state.html">Keep state in a component</a></li><li><a href="stream-and-cancel.html">Stream and cancel</a></li><li><a href="investigate.html">Investigate</a></li><li><a href="review-and-approve.html">Review and approve</a></li><li><a href="recover.html">Recover</a></li><li><a href="go-to-production.html">Go to production</a></li><li><a href="write-a-spec.html">Write a spec</a></li><li><a href="release.html">Release</a></li></ol><h3>Look up</h3><ol><li><a href="commands.html">Commands</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="policy-files.html">Policy files</a></li><li><a href="attributes.html">Attributes</a></li><li><a href="check-report.html">Check report</a></li><li><a href="refusals.html">Refusals</a></li><li><a href="glossary.html">Glossary</a></li></ol></div></nav>
+<main>
+<section id="port-what-you-need-from-outside">
+<h2>Port: what you need from outside</h2>
+<p>A <b>port</b> is a trait for one thing the program needs from the outside world. It says what you want in your own words, not how it is done:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code><span class="c">//! `Mailer`: one governed action, `mail.send.v1`.</span>
+
+use std::path::PathBuf;
+use velocity::{binding, component};
+
+pub const PORT: &amp;str = <span class="s">"mail.out"</span>;
+pub const SEND: &amp;str = <span class="s">"mail.send.v1"</span>;
+
+<span class="c">/// The port: what this program needs from the outside world.</span>
+pub trait Mail {
+    fn send(&amp;self, to: &amp;str, text: &amp;str) -&gt; Result&lt;String, String&gt;;
+}</code></pre></div>
+<p>A port and a transition each have a name that appears in policies and records. Each name is a constant, so a misspelt one does not compile. The <code class=nb>.v1</code> at the end belongs to the transition's name: when an action comes to mean something else, it becomes <code class=nb>mail.send.v2</code>.</p>
+<p>Keep a port narrow. <code>send(to, text)</code> can be faked in one line and read in a record. A port that hands out a whole mail library can do neither.</p>
+</section>
+<section id="component-who-may-use-it">
+<h2>Component: who may use it</h2>
+<p>A <b>component</b> is a struct that holds ports. Its <b>transitions</b> are the methods that use them:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code><span class="c">/// The component: it holds something that can send mail, whatever that is.</span>
+#[component]
+pub struct Mailer&lt;M&gt; {
+    #[port(PORT)]
+    pub mail: M,
+}
+
+#[component]
+impl&lt;M: Mail&gt; Mailer&lt;M&gt; {
+    <span class="c">/// The transition: the only code that may call the port.</span>
+    #[transition(id = SEND, port = PORT)]
+    pub fn send(&amp;self, to: String, text: String) -&gt; Result&lt;String, String&gt; {
+        self.mail.send(&amp;to, &amp;text)
+    }
+}</code></pre></div>
+<p><code class=nb>M</code> is a type the component does not choose. It says only "whatever I am given can send mail". That is how the outside world is swapped later without touching this code.</p>
+<p>The method you wrote is not quite the one callers get. <code class=nb>#[transition]</code> wraps it:</p>
+<figure><div class="art" tabindex="0" role="group" aria-label="A cut through the method callers get: note the input, ask the monitor, run your body, record it and return a receipt"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 452" role="img" aria-label="A cut through the method callers get. The arguments are noted, the monitor decides, your body runs inside it, and a receipt comes out. A refusal leaves before your body.">
+<text class="d" x="30" y="34" xml:space="preserve">what a caller calls</text>
+<rect class="box hot" x="30" y="48" width="900" height="338"/>
+<text class="h" x="50" y="78" xml:space="preserve">mailer.send(</text>
+<text x="167" y="78" xml:space="preserve">monitor, &amp;call, </text>
+<text class="h" x="311" y="78" xml:space="preserve">to, text)</text>
+<text class="s d e" x="912" y="78" xml:space="preserve">added for you: monitor, invocation</text>
+<rect class="box" x="50" y="110" width="210" height="240"/>
+<text class="h" x="70" y="140" xml:space="preserve">1  note the input</text>
+<text class="s" x="70" y="170" xml:space="preserve">to and text, by name:</text>
+<text class="s" x="70" y="200" xml:space="preserve">{"text":"Hello",</text>
+<text class="s" x="70" y="218" xml:space="preserve"> "to":"ada@...</text>
+<text class="s" x="70" y="236" xml:space="preserve">      example.test"}</text>
+<text class="s d" x="70" y="280" xml:space="preserve">So each parameter is a</text>
+<text class="s d" x="70" y="298" xml:space="preserve">plain name with a type</text>
+<text class="s d" x="70" y="316" xml:space="preserve">that can be written</text>
+<text class="s d" x="70" y="334" xml:space="preserve">as JSON.</text>
+<path class="flow" d="M262 230H296"/>
+<path class="tiph" d="M298 222l14 8-14 8z"/>
+<rect class="box hot" x="314" y="110" width="180" height="240"/>
+<text class="h" x="334" y="140" xml:space="preserve">2  monitor</text>
+<text class="s" x="334" y="170" xml:space="preserve">nine questions</text>
+<text class="s d" x="334" y="200" xml:space="preserve">id</text>
+<text class="s" x="334" y="220" xml:space="preserve">mail.send.v1</text>
+<text class="s d" x="334" y="246" xml:space="preserve">port</text>
+<text class="s" x="334" y="266" xml:space="preserve">mail.out</text>
+<text class="s d" x="334" y="292" xml:space="preserve">policy, capability</text>
+<text class="s" x="334" y="312" xml:space="preserve">mail.send</text>
+<path class="flow" d="M496 230H530"/>
+<path class="tiph" d="M532 222l14 8-14 8z"/>
+<rect class="box" x="548" y="110" width="362" height="136"/>
+<text class="h" x="568" y="140" xml:space="preserve">3  the body you wrote</text>
+<text x="568" y="172" xml:space="preserve">self.mail.send(&amp;to, &amp;text)</text>
+<text class="s d" x="568" y="202" xml:space="preserve">The port is open here</text>
+<text class="s d" x="568" y="220" xml:space="preserve">and nowhere else.</text>
+<path class="flow" d="M730 248V276"/>
+<path class="tiph" d="M722 276l8 14 8-14z"/>
+<rect class="box" x="548" y="292" width="362" height="58"/>
+<text class="h" x="568" y="316" xml:space="preserve">4  record it, hand back a receipt</text>
+<text class="s" x="568" y="338" xml:space="preserve">Result&lt;TransitionReceipt&lt;String&gt;, ..&gt;</text>
+<path class="lx" d="M404 352V406"/>
+<path class="tipx" d="M396 406l8 14 8-14z"/>
+<text class="s x m" x="404" y="440" xml:space="preserve">denied: the body never ran</text>
+<path class="lh" d="M730 352V406"/>
+<path class="tiph" d="M722 406l8 14 8-14z"/>
+<text class="s m" x="730" y="440" xml:space="preserve">receipt.output is what your body returned</text>
+<circle class="dot" r="6"><animateMotion dur="1.8s" repeatCount="indefinite" path="M262 230H300"/></circle>
+<circle class="dot" r="6"><animateMotion dur="1.8s" repeatCount="indefinite" path="M496 230H534"/></circle>
+</svg></div><figcaption>Your body is step 3. It cannot be reached without step 2, because there is no other way in.</figcaption></figure>
+<p>So a caller passes two more arguments: the <a href="monitor.html">monitor</a>, and an <b>invocation</b>, which is what one call carries with it, such as its approval. A session makes the invocation. Instead of the bare output the caller gets a <b>receipt</b>, which holds the output and where the call is in the record:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>let call = session.invocation(monitor, <span class="s">"send"</span>).approved_by(<span class="s">"editor"</span>);
+let receipt = mailer
+    .send(monitor, &amp;call, <span class="s">"ada@example.test"</span>.into(), <span class="s">"Hello"</span>.into())
+    .expect(<span class="s">"allowed"</span>);
+assert_eq!(receipt.output, <span class="s">"queued for ada@example.test"</span>);</code></pre></div>
+<p>Put in a transition only what touches the outside. Working out the text of the letter, checking an address and choosing a template are plain functions and need none of this.</p>
+</section>
+<section id="binding-what-is-really-there">
+<h2>Binding: what is really there</h2>
+<p>A <b>binding</b> is an implementation of a port. There are at least two, a real one and one for tests:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code><span class="c">/// The binding the program uses: each letter becomes a file in a folder.</span>
+#[binding(port = PORT, mode = <span class="s">"production"</span>)]
+pub struct FolderMail {
+    pub folder: PathBuf,
+}
+
+#[binding]
+impl Mail for FolderMail {
+    fn send(&amp;self, to: &amp;str, text: &amp;str) -&gt; Result&lt;String, String&gt; {
+        std::fs::create_dir_all(&amp;self.folder).map_err(|e| e.to_string())?;
+        let file = self.folder.join(format!(<span class="s">"{to}.txt"</span>));
+        std::fs::write(file, text).map_err(|e| e.to_string())?;
+        Ok(format!(<span class="s">"written for {to}"</span>))
+    }
+}
+
+<span class="c">/// The binding the tests use: it touches nothing.</span>
+#[binding(port = PORT, mode = <span class="s">"fake"</span>)]
+pub struct FakeMail;
+
+#[binding]
+impl Mail for FakeMail {
+    fn send(&amp;self, to: &amp;str, _text: &amp;str) -&gt; Result&lt;String, String&gt; {
+        Ok(format!(<span class="s">"queued for {to}"</span>))
+    }
+}</code></pre></div>
+<p><code class=nb>#[binding]</code> appears twice for each. On the struct it records which port this is for and what kind of binding it is. On the <code class=nb>impl</code> it puts a check in front of every method, so the method panics unless the monitor is running a transition on that port.</p>
+<p>A binding is the one place where <code class=nb>std::fs</code>, a network client or any other crate belongs. Velocity ships no bindings of its own: <a href="use-a-crate.html">Use a crate</a> shows how to wrap one. You do not have to write the fakes either, see <a href="test-it.html">Test it</a>.</p>
+</section>
+<section id="composition-what-is-plugged-into-what">
+<h2>Composition: what is plugged into what</h2>
+<p>The <b>composition</b> lists the components and the binding each one uses. It is the whole application on one screen:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code><span class="c">//! Which components the application has, and which binding each port uses.</span>
+
+use crate::mailer::{FakeMail, FolderMail, Mailer};
+use velocity::{CompositionDescriptor, Policy};
+
+<span class="c">/// What the tests run against, and what `cargo velocity check` follows.</span>
+#[velocity::composition]
+#[allow(dead_code)]
+pub fn composition() -&gt; CompositionDescriptor {
+    CompositionDescriptor::new(<span class="s">"mailroom"</span>, &amp;policies()).with::&lt;Mailer&lt;FakeMail&gt;&gt;()
+}
+
+<span class="c">/// What the program runs with.</span>
+pub fn production() -&gt; CompositionDescriptor {
+    CompositionDescriptor::new(<span class="s">"mailroom"</span>, &amp;policies()).with::&lt;Mailer&lt;FolderMail&gt;&gt;()
+}
+
+<span class="c">/// Every policy file in `velocity/policies/`.</span>
+pub fn policies() -&gt; Vec&lt;Policy&gt; {
+    velocity::policies!()
+}</code></pre></div>
+<p><code>Mailer&lt;FakeMail&gt;</code> names a component and its binding in one type, so that line is all the wiring there is. The monitor is built from a composition and refuses what is not in it. Because a composition is plain data, a tool can read it too. This is part of what <code>cargo velocity describe component Mailer</code> prints:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">...
+</span><span class="w" style="--n:6">      "implementation": "FakeMail",
+</span><span class="w" style="--n:6">      "lifecycle": "Transient",
+</span><span class="w" style="--n:6">      "mode": "Fake",
+</span><span class="w" style="--n:6">      "port": "mail.out",
+</span><span class="w">...</span></code></pre></div>
+<p>It also holds a hash of every policy and the <a href="rules-between-components.html">rules between components</a>, so a change to any of them shows up as a change to the composition.</p>
+</section>
+<section id="one-component-several-bindings">
+<h2>One component, several bindings</h2>
+<figure><div class="art" tabindex="0" role="group" aria-label="The component Mailer has a socket, the port. Three bindings are plugs that fit it and a fourth, made for another port, does not"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-label="The component Mailer as a device with a socket, the port mail.out. Three bindings are plugs of the right shape: a fake, a replay and the real one. A binding of another port has another shape and does not fit.">
+<text class="d" x="30" y="36" xml:space="preserve">a component</text>
+<text class="d" x="600" y="36" xml:space="preserve">bindings</text>
+<rect class="box hot" x="30" y="56" width="310" height="290"/>
+<text class="h big" x="54" y="92" xml:space="preserve">Mailer&lt;M&gt;</text>
+<text class="s" x="54" y="118" xml:space="preserve">#[port(PORT)] mail: M</text>
+<rect class="box" x="54" y="142" width="216" height="84"/>
+<text class="s d" x="70" y="170" xml:space="preserve">the transition</text>
+<text class="h" x="70" y="194" xml:space="preserve">send(to, text)</text>
+<text class="s" x="70" y="214" xml:space="preserve">calls self.mail</text>
+<text class="s" x="54" y="262" xml:space="preserve">It knows the trait Mail.</text>
+<text class="s" x="54" y="282" xml:space="preserve">It does not know what is</text>
+<text class="s" x="54" y="302" xml:space="preserve">behind it.</text>
+<rect x="306" y="164" width="36" height="12" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+<rect x="306" y="188" width="36" height="12" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+<text class="s d" x="356" y="226" xml:space="preserve">port</text>
+<text class="h" x="356" y="246" xml:space="preserve">mail.out</text>
+<rect class="box hot" x="600" y="56" width="330" height="66"/>
+<text class="h" x="618" y="84" xml:space="preserve">FakeMail</text>
+<text class="s e d" x="912" y="84" xml:space="preserve">fake</text>
+<text class="s" x="618" y="106" xml:space="preserve">answers, touches nothing</text>
+<rect x="574" y="71" width="26" height="12" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+<rect x="574" y="95" width="26" height="12" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+<rect class="box" x="600" y="134" width="330" height="66"/>
+<text class="h" x="618" y="162" xml:space="preserve">ReplayMail</text>
+<text class="s e d" x="912" y="162" xml:space="preserve">replay</text>
+<text class="s" x="618" y="184" xml:space="preserve">answers only the calls it expects</text>
+<rect x="574" y="149" width="26" height="12" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+<rect x="574" y="173" width="26" height="12" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+<rect class="box" x="600" y="212" width="330" height="66"/>
+<text class="h" x="618" y="240" xml:space="preserve">FolderMail</text>
+<text class="s e d" x="912" y="240" xml:space="preserve">production</text>
+<text class="s" x="618" y="262" xml:space="preserve">writes the letter to a folder</text>
+<rect x="574" y="227" width="26" height="12" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+<rect x="574" y="251" width="26" height="12" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+<rect class="box bad" x="600" y="290" width="330" height="66"/>
+<text class="x" x="618" y="318" xml:space="preserve">FakeLetters</text>
+<text class="s e x" x="912" y="318" xml:space="preserve">fake</text>
+<text class="s x" x="618" y="340" xml:space="preserve">made for the port letter.file</text>
+<path d="M600 305l-26 18 26 18z" fill="var(--bg)" stroke="var(--bad)" stroke-width="2"/>
+<path class="flow" d="M570 89H520C470 89 450 182 400 182H346"/>
+<path class="dash" d="M570 167H540"/>
+<path class="dash" d="M570 245H540"/>
+<path class="lx" d="M541 316l14 14M555 316l-14 14" style="stroke-width:3"/>
+<text class="s x" x="354" y="328" xml:space="preserve">does not compile</text>
+<rect class="box" x="30" y="374" width="900" height="72"/>
+<text class="d" x="48" y="402" xml:space="preserve">tests</text>
+<text class="s" x="130" y="402" xml:space="preserve">CompositionDescriptor::new("mailroom", &amp;policies()).with::&lt;Mailer&lt;FakeMail&gt;&gt;()</text>
+<text class="d" x="48" y="430" xml:space="preserve">program</text>
+<text class="s" x="130" y="430" xml:space="preserve">CompositionDescriptor::new("mailroom", &amp;policies()).with::&lt;Mailer&lt;FolderMail&gt;&gt;()</text>
+<circle class="dot" r="6"><animateMotion dur="3s" repeatCount="indefinite" path="M570 89H520C470 89 450 182 400 182H346"/></circle>
+</svg></div><figcaption>The component is the same in a test and in production. Only the plug changes, and the composition says which one is in.</figcaption></figure>
+<p>This is <b>dependency injection</b>: a piece is given what it needs instead of fetching it. In Velocity the type parameter does the work, when the program is compiled. There is no container and no registry to ask at run time.</p>
+<p>It buys a test that runs all your own code. In the test only the last step is different, so the transition, the policy and the record are the ones production uses. What the test does not run is <code class=nb>FolderMail</code>. A pass says nothing about it, which is why <a href="go-to-production.html">Go to production</a> has you try it separately.</p>
+<aside class="warning"><p><b>Warning:</b> The monitor knows the binding from the composition, not from the value you hand it. Give <code>Mailer { mail: FolderMail { .. } }</code> to a monitor built from <code class=nb>composition()</code> and the letter is written to disk while the record says <code>[FakeMail Fake]</code>. The compiler does not notice, because both are valid on their own.</p></aside>
+<p>Where a program builds its monitor by hand, one generic function rules that mistake out, since <code class=nb>M</code> is the same type in both places:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code><span class="c">/// The monitor and the component, made for the same binding.</span>
+fn start&lt;M: mailer::Mail + velocity::Binding&gt;(
+    mail: M,
+) -&gt; (LocalTransitionMonitor, mailer::Mailer&lt;M&gt;) {
+    let wired = velocity::CompositionDescriptor::new(<span class="s">"mailroom"</span>, &amp;composition::policies())
+        .with::&lt;mailer::Mailer&lt;M&gt;&gt;();
+    let monitor = LocalTransitionMonitor::new(&amp;wired, composition::policies())
+        .expect(<span class="s">"valid composition and policies"</span>);
+    (monitor, mailer::Mailer { mail })
+}</code></pre></div>
+</section>
+<section id="what-the-compiler-holds-you-to">
+<h2>What the compiler holds you to</h2>
+<p>Many wiring mistakes do not get as far as a test:</p>
+<table><thead><tr><th scope="col">Mistake</th><th scope="col">What you see</th></tr></thead><tbody><tr><td data-l="Mistake">a binding whose <code class=nb>impl</code> is not marked</td><td data-l="What you see">an error that ends: the impl of its port trait is not marked <code class=nb>#[binding]</code></td></tr><tr><td data-l="Mistake">a binding plugged into another port</td><td data-l="What you see">the trait bound <code>FakeLetters: mailer::Mail</code> is not satisfied</td></tr><tr><td data-l="Mistake">a transition on a port the component does not hold</td><td data-l="What you see"><code>transition SEND uses port mail.owt, which Mailer&lt;M&gt; does not declare with <span class="nb">#[</span>port]</code>. It comes from <code>cargo build</code> and <code>cargo test</code>, not from <code>cargo check</code></td></tr><tr><td data-l="Mistake">a policy for a component nobody added</td><td data-l="What you see"><code>policy mail.send governs mail.send.v1, which no component declares</code>, from <code>cargo velocity check</code></td></tr></tbody></table>
+<p>The reverse of the last one, a transition with no policy, fails the check too. What no tool knows is an effect made with no port at all. <a href="checking.html#what-a-pass-does-not-show">Checking</a> says how much of that is caught.</p>
+</section>
+<section id="run-it-yourself">
+<h2>Run it yourself</h2>
+<ol><li>Create a project and remove the example in it:
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity new mailroom
+cd mailroom
+rm src/greeter.rs velocity/policies/greeting.send.yaml</code></pre></div></li><li>Put the blocks for the port, the component and the bindings in <code class=nb>src/mailer.rs</code>, and the composition in <code>src/composition.rs</code>. Add a test at the end of <code class=nb>src/mailer.rs</code>:
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>#[cfg(test)]
+mod tests {
+    use super::*;
+    use velocity::{LocalTransitionMonitor, Session};
+
+    #[velocity::test]
+    fn a_letter_is_sent(monitor: &amp;mut LocalTransitionMonitor, session: &amp;mut Session) {
+        let mailer = Mailer { mail: FakeMail };
+        let call = session.invocation(monitor, <span class="s">"send"</span>).approved_by(<span class="s">"editor"</span>);
+        let receipt = mailer
+            .send(monitor, &amp;call, <span class="s">"ada@example.test"</span>.into(), <span class="s">"Hello"</span>.into())
+            .expect(<span class="s">"allowed"</span>);
+        assert_eq!(receipt.output, <span class="s">"queued for ada@example.test"</span>);
+    }
+}</code></pre></div></li><li>Write the policy, <code>velocity/policies/mail.send.yaml</code>:
+<div class="code"><div class="bar"><span>yaml</span><button type="button">Copy</button></div><pre tabindex=0><code>version: v1
+policies:
+  - transition: mail.send.v1
+    requires:
+      approvals: [editor]</code></pre></div></li><li>In <code class=nb>Velocity.toml</code>, name what the tests cover:
+<div class="code"><div class="bar"><span>toml</span><button type="button">Copy</button></div><pre tabindex=0><code>[[tests]]
+id = <span class="s">"mailroom"</span>
+transition = <span class="s">"mail.send.v1"</span>
+binding = <span class="s">"Mailer.mail.out"</span>
+package = <span class="s">"mailroom"</span></code></pre></div></li><li>In <code class=nb>src/main.rs</code>, keep the <code><span class="nb">#![</span>cfg_attr(..)]</code> block at the top and replace the rest:
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>mod composition;
+mod mailer;
+
+use velocity::{LocalTransitionMonitor, Session};
+
+fn main() {
+    let mut monitor =
+        LocalTransitionMonitor::new(&amp;composition::production(), composition::policies())
+            .expect(<span class="s">"valid composition and policies"</span>);
+    let mut session = Session::new(<span class="s">"run"</span>, <span class="s">"mailroom@0.1.0"</span>);
+    let mailer = mailer::Mailer {
+        mail: mailer::FolderMail {
+            folder: <span class="s">"outbox"</span>.into(),
+        },
+    };
+
+    <span class="c">// Here a real program asks a person. This one takes a word on the command line.</span>
+    let mut call = session.invocation(&amp;monitor, <span class="s">"send"</span>);
+    if let Some(role) = std::env::args().nth(1) {
+        call = call.approved_by(role);
+    }
+    match mailer.send(
+        &amp;mut monitor,
+        &amp;call,
+        <span class="s">"ada@example.test"</span>.into(),
+        <span class="s">"Hello"</span>.into(),
+    ) {
+        Ok(receipt) =&gt; println!(<span class="s">"{}"</span>, receipt.output),
+        Err(error) =&gt; println!(<span class="s">"{error}"</span>),
+    }
+}</code></pre></div></li><li>Check it, then run it without an approval and with one:
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity check
+cargo run -q
+cargo run -q -- editor</code></pre></div>
+<p>The check ends with <code>verification=passed</code>. The two runs print:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">transition <span class="no">denied:</span> Approval
+</span><span class="w">written for ada@example.test</span></code></pre></div>
+<p>The second one leaves <code>outbox/ada@example.test.txt</code>.</p></li></ol>
+<p class=more><em>More: every argument these attributes take is in <a href="attributes.html">Attributes</a>. Next, what a policy can say: <a href="policies.html">Policies</a>.</em></p>
+</section>
+<div class="turn"><a rel="prev" href="monitor.html"><small>Before</small>The monitor</a><a rel="next" href="policies.html"><small>Next</small>Policies</a></div>
+</main>
+</div>
+</div>
+<div class="glass"></div>
+<footer><span id="at">Pieces</span><span id="pc"></span><a href="#top">Top</a></footer>
+<script src="search.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

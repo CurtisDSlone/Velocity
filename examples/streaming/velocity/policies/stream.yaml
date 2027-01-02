@@ -1,0 +1,11 @@
+version: v1
+policies:
+  - id: stream.run
+    transition: stream.run.v1
+    capabilities: [stream.run]
+    requires:
+      approvals: []
+    budgets:
+      requests:
+        limit: 1
+        window: run

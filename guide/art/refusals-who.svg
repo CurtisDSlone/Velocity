@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" role="img" aria-label="Five steps from the editor to a running program. At each one somebody else can say no, in words of its own, and more has already happened.">
+<style data-kit>
+svg{--bg:#04110a;--lift:#0a2115;--ink:#8be8ab;--hot:#d4ffe0;--dim:#58a877;--line:#235a3a;--glow:#3dff8855;--bad:#ff9a7a;background:var(--bg)}
+/* The drawing kit: the classes every SVG in a guide's art/ may use. */
+.art text,svg text{font-family:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:15px;fill:var(--ink)}
+svg .h{fill:var(--hot);font-weight:700}
+svg .big{font-size:20px}
+svg .d{fill:var(--dim)}
+svg .s{font-size:13px}
+svg .x{fill:var(--bad)}
+svg .m{text-anchor:middle}
+svg .e{text-anchor:end}
+svg .inv{fill:var(--bg);font-weight:700}
+svg .box{fill:var(--lift);stroke:var(--line);stroke-width:1.5}
+svg .hot{stroke:var(--ink);stroke-width:2;filter:drop-shadow(0 0 5px var(--glow))}
+svg .bad{stroke:var(--bad)}
+svg .fill{fill:var(--ink);stroke:none}
+svg .fillbad{fill:var(--bad);stroke:none}
+svg .dash{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:6 6}
+svg .l{fill:none;stroke:var(--dim);stroke-width:2}
+svg .lh{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg .lx{fill:none;stroke:var(--bad);stroke-width:2}
+svg .tip{fill:var(--dim)}
+svg .tiph{fill:var(--ink)}
+svg .tipx{fill:var(--bad)}
+svg .dot{fill:var(--hot);filter:drop-shadow(0 0 6px var(--ink))}
+svg .flow{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 10;stroke-linecap:round;animation:flow 1.2s linear infinite}
+svg .blink{animation:blink 1.6s steps(1) infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){svg .flow,svg .blink{animation:none}}
+</style>
+<rect class="box" x="30" y="30" width="612" height="104"/>
+<circle class="fill" cx="56" cy="58" r="15"/>
+<text class="m inv" x="56" y="63" xml:space="preserve">A</text>
+<text class="h" x="82" y="63" xml:space="preserve">The compiler</text>
+<text class="s d" x="262" y="63" xml:space="preserve">the macros read your code</text>
+<text class="x" x="48" y="96" xml:space="preserve">error: `id` must not be empty</text>
+<text class="s" x="48" y="120" xml:space="preserve">nothing was built</text>
+<path class="lh" d="M66 134V202H94"/>
+<path class="tiph" d="M88 195l13 7-13 7z"/>
+<rect class="box" x="102" y="154" width="612" height="104"/>
+<circle class="fill" cx="128" cy="182" r="15"/>
+<text class="m inv" x="128" y="187" xml:space="preserve">B</text>
+<text class="h" x="154" y="187" xml:space="preserve">The command line</text>
+<text class="s d" x="334" y="187" xml:space="preserve">exit 2, and the usage below it</text>
+<text class="x" x="120" y="220" xml:space="preserve">cargo-velocity: unknown command metrcs</text>
+<text class="s" x="120" y="244" xml:space="preserve">nothing was read or written</text>
+<path class="lh" d="M138 258V326H166"/>
+<path class="tiph" d="M160 319l13 7-13 7z"/>
+<rect class="box" x="174" y="278" width="612" height="104"/>
+<circle class="fill" cx="200" cy="306" r="15"/>
+<text class="m inv" x="200" y="311" xml:space="preserve">C</text>
+<text class="h" x="226" y="311" xml:space="preserve">The set-up</text>
+<text class="s d" x="406" y="311" xml:space="preserve">exit 1, one sentence, no report</text>
+<text class="x" x="192" y="344" xml:space="preserve">Velocity.toml: TOML parse error at line 36</text>
+<text class="s" x="192" y="368" xml:space="preserve">no test ran, no revision</text>
+<path class="lh" d="M210 382V450H238"/>
+<path class="tiph" d="M232 443l13 7-13 7z"/>
+<rect class="box" x="246" y="402" width="612" height="104"/>
+<circle class="fill" cx="272" cy="430" r="15"/>
+<text class="m inv" x="272" y="435" xml:space="preserve">D</text>
+<text class="h" x="298" y="435" xml:space="preserve">The report</text>
+<text class="s d" x="478" y="435" xml:space="preserve">exit 1, a list of things to do</text>
+<text class="x" x="264" y="468" xml:space="preserve">next: repair</text>
+<text class="s" x="264" y="492" xml:space="preserve">tests ran; a revision is stored</text>
+<path class="lh" d="M282 506V574H310"/>
+<path class="tiph" d="M304 567l13 7-13 7z"/>
+<rect class="box hot" x="318" y="526" width="612" height="104"/>
+<circle class="fill" cx="344" cy="554" r="15"/>
+<text class="m inv" x="344" y="559" xml:space="preserve">E</text>
+<text class="h" x="370" y="559" xml:space="preserve">The monitor</text>
+<text class="s d" x="550" y="559" xml:space="preserve">an Err in the running program</text>
+<text class="x" x="336" y="592" xml:space="preserve">transition denied: Budget</text>
+<text class="s" x="336" y="616" xml:space="preserve">your method did not run</text>
+<text class="d" x="672" y="62" xml:space="preserve">you save a file</text>
+<text class="d" x="744" y="186" xml:space="preserve">you ask for a check</text>
+<text class="d" x="30" y="580" xml:space="preserve">the program runs</text>
+<text class="s d" x="30" y="604" xml:space="preserve">further down, more</text>
+<text class="s d" x="30" y="622" xml:space="preserve">has already happened</text>
+<circle class="dot" r="6"><animateMotion dur="8s" begin="0s" repeatCount="indefinite" path="M66 134V202H102V258V326H174V382V450H246V506V574H318"/></circle>
+</svg>

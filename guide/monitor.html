@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The monitor - Velocity user guide</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="guide.css">
+<script>try{const t=localStorage.getItem('guide-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<div class="themes" role="radiogroup" aria-label="Theme" hidden><input type="radio" name="theme" value="amber" aria-label="amber" data-name="amber" style="--is:#ffa62b"><input type="radio" name="theme" value="green" aria-label="green" data-name="green" style="--is:#3ddc7f" checked><input type="radio" name="theme" value="ice" aria-label="ice" data-name="ice" style="--is:#3dc8ff"><input type="radio" name="theme" value="plasma" aria-label="plasma" data-name="plasma" style="--is:#ff5a2a"><input type="radio" name="theme" value="mono" aria-label="mono" data-name="mono" style="--is:#d3d7de"><input type="radio" name="theme" value="dracula" aria-label="dracula" data-name="dracula" style="--is:#ff79c6"><input type="radio" name="theme" value="nord" aria-label="nord" data-name="nord" style="--is:#88c0d0"><input type="radio" name="theme" value="gruvbox" aria-label="gruvbox" data-name="gruvbox" style="--is:#fabd2f"><input type="radio" name="theme" value="tokyo-night" aria-label="tokyo-night" data-name="tokyo-night" style="--is:#7aa2f7"><input type="radio" name="theme" value="catppuccin" aria-label="catppuccin" data-name="catppuccin" style="--is:#cba6f7"><input type="radio" name="theme" value="paper" aria-label="paper" data-name="paper" style="--is:#f7f4ea"><input type="radio" name="theme" value="solarized-light" aria-label="solarized-light" data-name="solarized-light" style="--is:#eee8d5"></div>
+<div class="wrap">
+<header id="top">
+<a class="home" href="index.html" aria-label="Velocity user guide"><svg viewBox="0 0 740 120" shape-rendering="crispEdges" aria-hidden="true"><path style="fill:color-mix(in srgb,var(--line) 25%,var(--bg))" d="M10 0h20v10h-20zM60 10h10v10h-10zM20 20h20v10h-20zM40 40h10v10h-10zM20 60h20v10h-20zM70 70h10v10h-10zM30 80h20v10h-20zM70 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 50%,var(--bg))" d="M30 0h20v10h-20zM70 10h10v10h-10zM40 20h10v10h-10zM50 40h10v10h-10zM70 50h10v10h-10zM40 60h20v10h-20zM80 70h10v10h-10zM50 80h20v10h-20zM80 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 75%,var(--bg))" d="M50 0h10v10h-10zM50 20h20v10h-20zM90 30h10v10h-10zM60 40h20v10h-20zM80 50h10v10h-10zM60 60h10v10h-10zM70 80h10v10h-10zM90 90h10v10h-10z"/>
+<path style="fill:var(--line)" d="M60 0h20v10h-20zM80 10h10v10h-10zM70 20h10v10h-10zM80 40h10v10h-10zM90 50h10v10h-10zM70 60h20v10h-20zM90 70h10v10h-10zM80 80h20v10h-20zM100 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 25%,var(--line))" d="M80 0h20v10h-20zM90 10h10v10h-10zM80 20h20v10h-20zM90 40h10v10h-10zM90 60h20v10h-20zM100 70h10v10h-10zM100 80h20v10h-20zM110 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 50%,var(--line))" d="M100 0h10v10h-10zM100 10h10v10h-10zM100 20h10v10h-10zM100 30h10v10h-10zM100 40h10v10h-10zM100 50h10v10h-10zM110 60h10v10h-10zM110 70h10v10h-10zM120 80h10v10h-10zM120 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 50%,var(--dim))" d="M110 0h20v10h-20zM170 0h10v10h-10zM110 10h20v10h-20zM170 10h10v10h-10zM110 20h20v10h-20zM170 20h10v10h-10zM110 30h20v10h-20zM170 30h10v10h-10zM110 40h20v10h-20zM170 40h10v10h-10zM110 50h20v10h-20zM170 50h10v10h-10zM120 60h20v10h-20zM160 60h20v10h-20zM120 70h20v10h-20zM160 70h20v10h-20zM130 80h40v10h-40zM130 90h40v10h-40z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 75%,var(--dim))" d="M180 0h10v10h-10zM200 0h70v10h-70zM280 0h20v10h-20zM180 10h10v10h-10zM200 10h70v10h-70zM280 10h20v10h-20zM180 20h10v10h-10zM200 20h20v10h-20zM280 20h20v10h-20zM180 30h10v10h-10zM200 30h20v10h-20zM280 30h20v10h-20zM180 40h10v10h-10zM200 40h50v10h-50zM280 40h20v10h-20zM180 50h10v10h-10zM200 50h50v10h-50zM280 50h20v10h-20zM200 60h20v10h-20zM280 60h20v10h-20zM200 70h20v10h-20zM280 70h20v10h-20zM200 80h70v10h-70zM280 80h20v10h-20zM200 90h70v10h-70zM280 90h20v10h-20z"/>
+<path style="fill:var(--ink)" d="M370 0h60v10h-60zM370 10h60v10h-60zM360 20h20v10h-20zM420 20h10v10h-10zM360 30h20v10h-20zM420 30h10v10h-10zM360 40h20v10h-20zM420 40h10v10h-10zM360 50h20v10h-20zM420 50h10v10h-10zM360 60h20v10h-20zM420 60h10v10h-10zM360 70h20v10h-20zM420 70h10v10h-10zM300 80h50v10h-50zM370 80h60v10h-60zM300 90h50v10h-50zM370 90h60v10h-60z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 33%,var(--ink))" d="M460 0h60v10h-60zM530 0h20v10h-20zM460 10h60v10h-60zM530 10h20v10h-20zM430 20h10v10h-10zM450 20h20v10h-20zM530 20h20v10h-20zM430 30h10v10h-10zM450 30h20v10h-20zM530 30h20v10h-20zM430 40h10v10h-10zM450 40h20v10h-20zM530 40h20v10h-20zM430 50h10v10h-10zM450 50h20v10h-20zM530 50h20v10h-20zM430 60h10v10h-10zM450 60h20v10h-20zM530 60h20v10h-20zM430 70h10v10h-10zM450 70h20v10h-20zM530 70h20v10h-20zM460 80h60v10h-60zM530 80h20v10h-20zM460 90h60v10h-60zM530 90h20v10h-20z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 67%,var(--ink))" d="M560 0h80v10h-80zM650 0h20v10h-20zM560 10h80v10h-80zM650 10h20v10h-20zM590 20h20v10h-20zM660 20h20v10h-20zM590 30h20v10h-20zM660 30h20v10h-20zM590 40h20v10h-20zM670 40h10v10h-10zM590 50h20v10h-20zM670 50h10v10h-10zM590 60h20v10h-20zM590 70h20v10h-20zM590 80h20v10h-20zM590 90h20v10h-20z"/>
+<path style="fill:var(--hot)" d="M710 0h20v10h-20zM710 10h20v10h-20zM700 20h20v10h-20zM700 30h20v10h-20zM680 40h30v10h-30zM680 50h30v10h-30zM680 60h20v10h-20zM680 70h20v10h-20zM680 80h20v10h-20zM680 90h20v10h-20z"/>
+<path style="fill:none;stroke:color-mix(in srgb,var(--dim) 25%,var(--line));stroke-width:1.5" d="M130 6H137V20M130 14H133V20M190 6H197V20M190 14H193V20M270 6H277V20M270 14H273V20M300 6H307V20M300 14H303V20M430 6H437V20M430 14H433V20M520 6H527V20M520 14H523V20M550 6H557V20M550 14H553V20M640 6H647V20M640 14H643V20M670 6H677V20M670 14H673V20M730 6H737V20M730 14H733V20M133 20v20M137 20v20M193 20v20M197 20v20M230 26H223V40M230 34H227V40M230 26h10M230 34h10M240 26h10M240 34h10M250 26h10M250 34h10M260 26h10M260 34h10M270 34H277V20M270 26H273V20M303 20v20M307 20v20M390 26H383V40M390 34H387V40M390 26h10M390 34h10M400 26h10M400 34h10M410 26h10M410 34h10M440 26H447V40M440 34H443V40M480 26H473V40M480 34H477V40M480 26h10M480 34h10M490 26h10M490 34h10M500 26h10M500 34h10M510 26h10M510 34h10M520 34H527V20M520 26H523V20M553 20v20M557 20v20M570 34H563V20M570 26H567V20M570 26h10M570 34h10M580 26h10M580 34h10M620 26H613V40M620 34H617V40M620 26h10M620 34h10M630 26h10M630 34h10M640 34H647V20M640 26H643V20M660 34H653V20M660 26H657V20M680 26H687V40M680 34H683V40M730 26H723V40M730 34H727V40M730 34H737V20M730 26H733V20M133 40v20M137 40v20M193 40v20M197 40v20M250 46H257V60M250 54H253V60M303 40v20M307 40v20M383 40v20M387 40v20M443 40v20M447 40v20M473 40v20M477 40v20M553 40v20M557 40v20M613 40v20M617 40v20M670 54H663V40M670 46H667V40M720 46H713V60M720 54H717V60M720 54H727V40M720 46H723V40M140 66H147V80M140 74H143V80M190 66H183V80M190 74H187V80M190 74H197V60M190 66H193V60M230 66H223V80M230 74H227V80M230 66h10M230 74h10M240 66h10M240 74h10M250 74H257V60M250 66H253V60M303 60v20M307 60v20M383 60v20M387 60v20M443 60v20M447 60v20M473 60v20M477 60v20M553 60v20M557 60v20M613 60v20M617 60v20M680 74H673V60M680 66H677V60M710 66H703V80M710 74H707V80M710 74H717V60M710 66H713V60M180 86H173V100M180 94H177V100M180 94H187V80M180 86H183V80M270 86H277V100M270 94H273V100M350 86H357V100M350 94H353V100M370 94H363V80M370 86H367V80M440 86H433V100M440 94H437V100M440 94H447V80M440 86H443V80M460 94H453V80M460 86H457V80M520 86H527V100M520 94H523V100M553 80v20M557 80v20M613 80v20M617 80v20M703 80v20M707 80v20M140 114H133V100M140 106H137V100M140 106h10M140 114h10M150 106h10M150 114h10M160 106h10M160 114h10M170 114H177V100M170 106H173V100M210 114H203V100M210 106H207V100M210 106h10M210 114h10M220 106h10M220 114h10M230 106h10M230 114h10M240 106h10M240 114h10M250 106h10M250 114h10M260 106h10M260 114h10M270 114H277V100M270 106H273V100M290 114H283V100M290 106H287V100M290 106h10M290 114h10M300 106h10M300 114h10M310 106h10M310 114h10M320 106h10M320 114h10M330 106h10M330 114h10M340 106h10M340 114h10M350 114H357V100M350 106H353V100M380 114H373V100M380 106H377V100M380 106h10M380 114h10M390 106h10M390 114h10M400 106h10M400 114h10M410 106h10M410 114h10M420 106h10M420 114h10M430 114H437V100M430 106H433V100M470 114H463V100M470 106H467V100M470 106h10M470 114h10M480 106h10M480 114h10M490 106h10M490 114h10M500 106h10M500 114h10M510 106h10M510 114h10M520 114H527V100M520 106H523V100M540 114H533V100M540 106H537V100M540 106h10M540 114h10M550 114H557V100M550 106H553V100M600 114H593V100M600 106H597V100M600 106h10M600 114h10M610 114H617V100M610 106H613V100M690 114H683V100M690 106H687V100M690 106h10M690 114h10M700 114H707V100M700 106H703V100"/></svg></a><p class="part">Ideas</p><h1>The monitor<i></i></h1>
+<figure><div class="art cover" tabindex="0" role="group" aria-label="A recording drum. A pen rides along a rail and writes one line after another round it, and two of the lines stand out as refusals"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 260" role="img" aria-label="A recording drum. A pen rides along a rail and writes one line after another round it, and two of the lines stand out as refusals">
+<style>.cvi-m{fill:var(--bg);stroke:var(--ink);stroke-width:2}.cvi-d,.cvi-g,.cvi-u{fill:none;stroke:var(--dim);stroke-width:1.2}.cvi-u{stroke:var(--line)}.cvi-w{fill:var(--lift);stroke:var(--dim);stroke-width:1.5}.cvi-s,.cvi-r,.cvi-n{fill:none;stroke:var(--ink);stroke-width:1.1;stroke-linejoin:round}.cvi-r{stroke:var(--bad)}.cvi-n{stroke:var(--hot);stroke-width:2;filter:drop-shadow(0 0 5px var(--ink))}.cvi-a{fill:var(--hot)}.cvi-k{fill:var(--bg);stroke:var(--hot);stroke-width:1.5}</style>
+<path class="cvi-m" d="M22.9 264L16.5 263.6L9.9 262.2L3.4 259.8L-3.1 256.2L-9.4 251.4L-15.5 245.6L-21.4 238.7L-26.8 230.7L-31.8 221.7L-36.2 211.8L-40 201.1L-43.2 189.7L-45.6 177.8L-47.2 165.6L-47.9 153.2L-47.9 140.7L-47 128.4L-45.4 116.4L-42.9 104.9L-39.8 94L-35.9 83.9L-31.5 74.7L-26.5 66.4L-21.2 59.1L-15.4 52.9L-9.4 47.9L-3.1 43.9L3.2 41.1L9.6 39.3L16 38.6L875.5 25.6L882 26.1L888.5 27.4L895 29.6L901.5 32.7L907.7 36.7L913.8 41.7L919.5 47.5L924.8 54.2L929.7 61.7L934 69.9L937.7 78.7L940.8 88L943.1 97.8L944.7 107.9L945.5 118.1L945.5 128.4L944.8 138.5L943.2 148.5L940.9 158L937.9 167.1L934.3 175.7L930 183.5L925.3 190.6L920 196.9L914.4 202.4L908.5 206.9L902.3 210.5L896 213.3L889.6 215.1L883.2 216Z"/><path class="cvi-u" d="M605.6 231.5c1.7-1.3 7-2.9 10.2-7.8 3.1-4.9 6.2-12.3 8.6-21.4 2.3-9 4.3-20.9 5.3-33.1 1.1-12.2 1.4-26.7 .9-40-.5-13.3-1.9-27.7-3.8-39.7-2-12.1-4.9-23.7-7.9-32.5-2.9-8.8-6.6-15.8-10.1-20.4-3.4-4.5-8.9-5.7-10.6-6.8M623.1 230.5c1.8-1.3 7.6-2.9 11-7.8 3.4-4.9 6.9-12.3 9.4-21.3 2.6-9.1 4.8-20.9 6-33 1.1-12.2 1.6-26.7 1.1-39.9-.5-13.2-2-27.6-4.1-39.6-2.1-12-5.2-23.5-8.4-32.3-3.2-8.7-7.2-15.8-10.9-20.3-3.8-4.5-9.7-5.6-11.6-6.8M640.4 229.6c2-1.3 8.2-3 11.9-7.9 3.7-4.8 7.5-12.2 10.2-21.3 2.8-9 5.2-20.8 6.6-32.9 1.3-12.1 1.8-26.5 1.3-39.7-.5-13.2-2.1-27.5-4.3-39.4-2.2-11.9-5.5-23.4-9-32.2-3.4-8.7-7.7-15.7-11.7-20.2-4.1-4.5-10.4-5.6-12.5-6.7M657.6 228.6c2.1-1.3 8.8-3 12.8-7.9 4-4.8 8-12.2 11-21.2 3-9 5.6-20.8 7.1-32.8 1.4-12.1 2-26.4 1.5-39.6-.5-13.1-2.2-27.4-4.5-39.2-2.3-11.9-5.8-23.4-9.5-32.1-3.7-8.6-8.2-15.6-12.6-20.1-4.3-4.4-11.1-5.6-13.3-6.7M674.7 227.7c2.2-1.4 9.4-3.1 13.7-7.9 4.2-4.9 8.5-12.3 11.7-21.2 3.3-9 6.1-20.7 7.7-32.8 1.5-12 2.2-26.3 1.7-39.4-.5-13.1-2.3-27.2-4.7-39.1-2.5-11.8-6.2-23.2-10.1-31.8-3.9-8.7-8.7-15.6-13.3-20.1-4.6-4.4-11.9-5.5-14.3-6.6M691.6 226.7c2.4-1.3 10.1-3.1 14.6-7.9 4.5-4.9 9.1-12.2 12.5-21.2 3.5-8.9 6.5-20.6 8.2-32.6 1.6-12 2.4-26.2 1.9-39.3-.5-13-2.3-27.1-4.9-38.9-2.6-11.8-6.5-23.1-10.6-31.7-4.1-8.6-9.2-15.5-14.1-20-4.9-4.4-12.6-5.5-15.1-6.6M708.5 225.8c2.5-1.3 10.6-3.1 15.4-8 4.8-4.8 9.6-12.2 13.3-21.1 3.6-8.9 6.9-20.6 8.6-32.5 1.8-12 2.6-26.1 2.1-39.1-.5-13-2.4-27.1-5.1-38.8-2.7-11.7-6.8-23-11.1-31.6-4.3-8.6-9.7-15.5-14.8-19.9-5.2-4.4-13.3-5.4-16-6.5M725.2 224.8c2.7-1.3 11.2-3.1 16.2-7.9 5.1-4.9 10.2-12.2 14.1-21.1 3.8-8.9 7.3-20.5 9.2-32.4 1.9-11.9 2.7-26.1 2.2-39-.5-12.9-2.4-26.9-5.2-38.6-2.9-11.7-7.1-22.9-11.7-31.5-4.5-8.5-10.2-15.4-15.6-19.7-5.4-4.4-14-5.5-16.7-6.6M741.8 223.9c2.8-1.3 11.8-3.1 17.1-8 5.3-4.8 10.7-12.1 14.7-21 4.1-8.9 7.7-20.5 9.7-32.3 2.1-11.9 3-26 2.5-38.9-.5-12.8-2.5-26.8-5.5-38.4-2.9-11.7-7.4-22.9-12.1-31.4-4.8-8.5-10.7-15.3-16.4-19.6-5.6-4.4-14.6-5.5-17.5-6.5M758.3 223c3-1.3 12.3-3.2 17.9-8 5.5-4.8 11.2-12.1 15.5-21 4.3-8.9 8-20.4 10.2-32.3 2.1-11.8 3.1-25.8 2.6-38.6-.5-12.9-2.6-26.7-5.6-38.3-3.1-11.6-7.8-22.8-12.7-31.2-5-8.5-11.1-15.3-17.1-19.6-5.9-4.4-15.3-5.4-18.4-6.5M774.7 222.1c3.1-1.4 12.8-3.2 18.7-8 5.8-4.9 11.7-12.2 16.2-21 4.5-8.9 8.4-20.4 10.7-32.1 2.2-11.8 3.3-25.8 2.8-38.6-.5-12.8-2.7-26.6-5.8-38.1-3.2-11.6-8.1-22.7-13.2-31.1-5.2-8.4-11.6-15.2-17.8-19.5-6.1-4.3-16-5.4-19.2-6.4M791 221.2c3.2-1.4 13.4-3.2 19.4-8.1 6.1-4.8 12.2-12.1 16.9-20.9 4.7-8.8 8.9-20.3 11.2-32 2.4-11.8 3.5-25.7 3-38.4-.5-12.8-2.7-26.5-6-38-3.3-11.5-8.3-22.6-13.7-31-5.3-8.4-12-15.1-18.4-19.4-6.4-4.3-16.7-5.3-20-6.4M807.1 220.3c3.4-1.4 14-3.3 20.3-8.1 6.3-4.8 12.7-12.1 17.6-20.9 4.8-8.8 9.2-20.2 11.6-31.9 2.5-11.7 3.7-25.6 3.2-38.3-.5-12.7-2.8-26.4-6.2-37.8-3.4-11.5-8.6-22.5-14.1-30.8-5.6-8.4-12.5-15.1-19.2-19.4-6.6-4.2-17.3-5.3-20.8-6.3M823.2 219.4c3.5-1.4 14.4-3.3 21-8.1 6.5-4.8 13.2-12.1 18.3-20.9 5-8.7 9.5-20.1 12.1-31.8 2.6-11.7 3.8-25.5 3.3-38.1-.5-12.6-2.8-26.3-6.3-37.7-3.5-11.4-8.9-22.4-14.6-30.7-5.8-8.3-13-15-19.9-19.2-6.9-4.3-17.9-5.3-21.5-6.4M839.1 218.5c3.7-1.4 15-3.3 21.8-8.1 6.8-4.8 13.7-12.1 18.9-20.8 5.3-8.8 10-20.2 12.6-31.8 2.7-11.6 4-25.4 3.5-38-.5-12.5-2.9-26.1-6.5-37.5-3.6-11.3-9.1-22.3-15.1-30.5-5.9-8.3-13.3-15-20.5-19.2-7.1-4.3-18.6-5.3-22.3-6.3M855 217.6c3.7-1.3 15.5-3.3 22.5-8.1 7-4.8 14.1-12.1 19.6-20.8 5.4-8.7 10.2-20.1 13-31.6 2.8-11.6 4.2-25.3 3.7-37.9-.5-12.5-3-26.1-6.7-37.4-3.7-11.3-9.4-22.1-15.5-30.4-6.2-8.3-13.8-14.9-21.2-19.1-7.4-4.2-19.2-5.2-23-6.3M870.7 216.7c3.9-1.3 16-3.3 23.2-8.1 7.3-4.8 14.7-12 20.3-20.8 5.6-8.7 10.6-20 13.5-31.5 2.9-11.6 4.3-25.2 3.8-37.7-.5-12.5-3-26-6.8-37.2-3.8-11.3-9.7-22.1-16-30.4-6.3-8.2-14.2-14.8-21.8-19-7.6-4.2-19.8-5.1-23.8-6.2"/><path class="cvi-s" d="M40.1 263l-8.3-.8-7.4-2.1-4.9-2.5-8.7-5.9-3.6-3-4.5-5.2-9.3-12.5-4.1-7.4-10.1-25.8-2.7-12.9 .1-3.3-2.7-3.3 2.9-3.5-3.5-3.3-1.6-3.4 5-3.6-7-3.2 4.2-3.7-1.3-3.4-.1-3.5 .4-3.5-.2-13.9 1.1-3.4-2.1-3.3 3-3.5 1.7-3.4-7.6-3.1 13.7-3.6-9.9-3 4.8-3.3 1.1-3.1-.9-3.1 1.5-3 2.6-8.8 4-8.2 1.8-5.1 3.7-2.5-6.6-2.2 13.1-2.6-8.3-2 .8-2.1 14.1-2.3-15.6-1.6 14.3-2.2-3.2-1.7 1.1-1.7 3.2-1.6 .3-1.6 8.5-6.4 6.9-3.5 4.8-1.8 4.4-1 7.2-.3"/><path class="cvi-s" d="M61.9 261.8l-6.5-.5-5-1.2-4.8-2-6.5-3.9-5-3.8-4.5-4.6-10.3-13.8-7.4-14.9-6.4-17.3-4.9-22.5-2-17.1-.4-24.2 1.7-17 4.2-22.2 6.9-19.4 3.3-7.3 3.9-6.6 6.6-9.4 3.5-3.2-1.4-1.4 9.2-1.5-8.7-1.1 9-1.3 1.3-1.1-4-.9 8.3-1-2.5-.8 5-1.5 .4-1 8.1-.5-8.5-.2 10.9-.4-6.4-.1"/><path class="cvi-s" d="M82.7 260.6l-5.2 .1 3.7-.5-2.5-.2-9.5 .1 15-1.3-19.3 .5 9.8-1.2-8.9-1.1 2.7-1.1-5.2-.7 .7-1.1-2-1.1-4.4-3.8-7.6-8.1-10.4-17.4-3.4-7.7-8.2-26.7-4.2-30-.5-6.9 1.1-30.8 1.4-9.8 5.4-24.3 1.9-5.5 7.7-16.9 2.3-4.1 4.2-5.6 6.8-7.7 4.1-3.5 10.9-5.7 5-.4-4-.1 8-.4"/><path class="cvi-s" d="M113.1 258.9l-16.7 .9 6.7-.8-8.5 .1 6.3-.7-6-.2-.8-1.2-2.9-.6-5.7-3.5 .6-1.2-4.4-1 .4-1.4 1.5-1.5-11.4-.9 13.7-2.4-14.6-.9 2.2-1.9 7.5-2.2-17.1-1.1 12.4-2.7-6.4-1.7-4.1-2 3.8-2.5-2.6-2.2-5.2-2.1 5.8-2.8-6.7-2.2 .4-2.7 1.6-2.8-5.4-2.5 2.8-2.9-2.8-2.8-.9-5.9-1.6-3-3.6-19-2.3-20.3-.4-24 1.6-20 4-21.7 6.2-18.8 4.1-9.2 3.5-6 5-7 3.8-4.2 4.1-3.6 5.5-3.5 5.5-2.1 5.7-.9"/><path class="cvi-s" d="M122.8 258.4l4.2-.3-5.5 .1-.3-.5-2.9-.3 .3-.5-2.1-.5-6.8-3.7-5-4.6-6.5-7.7-5.4-7.6 1-2.2-4.5-2.1 1.9-2.4 .6-2.4-9.7-2 11.3-3.1-11.2-2.1 2.7-2.8 .4-2.8-3.7-2.6 1.2-2.9-1.4-2.9-4.4-18.4-1.4-9.8-2.3-27.1 1.9-36.8 4.9-24 3.2-10.6 6.9-15.7 3.2-5.6 3.8-4.8 2.9-1.4-3.8-1.3 8.8-1.4-5.5-1 2-1.1 7.4-1.1-8.4-.8 9.3-.9-2.1-.7 1.4-.7 5.7-1.8 3.6-.5"/><path class="cvi-s" d="M146.7 257.1l-4.8-.6-4.9-1.9-5-3.2-4.8-4.5-4.8-6-3.4-5.3-8.3-17.8-6.5-22.3-3.5-18.9-2.6-26.9 .6-3.4-1.3-3.4 2.3-6.9-5.4-3.2 9.5-3.6-9.1-3.1 8.4-6.9-9.5-2.9 9.7-3.5-4.7-3.1 2.9-6.3-.7-3.1 1.2-3 1.7-11.5 1.8-2.8-.1-5.2 4.6-2.6-5.8-2.3 7.4-2.6-2.2-2.2-.2-2.2 4-2.2-1.8-2.1 2.3-2 1.7-3.7 6.6-9.3 4.5-4.5 1.8-.9-.8-.8 4.6-.8-1.5-.6 .5-.5 5.6-.6-4.4-.3 7.5-.9"/><path class="cvi-s" d="M167.3 255.9l-5.5-.2 4.4-.5-11.9-.3 14.6-1.4-16.9 .3 6.8-1.1-1.6-.7-4.4-.7 3.8-1.2-5.3-.8-.1-1.1 4.4-1.5-13.6-.6 13.9-2.2-11.8-.9-1.5-1.5 11-2.2-20.7-.7 20.8-2.9-18.3-1 3.7-2.2 9.9-2.6-17.1-1.2 9.1-2.7-4.2-2.1-1.3-2.4-.1-2.4-1.5-2.5-7.1-28.3-4-32.7 0-33.7 3.3-28.2 .7-2.9 .1-2.8-1-2.7 9-3-15-2.3 16.2-2.9-4.6-2.4-3.2-2.4 6.3-2.4-2.3-2.3 4-8.4 6-10.2 3.8-5.2 5.8-4.5 3.9-2.1 4.8-.8"/><path class="cvi-s" d="M188.1 254.8l-3.3-.4-2.6-1-6.9-4.3 .4-1.1-5.3-.9 6.2-1.6-6.5-.9-2-1.3 8.2-2-12.9-.9 7.1-2-4-1.5-1.5-1.8-.2-1.9-1.4-1.9-3.3-11-1.8-2.3 .2-2.5-1.6-2.6-3-2.5 6-3-11.5-2.2 9.6-3.3-2.6-2.7-10.3-2.5 18.1-3.8-19.2-2.2 9.7-3.5-1.1-3.1-6.6-2.9 6.1-3.5-4.5-3 1.1-3.4 0-3.3-2.2-26.8 1.2-32.9 5.3-31.6 7.5-21.7 5-7.8 2.3-1.4-2.7-1.2 5.4-1.2-1.4-1-3.1-.9 10.5-1.1-8.9-.6 6.9-.8 .2-1.2 6.1-1.7"/><path class="cvi-s" d="M208.8 253.6l-3.9-.6-2.9-1.3-6.4-5.9-3.8-5.3-7-14.5-8.1-27.8 .4-3-2.8-2.8 2.8-3.2-4.9-6 7.8-3.4-14.1-2.7 12.9-3.7-13.3-6 16.8-4-19.7-2.5 13-3.9-2.6-3.2-6.5-3.2 9.6-3.7-7.4-3.1 .7-3.4 6.7-3.5-12.5-3 11.6-3.7-1.6-3.3-15.1-2.8 30.8-4.2-33.7-2.2 21.2-3.9 2.7-3.2-23-2.5 30.6-4-23-2.4 9.4-3.3 3.2-3-7.4-2.8 7.4-3-3.1-2.7 2.4-5.5-.1-2.6 3-12.1 5.2-13.8 3.1-6.1 6.2-7.4 3.6-2.4 4.7-1.2"/><path class="cvi-r" d="M229.2 252.5l-4.5-1-3.9-3-4.6-5.1-2.4-4.1-.1-1.5-1.4-1.6-2.7-1.6 7.5-2.2-16.2-1.1 14.5-2.7-9-1.6 .4-2.1 1.6-2.3-7.2-1.9 13.8-3.1-20.1-1.4 14.2-3.2-3.2-2.4-10.1-2.1 13.4-3.4-12.5-2.1 5.7-3.1-3.4-5.6 1.1-3.1-1.4-2.9-2.5-18.9-1.7-33.2 .9-22.9-.3-3.2 1-6.2-2-3 4.8-3.2-4.9-2.8 6.9-5.9-9.2-2.6 12.7-3-8.8-2.5 6.6-5.3-5.1-2.3 4.9-2.5-1.4-2.3 2.2-4.5-.6-2.1 3.8-2.1-4.7-1.9 5.1-1.9 2.7-1.9-11.8-1.5 19-1.9-14.2-1.3 6.6-1.6 2.6-1.4-3.1-1.3 3.5-1.2-.3-1.1 4.7-5.1 2.7-1.4 3-.8"/><path class="cvi-s" d="M248.1 251.4l-9.8 .3 16.2-1.1-11.4 .3-.1-.4 7.3-.9-11.1 .1 7.2-1.1-4.1-.5-1.3-.7 .8-1-2.5-.8 0-1.1-7.6-14.7-.1-2-2.3-1.9 2.1-2.3-1.7-2.1-4.6-2 11.5-2.9-17.7-1.6 12.6-3.1-3.4-2.3-8.6-2.3 10.8-3.1-8.9-2.4 3.3-2.9-1.1-2.8 .1-5.9-4-2.8 7.2-3.4-10.3-2.6 5.4-3.4 1-3.2-7.4-2.9 7.3-3.5-4.4-3.1 1.1-3.3 .2-3.3-1.9-19.9 .8-16.6-.2-15.9 3.5-31.1 4.8-19.6 1.9-5.2 5.8-10.9 4.3-3.2 2.9-1.1"/><path class="cvi-s" d="M269.1 250.3l-1.9-.4-1.7-1.1-4.4-4.4-6.5-13.9-2.7-10.1-.8-4.5-3.9-2.2 8.6-2.9-13.9-1.9 8.3-3 1.8-2.8-10-2.2 8.2-3.2-4.2-2.6 .3-2.9-2.3-15.1-2.3-32.5-.4-9.9 1.3-3.4-1.7-3.2 .1-3.3 4.7-3.4-10.4-2.9 11.6-3.6-6.8-3 .2-3.1 3.7-3.2-3-3 1.9-3.1 .6-17.1 1.2-2.6-.8-2.6 .9-2.5 2.1-2.5-4.1-2.3 7.4-2.5-5.6-2.1 1.2-2.2 7.2-2.2-12.5-1.8 13.8-2.2-7.4-1.7 0-1.8 7.8-1.8-8.3-1.5 7.2-1.6-2-1.4-.1-1.4 2.3-1.3-1.1-1.2 5.1-6.2 2.2-1.7 1.9-.4"/><path class="cvi-s" d="M288.8 249.2l-2.9-1.6-2.7-2.5-5.7-12.3-5.8-22.8-3.8-24.7 .5-3.1-2.6-2.9 3.1-3.3-2-3-4.2-3 12.4-3.7-18-2.5 14-3.8-3.8-3.1-7.8-3 11.6-3.7-9.4-3 4-3.5-1.2-6.5 .8-3.4-.9-19.4 .3-3.2 1.2-3.1-4.5-3 10.1-3.3-10.6-2.8 3.5-3 8.1-3.1-13.5-2.6 10.5-3-4.1-2.7 1.5-5.4 1.3-9.9 .8-2.3-.6-2.2 1.8-4.3-2.7-1.9 5.6-2.1-4.4-1.7 5.4-3.6-4.8-1.5 5.6-1.6-2.5-1.4 2-2.7-.5-1.2 4.4-6.1-.9-.5 5.7-.5-10-.3 11.6-.4-16.5-.2 30.1-.5"/><path class="cvi-s" d="M308.8 248l-1.8-.7-2.1-1.9-3.8-7.9-2-5.9-3.7-15.6-4.6-31.7-2.5-34.8-.7-32.6 .9-30.1 3.6-32.5 2.7-3.4-6.4-1.5 11-1.7-7.6-1.3 2.8-1.4 .7-2.5 3.1-6.1 1.3-1.4 1.8-.7"/><path class="cvi-s" d="M329.3 246.9l-6-.5 10.4-.9-15.9 .4 12.2-1.3-10.3-.8 10.2-1.3-8.7-.4 3.4-1.2-2.2-2 .2-1.2-1.5-4.1-3.9-18.7-3.4-25.7-2.6-34-1-32.6 .5-21.9-.2-3-1.3-2.9 5.1-3-8.8-2.6 8.1-3-1.4-2.7-3.2-2.6 4-2.7-1.6-2.5 .9-11.8 2.7-17.9 3.4-9.9 1.3-1.4 1.6-.7"/><path class="cvi-s" d="M351.5 245.7l-10.8 .5 12.4-.9-8.9 .3 3.6-.9-2.7-.3 1.3-.7-1.2-.5-.9-2.4-3.3-13.1-3.1-20.9-2.8-30.4-1.7-31.8-.2-26-1.9-3.1 3.8-3.2-5-3 5.9-6.3-9-2.8 12.1-3.3-8.6-2.7 1-2.9 5.9-3-8.4-2.5 8.6-5.6-13.7-2.3 19.7-3-14.1-2.1-2.3-2.4 21.1-2.8-27.5-1.7 20.5-2.6-8-2-1.5-2 5.9-2.1-5.3-1.8 3.4-1.9-.5-3.4 .8-1.6 .8-7.8 2.4-6.3 1.3-.7"/><path class="cvi-s" d="M367.2 244.8l-1.4-.7 1-.9-3.4-.4 5.7-1-6.3-.3 1.2-.9 6.6-1.2-15.3-.1 16.4-2-10.9-.5 .5-1.2 6.9-1.7-9-.8 6.1-1.8-2.6-1.4-.4-1.6 .5-1.7-1.1-1.7-1.1-14.4-1.9-15-.4-17.1-1.1-3 .7-6.1-3.4-3 5.1-3.4-5-3 1.8-3.2 2.7-3.3-5.7-3 5.2-3.5-3.2-3.1 .7-6.5-1-3.2 .4-16.1-.7-18.5 .5-14.4-.3-12.9 1.3-24 1.4-10.6 2.2-4.2"/><path class="cvi-s" d="M386.2 243.7l-1.7-6-1.7-13.9-3.5-52.4-1.5-47.8-.7-3.1 1.9-3.3-4.8-6.1 7.9-3.3-7.9-2.9 3.4-3.1-.6-3-.1-46.1 1-13.7-.6-.9 1.4-1.6-3.2-.7 7.1-.7-8-.4 6.4-.9-6.2-.2 6.7-.3-2.6-.2"/><path class="cvi-s" d="M405.1 242.7l.2-1.2-.9-4 .1-5.5-1.3-11.1 1.8-2-4-1.7 5.6-2.4-8.6-3.9 16.8-3.1-26.5-1 23.2-3.5-7.9-2.1-11.2-2 22.8-3.7-22.6-1.6 13.9-3.3-2.5-2.7-7-2.5 10.1-3.3-8.9-2.5 3.9-3.1-.1-3-2.2-2.9 2.3-3.2-1.3-3 .4-6.3-1.6-25.6 1-3.2-1.5-6.4 3.1-3.3-6.4-2.9 5.9-3.3-3.2-3-.9-3.1 2.7-3.1-2.3-3 1.2-3-1.2-19.5 .3-12.2-.7-10.5 .4-10.1-.6-6.2 .7-4.8-.7-1 1.5-.4-3.2-.2 3.5-.3-5.3-.1"/><path class="cvi-s" d="M423.1 241.7l2.3-.2-2.2-.3 5-.6-8.4 .1 8.1-.9-7.8-.8 10.3-1.2-11.8-.2 8.4-1.3-4.9-1.7 5.4-1.4-4.5-.9 1.9-1.4-1.2-2.7 .6-1.6-.3-1.5 .6-7.2-.9-10.5 .3-14.9-1.1-14 .3-15-1.2-15.7 0-19.2-1.3-15.8 .1-15.2-1.3-14.1 .1-12.8-1.3-13.1 .2-9-1-5.7 .2-2.4-1.1-1.1 2.3-1-2.4-.9 3.1-1.7-5.2-.6 5.4-.7-3.4-.4-.8-.5 2.8-.4-3-.4 4.2-.2-4.4 0"/><path class="cvi-s" d="M442.8 240.6l1.1-2.3 .8-9.8-.1-9.7 .5-10.2-.5-9.4 1-2.5-3.3-2.4 5.9-2.9-8.5-5.1 19.7-3.6-33.2-1.4 30.7-4.2-8.9-2.6-21.3-2 39.2-4.7-36.1-1.5 17.1-3.8 3.2-3.2-13.6-2.6 13.3-3.6-7.5-2.9 1.7-3.2 .6-3.2-1.5-3.2 .6-3.2-.5-19.1-1.4-18.3-.2-17-1.8-2.7 3.1-2.6-4.7-2.5 5.1-5-10.1-2.1 14.7-2.7-12.9-1.9 4.1-2.2 6.7-2.3-14.6-1.7 14.2-2.2-8.9-1.7 1-1.8 3.4-1.8-4.7-1.5 3.2-1.6-1.3-1.5 .2-2.7-1.3-4.4-.4-4.3-1.2-1.5"/><path class="cvi-r" d="M461.5 239.5l1.3-.3-3.1 0 6.2-.7-6.9 0 8.6-1.5-12.9 .1 16.5-1.6-11.5-.1 8.2-2.3-8.1-.5 6.4-1.5-2.8-1 1.3-2.7-.5-1.4 .9-4.7 .9-23.1-.3-45.7-1.5-3.1 3.4-3.3-1.8-3.1-6.5-3 14.7-3.7-13.9-2.7 5.8-3.4-1.6-6.2-.4-18.6-1.9-28.2-2.4-24.2-.6-1.8 .1-1.7-1.6-3.1 2-1.6-3.8-1.3 3.3-1.3-1.1-1.3-2.9-1.1 5.4-1.1-6.1-.9 3.2-1-.2-.8-3.9-.7 5.5-.8-5.7-.5 .9-.5 6.9-.6-14.4-.1 15.2-.5-9.1-.1 5.3-.3"/><path class="cvi-s" d="M479.9 238.5l1.4-.8 2.2-6.4 2-16.5 .9-2-.2-2-2.6-1.9 5.4-2.5-4.6-2 1.8-2.4 .9-12.4-.4-13.8 .6-14.9-1-18.7 .1-15.8-1.4-15.6-.7-17.8-1.8-13.7-.7-12.3-2-10.6-1-8.9-1.4-5.7-1.2-1.2 .9-1.1-.3-1.1-4.3-.9 10.1-1.1-13.5-.6 8.7-.9 .3-.7-8.7-.4 8.9-.7-6.1-.3 1.4-.4-.8-.7"/><path class="cvi-s" d="M498.3 237.5l1.8-1.3 1-1.6 2.4-7.9 .7-4.3 .8-1.6-.7-1.6 .5-1.7 2.4-1.9-5.6-1.6 7.4-2.3-2.1-1.9-6.1-1.8 11.8-2.7-9.3-1.8 4-2.5 .4-2.4-1.9-2.3 2.3-2.6-1.4-2.4 .9-2.7 .3-8.1 .1-29.7-1.2-34.5-2.6-32.2-3.6-26.2-4.5-18.7-2.9-6.8-2.7-.3 5.2-.3-7.6-.1 5-.3"/><path class="cvi-s" d="M516.7 236.5l1.4-.9 2.2-2.8 1.6-4.7 .9-1.2 0-1.3-1.8-1.2 5.3-1.7-3.7-1.2 2-1.7 3-24.5 1.3-27.1-.1-27.5-.6-6.3 4.3-3.3-12.9-2.7 15.6-3.7-8.8-2.8 0-3.1 2.1-3.2-2.2-3 2-3.1-1.2-3-2.5-2.9 7-3.2-11.3-2.6 9.3-3.2-2.7-2.8-8.4-2.6 15.4-3.1-16.8-2.3 10.9-3-4-2.5-2-2.5 4.4-2.6-7.4-2.3 8.7-2.6-10.6-2.1 7.3-2.4-2.6-2.1-4.3-2.1 7.2-2.2-7.5-1.8 3.7-2-1-1.8-1.9-1.7 1.3-1.7-1.7-1.6-2.2-8-1.3-2.9-3.2-4.1-1.7-.7"/><path class="cvi-s" d="M534.7 235.5l1-.9 4.2-.6-7.6 0 9.5-1.1-3.8-.4 1.6-.8-2.3-.6 5.5-1.1-5.8-1.6 11.4-1.7-15.1-.4 13.6-1.9-8.8-2.3 11.8-2.1-10.5-1 6.5-1.9-.7-1.7-1.9-1.7 2.9-2-1.4-1.8 1.1-2.1 1.7-11.1 1.8-23.6 .3-33.2-1.6-31-3.9-33.7-4-20.1-5.1-15.5-5.1-7.7-1.5-.8-2-.2 3-.1"/><path class="cvi-s" d="M552.6 234.5l2.4-.9 1.6-1.5-1.2-.5 4.9-1-5.2-.5 6.8-2.1-7.8-.6 12.4-1.7-9.5-.7 6.8-2.9-4.5-1.1 4.9-1.7-1.7-1.5 1.9-3.4 3.8-23.5 2-30.4-.4-33.8-2.8-33.1-3.6-23.7-4.8-18.8-2.3-6.5-4.6-9.3-4-4-1.3-.3 .4-.4-3.6 0"/><path class="cvi-s" d="M570.6 233.5l1.7-.6 2.3-1.8 3.4-4 5.6-13.7 1-5.6 .9-2-1.5-2 3.4-2.2 .8-2.3-8.2-1.8 15.9-3.1-12.7-1.8 5.7-2.7-.7-5 2.2-16.5-.6-2.8 1.2-3 0-2.9-3.1-2.9 6.6-3.3-8-2.7 5.1-3.2-.3-3.1-1.9-3 1.2-3.1 .5-6.2-2.2-3.1 2.8-3.2-2.8-3 .8-3.1-1.2-18.1-3.8-22.3 1-5.2-7.3-2.3 11-2.6-9.5-2.2 2.2-2.3-4.6-15.8-5.8-12.2-3.6-4-2-1 1.9-.5-5.3-.3 4.4-.3-3.3-.4"/><path class="cvi-n" d="M587.9 232.5l2.5-.6 2-1.3 5.6-6.7 6.7-17.3-.3-2 2.3-4.3-6.9-1.9 18.5-3.2-23.9-1.1 17.4-3.3 1.6-2.5-14.6-1.8 16.8-3.4-9.1-2.2 3-2.8-.2-5.4 1.7-20.6-.5-24.6"/><path class="cvi-m" d="M-43.2 189.7L-46.3 172.9L-47.9 155.5L-47.8 138L-46.1 120.8L-42.8 104.5L-38.2 89.5L-32.2 76L-25.2 64.5L-17.4 54.9L-9 47.6L-0.2 42.4L8.8 39.5L17.8 38.6L26.6 39.6L35.1 42.5L43.2 47L50.8 53L57.7 60.4L64 68.8L69.6 78.3L74.5 88.6L78.6 99.5L81.9 111L84.4 122.9L86.1 135.1L87 147.5L87.1 159.8L86.4 172.2L84.8 184.3L82.4 196.1L79.2 207.4L75.2 218.2L70.5 228.2L64.9 237.3L58.6 245.4L51.6 252.3L43.9 257.7L35.7 261.5L27.1 263.6L18.1 263.8L8.9 261.9L-0.2 257.9L-9.2 251.6L-17.8 243.1L-25.7 232.5L-32.7 219.9L-38.6 205.5Z"/><path class="cvi-d" d="M-35.3 185.6L-38 170.5L-39.4 155L-39.4 139.3L-37.9 124L-35 109.4L-30.9 95.9L-25.7 83.7L-19.5 73.2L-12.6 64.5L-5.1 57.7L2.8 52.8L10.9 49.9L19 48.9L27 49.6L34.8 52.1L42.2 56L49.1 61.4L55.5 67.9L61.3 75.6L66.5 84.2L71 93.5L74.8 103.6L77.9 114.1L80.2 125.1L81.8 136.3L82.7 147.7L82.7 159.1L82.1 170.5L80.6 181.7L78.4 192.5L75.4 202.9L71.7 212.7L67.2 221.9L62.1 230.1L56.3 237.4L49.8 243.5L42.8 248.3L35.3 251.6L27.4 253.3L19.3 253.2L11 251.3L2.8 247.4L-5.2 241.6L-12.8 233.8L-19.8 224.1L-26 212.7L-31.2 199.8Z"/><path class="cvi-w" d="M11.3 159.7L-23.3 201.8L-29.3 182.5L-32.6 161.3L-33 139.6L-30.4 118.5L10.5 148.6Z"/><path class="cvi-w" d="M16.3 126.2L-23.4 95.3L-15.2 79.9L-5.3 68.2L5.6 60.6L16.9 57.1L21.6 120.3Z"/><path class="cvi-w" d="M35.7 119.1L30.8 58.2L41.4 63.1L51 70.9L59.5 81.3L66.6 93.8L41.2 123.8Z"/><path class="cvi-w" d="M49.1 142.7L73.3 111.4L76.9 126.8L78.9 142.9L79.3 159.2L77.9 175.3L49.9 152.8Z"/><path class="cvi-w" d="M45 173.6L73.9 194.3L68.9 208.4L62.2 221L54.1 231.4L44.7 239.3L40.3 180Z"/><path class="cvi-w" d="M26.6 183.4L31.6 244.7L20.3 245.1L8.7 241.4L-2.5 233.6L-12.8 221.7L20.5 179.4Z"/><path class="cvi-m" d="M20.3 156.5L19.7 151.5L19.9 146.4L20.9 141.7L22.6 137.6L24.9 134.5L27.5 132.6L30.4 131.9L33.3 132.5L36 134.3L38.4 137.2L40.2 141L41.4 145.4L42 150.1L41.8 154.9L41 159.4L39.4 163.4L37.3 166.5L34.8 168.7L32 169.6L29 169.3L26.2 167.7L23.7 164.9L21.7 161Z"/><path class="cvi-m" d="M-171.5 71.2L1077.9 45.9L1075.6 55.4L-168.1 83.1Z"/><path class="cvi-g" d="M-171.5 71.2L-163.1 83M-156.2 70.9L-147.9 82.7M-141 70.6L-132.9 82.4M-126 70.3L-117.9 82M-111 70L-103 81.7M-96 69.7L-88.2 81.4M-81.2 69.4L-73.4 81M-66.4 69.1L-58.8 80.7M-51.7 68.8L-44.2 80.4M-37.1 68.5L-29.7 80.1M-22.5 68.2L-15.2 79.7M-8.1 67.9L-0.8 79.4M6.3 67.6L13.4 79.1M20.6 67.3L27.7 78.8M34.9 67L41.8 78.5M49.1 66.8L55.9 78.1M63.2 66.5L69.9 77.8M77.2 66.2L83.8 77.5M91.1 65.9L97.7 77.2M105 65.6L111.5 76.9M118.9 65.3L125.2 76.6M132.6 65.1L138.9 76.3M146.3 64.8L152.4 76M159.9 64.5L166 75.7M173.4 64.2L179.4 75.4M186.9 64L192.8 75.1M200.3 63.7L206.1 74.8M213.6 63.4L219.4 74.5M226.9 63.1L232.6 74.2M240.1 62.9L245.7 73.9M253.3 62.6L258.7 73.6M266.4 62.3L271.7 73.3M279.4 62.1L284.7 73M292.3 61.8L297.5 72.7M305.2 61.6L310.3 72.5M318 61.3L323.1 72.2M330.8 61L335.8 71.9M343.5 60.8L348.4 71.6M356.1 60.5L360.9 71.3M368.7 60.3L373.4 71M381.2 60L385.9 70.8M393.7 59.8L398.3 70.5M406.1 59.5L410.6 70.2M418.4 59.3L422.8 69.9M430.7 59L435 69.7M442.9 58.8L447.2 69.4M455.1 58.5L459.3 69.1M467.2 58.3L471.3 68.9M479.2 58L483.3 68.6M491.2 57.8L495.2 68.3M503.2 57.6L507.1 68.1M515 57.3L518.9 67.8M526.9 57.1L530.6 67.5M538.6 56.8L542.3 67.3M550.4 56.6L554 67M562 56.4L565.6 66.8M573.6 56.1L577.1 66.5M585.2 55.9L588.6 66.2M596.7 55.7L600 66M608.1 55.4L611.4 65.7M619.5 55.2L622.7 65.5M630.9 55L634 65.2M642.1 54.7L645.2 65M653.4 54.5L656.4 64.7M664.6 54.3L667.5 64.5M675.7 54.1L678.6 64.2M686.8 53.8L689.6 64M697.8 53.6L700.6 63.7M708.8 53.4L711.5 63.5M719.7 53.2L722.4 63.2M730.6 52.9L733.2 63M741.5 52.7L744 62.8M752.3 52.5L754.7 62.5M763 52.3L765.4 62.3M773.7 52.1L776.1 62M784.3 51.9L786.6 61.8M794.9 51.6L797.2 61.6M805.5 51.4L807.7 61.3M816 51.2L818.1 61.1M826.5 51L828.5 60.9M836.9 50.8L838.9 60.6M847.2 50.6L849.2 60.4M857.6 50.4L859.5 60.2M867.8 50.2L869.7 60M878.1 50L879.9 59.7M888.3 49.8L890 59.5M898.4 49.5L900.1 59.3M908.5 49.3L910.2 59.1M918.6 49.1L920.2 58.8M928.6 48.9L930.1 58.6M938.6 48.7L940 58.4M948.5 48.5L949.9 58.2M958.4 48.3L959.8 57.9M968.2 48.1L969.6 57.7M978 47.9L979.3 57.5M987.8 47.7L989 57.3M997.5 47.5L998.7 57.1M1007.2 47.3L1008.3 56.9M1016.8 47.1L1017.9 56.6M1026.4 47L1027.5 56.4M1036 46.8L1037 56.2M1045.5 46.6L1046.4 56M1054.9 46.4L1055.9 55.8M1064.4 46.2L1065.3 55.6M1073.8 46L1074.6 55.4"/><path class="cvi-m hot" d="M605.1 43.2L667.2 42.1L664.3 81.6L603.2 83.1Z"/><path class="cvi-m" d="M605.1 43.2L667.2 42.1L655.3 38.1L595.9 39.1Z"/><path class="cvi-a" d="M630.7 70.6L609.5 127.5L638.7 70.6Z"/><circle class="cvi-k" cx="634.7" cy="70.6" r="3.5"/><circle class="dot blink" cx="610.5" cy="127.5" r="4"/>
+</svg></div></figure>
+<p>The monitor stands between your program and everything outside it. This page follows one call through it, from the moment your code asks to the line that is written down. After it you can look at any refusal and say which check made it, and you know what the record is worth and what it leaves out.</p>
+<p>The examples come from a small mail program. Its main action is <code class=nb>mail.send.v1</code>, and its rules say that somebody in the role <code class=nb>editor</code> must approve a letter. That much is written out in <a href="pieces.html">Pieces</a>. For this page it also has a letter that must be checked before it may go, with an action of its own, <code>letter.check.v1</code>.</p>
+</header>
+<div class="cols">
+<nav aria-label="Guide"><label>Search<input type="search" placeholder="type / to search" autocomplete="off"></label><div class="found" hidden></div><div class="tree"><h3>Start</h3><ol><li><a href="index.html">Velocity user guide</a></li><li><a href="install.html">Install and create a project</a></li><li><a href="first-program.html">Your first program</a></li><li><a href="change-and-accept.html">Change it, and accept what it does</a></li><li><a href="with-an-agent.html">Work with an agent</a></li><li><a href="walkthrough.html">Walk through a real app</a></li></ol><h3>Ideas</h3><ol><li><a href="monitor.html" aria-current=page>The monitor</a><ol><li><a href="#one-door">One door</a></li><li><a href="#what-happens-to-a-call">What happens to a call</a></li><li><a href="#how-a-call-ends">How a call ends</a></li><li><a href="#a-port-is-shut-until-the-monitor-opens-it">A port is shut until the monitor opens it</a></li><li><a href="#two-monitors">Two monitors</a></li><li><a href="#what-the-monitor-cannot-see">What the monitor cannot see</a></li></ol></li><li><a href="pieces.html">Pieces</a></li><li><a href="policies.html">Policies</a></li><li><a href="traces.html">Traces</a></li><li><a href="checking.html">Checking</a></li><li><a href="state.html">State contracts</a></li><li><a href="rules-between-components.html">Rules between components</a></li><li><a href="store.html">The store</a></li><li><a href="modules.html">Module boundaries</a></li><li><a href="specs.html">Specs</a></li></ol><h3>How to</h3><ol><li><a href="use-a-crate.html">Use a crate</a></li><li><a href="test-it.html">Test it</a></li><li><a href="keep-state.html">Keep state in a component</a></li><li><a href="stream-and-cancel.html">Stream and cancel</a></li><li><a href="investigate.html">Investigate</a></li><li><a href="review-and-approve.html">Review and approve</a></li><li><a href="recover.html">Recover</a></li><li><a href="go-to-production.html">Go to production</a></li><li><a href="write-a-spec.html">Write a spec</a></li><li><a href="release.html">Release</a></li></ol><h3>Look up</h3><ol><li><a href="commands.html">Commands</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="policy-files.html">Policy files</a></li><li><a href="attributes.html">Attributes</a></li><li><a href="check-report.html">Check report</a></li><li><a href="refusals.html">Refusals</a></li><li><a href="glossary.html">Glossary</a></li></ol></div></nav>
+<main>
+<section id="one-door">
+<h2>One door</h2>
+<p>Anything a program does to the outside world is a <b>transition</b>: a named action, such as <code class=nb>mail.send.v1</code>. A <b>port</b> is the trait the action goes out through, and a <b>component</b> is the struct that holds the port and has the action as a method. Your code never calls the port itself. It asks for the transition, and the monitor decides.</p>
+<figure><div class="art" tabindex="0" role="group" aria-label="A wall with one door in it, the monitor. A call is let through to the port or refused, and both are written down"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 442" role="img" aria-label="A call meets a wall with one door in it, the monitor. It is let through to the port or refused, and a line is written down either way. A call that goes straight to the port is stopped.">
+<defs><pattern id="monitor-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="var(--lift)"/><path d="M0 0V10" stroke="var(--line)" stroke-width="5"/></pattern></defs>
+<text class="d" x="30" y="38" xml:space="preserve">your program</text>
+<text class="d e" x="930" y="38" xml:space="preserve">outside world</text>
+<rect x="452" y="22" width="44" height="76" fill="url(#monitor-hatch)" stroke="var(--line)" stroke-width="1.5"/>
+<rect x="452" y="216" width="44" height="84" fill="url(#monitor-hatch)" stroke="var(--line)" stroke-width="1.5"/>
+<rect class="box" x="30" y="98" width="216" height="112"/>
+<text class="h m" x="138" y="130" xml:space="preserve">mail.send.v1</text>
+<text class="s m" x="138" y="156" xml:space="preserve">to ada@example.test</text>
+<text class="s m" x="138" y="180" xml:space="preserve">approval=editor</text>
+<path class="flow" d="M246 157H346"/>
+<path class="tiph" d="M350 149l14 8-14 8z"/>
+<rect class="box hot" x="366" y="98" width="216" height="118"/>
+<text class="h m big" x="474" y="140" xml:space="preserve">MONITOR</text>
+<text class="s m" x="474" y="168" xml:space="preserve">may this run,</text>
+<text class="s m" x="474" y="188" xml:space="preserve">right now?</text>
+<path class="flow" d="M584 157H696"/>
+<path class="tiph" d="M700 149l14 8-14 8z"/>
+<text class="s m" x="645" y="140" xml:space="preserve">applied</text>
+<rect class="box" x="716" y="98" width="214" height="112"/>
+<text class="h m" x="823" y="130" xml:space="preserve">port mail.out</text>
+<text class="s m" x="823" y="156" xml:space="preserve">the letter leaves</text>
+<path class="lx" d="M138 210V262H426"/>
+<path class="lx" d="M431 255l14 14M445 255l-14 14" style="stroke-width:3"/>
+<text class="s x" x="154" y="252" xml:space="preserve">straight to the port: panic</text>
+<path class="flow" d="M522 216V330"/>
+<path class="tiph" d="M514 332l8 14 8-14z"/>
+<text class="s" x="540" y="286" xml:space="preserve">written down either way</text>
+<rect class="box" x="30" y="348" width="900" height="76"/>
+<text class="s" x="46" y="378" xml:space="preserve">#6 mail.send.v1 on Mailer.mail.out [FakeMail Fake] capability=mail.send approval=none -&gt; </text>
+<text class="s x" x="741" y="378" xml:space="preserve">denied: Approval</text>
+<text class="s" x="46" y="404" xml:space="preserve">#7 mail.send.v1 on Mailer.mail.out [FakeMail Fake] capability=mail.send approval=editor -&gt; applied</text>
+<circle class="dot" r="6"><animateMotion dur="2.4s" repeatCount="indefinite" path="M246 157H352"/></circle>
+<circle class="dot" r="6"><animateMotion dur="2.4s" repeatCount="indefinite" path="M584 157H702"/></circle>
+</svg></div><figcaption>The two lines at the bottom are real. Number 6 had no approval and never reached the port.</figcaption></figure>
+<p>Three things follow from there being one door:</p>
+<ul><li>A rule is checked in one place. No caller has to remember it, and none can forget it.</li><li>A refusal leaves the same kind of record as a success, so you can test that something does <em>not</em> happen.</li><li>The record is made by the monitor and not by your code, so it does not depend on anyone adding a log line.</li></ul>
+</section>
+<section id="what-happens-to-a-call">
+<h2>What happens to a call</h2>
+<p>The monitor asks nine questions, always in this order. The first "no" ends the call, and your code does not run.</p>
+<figure><div class="art" tabindex="0" role="group" aria-label="Nine gates, one above the other, with ten calls falling through them. Seven stop, each at a different gate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 730" role="img" aria-label="Nine questions as nine gates, one above the other. Ten real calls fall through them; seven stop at a gate, each at a different one, and three reach the port.">
+<text class="d" x="30" y="40" xml:space="preserve">the question</text>
+<text class="d m" x="501.5" y="40" xml:space="preserve">ten calls, as recorded</text>
+<text class="d" x="694" y="40" xml:space="preserve">stops as</text>
+<text class="s m x" x="362" y="66" xml:space="preserve">#1</text>
+<path class="lx" d="M362 76V524"/>
+<text class="s m h" x="393" y="66" xml:space="preserve">#2</text>
+<path class="lh" d="M393 76V586"/>
+<text class="s m x" x="424" y="66" xml:space="preserve">#3</text>
+<path class="lx" d="M424 76V472"/>
+<text class="s m x" x="455" y="66" xml:space="preserve">#4</text>
+<path class="lx" d="M455 76V212"/>
+<text class="s m x" x="486" y="66" xml:space="preserve">#5</text>
+<path class="lx" d="M486 76V316"/>
+<text class="s m x" x="517" y="66" xml:space="preserve">#6</text>
+<path class="lx" d="M517 76V368"/>
+<text class="s m h" x="548" y="66" xml:space="preserve">#7</text>
+<path class="lh" d="M548 76V586"/>
+<text class="s m x" x="579" y="66" xml:space="preserve">#8</text>
+<path class="lx" d="M579 76V160"/>
+<text class="s m h" x="610" y="66" xml:space="preserve">#9</text>
+<path class="lh" d="M610 76V586"/>
+<text class="s m x" x="641" y="66" xml:space="preserve">#10</text>
+<path class="lx" d="M641 76V420"/>
+<text class="h" x="30" y="123" xml:space="preserve">1</text>
+<text class="s" x="52" y="123" xml:space="preserve">Is a binding wired to the port?</text>
+<path class="l" d="M344 118H354M370 118H385M401 118H416M432 118H447M463 118H478M494 118H509M525 118H540M556 118H571M587 118H602M618 118H633M649 118H664"/>
+<text class="s d" x="694" y="123" xml:space="preserve">Unbound</text>
+<text class="h" x="30" y="175" xml:space="preserve">2</text>
+<text class="s" x="52" y="175" xml:space="preserve">A request it has not answered?</text>
+<path class="l" d="M344 170H354M370 170H385M401 170H416M432 170H447M463 170H478M494 170H509M525 170H540M556 170H602M618 170H633M649 170H664"/>
+<path class="lx" d="M566 170H592" style="stroke-width:5"/>
+<text class="s x" x="694" y="175" xml:space="preserve">IdempotencyConflict</text>
+<text class="s d" x="52" y="192" xml:space="preserve">asked again: the earlier answer</text>
+<text class="s x e" x="930" y="175" xml:space="preserve">#8</text>
+<text class="h" x="30" y="227" xml:space="preserve">3</text>
+<text class="s" x="52" y="227" xml:space="preserve">Made for the state as it is now?</text>
+<path class="l" d="M344 222H354M370 222H385M401 222H416M432 222H478M494 222H509M525 222H540M556 222H602M618 222H633M649 222H664"/>
+<path class="lx" d="M442 222H468" style="stroke-width:5"/>
+<text class="s x" x="694" y="227" xml:space="preserve">StateConflict</text>
+<text class="s x e" x="930" y="227" xml:space="preserve">#4</text>
+<text class="h" x="30" y="279" xml:space="preserve">4</text>
+<text class="s" x="52" y="279" xml:space="preserve">A policy, with the same names?</text>
+<path class="l" d="M344 274H354M370 274H385M401 274H416M432 274H478M494 274H509M525 274H540M556 274H602M618 274H633M649 274H664"/>
+<text class="s d" x="694" y="271" xml:space="preserve">UnknownTransition</text>
+<text class="s d" x="694" y="288" xml:space="preserve">Policy, Capability</text>
+<text class="h" x="30" y="331" xml:space="preserve">5</text>
+<text class="s" x="52" y="331" xml:space="preserve">Input the policy does not deny?</text>
+<path class="l" d="M344 326H354M370 326H385M401 326H416M432 326H509M525 326H540M556 326H602M618 326H633M649 326H664"/>
+<path class="lx" d="M473 326H499" style="stroke-width:5"/>
+<text class="s x" x="694" y="331" xml:space="preserve">InputDenied</text>
+<text class="s x e" x="930" y="331" xml:space="preserve">#5</text>
+<text class="h" x="30" y="383" xml:space="preserve">6</text>
+<text class="s" x="52" y="383" xml:space="preserve">The approval it needs?</text>
+<path class="l" d="M344 378H354M370 378H385M401 378H416M432 378H540M556 378H602M618 378H633M649 378H664"/>
+<path class="lx" d="M504 378H530" style="stroke-width:5"/>
+<text class="s x" x="694" y="383" xml:space="preserve">Approval</text>
+<text class="s x e" x="930" y="383" xml:space="preserve">#6</text>
+<text class="h" x="30" y="435" xml:space="preserve">7</text>
+<text class="s" x="52" y="435" xml:space="preserve">Any budget left?</text>
+<path class="l" d="M344 430H354M370 430H385M401 430H416M432 430H540M556 430H602M618 430H664"/>
+<path class="lx" d="M628 430H654" style="stroke-width:5"/>
+<text class="s x" x="694" y="435" xml:space="preserve">Budget</text>
+<text class="s x e" x="930" y="435" xml:space="preserve">#10</text>
+<text class="h" x="30" y="487" xml:space="preserve">8</text>
+<text class="s" x="52" y="487" xml:space="preserve">Allowed from its own state?</text>
+<path class="l" d="M344 482H354M370 482H385M401 482H540M556 482H602M618 482H664"/>
+<path class="lx" d="M411 482H437" style="stroke-width:5"/>
+<text class="s x" x="694" y="479" xml:space="preserve">InvalidState</text>
+<text class="s x" x="694" y="496" xml:space="preserve">ReconciliationRequired</text>
+<text class="s x e" x="930" y="487" xml:space="preserve">#3</text>
+<text class="h" x="30" y="539" xml:space="preserve">9</text>
+<text class="s" x="52" y="539" xml:space="preserve">Do the guards let it?</text>
+<path class="l" d="M344 534H385M401 534H540M556 534H602M618 534H664"/>
+<path class="lx" d="M349 534H375" style="stroke-width:5"/>
+<text class="s x" x="694" y="539" xml:space="preserve">GuardNotMet</text>
+<text class="s x e" x="930" y="539" xml:space="preserve">#1</text>
+<rect class="box hot" x="344" y="586" width="320" height="58"/>
+<text class="s m" x="504" y="611" xml:space="preserve">the port opens, the body runs</text>
+<text class="s m d" x="504" y="631" xml:space="preserve">one call of the budget is used</text>
+<path class="lh" d="M393 644V672"/>
+<path class="tiph" d="M385 666l8 14 8-14z"/>
+<text class="s m " x="391" y="698" xml:space="preserve">applied</text>
+<path class="lh" d="M548 644V672"/>
+<path class="tiph" d="M540 666l8 14 8-14z"/>
+<text class="s m " x="546" y="698" xml:space="preserve">applied</text>
+<path class="lx" d="M610 644V672"/>
+<path class="tipx" d="M602 666l8 14 8-14z"/>
+<text class="s m x" x="624" y="698" xml:space="preserve">rejected</text>
+<text class="s x" x="694" y="611" xml:space="preserve">no such mailbox: #9 ran,</text>
+<text class="s x" x="694" y="631" xml:space="preserve">and the port said no</text>
+<text class="h" x="30" y="611" xml:space="preserve">All nine answered yes</text>
+<text class="s" x="30" y="633" xml:space="preserve">#2, #7 and #9 get here</text>
+<circle class="dot" r="6"><animateMotion dur="5s" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.8;1" repeatCount="indefinite" path="M548 76V580"/></circle>
+<circle class="dot" r="6"><animateMotion dur="5s" begin="-2.2s" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.8;1" repeatCount="indefinite" path="M393 76V580"/></circle>
+</svg></div><figcaption>Ten calls from one test. Follow a line down to see how far it got.</figcaption></figure>
+<p>This is the record those ten calls left, cut to the seven refusals:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">#1 mail.send.v1 on Mailer.mail.out [FakeMail Fake] capability=mail.send approval=editor -&gt; <span class="no">denied:</span> GuardNotMet { guard: "mail.send.v1 while Letter in [Checked]", found: "Letter is Draft" }
+</span><span class="w">...
+</span><span class="w">#3 letter.check.v1 on Letter.letter.file [FakeLetters Fake] capability=letter.check approval=none -&gt; <span class="no">denied:</span> InvalidState { current: "Checked" }
+</span><span class="w">...
+</span><span class="w">#4 mail.send.v1 on Mailer.mail.out [FakeMail Fake] capability=mail.send approval=editor -&gt; <span class="no">denied:</span> StateConflict
+</span><span class="w">...
+</span><span class="w">#5 mail.send.v1 on Mailer.mail.out [FakeMail Fake] capability=mail.send approval=editor -&gt; <span class="no">denied:</span> InputDenied { condition: "to equals \"everyone@example.test\"" }
+</span><span class="w">...
+</span><span class="w">#6 mail.send.v1 on Mailer.mail.out [FakeMail Fake] capability=mail.send approval=none -&gt; <span class="no">denied:</span> Approval
+</span><span class="w">...
+</span><span class="w">#8 mail.send.v1 on Mailer.mail.out [FakeMail Fake] capability=mail.send approval=editor -&gt; <span class="no">denied:</span> IdempotencyConflict
+</span><span class="w">...
+</span><span class="w">#10 mail.send.v1 on Mailer.mail.out [FakeMail Fake] capability=mail.send approval=editor -&gt; <span class="no">denied:</span> Budget</span></code></pre></div>
+<p>What each question is about:</p>
+<table><thead><tr><th scope="col">Gate</th><th scope="col">The question</th></tr></thead><tbody><tr><td data-l="Gate">1 binding</td><td data-l="The question">Does the <a href="pieces.html">composition</a> name something to do the work behind this port?</td></tr><tr><td data-l="Gate">2 request</td><td data-l="The question">Every call carries a request ID. Has this one been answered? The same request again gets the earlier answer, nothing runs and no line is added. The same ID with anything else about the call changed is refused</td></tr><tr><td data-l="Gate">3 state version</td><td data-l="The question">The monitor counts the calls that were applied, reads left out. Was this call prepared after the last one?</td></tr><tr><td data-l="Gate">4 to 7 policy</td><td data-l="The question">The <a href="policies.html">policy file</a>: is there one, does it deny this input, does the call carry the approval, is there budget left?</td></tr><tr><td data-l="Gate">8 own state</td><td data-l="The question">A component may have <a href="state.html">states</a>. May this action start from the one it is in? If an earlier call left that state unknown, nothing may</td></tr><tr><td data-l="Gate">9 guards</td><td data-l="The question">Is the <a href="rules-between-components.html">other component</a> a rule names in a state that allows it?</td></tr></tbody></table>
+<p>The order explains results that look odd at first:</p>
+<ul><li><b>A spent budget hides a wrong state.</b> Gate 7 comes before gate 8, so a call that would fail both says <code class=nb>Budget</code>.</li><li><b>A refusal costs nothing.</b> The call is counted against the budget only after gate 9. A call that ran and failed is counted.</li><li><b>A refusal is not remembered as an answer.</b> Gate 2 knows only the calls that ran. Ask a person, add the approval to the same invocation, and the call is decided afresh.</li><li><b>There is one state version for the whole monitor</b>, not one for each component. Prepare two calls, run the first, and the second is a <code class=nb>StateConflict</code>.</li></ul>
+<p>You do not fill in request IDs or versions. A <code class=nb>Session</code> makes an <b>invocation</b>, which is the slip of paper a call carries, just before you need it:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>let call = session.invocation(monitor, <span class="s">"send"</span>).approved_by(<span class="s">"editor"</span>);
+let result = mailer.send(monitor, &amp;call, <span class="s">"ada@example.test"</span>.into(), <span class="s">"Hello"</span>.into());</code></pre></div>
+<p>Try it. The panel puts the nine questions on six rows: 2 and 3 are its Request, and the two about the policy file itself are left out, because here they always answer yes. Its last two rows are what follows: the port and the record.</p>
+<div class="demo" id="demo-monitor">
+<style>
+#demo-monitor{container-type:inline-size}
+#demo-monitor .ask{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin:0 0 12px}
+#demo-monitor .ask>span{color:var(--dim)}
+#demo-monitor .ask button{border:1px solid var(--line);min-height:38px;padding:4px 12px}
+#demo-monitor .ask button:hover{border-color:var(--ink)}
+#demo-monitor .ask button[aria-checked=true]{background:var(--ink);color:var(--bg)}
+#demo-monitor .ask button[data-go=send]{border-color:var(--ink);color:var(--hot);font-weight:700}
+#demo-monitor .ask button[data-go=send]:hover{color:var(--bg)}
+#demo-monitor .pick{display:inline-flex;gap:0}
+#demo-monitor .pick button+button{border-left:0}
+#demo-monitor .now{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin:16px 0}
+#demo-monitor .now div{padding:8px 12px;border-left:1px solid var(--line)}
+#demo-monitor .now div:first-child{border-left:0}
+#demo-monitor .now small{display:block;color:var(--dim);font-size:13px}
+#demo-monitor .now b{font-size:17px}
+#demo-monitor .now i{display:inline-block;width:12px;height:12px;border:1px solid var(--ink);margin-right:6px;vertical-align:-1px}
+#demo-monitor .now i.on{background:var(--ink);box-shadow:0 0 8px var(--glow)}
+#demo-monitor ol{list-style:none;padding:0;margin:0;position:relative;max-width:none}
+#demo-monitor ol::before{content:"";position:absolute;left:19px;top:20px;bottom:20px;border-left:2px solid var(--line)}
+#demo-monitor li{display:grid;grid-template-columns:40px 9.5em 1fr;align-items:center;min-height:38px;margin:0;position:relative;color:var(--dim)}
+#demo-monitor li::marker{content:""}
+#demo-monitor li>i{width:18px;height:18px;margin-left:11px;border:2px solid var(--line);background:var(--bg);font:700 13px/14px monospace;text-align:center;z-index:1}
+#demo-monitor li>b{color:inherit;font-weight:400}
+#demo-monitor li.ok{color:var(--ink)}
+#demo-monitor li.ok>i{background:var(--ink);border-color:var(--ink);box-shadow:0 0 10px var(--glow)}
+#demo-monitor li.ok>b{color:var(--hot)}
+#demo-monitor li.no,#demo-monitor li.no>b{color:var(--bad)}
+#demo-monitor li.no>i{border-color:var(--bad);color:var(--bad)}
+#demo-monitor li.no>i::before{content:"x"}
+#demo-monitor li.skip>span{font-size:14px}
+#demo-monitor .jump{position:absolute;left:3px;width:17px;border:2px solid var(--bad);border-right:0;border-radius:9px 0 0 9px;pointer-events:none}
+#demo-monitor .dot{position:absolute;left:12px;top:0;width:16px;height:16px;border-radius:50%;background:var(--hot);box-shadow:0 0 12px var(--ink);z-index:2;transition:top .16s linear;pointer-events:none}
+#demo-monitor .said{min-height:3.4em;border-left:4px solid var(--ink);padding:4px 14px;margin:16px 0}
+#demo-monitor .said.no{border-color:var(--bad)}
+#demo-monitor .said p{margin:0}
+#demo-monitor .said p+p{color:var(--ink)}
+#demo-monitor .rec{border:1px solid var(--line);background:var(--lift);max-height:250px;overflow:auto;padding:12px 14px;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+#demo-monitor .rec b{color:var(--bad);font-weight:400}
+#demo-monitor .rec div{padding-left:2ch;text-indent:-2ch}
+#demo-monitor .rec div+div{margin-top:5px}
+#demo-monitor .rec .new{color:var(--hot)}
+#demo-monitor .cap{color:var(--dim);margin:0 0 4px}
+@container(max-width:520px){#demo-monitor .now div{padding:8px}#demo-monitor .now b{font-size:14px}#demo-monitor li{grid-template-columns:34px 1fr;padding:3px 0}#demo-monitor li>i{grid-row:1/3}#demo-monitor li>span{grid-column:2;line-height:1.35;font-size:14px;min-height:1.35em}}
+@media(prefers-reduced-motion:reduce){#demo-monitor .dot{display:none}}
+</style>
+<p><b>Send a call through the monitor.</b> This is the application from the agent skill's examples: a mailer with an approval and a budget of 2, and a task that must be verified before mail goes out.</p>
+<div class="ask"><span id="mon-appr">Present approval</span><span class="pick" role="radiogroup" aria-labelledby="mon-appr"><button type="button" role="radio" data-who="" aria-checked="true">none</button><button type="button" role="radio" data-who="editor" aria-checked="false" tabindex="-1">editor</button><button type="button" role="radio" data-who="intern" aria-checked="false" tabindex="-1">intern</button></span><button type="button" data-go="send">mail.send.v1</button><button type="button" data-go="again" disabled>Repeat that request</button></div>
+<div class="ask"><span>Move the task</span><button type="button" data-go="edit">task.edit.v1</button><button type="button" data-go="verify">task.verify.v1</button><button type="button" data-go="complete">task.complete.v1</button><button type="button" data-go="reset">Start over</button></div>
+<div class="now"><div><small>Task is</small><b data-is="state"></b></div><div><small>mail.send used</small><b data-is="used"></b></div><div><small>state version</small><b data-is="version"></b></div></div>
+<ol aria-label="What the monitor checks, in order"></ol>
+<div class="said" aria-live="polite"></div>
+<p class="cap">The trace, in the monitor's own words</p>
+<div class="rec" tabindex="0" role="log" aria-label="Trace"></div>
+<script>
+{
+const box=document.getElementById('demo-monitor'),$=s=>box.querySelector(s),list=$('ol'),rec=$('.rec'),said=$('.said');
+const GATES=['Binding','Request','Approval','Budget','State','Guards','Port','Record'];
+list.innerHTML=GATES.map(g=>`<li><i></i><b>${g}</b><span></span></li>`).join('');
+const rows=[...list.children],MAIL='mail.send.v1',GUARD='mail.send.v1 while Task in [Verified, Completed]';
+const RULES={'task.edit.v1':[['Ready','Modified','Verified'],'Modified'],'task.verify.v1':[['Modified'],'Verified'],'task.complete.v1':[['Verified'],'Completed']};
+const IN={'mail.send.v1':'{"to":"ada@example.test"}','task.edit.v1':'{"cause":"notes.save"}','task.verify.v1':'{"passed":true}','task.complete.v1':'{}'};
+let who='',state,used,version,events,answered,last,owed,run=0;
+const slow=()=>!matchMedia('(prefers-reduced-motion:reduce)').matches;
+const text=(el,t)=>{el.textContent=t};
+function show(){text($('[data-is=state]'),state);$('[data-is=used]').innerHTML=`${used} of 2 `+[0,1].map(n=>`<i class="${n<used?'on':''}"></i>`).join('');
+  text($('[data-is=version]'),version);$('[data-go=again]').disabled=!last}
+// The order, the reasons and the words are those of LocalTransitionMonitor::prepare.
+function decide(call){const mail=call.id===MAIL,out=[];
+  const stop=(why,note)=>{out.push([false,note]);return{out,denied:why}};
+  out.push([true,mail?'FakeMail is bound to mail.out':'ReplayNotes is bound to notes.files']);
+  const before=answered.get(call.key);
+  if(before){out.push([true,'answered before, as #'+before.n+': the same answer again']);return{out,replay:before}}
+  if(call.version!==version)return stop('StateConflict',`made at state version ${call.version}, and it is ${version} now`);
+  out.push([true,'new, made at state version '+version]);
+  if(mail&&call.who!=='editor')return stop('Approval',`needs editor, was given ${call.who||'none'}`);
+  out.push([true,mail?'needs editor, was given editor':'its policy asks for none']);
+  if(mail&&used>=2)return stop('Budget','2 of 2 used');
+  out.push([true,mail?`${used} of 2 used`:'its policy sets none']);
+  if(mail)out.push([true,'Mailer has no states']);
+  else{const[from,to]=RULES[call.id];if(!from.includes(state))return stop(`InvalidState { current: "${state}" }`,`starts from ${from.join(', ')}; Task is ${state}`);out.push([true,`${state} -> ${to}`])}
+  if(mail&&!['Verified','Completed'].includes(state))return stop(`GuardNotMet { guard: "${GUARD}", found: "Task is ${state}" }`,`while Task in [Verified, Completed]; Task is ${state}`);
+  out.push([true,mail?`while Task in [Verified, Completed]; Task is ${state}`:'none on this transition']);
+  out.push([true,mail?'counted, then mail.out opens and the body runs':'notes.files opens and the body runs']);return{out}}
+function settle(call,d){const mail=call.id===MAIL,n=events+1;if(d.replay)return['nothing added: the trace already has it',null];
+  const where=mail?'Mailer.mail.out [FakeMail Fake]':'Task.notes.files [ReplayNotes Replay]';
+  let t=`#${n} ${call.id} on ${where} capability=${call.id.slice(0,-3)} approval=${call.who||'none'} -> `,was=state;
+  t+=d.denied?'denied: '+d.denied:'applied';
+  if(!d.denied){if(mail)used++;else state=RULES[call.id][1];version++;answered.set(call.key,{n})}
+  if(!mail)t+=`\n    state ${was} -> ${state}`;t+='\n    in  '+IN[call.id];if(!d.denied)t+='\n    out '+(mail?'"queued for ada@example.test"':'null');
+  events=n;return[`#${n} ${d.denied?'denied':'applied'}`,t]}
+async function play(call){const mine=++run,d=decide(call),wait=ms=>slow()?new Promise(r=>setTimeout(r,ms)):0,fail=d.denied?d.out.length-1:-1;
+  write();show();const[note,line]=settle(call,d);owed=line;
+  box.querySelectorAll('.jump,.dot').forEach(e=>e.remove());rows.forEach(r=>{r.className='';r.lastChild.textContent=''});said.className='said';said.textContent='';
+  const dot=document.createElement('span');dot.className='dot';dot.setAttribute('aria-hidden','true');list.append(dot);
+  const at=r=>r.offsetTop+r.offsetHeight/2-8;dot.style.top=at(rows[0])+'px';
+  for(let i=0;i<d.out.length;i++){if(i){dot.style.top=at(rows[i])+'px';await wait(190);if(mine!==run)return}
+    rows[i].className=d.out[i][0]?'ok':'no';text(rows[i].lastChild,d.out[i][1]);await wait(90);if(mine!==run)return}
+  for(let i=d.out.length;i<7;i++){rows[i].className='skip';text(rows[i].lastChild,i===6?'stays shut; the body does not run':'not looked at')}
+  if(fail>=0||d.replay){const from=rows[d.out.length-1],y=from.offsetTop+from.offsetHeight/2,j=document.createElement('span');j.className='jump';if(d.replay)j.style.borderColor='var(--dim)';
+    j.style.top=y+'px';j.style.height=rows[7].offsetTop+rows[7].offsetHeight/2-y+'px';list.append(j)}
+  dot.style.top=at(rows[7])+'px';await wait(190);if(mine!==run)return;
+  if(!d.replay)rows[7].className='ok';text(rows[7].lastChild,note);dot.remove();
+  said.className='said'+(d.denied?' no':'');
+  said.innerHTML=d.denied?`<p><b>transition denied: ${d.denied.split(' ')[0]}</b></p><p>${WHY[d.denied.split(' ')[0]]}</p>`:d.replay?'<p><b>The earlier answer is returned.</b></p><p>A repeat of a request that ran is not a second letter: no body, no budget, no new line.</p>':`<p><b>applied</b></p><p>${call.id===MAIL?'The one call the mail port took. It used one of the two the budget allows.':'Task is now '+state+'. Every applied call moves the state version on.'}</p>`;
+  write();show()}
+// The line of a call is written when its dot arrives, or when the next call does not wait for that.
+function write(){if(!owed)return;if(!rec.firstElementChild)rec.textContent='';rec.querySelector('.new')?.classList.remove('new');const e=document.createElement('div');e.className='new';e.textContent=owed;owed=null;e.innerHTML=e.innerHTML.replace(/(denied: [^\n]*)/,'<b>$1</b>');rec.append(e);rec.scrollTop=rec.scrollHeight}
+const WHY={Approval:'The gates after it are not looked at. A denial uses no budget and is still recorded.',Budget:'The right approval does not lift a limit. Nothing was sent and nothing was counted.',InvalidState:'The task is not in a state this step starts from, so it stays where it is.',GuardNotMet:'Approval and budget were fine. The rule is about another component: mail waits for verified work.',StateConflict:'Something applied since this request was made, so it was decided on an old picture. Make a new one.'};
+function reset(){run++;state='Ready';used=version=events=0;answered=new Map;last=owed=null;rows.forEach(r=>{r.className='';r.lastChild.textContent=''});box.querySelectorAll('.jump,.dot').forEach(e=>e.remove());rec.textContent='Nothing decided yet.';said.className='said';said.innerHTML='<p>Press mail.send.v1 as things stand, then give it the approval and press again.</p>';show()}
+let key=0;
+box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if('who'in b.dataset){who=b.dataset.who;box.querySelectorAll('[data-who]').forEach(x=>{x.setAttribute('aria-checked',x===b);x.tabIndex=x===b?0:-1});return}
+  const go=b.dataset.go;if(go==='reset')return reset();
+  const call=go==='again'?last:{id:go==='send'?MAIL:`task.${go}.v1`,who:go==='send'?who:'',version,key:++key};
+  if(go==='send')last=call;play(call);if(go==='send')$('[data-go=again]').disabled=false});
+box.addEventListener('keydown',e=>{const b=e.target.closest('[data-who]');if(!b||!/^Arrow/.test(e.key))return;e.preventDefault();
+  const all=[...box.querySelectorAll('[data-who]')],n=all[(all.indexOf(b)+(/Right|Down/.test(e.key)?1:2))%3];n.focus();n.click()});
+reset();
+}
+</script>
+</div>
+</section>
+<section id="how-a-call-ends">
+<h2>How a call ends</h2>
+<table><thead><tr><th scope="col">Outcome</th><th scope="col">What happened</th><th scope="col">Budget</th><th scope="col">Component's state</th></tr></thead><tbody><tr><td data-l="Outcome"><code class=nb>applied</code></td><td data-l="What happened">your code ran and returned <code class=nb>Ok</code></td><td data-l="Budget">used</td><td data-l="Component&#x27;s state">moves on</td></tr><tr><td data-l="Outcome"><code class=nb>rejected</code></td><td data-l="What happened">your code ran and returned <code class=nb>Err</code></td><td data-l="Budget">used</td><td data-l="Component&#x27;s state">as it was</td></tr><tr><td data-l="Outcome"><code class=nb>denied</code></td><td data-l="What happened">a gate said no and your code did not run</td><td data-l="Budget">not used</td><td data-l="Component&#x27;s state">as it was</td></tr><tr><td data-l="Outcome"><code class=nb>unknown</code></td><td data-l="What happened">your code ran and nobody can say whether it took effect</td><td data-l="Budget">used</td><td data-l="Component&#x27;s state">not known</td></tr><tr><td data-l="Outcome"><code class=nb>interrupted</code></td><td data-l="What happened">your code was running when the program was killed, or it panicked</td><td data-l="Budget">used</td><td data-l="Component&#x27;s state">as it was</td></tr></tbody></table>
+<p><code class=nb>rejected</code> and <code class=nb>unknown</code> are the pair to keep apart. "No such mailbox" is a fact: the letter did not go. "The server stopped answering after I handed the letter over" is not. A port says which by the error it returns. A plain string is a rejection, and <code>PortFailure::Unknown</code> has to be chosen:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>Err(<span class="s">"no such mailbox: gone@example.test"</span>.into())
+Err(PortFailure::Unknown(
+    <span class="s">"the server stopped answering after the letter was handed over"</span>.into(),
+))</code></pre></div>
+<p>An <code class=nb>async</code> transition dropped while it is running is recorded as <code class=nb>unknown</code> too (<a href="stream-and-cancel.html">Stream and cancel</a>). When a component has states, an unknown outcome blocks every later call on it with <code>ReconciliationRequired</code>, reads too, because nobody knows which state it is in (<a href="state.html">State</a>). A component without states carries on.</p>
+<p>Nobody saw how an <code class=nb>interrupted</code> call ended, so look at the world before you repeat it. Nothing is held because of it. With a ledger in a store, the next <code class=nb>open</code> writes the entry for a program that was killed, and <code>monitor.interrupted()</code> gives it to you.</p>
+<p>The caller gets a receipt for a call that was applied, and an error that says how it ended otherwise. Both say where the line is in the record. This is one receipt, cut short:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">TransitionReceipt {
+</span><span class="w" style="--n:4">    transition: "mail.send.v1",
+</span><span class="w">...
+</span><span class="w" style="--n:4">    output: "queued for ada@example.test",
+</span><span class="w" style="--n:4">    evidence: Receipt {
+</span><span class="w" style="--n:8">        sequence: 7,
+</span><span class="w" style="--n:8">        event_hash: "5a976de6a297cb82834ba3f71b1410a8db467a46b0d2a42803d9bf39805375f3",
+</span><span class="w">...
+</span><span class="w" style="--n:8">        state_version: 2,
+</span><span class="w" style="--n:4">    },
+</span><span class="w">}</span></code></pre></div>
+<p>Each line's hash covers the line before it, so a record that was edited in the middle no longer adds up.</p>
+</section>
+<section id="a-port-is-shut-until-the-monitor-opens-it">
+<h2>A port is shut until the monitor opens it</h2>
+<p>What stops code from going round the monitor and calling the port itself? The port does. It is open only while the monitor is running a transition declared on it, and only on that thread.</p>
+<figure><div class="art" tabindex="0" role="group" aria-label="A timing diagram. The port is closed, open while the body runs, and closed again. Calls from anywhere else panic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 372" role="img" aria-label="A timing diagram. The port is closed, opens when the monitor has decided and the body runs, and closes again. Calls from elsewhere panic at any time.">
+<text class="h" x="30" y="74" xml:space="preserve">monitor</text>
+<text class="h" x="30" y="150" xml:space="preserve">port mail.out</text>
+<text class="h" x="30" y="214" xml:space="preserve">your body</text>
+<text class="s d" x="30" y="232" xml:space="preserve">on this thread</text>
+<text class="h" x="30" y="292" xml:space="preserve">anyone else</text>
+<rect class="box" x="220" y="48" width="170" height="40"/>
+<text class="m s" x="305" y="73" xml:space="preserve">decides</text>
+<rect class="box" x="650" y="48" width="170" height="40"/>
+<text class="m s" x="735" y="73" xml:space="preserve">records, settles</text>
+<path class="dash" d="M390 68H650"/>
+<path class="lh" d="M200 164H400V126H640V164H930"/>
+<text class="h m" x="520" y="150" xml:space="preserve">open</text>
+<text class="s d m" x="240" y="154" xml:space="preserve">closed</text>
+<text class="s d m" x="880" y="154" xml:space="preserve">closed</text>
+<rect class="box hot" x="412" y="194" width="150" height="38"/>
+<text class="s m" x="487" y="218" xml:space="preserve">mail.send(..)</text>
+<path class="dash" d="M400 48V324"/>
+<path class="dash" d="M640 48V324"/>
+<path class="lx" d="M300 304V178"/>
+<path class="lx" d="M293 157l14 14M307 157l-14 14" style="stroke-width:3"/>
+<path class="lx" d="M602 304V164"/>
+<path class="lx" d="M595 143l14 14M609 143l-14 14" style="stroke-width:3"/>
+<path class="lx" d="M790 304V178"/>
+<path class="lx" d="M783 157l14 14M797 157l-14 14" style="stroke-width:3"/>
+<text class="s x m" x="300" y="322" xml:space="preserve">before: panic</text>
+<text class="s x m" x="520" y="322" xml:space="preserve">another thread: panic</text>
+<text class="s x m" x="790" y="322" xml:space="preserve">after: panic</text>
+<path class="l" d="M200 350H914"/>
+<path class="tip" d="M916 342l14 8-14 8z"/>
+<text class="s d" x="30" y="355" xml:space="preserve">time</text>
+<circle class="dot" r="6"><animateMotion dur="2.6s" repeatCount="indefinite" path="M412 184H562"/></circle>
+</svg></div><figcaption>The port is open for one body, on one thread. Everyone else gets a panic, also in between.</figcaption></figure>
+<p>A call from anywhere else stops the program, and the message says what to do:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">&lt;FakeMail as Mail&gt;::send was called outside the monitor: port mail.out may only be used from a <span class="nb">#[</span>transition] method declared on it, which runs it through the monitor. Call that method instead. In a test of the binding itself, wrap the call in velocity::outside_monitor("mail.out", ..)</span></code></pre></div>
+<p>It is a panic and not an error because it is a mistake in the code, not something to handle. It happens when the line runs, so a test has to reach it. <code class=nb>#[binding]</code> on the implementation puts the check in place, and an implementation without it does not compile (<a href="pieces.html#what-the-compiler-holds-you-to">Pieces</a>).</p>
+</section>
+<section id="two-monitors">
+<h2>Two monitors</h2>
+<p>Both ask the same questions in the same order. They differ in what is left when the program ends.</p>
+<figure><div class="art" tabindex="0" role="group" aria-label="Three runs with a monitor in memory each start from nothing. Three runs over a store share one record, and the third is denied"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 346" role="img" aria-label="The same program run on three days. With the monitor in memory each run starts from nothing. With the one over a store the third run is denied, because the first two used the budget.">
+<text class="d m" x="340" y="34" xml:space="preserve">monday</text>
+<text class="d m" x="580" y="34" xml:space="preserve">tuesday</text>
+<text class="d m" x="820" y="34" xml:space="preserve">wednesday</text>
+<text class="h" x="30" y="82" xml:space="preserve">Local</text>
+<text class="s d" x="30" y="104" xml:space="preserve">in memory</text>
+<text class="h" x="30" y="232" xml:space="preserve">Store</text>
+<text class="s d" x="30" y="254" xml:space="preserve">in a directory</text>
+<rect class="box" x="230" y="54" width="220" height="92"/>
+<text class="s" x="246" y="82" xml:space="preserve">#1 mail.send.v1</text>
+<text class="s" x="246" y="102" xml:space="preserve">-&gt; applied</text>
+<text class="s d" x="246" y="128" xml:space="preserve">1 of 2 used</text>
+<text class="x m" x="460" y="106" xml:space="preserve">×</text>
+<rect class="box" x="470" y="54" width="220" height="92"/>
+<text class="s" x="486" y="82" xml:space="preserve">#1 mail.send.v1</text>
+<text class="s" x="486" y="102" xml:space="preserve">-&gt; applied</text>
+<text class="s d" x="486" y="128" xml:space="preserve">1 of 2 used</text>
+<text class="x m" x="700" y="106" xml:space="preserve">×</text>
+<rect class="box" x="710" y="54" width="220" height="92"/>
+<text class="s" x="726" y="82" xml:space="preserve">#1 mail.send.v1</text>
+<text class="s" x="726" y="102" xml:space="preserve">-&gt; applied</text>
+<text class="s d" x="726" y="128" xml:space="preserve">1 of 2 used</text>
+<rect class="box hot" x="230" y="204" width="700" height="92"/>
+<text class="s" x="246" y="232" xml:space="preserve">#1 mail.send.v1</text>
+<text class="s" x="246" y="252" xml:space="preserve">-&gt; applied</text>
+<text class="s d" x="246" y="278" xml:space="preserve">1 of 2 used</text>
+<text class="s" x="486" y="232" xml:space="preserve">#2 mail.send.v1</text>
+<text class="s" x="486" y="252" xml:space="preserve">-&gt; applied</text>
+<text class="s d" x="486" y="278" xml:space="preserve">2 of 2 used</text>
+<path class="flow" d="M374 242H446"/>
+<path class="tiph" d="M446 234l14 8-14 8z"/>
+<text class="s" x="726" y="232" xml:space="preserve">#3 mail.send.v1</text>
+<text class="s x" x="726" y="252" xml:space="preserve">-&gt; denied: Budget</text>
+<text class="s d" x="726" y="278" xml:space="preserve">2 of 2 used</text>
+<path class="flow" d="M614 242H686"/>
+<path class="tiph" d="M686 234l14 8-14 8z"/>
+<text class="s d m" x="580" y="324" xml:space="preserve">each run opens the same store and carries on from the last line</text>
+<text class="s x" x="450" y="176" xml:space="preserve">× the record ends with the run</text>
+</svg></div><figcaption>The same program on three days, with a limit of two letters. Only the second monitor remembers.</figcaption></figure>
+<table><thead><tr><th scope="col"></th><th scope="col"><code>LocalTransitionMonitor</code></th><th scope="col"><code>StoreTransitionMonitor</code></th></tr></thead><tbody><tr><td data-l="">Keeps its record</td><td data-l="LocalTransitionMonitor">in memory</td><td data-l="StoreTransitionMonitor">in a directory, a <a href="store.html">store</a></td></tr><tr><td data-l="">Use it for</td><td data-l="LocalTransitionMonitor">tests, and programs where each run stands alone</td><td data-l="StoreTransitionMonitor">budgets, states and retries that must last</td></tr><tr><td data-l="">Each call costs</td><td data-l="LocalTransitionMonitor">memory</td><td data-l="StoreTransitionMonitor">a write to disk that is finished before the call returns</td></tr></tbody></table>
+<p>The store-backed one also refuses to open when its record was made under other policies or other states. That is deliberate: <a href="go-to-production.html#4-decide-what-happens-when-the-rules-change">Go to production</a> shows how a person carries the record over to the new rules.</p>
+</section>
+<section id="what-the-monitor-cannot-see">
+<h2>What the monitor cannot see</h2>
+<p>The monitor is a library inside your process. It makes effects explicit and recorded. It does not fence them in, and it is not a sandbox.</p>
+<ul><li><b>An effect with no port.</b> Code that calls <code class=nb>std::fs::write</code> directly never comes to the door. <a href="checking.html"><code>cargo velocity check</code></a> reads the source for the common ways of doing that and fails, but it does not know every crate.</li><li><b>What a binding does.</b> The record says the port answered <code>queued for ada@example.test</code>. Only the binding knows whether a letter left.</li><li><b>Which implementation you handed over.</b> The name in the record, <code>[FakeMail Fake]</code>, is the one the composition names. Build the component with another binding of the same port and that one runs, under the first one's name. Build both in one place (<a href="pieces.html#one-component-several-bindings">Pieces</a>).</li><li><b>Who approved.</b> <code>approved_by("editor")</code> is a word the caller presents. The monitor compares it with the word in the policy. Asking a real person is your program's work.</li><li><b>A body that panics.</b> A plain transition whose body panics leaves no line, although the port may have been called. Return an error instead.</li><li><b>Whether a read only reads.</b> A transition marked <code>kind = "read"</code> is believed.</li></ul>
+<p class=more><em>More: <a href="pieces.html">Pieces</a>, <a href="policies.html">Policies</a>, <a href="traces.html">Traces</a>, and every refusal with its fix in <a href="refusals.html">Refusals</a>.</em></p>
+</section>
+<div class="turn"><a rel="prev" href="walkthrough.html"><small>Before</small>Walk through a real app</a><a rel="next" href="pieces.html"><small>Next</small>Pieces</a></div>
+</main>
+</div>
+</div>
+<div class="glass"></div>
+<footer><span id="at">The monitor</span><span id="pc"></span><a href="#top">Top</a></footer>
+<script src="search.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

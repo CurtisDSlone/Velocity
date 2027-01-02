@@ -1,5 +1,6 @@
 //! Universal safety checks over the finite graph of applied transitions.
 //! The product of a state and one history bit suffices for each prerequisite.
+// file-kw: model checker reachability breadth first safety property invariant
 use crate::Contract;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeSet, VecDeque};
@@ -151,6 +152,7 @@ impl Contract {
             counterexample: None,
             reason: None,
         };
+        let leaving = self.leaving();
         let mut truncated = false;
         let mut exercised = !matches!(assertion, Assertion::Requires { .. });
         'search: while let Some(i) = queue.pop_front() {
@@ -162,11 +164,7 @@ impl Contract {
             } = nodes[i];
             result.visited += 1;
             result.max_depth = depth;
-            let mut outgoing = self
-                .rules
-                .iter()
-                .filter(|r| r.from.iter().any(|s| s == state))
-                .peekable();
+            let mut outgoing = leaving.get(state).into_iter().flatten().peekable();
             let violation = match assertion {
                 Assertion::ForbidState { state: forbidden } if state == forbidden => {
                     Some(format!("forbidden state {state} is reachable"))

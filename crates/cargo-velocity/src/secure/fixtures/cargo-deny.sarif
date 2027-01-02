@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "cargo-deny",
+          "version": "0.22.3",
+          "semanticVersion": "0.22.3",
+          "rules": [
+            {
+              "id": "l:rejected",
+              "name": "l:rejected",
+              "shortDescription": {
+                "text": "A license was not explicitly accepted"
+              },
+              "fullDescription": {
+                "text": ""
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "help": {
+                "text": "For more information, see cargo-deny documentation",
+                "markdown": "[licenses check](https://embarkstudios.github.io/cargo-deny/checks/licenses/index.html)\n[rejected diagnostic](https://embarkstudios.github.io/cargo-deny/checks/licenses/diags.html#rejected)"
+              },
+              "properties": {
+                "tags": [
+                  "license",
+                  "compliance"
+                ],
+                "precision": "high",
+                "problem.severity": "error"
+              }
+            },
+            {
+              "id": "l:license-not-encountered",
+              "name": "l:license-not-encountered",
+              "shortDescription": {
+                "text": "An allowed license was not used by any crate in the graph"
+              },
+              "fullDescription": {
+                "text": ""
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "help": {
+                "text": "For more information, see cargo-deny documentation",
+                "markdown": "[licenses check](https://embarkstudios.github.io/cargo-deny/checks/licenses/index.html)\n[license-not-encountered diagnostic](https://embarkstudios.github.io/cargo-deny/checks/licenses/diags.html#license-not-encountered)"
+              },
+              "properties": {
+                "tags": [
+                  "license",
+                  "compliance"
+                ],
+                "precision": "high",
+                "problem.severity": "warning"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "l:rejected",
+          "message": {
+            "text": "failed to satisfy license requirements"
+          },
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///work/sample/Cargo.toml"
+                },
+                "region": {
+                  "startLine": 4,
+                  "byteOffset": 76,
+                  "byteLength": 12,
+                  "snippet": {
+                    "text": "GPL-3.0-only"
+                  }
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///work/sample/Cargo.toml"
+                },
+                "region": {
+                  "startLine": 4,
+                  "byteOffset": 76,
+                  "byteLength": 12,
+                  "snippet": {
+                    "text": "GPL-3.0-only"
+                  },
+                  "message": {
+                    "text": "rejected: license is not explicitly allowed"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "cargo-deny/id": "l:rejected",
+            "cargo-deny/krate": "path+file:///work/sample#denysample@0.1.0"
+          }
+        },
+        {
+          "ruleId": "l:license-not-encountered",
+          "message": {
+            "text": "license was not encountered"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///work/sample/deny.toml"
+                },
+                "region": {
+                  "startLine": 2,
+                  "byteOffset": 33,
+                  "byteLength": 3,
+                  "snippet": {
+                    "text": "MIT"
+                  },
+                  "message": {
+                    "text": "unmatched license allowance"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "cargo-deny/id": "l:license-not-encountered",
+            "cargo-deny/loc": "file:///work/sample/deny.toml:33..36"
+          }
+        }
+      ]
+    }
+  ]
+}

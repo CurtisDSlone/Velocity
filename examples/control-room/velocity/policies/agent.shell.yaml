@@ -1,0 +1,11 @@
+version: v1
+policies:
+  - id: agent.shell
+    transition: agent.shell.run.v1
+    capabilities: [shell.run]
+    requires:
+      approvals: [operator]
+    budgets:
+      requests:
+        limit: 3
+        window: run

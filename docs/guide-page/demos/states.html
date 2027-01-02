@@ -1,0 +1,116 @@
+<style>
+#demo-states{container-type:inline-size}
+#demo-states .two{display:grid;grid-template-columns:330px minmax(0,1fr);gap:22px;align-items:start}
+#demo-states svg{display:block;width:100%;max-width:330px;height:auto;margin:auto}
+#demo-states svg text{font-size:15px}
+#demo-states svg .e{text-anchor:start;fill:var(--dim);font-size:14px}
+#demo-states svg .st{fill:var(--lift);stroke:var(--line);stroke-width:2}
+#demo-states svg .at .st{fill:var(--ink);stroke:var(--hot);filter:drop-shadow(0 0 8px var(--glow))}
+#demo-states svg .at text{fill:var(--bg);font-weight:700}
+#demo-states svg .w{fill:none;stroke:var(--dim);stroke-width:2;marker-end:url(#states-tip)}
+#demo-states svg .open .w{stroke:var(--ink);marker-end:url(#states-tiph)}
+#demo-states svg .open .e{fill:var(--ink)}
+#demo-states svg .loose .w{stroke:var(--bad);stroke-dasharray:7 5;marker-end:url(#states-tipx)}
+#demo-states svg .loose .e{fill:var(--bad)}
+#demo-states svg .walk .w{stroke:var(--hot);stroke-width:3.5;marker-end:url(#states-tiph)}
+#demo-states svg [hidden]{display:none}
+#demo-states .act{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+#demo-states .act button{border:1px solid var(--line);min-height:38px;padding:4px 12px}
+#demo-states .act button.can{border-color:var(--ink);color:var(--hot)}
+#demo-states .act button.can:hover{color:var(--bg)}
+#demo-states .said{border-left:4px solid var(--ink);padding:2px 14px;margin:0 0 14px;min-height:5.4em}
+#demo-states .said p{margin:0 0 4px}
+#demo-states .said.ref{border-color:var(--bad)}
+#demo-states .log{border:1px solid var(--line);background:var(--lift);padding:10px 14px;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;height:132px;overflow:auto}
+#demo-states .log div{padding-left:2ch;text-indent:-2ch}
+#demo-states fieldset{border:1px solid var(--line);margin:22px 0 14px;padding:10px 16px 12px}
+#demo-states legend{color:var(--hot);padding:0 8px;font-weight:700}
+#demo-states label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;cursor:pointer;line-height:1.45}
+#demo-states input{width:18px;height:18px;flex:none;margin:3px 0 0;accent-color:var(--ink)}
+#demo-states .find{border:1px solid var(--line);background:var(--lift);padding:12px 14px;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+#demo-states .path{display:flex;flex-wrap:wrap;gap:6px 0;align-items:center;margin:14px 0 0;padding:0;list-style:none}
+#demo-states .path li{margin:0;display:flex;align-items:center}
+#demo-states .path b{border:1px solid var(--line);padding:3px 9px}
+#demo-states .path li:last-child b{border-color:var(--bad);color:var(--bad)}
+#demo-states .path span{color:var(--dim);padding:0 8px;font-size:14px}
+#demo-states .path .now b{background:var(--ink);color:var(--bg)}
+#demo-states .path .now:last-child b{background:var(--bad);color:var(--bg)}
+#demo-states .more{margin:14px 0 0;color:var(--ink)}
+@container(max-width:640px){#demo-states .two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<p><b>Walk a task through its states.</b> Bright steps are legal from where it stands. Try one that is not.</p>
+<div class="two">
+<svg viewBox="0 0 330 372" role="img" aria-label="The states of a task and the steps between them">
+<defs><marker id="states-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="tip" d="M0 0L10 5L0 10z"/></marker><marker id="states-tiph" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="tiph" d="M0 0L10 5L0 10z"/></marker><marker id="states-tipx" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="tipx" d="M0 0L10 5L0 10z"/></marker></defs>
+<g data-e="edit Ready"><path class="w" d="M165 62V102"/><text class="e" x="176" y="88">edit</text></g>
+<g data-e="edit Modified"><path class="w" d="M225 112C272 104 272 142 228 136"/><text class="e" x="270" y="129">edit</text></g>
+<g data-e="verify Modified"><path class="w" d="M178 148V200"/><text class="e" x="188" y="180">verify</text></g>
+<g data-e="edit Verified"><path class="w" d="M142 204V152"/><text class="e" x="96" y="180">edit</text></g>
+<g data-e="revise Verified" class="loose"><path class="w" d="M225 212C272 204 272 242 228 236"/><text class="e" x="268" y="229">revise</text></g>
+<g data-e="complete Verified"><path class="w" d="M165 248V302"/><text class="e" x="176" y="280">complete</text></g>
+<g data-e="complete Modified" class="loose"><path class="w" d="M104 130C26 146 22 300 100 324"/><text class="e" x="22" y="124">complete</text></g>
+<g data-s="Ready"><rect class="st" x="105" y="24" width="120" height="36"/><text class="m" x="165" y="47">Ready</text></g>
+<g data-s="Modified"><rect class="st" x="105" y="106" width="120" height="40"/><text class="m" x="165" y="131">Modified</text></g>
+<g data-s="Verified"><rect class="st" x="105" y="206" width="120" height="40"/><text class="m" x="165" y="231">Verified</text></g>
+<g data-s="Completed"><rect class="st" x="105" y="306" width="120" height="40"/><rect class="st" style="fill:none" x="100" y="301" width="130" height="50"/><text class="m" x="165" y="331">Completed</text></g>
+</svg>
+<div>
+<div class="act"><button type="button" data-do="edit">task.edit.v1</button><button type="button" data-do="verify">task.verify.v1</button><button type="button" data-do="revise" hidden>task.revise.v1</button><button type="button" data-do="complete">task.complete.v1</button><button type="button" data-do="reset">New task</button></div>
+<div class="said" aria-live="polite"></div>
+<div class="log" tabindex="0" role="log" aria-label="Trace"></div>
+</div>
+</div>
+<fieldset><legend>Loosen a rule, and look for a way round it</legend>
+<label><input type="radio" name="states-rule" value="" checked><span>The rules as written</span></label>
+<label><input type="radio" name="states-rule" value="skip"><span>Let <code>task.complete.v1</code> start from Modified too</span></label>
+<label><input type="radio" name="states-rule" value="revise"><span>Add <code>task.revise.v1</code>, a change that leaves the task Verified</span></label>
+</fieldset>
+<p>The invariant <code>fresh_verification</code>: before every <code>task.complete.v1</code> there is a <code>task.verify.v1</code> with no change since.</p>
+<div class="find" aria-live="polite"></div>
+<ol class="path"></ol>
+<p class="more"></p>
+<div class="act" style="margin:14px 0 0"><button type="button" data-do="play" hidden>Walk the path</button></div>
+<script>
+{
+const box=document.getElementById('demo-states'),$=s=>box.querySelector(s),all=s=>[...box.querySelectorAll(s)],said=$('.said'),log=$('.log');
+let rule='',state,n,run=0,found;
+// A contract as the monitor holds it: the order of the rules is the order in the source.
+const rules=()=>[{id:'edit',from:['Ready','Modified','Verified'],to:'Modified'},{id:'verify',from:['Modified'],to:'Verified'},
+  ...(rule==='revise'?[{id:'revise',from:['Verified'],to:'Verified'}]:[]),{id:'complete',from:rule==='skip'?['Modified','Verified']:['Verified'],to:'Completed'}];
+const full=t=>`task.${t}.v1`;
+// Contract::explore for a `requires` assertion: breadth first over the state and one bit of history.
+function explore(){const R=rules(),spoil=rule==='revise'?['edit','revise']:['edit'],nodes=[{s:'Ready',ok:false,d:0,p:null}],seen=new Set(['Ready false']);let visited=0,edges=0,depth=0;
+  const back=i=>{const w=[];while(nodes[i].p){const[p,t]=nodes[i].p;w.unshift([nodes[p].s,t,nodes[i].s]);i=p}return w};
+  for(let i=0;i<nodes.length;i++){const{s,ok,d}=nodes[i];visited++;depth=d;
+    for(const r of R.filter(r=>r.from.includes(s))){edges++;
+      if(r.id==='complete'&&!ok)return{visited,edges,depth:d+1,path:[...back(i),[s,r.id,r.to]]};
+      const next=r.id==='verify'?true:spoil.includes(r.id)?false:ok,key=r.to+' '+next;
+      if(!seen.has(key)){seen.add(key);nodes.push({s:r.to,ok:next,d:d+1,p:[i,r.id]})}}}
+  return{visited,edges,depth}}
+function draw(){
+  all('[data-s]').forEach(g=>g.classList.toggle('at',g.dataset.s===state));
+  all('[data-e]').forEach(g=>{const[t,from]=g.dataset.e.split(' ');g.toggleAttribute('hidden',!rules().some(r=>r.id===t&&r.from.includes(from)));g.classList.toggle('open',from===state);g.classList.remove('walk')});
+  all('[data-do]').forEach(b=>{const t=b.dataset.do;if(t==='revise')b.hidden=rule!=='revise';b.classList.toggle('can',rules().some(r=>r.id===t&&r.from.includes(state)))})}
+function look(){found=explore();const f=found,head='Task / fresh_verification ';
+  $('.find').innerHTML=f.path?`${head}<span class="no">Violated</span> (${f.visited} visited, ${f.edges} edges, depth ${f.depth}) — task.complete.v1 requires a current task.verify.v1 — ${f.path.map(([a,t],i)=>(i?'':a)+` --${full(t)}--> ${f.path[i][2]}`).join('')}`:`${head}Verified (${f.visited} visited, ${f.edges} edges, depth ${f.depth})`;
+  $('.path').innerHTML=f.path?`<li data-at="0"><b>${f.path[0][0]}</b></li>`+f.path.map(([,t,to],i)=>`<li data-at="${i+1}"><span>${t} -></span><b>${to}</b></li>`).join(''):'';
+  $('.more').textContent=!f.path?'Every path was looked at, not a sample of them. That is what cargo velocity explore prints, and check runs it too.':rule==='skip'?'Two steps, and work is finished that nobody checked. This is the shortest such path: a shorter one does not exist.':'The state says Verified, and it no longer means it. No single step is illegal, so no test of one step finds this.';
+  $('[data-do=play]').hidden=!f.path}
+function step(t){const r=rules().find(r=>r.id===t),legal=r.from.includes(state),was=state;if(legal)state=r.to;n++;
+  const line=`#${n} ${full(t)} on Task.notes.files [ReplayNotes Replay] capability=task.${t} approval=none -> ${legal?'applied':`denied: InvalidState { current: "${was}" }`}\n    state ${was} -> ${state}\n`;
+  if(n===1)log.textContent='';const e=document.createElement('div');e.textContent=line;e.innerHTML=e.innerHTML.replace(/(denied: [^\n]*)/,'<span class="no">$1</span>');log.append(e);log.scrollTop=log.scrollHeight;
+  said.className='said'+(legal?'':' ref');
+  said.innerHTML=legal?`<p><b>applied</b></p><p>${was===state?`Still ${state}. Another change is allowed, and the check is still owed.`:{Modified:was==='Verified'?'The verification is out of date, so the task goes back. It must be verified again.':'There is a change nobody has checked yet.',Verified:'The check covers the task as it is now.',Completed:'A terminal state. Nothing leads out of it.'}[state]}</p>`
+   :`<p><b>transition denied: InvalidState { current: "${was}" }</b></p><p>${full(t)} starts from ${r.from.join(' or ')}. The body did not run, and the task is still ${was}.</p>`;
+  if(legal&&t==='revise')said.lastChild.textContent='A change was made, and the task still says Verified.';
+  draw()}
+function fresh(){run++;state='Ready';n=0;log.textContent='Nothing has happened to this task.';said.className='said';said.innerHTML='<p>The task is Ready. Press <b>task.complete.v1</b> to try to finish it at once.</p>';all('.path li').forEach(l=>l.classList.remove('now'));draw()}
+async function play(){fresh();const mine=run,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const mark=i=>all('.path li').forEach((l,k)=>l.classList.toggle('now',k===i));mark(0);
+  for(const[i,[from,t]]of found.path.entries()){if(!still)await new Promise(r=>setTimeout(r,700));if(mine!==run)return;step(t);mark(i+1);$(`[data-e="${t} ${from}"]`).classList.add('walk')}
+  said.className='said ref';said.innerHTML='<p><b>Completed, without a current verification.</b></p><p>The monitor allowed every step, because the contract does. The invariant is what objects, and every check looks at it.</p>'}
+box.addEventListener('click',e=>{const t=e.target.closest('[data-do]')?.dataset.do;if(!t)return;if(t==='reset')fresh();else if(t==='play')play();else{run++;step(t)}});
+box.addEventListener('change',e=>{rule=e.target.value;look();fresh()});
+box.querySelector('input').checked=true;look();fresh();
+}
+</script>

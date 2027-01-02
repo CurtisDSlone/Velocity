@@ -1,8 +1,12 @@
 # Testing
 
+*The crate is `velocity-test`. For writing tests step by step see the guide's
+[Test it](../guide/test-it.md).*
+
 Tests run against a local monitor with fake or replay bindings, so they need no network, no
 credentials and no clock. Each leaves a trace that `cargo velocity check` compares with the
-approved one.
+approved one: approved by a person, or by a passing check where the project has turned on
+[automatic approval](check.md#automatic-approval).
 
 | Section | What it covers |
 |---|---|
@@ -13,6 +17,9 @@ approved one.
 
 Keep tests deterministic. Traces are compared byte for byte, so give sessions fixed IDs and keep
 timestamps, random values, process IDs and temporary paths out of transition inputs and outputs.
+Do not make a test wait on real time: every check reruns the tests. A file a test reads while
+it runs goes under `inputs` in its `[[tests]]` entry
+([check.md](check.md#what-a-test-binary-was-built-from)).
 
 ## Writing a test
 
@@ -57,7 +64,8 @@ let coverage = suite.verify(fixture, async |task, id, monitor, call| {
 For different return types, map to `receipt.evidence` in each arm. Derive input
 values from the case or invocation so an exact retry supplies identical inputs.
 Use the supplied monitor and invocation. A dispatch must perform one monitored
-call. The suite rejects compositions listing production bindings. It cannot
+call. The suite needs exactly one policy for each transition, and rejects compositions listing
+production bindings. It cannot
 inspect arbitrary code in the fixture or dispatcher, so use test doubles there too.
 
 ### What runs
@@ -69,7 +77,7 @@ is a test failure, including a path blocked by policy. The suite returns
 unreachable state names separately. It does not search for alternative paths.
 
 Every case uses a new local monitor and fixture. It checks version conflicts,
-missing approval when required, the expected authorization or denial, resulting
+missing approval when one is required and the policy has no `unless`, the expected authorization or denial, resulting
 state, evidence and ledger integrity. Applied probes also exercise exact
 retries and conflicting reuse of the idempotency key. Test approvals are
 values supplied to a local fixture. They do not approve development traces.
@@ -112,6 +120,15 @@ The callback accepts each chunk and returns a future yielding
 `velocity_test::interrupt(future)` polls an owned future once and drops it.
 It returns an error if the future finished. Use a controlled suspension and
 assert the observed prefix or monitor event so the test proves where it stopped.
+
+## A host's own record
+
+A monitor leaves its trace behind by itself. A host that keeps a record of its own, such as a
+front end's clicks and views, writes it to the same place with
+`velocity::export_record(name, payload)`, where `payload` is the record as JSON. It writes
+nothing when no check is running. `velocity::export_record_to(directory, name, payload)` writes
+to a directory of your choice. The check stores the record and
+compares it like any other trace. `examples/ui` does this in `Trace::export`.
 
 ## Traces of generated cases
 

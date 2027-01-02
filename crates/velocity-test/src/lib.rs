@@ -1,4 +1,5 @@
 //! Deterministic dependency bindings for Velocity component tests.
+// file-kw: mock fake stub replay stream test double
 
 use serde::Serialize;
 use velocity::{BoundPort, binding};

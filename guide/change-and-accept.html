@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Change it, and accept what it does - Velocity user guide</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="guide.css">
+<script>try{const t=localStorage.getItem('guide-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<div class="themes" role="radiogroup" aria-label="Theme" hidden><input type="radio" name="theme" value="amber" aria-label="amber" data-name="amber" style="--is:#ffa62b"><input type="radio" name="theme" value="green" aria-label="green" data-name="green" style="--is:#3ddc7f" checked><input type="radio" name="theme" value="ice" aria-label="ice" data-name="ice" style="--is:#3dc8ff"><input type="radio" name="theme" value="plasma" aria-label="plasma" data-name="plasma" style="--is:#ff5a2a"><input type="radio" name="theme" value="mono" aria-label="mono" data-name="mono" style="--is:#d3d7de"><input type="radio" name="theme" value="dracula" aria-label="dracula" data-name="dracula" style="--is:#ff79c6"><input type="radio" name="theme" value="nord" aria-label="nord" data-name="nord" style="--is:#88c0d0"><input type="radio" name="theme" value="gruvbox" aria-label="gruvbox" data-name="gruvbox" style="--is:#fabd2f"><input type="radio" name="theme" value="tokyo-night" aria-label="tokyo-night" data-name="tokyo-night" style="--is:#7aa2f7"><input type="radio" name="theme" value="catppuccin" aria-label="catppuccin" data-name="catppuccin" style="--is:#cba6f7"><input type="radio" name="theme" value="paper" aria-label="paper" data-name="paper" style="--is:#f7f4ea"><input type="radio" name="theme" value="solarized-light" aria-label="solarized-light" data-name="solarized-light" style="--is:#eee8d5"></div>
+<div class="wrap">
+<header id="top">
+<a class="home" href="index.html" aria-label="Velocity user guide"><svg viewBox="0 0 740 120" shape-rendering="crispEdges" aria-hidden="true"><path style="fill:color-mix(in srgb,var(--line) 25%,var(--bg))" d="M10 0h20v10h-20zM60 10h10v10h-10zM20 20h20v10h-20zM40 40h10v10h-10zM20 60h20v10h-20zM70 70h10v10h-10zM30 80h20v10h-20zM70 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 50%,var(--bg))" d="M30 0h20v10h-20zM70 10h10v10h-10zM40 20h10v10h-10zM50 40h10v10h-10zM70 50h10v10h-10zM40 60h20v10h-20zM80 70h10v10h-10zM50 80h20v10h-20zM80 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 75%,var(--bg))" d="M50 0h10v10h-10zM50 20h20v10h-20zM90 30h10v10h-10zM60 40h20v10h-20zM80 50h10v10h-10zM60 60h10v10h-10zM70 80h10v10h-10zM90 90h10v10h-10z"/>
+<path style="fill:var(--line)" d="M60 0h20v10h-20zM80 10h10v10h-10zM70 20h10v10h-10zM80 40h10v10h-10zM90 50h10v10h-10zM70 60h20v10h-20zM90 70h10v10h-10zM80 80h20v10h-20zM100 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 25%,var(--line))" d="M80 0h20v10h-20zM90 10h10v10h-10zM80 20h20v10h-20zM90 40h10v10h-10zM90 60h20v10h-20zM100 70h10v10h-10zM100 80h20v10h-20zM110 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 50%,var(--line))" d="M100 0h10v10h-10zM100 10h10v10h-10zM100 20h10v10h-10zM100 30h10v10h-10zM100 40h10v10h-10zM100 50h10v10h-10zM110 60h10v10h-10zM110 70h10v10h-10zM120 80h10v10h-10zM120 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 50%,var(--dim))" d="M110 0h20v10h-20zM170 0h10v10h-10zM110 10h20v10h-20zM170 10h10v10h-10zM110 20h20v10h-20zM170 20h10v10h-10zM110 30h20v10h-20zM170 30h10v10h-10zM110 40h20v10h-20zM170 40h10v10h-10zM110 50h20v10h-20zM170 50h10v10h-10zM120 60h20v10h-20zM160 60h20v10h-20zM120 70h20v10h-20zM160 70h20v10h-20zM130 80h40v10h-40zM130 90h40v10h-40z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 75%,var(--dim))" d="M180 0h10v10h-10zM200 0h70v10h-70zM280 0h20v10h-20zM180 10h10v10h-10zM200 10h70v10h-70zM280 10h20v10h-20zM180 20h10v10h-10zM200 20h20v10h-20zM280 20h20v10h-20zM180 30h10v10h-10zM200 30h20v10h-20zM280 30h20v10h-20zM180 40h10v10h-10zM200 40h50v10h-50zM280 40h20v10h-20zM180 50h10v10h-10zM200 50h50v10h-50zM280 50h20v10h-20zM200 60h20v10h-20zM280 60h20v10h-20zM200 70h20v10h-20zM280 70h20v10h-20zM200 80h70v10h-70zM280 80h20v10h-20zM200 90h70v10h-70zM280 90h20v10h-20z"/>
+<path style="fill:var(--ink)" d="M370 0h60v10h-60zM370 10h60v10h-60zM360 20h20v10h-20zM420 20h10v10h-10zM360 30h20v10h-20zM420 30h10v10h-10zM360 40h20v10h-20zM420 40h10v10h-10zM360 50h20v10h-20zM420 50h10v10h-10zM360 60h20v10h-20zM420 60h10v10h-10zM360 70h20v10h-20zM420 70h10v10h-10zM300 80h50v10h-50zM370 80h60v10h-60zM300 90h50v10h-50zM370 90h60v10h-60z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 33%,var(--ink))" d="M460 0h60v10h-60zM530 0h20v10h-20zM460 10h60v10h-60zM530 10h20v10h-20zM430 20h10v10h-10zM450 20h20v10h-20zM530 20h20v10h-20zM430 30h10v10h-10zM450 30h20v10h-20zM530 30h20v10h-20zM430 40h10v10h-10zM450 40h20v10h-20zM530 40h20v10h-20zM430 50h10v10h-10zM450 50h20v10h-20zM530 50h20v10h-20zM430 60h10v10h-10zM450 60h20v10h-20zM530 60h20v10h-20zM430 70h10v10h-10zM450 70h20v10h-20zM530 70h20v10h-20zM460 80h60v10h-60zM530 80h20v10h-20zM460 90h60v10h-60zM530 90h20v10h-20z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 67%,var(--ink))" d="M560 0h80v10h-80zM650 0h20v10h-20zM560 10h80v10h-80zM650 10h20v10h-20zM590 20h20v10h-20zM660 20h20v10h-20zM590 30h20v10h-20zM660 30h20v10h-20zM590 40h20v10h-20zM670 40h10v10h-10zM590 50h20v10h-20zM670 50h10v10h-10zM590 60h20v10h-20zM590 70h20v10h-20zM590 80h20v10h-20zM590 90h20v10h-20z"/>
+<path style="fill:var(--hot)" d="M710 0h20v10h-20zM710 10h20v10h-20zM700 20h20v10h-20zM700 30h20v10h-20zM680 40h30v10h-30zM680 50h30v10h-30zM680 60h20v10h-20zM680 70h20v10h-20zM680 80h20v10h-20zM680 90h20v10h-20z"/>
+<path style="fill:none;stroke:color-mix(in srgb,var(--dim) 25%,var(--line));stroke-width:1.5" d="M130 6H137V20M130 14H133V20M190 6H197V20M190 14H193V20M270 6H277V20M270 14H273V20M300 6H307V20M300 14H303V20M430 6H437V20M430 14H433V20M520 6H527V20M520 14H523V20M550 6H557V20M550 14H553V20M640 6H647V20M640 14H643V20M670 6H677V20M670 14H673V20M730 6H737V20M730 14H733V20M133 20v20M137 20v20M193 20v20M197 20v20M230 26H223V40M230 34H227V40M230 26h10M230 34h10M240 26h10M240 34h10M250 26h10M250 34h10M260 26h10M260 34h10M270 34H277V20M270 26H273V20M303 20v20M307 20v20M390 26H383V40M390 34H387V40M390 26h10M390 34h10M400 26h10M400 34h10M410 26h10M410 34h10M440 26H447V40M440 34H443V40M480 26H473V40M480 34H477V40M480 26h10M480 34h10M490 26h10M490 34h10M500 26h10M500 34h10M510 26h10M510 34h10M520 34H527V20M520 26H523V20M553 20v20M557 20v20M570 34H563V20M570 26H567V20M570 26h10M570 34h10M580 26h10M580 34h10M620 26H613V40M620 34H617V40M620 26h10M620 34h10M630 26h10M630 34h10M640 34H647V20M640 26H643V20M660 34H653V20M660 26H657V20M680 26H687V40M680 34H683V40M730 26H723V40M730 34H727V40M730 34H737V20M730 26H733V20M133 40v20M137 40v20M193 40v20M197 40v20M250 46H257V60M250 54H253V60M303 40v20M307 40v20M383 40v20M387 40v20M443 40v20M447 40v20M473 40v20M477 40v20M553 40v20M557 40v20M613 40v20M617 40v20M670 54H663V40M670 46H667V40M720 46H713V60M720 54H717V60M720 54H727V40M720 46H723V40M140 66H147V80M140 74H143V80M190 66H183V80M190 74H187V80M190 74H197V60M190 66H193V60M230 66H223V80M230 74H227V80M230 66h10M230 74h10M240 66h10M240 74h10M250 74H257V60M250 66H253V60M303 60v20M307 60v20M383 60v20M387 60v20M443 60v20M447 60v20M473 60v20M477 60v20M553 60v20M557 60v20M613 60v20M617 60v20M680 74H673V60M680 66H677V60M710 66H703V80M710 74H707V80M710 74H717V60M710 66H713V60M180 86H173V100M180 94H177V100M180 94H187V80M180 86H183V80M270 86H277V100M270 94H273V100M350 86H357V100M350 94H353V100M370 94H363V80M370 86H367V80M440 86H433V100M440 94H437V100M440 94H447V80M440 86H443V80M460 94H453V80M460 86H457V80M520 86H527V100M520 94H523V100M553 80v20M557 80v20M613 80v20M617 80v20M703 80v20M707 80v20M140 114H133V100M140 106H137V100M140 106h10M140 114h10M150 106h10M150 114h10M160 106h10M160 114h10M170 114H177V100M170 106H173V100M210 114H203V100M210 106H207V100M210 106h10M210 114h10M220 106h10M220 114h10M230 106h10M230 114h10M240 106h10M240 114h10M250 106h10M250 114h10M260 106h10M260 114h10M270 114H277V100M270 106H273V100M290 114H283V100M290 106H287V100M290 106h10M290 114h10M300 106h10M300 114h10M310 106h10M310 114h10M320 106h10M320 114h10M330 106h10M330 114h10M340 106h10M340 114h10M350 114H357V100M350 106H353V100M380 114H373V100M380 106H377V100M380 106h10M380 114h10M390 106h10M390 114h10M400 106h10M400 114h10M410 106h10M410 114h10M420 106h10M420 114h10M430 114H437V100M430 106H433V100M470 114H463V100M470 106H467V100M470 106h10M470 114h10M480 106h10M480 114h10M490 106h10M490 114h10M500 106h10M500 114h10M510 106h10M510 114h10M520 114H527V100M520 106H523V100M540 114H533V100M540 106H537V100M540 106h10M540 114h10M550 114H557V100M550 106H553V100M600 114H593V100M600 106H597V100M600 106h10M600 114h10M610 114H617V100M610 106H613V100M690 114H683V100M690 106H687V100M690 106h10M690 114h10M700 114H707V100M700 106H703V100"/></svg></a><p class="part">Start</p><h1>Change it, and accept what it does<i></i></h1>
+<p>A program is written once and changed many times. This page changes the notices program in four ways, and shows what the check makes of each: a difference nobody tested for, a shortcut it does not accept, a rule that got looser, and a difference from something you had already agreed to.</p>
+<p>You need the finished program from <a href="first-program.html">Your first program</a>, committed to Git.</p>
+<figure><div class="art" tabindex="0" role="group" aria-label="Before approval each check is compared with the one before it, so a difference shows once. After approval every check is compared with the approved trace until the difference is settled"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-label="Seven moments in time. Before approval each check is compared with the one before it. After approval every check is compared with the approved trace">
+<text class="h" x="24" y="34">before</text><text class="s" x="24" y="56">compared with the last check:</text><text class="s" x="24" y="74">a difference shows once</text>
+<text class="h" x="510" y="34">after</text><text class="s" x="510" y="56">compared with what you approved:</text><text class="s" x="510" y="74">a difference stays until settled</text>
+<path class="l" d="M30 260H930"/>
+<path class="l" d="M214 242C205 190 105 190 90 238"/><path class="tip" d="M83 232l6 14 9-13z"/>
+<path class="l" d="M350 242C340 190 240 190 226 238"/><path class="tip" d="M219 232l6 14 9-13z"/>
+<path class="lh" d="M620 242C612 200 520 200 502 226"/><path class="lh" d="M756 242C745 156 540 150 502 212"/><path class="lh" d="M892 242C880 108 545 100 502 198"/>
+<path class="tiph" d="M500 236l3-15 11 9z"/>
+<path class="lh" d="M484 290V176"/><path class="fill" d="M484 176h-52l12 15-12 15h52z"/><text class="s inv" x="449" y="196">Ada</text>
+<circle class="tip" cx="84" cy="260" r="9"/><circle class="tipx" cx="220" cy="260" r="9"/><circle class="tip" cx="356" cy="260" r="9"/>
+<circle class="tiph" cx="484" cy="260" r="11"/>
+<circle class="tipx" cx="624" cy="260" r="9"/><circle class="tipx" cx="760" cy="260" r="9"/><circle class="tiph" cx="896" cy="260" r="9"/>
+<circle class="dot" r="6"><animateMotion dur="9s" repeatCount="indefinite" path="M84 260H896" keyPoints="0;.167;.167;.335;.335;.493;.493;.665;.665;.833;.833;1;1" keyTimes="0;.1;.16;.26;.32;.42;.5;.6;.66;.76;.82;.92;1" calcMode="linear"/></circle>
+<text class="s h m" x="84" y="300">first check</text><text class="s d m" x="84" y="322">new</text>
+<text class="s h m" x="220" y="300">you edit</text><text class="s x m" x="220" y="322">- malformed: ..</text><text class="s m" x="220" y="342">+ refused: ..</text>
+<text class="s h m" x="356" y="300">check again</text><text class="s d m" x="356" y="322">no difference</text><text class="s d m" x="356" y="342">to the last one</text>
+<text class="s h m" x="484" y="314">approve</text><text class="s m" x="484" y="336">the baseline</text>
+<text class="s h m" x="624" y="300">an edit</text><text class="s x m" x="624" y="322">CHANGED</text>
+<text class="s h m" x="760" y="300">more edits</text><text class="s x m" x="760" y="322">still CHANGED</text>
+<text class="s h m" x="880" y="300">put it back</text><text class="s m" x="880" y="322">unchanged</text>
+<path class="dash" d="M484 20V166M484 352V424"/>
+<text class="s d" x="24" y="400">read a diff when it appears: the next check</text><text class="s d" x="24" y="418">has nothing to say about it</text>
+<text class="s d" x="510" y="400">twenty edits later, by you or an agent,</text><text class="s d" x="510" y="418">the check still knows what you agreed to</text>
+</svg></div><figcaption>What a check compares with, before and after you approve.</figcaption></figure>
+</header>
+<div class="cols">
+<nav aria-label="Guide"><label>Search<input type="search" placeholder="type / to search" autocomplete="off"></label><div class="found" hidden></div><div class="tree"><h3>Start</h3><ol><li><a href="index.html">Velocity user guide</a></li><li><a href="install.html">Install and create a project</a></li><li><a href="first-program.html">Your first program</a></li><li><a href="change-and-accept.html" aria-current=page>Change it, and accept what it does</a><ol><li><a href="#a-difference-no-test-asked-about">A difference no test asked about</a></li><li><a href="#a-shortcut-the-check-does-not-accept">A shortcut the check does not accept</a></li><li><a href="#accept-what-it-does-now">Accept what it does now</a></li><li><a href="#a-rule-that-got-looser">A rule that got looser</a></li><li><a href="#a-change-to-something-you-agreed-to">A change to something you agreed to</a></li><li><a href="#what-you-do-with-a-difference">What you do with a difference</a></li></ol></li><li><a href="with-an-agent.html">Work with an agent</a></li><li><a href="walkthrough.html">Walk through a real app</a></li></ol><h3>Ideas</h3><ol><li><a href="monitor.html">The monitor</a></li><li><a href="pieces.html">Pieces</a></li><li><a href="policies.html">Policies</a></li><li><a href="traces.html">Traces</a></li><li><a href="checking.html">Checking</a></li><li><a href="state.html">State contracts</a></li><li><a href="rules-between-components.html">Rules between components</a></li><li><a href="store.html">The store</a></li><li><a href="modules.html">Module boundaries</a></li><li><a href="specs.html">Specs</a></li></ol><h3>How to</h3><ol><li><a href="use-a-crate.html">Use a crate</a></li><li><a href="test-it.html">Test it</a></li><li><a href="keep-state.html">Keep state in a component</a></li><li><a href="stream-and-cancel.html">Stream and cancel</a></li><li><a href="investigate.html">Investigate</a></li><li><a href="review-and-approve.html">Review and approve</a></li><li><a href="recover.html">Recover</a></li><li><a href="go-to-production.html">Go to production</a></li><li><a href="write-a-spec.html">Write a spec</a></li><li><a href="release.html">Release</a></li></ol><h3>Look up</h3><ol><li><a href="commands.html">Commands</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="policy-files.html">Policy files</a></li><li><a href="attributes.html">Attributes</a></li><li><a href="check-report.html">Check report</a></li><li><a href="refusals.html">Refusals</a></li><li><a href="glossary.html">Glossary</a></li></ol></div></nav>
+<main>
+<section id="a-difference-no-test-asked-about">
+<h2>A difference no test asked about</h2>
+<p>Reword the refusal. In <code class=nb>notice_post</code>, in <code>src/notifier.rs</code>, change the line that returns the error to this:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>return Err(<span class="s">"refused: a notice is one line, and not empty"</span>.into());</code></pre></div>
+<p>Every test still passes. <code>an_empty_notice_is_rejected</code> asks for an error and there is one. The report you have seen so far does not mention the new wording either. The full report, <code class=nb>--json</code>, does. Look at the differences in it:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity check --json &gt; report.json
+grep -A 2 outline: report.json
+rm report.json</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w" style="--n:8">        "outline:",
+</span><span class="w" style="--n:8">        "  - #1 notice.post.v1 on Notifier.notice.out [FakeNotices Fake] capability=notice.post approval=editor -&gt; <span class="no">rejected:</span> malformed: a notice is one line of text",
+</span><span class="w" style="--n:8">        "  + #1 notice.post.v1 on Notifier.notice.out [FakeNotices Fake] capability=notice.post approval=editor -&gt; <span class="no">rejected:</span> refused: a notice is one line, and not empty"</span></code></pre></div>
+<p>Those lines come from <code class=nb>behavior_diff</code>, which compares the traces of this check with those of the last one. Here the change is what you meant. When it is not, you have found a regression that none of your assertions caught.</p>
+<p>Read it when it appears. The next check compares with this one, and has no difference to show. That is the reason for <a href="#accept-what-it-does-now">accepting a behavior</a>, below.</p>
+</section>
+<section id="a-shortcut-the-check-does-not-accept">
+<h2>A shortcut the check does not accept</h2>
+<p>Suppose you want a log, and write it from inside the component, above <code>self.notices.post(&amp;text)</code>:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>let _ = std::fs::write(<span class="s">"log.txt"</span>, &amp;text);</code></pre></div>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity check</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">...
+</span><span class="w">check lint: failed
+</span><span class="w">Notifier needs notice.out
+</span><span class="w"><span class="no">verification=failed</span> review=available
+</span><span class="w">no port: ./src/notifier.rs:61 std::fs::write reaches the outside world with no port
+</span><span class="w">ran=1 reused=0 failed=0
+</span><span class="w">next: repair
+</span><span class="w">...</span></code></pre></div>
+<p><code class=nb>failed=0</code>: the tests all pass. The check fails because this write is invisible. No policy covers it, no trace shows it, and no test can stand in for it. If the program needs a log, the log gets a port and a transition, as the board did.</p>
+<p>Take the line out again, and delete <code class=nb>log.txt</code>. The test that posts a notice has written it into your project: an effect with no port is real in a test too.</p>
+</section>
+<section id="accept-what-it-does-now">
+<h2>Accept what it does now</h2>
+<p>Until now each check was compared with the one before. To hold the program to a behavior, read the traces, and approve them under your name:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity check
+cargo velocity show .velocity-store notices
+cargo velocity approve .velocity-store notices --by Ada</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">...
+</span><span class="w">monitor.notifier.tests.an_editor_posts_a_notice: approved 0b41b91736fd5c53... by Ada (approval=655cd8749dbe7f2f..., from result 1769e7192d7f2057...)
+</span><span class="w">monitor.notifier.tests.an_empty_notice_is_rejected: approved e58715059e740846... by Ada (approval=d44b843d4c43e1d4..., from result 1769e7192d7f2057...)
+</span><span class="w">monitor.notifier.tests.nobody_else_does: approved 17686a09ad21ae20... by Ada (approval=23670c2ec960cd3b..., from result 1769e7192d7f2057...)</span></code></pre></div>
+<p>Those traces are now the <b>baseline</b>. Accept the composition too, which covers what traces do not show: the list of components, which binding each uses, and the policies.</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity bootstrap .velocity-store Velocity.toml</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">...
+</span><span class="w">accepted as the baseline
+</span><span class="w">from now on a crate that is used outside a binding and is not under [[effect_free]] fails the check
+</span><span class="w">accepted rules: 48 in force
+</span><span class="w">accepted [secure]: fail_on = high
+</span><span class="w">composition=76c3b9ae3b6eb560...</span></code></pre></div>
+<p>Both commands want a person at a terminal. A script or an agent that runs <code class=nb>approve</code> is told:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo-velocity: approve must be run by a person at a terminal: show them the traces or the diff from `cargo velocity check`, and let them run this command</span></code></pre></div>
+<p>From here on, a check with nothing different says <code class=nb>unchanged</code> beside each trace and <code class=nb>review=clear</code>.</p>
+<aside class="note"><p><b>Note:</b> You can work for as long as you like without accepting anything. A passing check does not ask for it. Accept when the behavior is one you want to keep.</p></aside>
+</section>
+<section id="a-rule-that-got-looser">
+<h2>A rule that got looser</h2>
+<p>Someone raises the limit in <code>velocity/policies/notice.post.yaml</code>:</p>
+<div class="code"><div class="bar"><span>yaml</span><button type="button">Copy</button></div><pre tabindex=0><code>        limit: 20</code></pre></div>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity check</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">...
+</span><span class="w" style="--n:2">  trace monitor.notifier.tests.an_editor_posts_a_notice: unchanged (0b41b91736fd5c53...)
+</span><span class="w" style="--n:2">  trace monitor.notifier.tests.an_empty_notice_is_rejected: unchanged (e58715059e740846...)
+</span><span class="w" style="--n:2">  trace monitor.notifier.tests.nobody_else_does: unchanged (17686a09ad21ae20...)
+</span><span class="w">check lint: passed
+</span><span class="w">Notifier needs notice.out
+</span><span class="w">verification=passed review=available
+</span><span class="w">composition changed, not accepted yet:
+</span><span class="w" style="--n:2">  policy_hash: "f36df39be5359695..." -&gt; "3567e7d992a3b946..."
+</span><span class="w">ran=1 reused=0 failed=0
+</span><span class="w">next: continue
+</span><span class="w">next: Inspect composition changes. Continue development when intended. Full verification requires a matching accepted composition.</span></code></pre></div>
+<p>All tests pass and every trace is unchanged, because no test posts three notices. The accepted composition is what gives it away. The check says that the policies changed and not which line, so look at the files in <code>velocity/policies/</code>, for example with <code>git diff</code>.</p>
+<p>It also shows a gap: a limit nobody tests. A test that posts three notices and expects the third to be denied would have failed here. The skeleton that <code>add component</code> writes has such a test, and <a href="test-it.html">Test it</a> shows how to write your own.</p>
+<p>Put the limit back:</p>
+<div class="code"><div class="bar"><span>yaml</span><button type="button">Copy</button></div><pre tabindex=0><code>        limit: 2</code></pre></div>
+</section>
+<section id="a-change-to-something-you-agreed-to">
+<h2>A change to something you agreed to</h2>
+<p>Now remove the approval from the policy, so that anyone may post. Delete these two lines:</p>
+<div class="code"><div class="bar"><span>yaml</span><button type="button">Copy</button></div><pre tabindex=0><code>    requires:
+      approvals: [editor]</code></pre></div>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity check</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">...
+</span><span class="w" style="--n:2">  trace monitor.notifier.tests.nobody_else_does: CHANGED from 17686a09ad21ae20... (approved by Ada) to a444caa38f692c28...
+</span><span class="w" style="--n:4">    outline:
+</span><span class="w" style="--n:6">      - #1 notice.post.v1 on Notifier.notice.out [FakeNotices Fake] capability=notice.post approval=none -&gt; <span class="no">denied:</span> Approval
+</span><span class="w" style="--n:6">      + #1 notice.post.v1 on Notifier.notice.out [FakeNotices Fake] capability=notice.post approval=none -&gt; applied
+</span><span class="w" style="--n:6">      @ #1 notice.post.v1 on Notifier.notice.out [FakeNotices Fake] capability=notice.post approval=none -&gt; applied
+</span><span class="w" style="--n:6">      + out 1
+</span><span class="w">...
+</span><span class="w">next: repair
+</span><span class="w">next: fix the failing test notices; its output is in this report
+</span><span class="w">...</span></code></pre></div>
+<p><code>CHANGED from ... (approved by Ada)</code> means it differs from what Ada accepted, and every check says so until the behavior is back or Ada approves the new one. A line with <code class=nb>-</code> is gone, one with <code class=nb>+</code> is new, and one with <code class=nb>@</code> names the call that the next lines belong to.</p>
+<p>Put the two lines back under <code>- transition: notice.post.v1</code>, and check once more. The trace is <code class=nb>unchanged</code> again:</p>
+<div class="code"><div class="bar"><span>yaml</span><button type="button">Copy</button></div><pre tabindex=0><code>    requires:
+      approvals: [editor]</code></pre></div>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity check</code></pre></div>
+</section>
+<section id="what-you-do-with-a-difference">
+<h2>What you do with a difference</h2>
+<table><thead><tr><th scope="col">The check says</th><th scope="col">You meant it</th><th scope="col">You did not</th></tr></thead><tbody><tr><td data-l="The check says">a line in <code class=nb>behavior_diff</code>, nothing approved yet</td><td data-l="You meant it">go on</td><td data-l="You did not">fix it now: it is shown once</td></tr><tr><td data-l="The check says"><code class=nb>CHANGED</code>, with a diff</td><td data-l="You meant it">approve that one trace when the work is done</td><td data-l="You did not">fix the code</td></tr><tr><td data-l="The check says"><code>MISSING; approved but not produced</code></td><td data-l="You meant it">you removed or renamed a test: retire its baseline</td><td data-l="You did not">bring the test back</td></tr><tr><td data-l="The check says"><code>not approved yet</code></td><td data-l="You meant it">read it with <code class=nb>show</code>, and approve it</td><td data-l="You did not">change the program</td></tr><tr><td data-l="The check says"><code>composition changed</code></td><td data-l="You meant it">read the change, then run <code class=nb>bootstrap</code> at a terminal</td><td data-l="You did not">put it back</td></tr></tbody></table>
+<p>To approve one trace and leave the others, name it last:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code><span class="c"># for example</span>
+cargo velocity approve .velocity-store notices --by Ada monitor.notifier.tests.nobody_else_does</code></pre></div>
+<p>If you would rather not stop to approve, a store can be set so that a passing check moves the baseline and you review afterwards. <a href="review-and-approve.html">Review and approve</a> covers that, and how to review a large change.</p>
+<p>Commit the new wording. The next pages start here:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo fmt
+git commit -am <span class="s">"Say why a notice is refused"</span></code></pre></div>
+<p>Next, <a href="with-an-agent.html">let an agent do the editing</a>.</p>
+<p class=more><em>More: <a href="traces.html">Traces</a>, <a href="checking.html">The check</a>, <a href="refusals.html">Refusals</a>.</em></p>
+</section>
+<div class="turn"><a rel="prev" href="first-program.html"><small>Before</small>Your first program</a><a rel="next" href="with-an-agent.html"><small>Next</small>Work with an agent</a></div>
+</main>
+</div>
+</div>
+<div class="glass"></div>
+<footer><span id="at">Change it, and accept what it does</span><span id="pc"></span><a href="#top">Top</a></footer>
+<script src="search.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

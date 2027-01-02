@@ -1,5 +1,6 @@
 //! How long the development loop takes, read from the feedback history. Every `check` records
 //! what it cost; this module only reads those records back.
+// file-kw: timing performance statistics telemetry loop cost
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::collections::BTreeMap;

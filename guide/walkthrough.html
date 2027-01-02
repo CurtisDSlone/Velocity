@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Walk through a real app - Velocity user guide</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="guide.css">
+<script>try{const t=localStorage.getItem('guide-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<div class="themes" role="radiogroup" aria-label="Theme" hidden><input type="radio" name="theme" value="amber" aria-label="amber" data-name="amber" style="--is:#ffa62b"><input type="radio" name="theme" value="green" aria-label="green" data-name="green" style="--is:#3ddc7f" checked><input type="radio" name="theme" value="ice" aria-label="ice" data-name="ice" style="--is:#3dc8ff"><input type="radio" name="theme" value="plasma" aria-label="plasma" data-name="plasma" style="--is:#ff5a2a"><input type="radio" name="theme" value="mono" aria-label="mono" data-name="mono" style="--is:#d3d7de"><input type="radio" name="theme" value="dracula" aria-label="dracula" data-name="dracula" style="--is:#ff79c6"><input type="radio" name="theme" value="nord" aria-label="nord" data-name="nord" style="--is:#88c0d0"><input type="radio" name="theme" value="gruvbox" aria-label="gruvbox" data-name="gruvbox" style="--is:#fabd2f"><input type="radio" name="theme" value="tokyo-night" aria-label="tokyo-night" data-name="tokyo-night" style="--is:#7aa2f7"><input type="radio" name="theme" value="catppuccin" aria-label="catppuccin" data-name="catppuccin" style="--is:#cba6f7"><input type="radio" name="theme" value="paper" aria-label="paper" data-name="paper" style="--is:#f7f4ea"><input type="radio" name="theme" value="solarized-light" aria-label="solarized-light" data-name="solarized-light" style="--is:#eee8d5"></div>
+<div class="wrap">
+<header id="top">
+<a class="home" href="index.html" aria-label="Velocity user guide"><svg viewBox="0 0 740 120" shape-rendering="crispEdges" aria-hidden="true"><path style="fill:color-mix(in srgb,var(--line) 25%,var(--bg))" d="M10 0h20v10h-20zM60 10h10v10h-10zM20 20h20v10h-20zM40 40h10v10h-10zM20 60h20v10h-20zM70 70h10v10h-10zM30 80h20v10h-20zM70 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 50%,var(--bg))" d="M30 0h20v10h-20zM70 10h10v10h-10zM40 20h10v10h-10zM50 40h10v10h-10zM70 50h10v10h-10zM40 60h20v10h-20zM80 70h10v10h-10zM50 80h20v10h-20zM80 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 75%,var(--bg))" d="M50 0h10v10h-10zM50 20h20v10h-20zM90 30h10v10h-10zM60 40h20v10h-20zM80 50h10v10h-10zM60 60h10v10h-10zM70 80h10v10h-10zM90 90h10v10h-10z"/>
+<path style="fill:var(--line)" d="M60 0h20v10h-20zM80 10h10v10h-10zM70 20h10v10h-10zM80 40h10v10h-10zM90 50h10v10h-10zM70 60h20v10h-20zM90 70h10v10h-10zM80 80h20v10h-20zM100 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 25%,var(--line))" d="M80 0h20v10h-20zM90 10h10v10h-10zM80 20h20v10h-20zM90 40h10v10h-10zM90 60h20v10h-20zM100 70h10v10h-10zM100 80h20v10h-20zM110 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 50%,var(--line))" d="M100 0h10v10h-10zM100 10h10v10h-10zM100 20h10v10h-10zM100 30h10v10h-10zM100 40h10v10h-10zM100 50h10v10h-10zM110 60h10v10h-10zM110 70h10v10h-10zM120 80h10v10h-10zM120 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 50%,var(--dim))" d="M110 0h20v10h-20zM170 0h10v10h-10zM110 10h20v10h-20zM170 10h10v10h-10zM110 20h20v10h-20zM170 20h10v10h-10zM110 30h20v10h-20zM170 30h10v10h-10zM110 40h20v10h-20zM170 40h10v10h-10zM110 50h20v10h-20zM170 50h10v10h-10zM120 60h20v10h-20zM160 60h20v10h-20zM120 70h20v10h-20zM160 70h20v10h-20zM130 80h40v10h-40zM130 90h40v10h-40z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 75%,var(--dim))" d="M180 0h10v10h-10zM200 0h70v10h-70zM280 0h20v10h-20zM180 10h10v10h-10zM200 10h70v10h-70zM280 10h20v10h-20zM180 20h10v10h-10zM200 20h20v10h-20zM280 20h20v10h-20zM180 30h10v10h-10zM200 30h20v10h-20zM280 30h20v10h-20zM180 40h10v10h-10zM200 40h50v10h-50zM280 40h20v10h-20zM180 50h10v10h-10zM200 50h50v10h-50zM280 50h20v10h-20zM200 60h20v10h-20zM280 60h20v10h-20zM200 70h20v10h-20zM280 70h20v10h-20zM200 80h70v10h-70zM280 80h20v10h-20zM200 90h70v10h-70zM280 90h20v10h-20z"/>
+<path style="fill:var(--ink)" d="M370 0h60v10h-60zM370 10h60v10h-60zM360 20h20v10h-20zM420 20h10v10h-10zM360 30h20v10h-20zM420 30h10v10h-10zM360 40h20v10h-20zM420 40h10v10h-10zM360 50h20v10h-20zM420 50h10v10h-10zM360 60h20v10h-20zM420 60h10v10h-10zM360 70h20v10h-20zM420 70h10v10h-10zM300 80h50v10h-50zM370 80h60v10h-60zM300 90h50v10h-50zM370 90h60v10h-60z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 33%,var(--ink))" d="M460 0h60v10h-60zM530 0h20v10h-20zM460 10h60v10h-60zM530 10h20v10h-20zM430 20h10v10h-10zM450 20h20v10h-20zM530 20h20v10h-20zM430 30h10v10h-10zM450 30h20v10h-20zM530 30h20v10h-20zM430 40h10v10h-10zM450 40h20v10h-20zM530 40h20v10h-20zM430 50h10v10h-10zM450 50h20v10h-20zM530 50h20v10h-20zM430 60h10v10h-10zM450 60h20v10h-20zM530 60h20v10h-20zM430 70h10v10h-10zM450 70h20v10h-20zM530 70h20v10h-20zM460 80h60v10h-60zM530 80h20v10h-20zM460 90h60v10h-60zM530 90h20v10h-20z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 67%,var(--ink))" d="M560 0h80v10h-80zM650 0h20v10h-20zM560 10h80v10h-80zM650 10h20v10h-20zM590 20h20v10h-20zM660 20h20v10h-20zM590 30h20v10h-20zM660 30h20v10h-20zM590 40h20v10h-20zM670 40h10v10h-10zM590 50h20v10h-20zM670 50h10v10h-10zM590 60h20v10h-20zM590 70h20v10h-20zM590 80h20v10h-20zM590 90h20v10h-20z"/>
+<path style="fill:var(--hot)" d="M710 0h20v10h-20zM710 10h20v10h-20zM700 20h20v10h-20zM700 30h20v10h-20zM680 40h30v10h-30zM680 50h30v10h-30zM680 60h20v10h-20zM680 70h20v10h-20zM680 80h20v10h-20zM680 90h20v10h-20z"/>
+<path style="fill:none;stroke:color-mix(in srgb,var(--dim) 25%,var(--line));stroke-width:1.5" d="M130 6H137V20M130 14H133V20M190 6H197V20M190 14H193V20M270 6H277V20M270 14H273V20M300 6H307V20M300 14H303V20M430 6H437V20M430 14H433V20M520 6H527V20M520 14H523V20M550 6H557V20M550 14H553V20M640 6H647V20M640 14H643V20M670 6H677V20M670 14H673V20M730 6H737V20M730 14H733V20M133 20v20M137 20v20M193 20v20M197 20v20M230 26H223V40M230 34H227V40M230 26h10M230 34h10M240 26h10M240 34h10M250 26h10M250 34h10M260 26h10M260 34h10M270 34H277V20M270 26H273V20M303 20v20M307 20v20M390 26H383V40M390 34H387V40M390 26h10M390 34h10M400 26h10M400 34h10M410 26h10M410 34h10M440 26H447V40M440 34H443V40M480 26H473V40M480 34H477V40M480 26h10M480 34h10M490 26h10M490 34h10M500 26h10M500 34h10M510 26h10M510 34h10M520 34H527V20M520 26H523V20M553 20v20M557 20v20M570 34H563V20M570 26H567V20M570 26h10M570 34h10M580 26h10M580 34h10M620 26H613V40M620 34H617V40M620 26h10M620 34h10M630 26h10M630 34h10M640 34H647V20M640 26H643V20M660 34H653V20M660 26H657V20M680 26H687V40M680 34H683V40M730 26H723V40M730 34H727V40M730 34H737V20M730 26H733V20M133 40v20M137 40v20M193 40v20M197 40v20M250 46H257V60M250 54H253V60M303 40v20M307 40v20M383 40v20M387 40v20M443 40v20M447 40v20M473 40v20M477 40v20M553 40v20M557 40v20M613 40v20M617 40v20M670 54H663V40M670 46H667V40M720 46H713V60M720 54H717V60M720 54H727V40M720 46H723V40M140 66H147V80M140 74H143V80M190 66H183V80M190 74H187V80M190 74H197V60M190 66H193V60M230 66H223V80M230 74H227V80M230 66h10M230 74h10M240 66h10M240 74h10M250 74H257V60M250 66H253V60M303 60v20M307 60v20M383 60v20M387 60v20M443 60v20M447 60v20M473 60v20M477 60v20M553 60v20M557 60v20M613 60v20M617 60v20M680 74H673V60M680 66H677V60M710 66H703V80M710 74H707V80M710 74H717V60M710 66H713V60M180 86H173V100M180 94H177V100M180 94H187V80M180 86H183V80M270 86H277V100M270 94H273V100M350 86H357V100M350 94H353V100M370 94H363V80M370 86H367V80M440 86H433V100M440 94H437V100M440 94H447V80M440 86H443V80M460 94H453V80M460 86H457V80M520 86H527V100M520 94H523V100M553 80v20M557 80v20M613 80v20M617 80v20M703 80v20M707 80v20M140 114H133V100M140 106H137V100M140 106h10M140 114h10M150 106h10M150 114h10M160 106h10M160 114h10M170 114H177V100M170 106H173V100M210 114H203V100M210 106H207V100M210 106h10M210 114h10M220 106h10M220 114h10M230 106h10M230 114h10M240 106h10M240 114h10M250 106h10M250 114h10M260 106h10M260 114h10M270 114H277V100M270 106H273V100M290 114H283V100M290 106H287V100M290 106h10M290 114h10M300 106h10M300 114h10M310 106h10M310 114h10M320 106h10M320 114h10M330 106h10M330 114h10M340 106h10M340 114h10M350 114H357V100M350 106H353V100M380 114H373V100M380 106H377V100M380 106h10M380 114h10M390 106h10M390 114h10M400 106h10M400 114h10M410 106h10M410 114h10M420 106h10M420 114h10M430 114H437V100M430 106H433V100M470 114H463V100M470 106H467V100M470 106h10M470 114h10M480 106h10M480 114h10M490 106h10M490 114h10M500 106h10M500 114h10M510 106h10M510 114h10M520 114H527V100M520 106H523V100M540 114H533V100M540 106H537V100M540 106h10M540 114h10M550 114H557V100M550 106H553V100M600 114H593V100M600 106H597V100M600 106h10M600 114h10M610 114H617V100M610 106H613V100M690 114H683V100M690 106H687V100M690 106h10M690 114h10M700 114H707V100M700 106H703V100"/></svg></a><p class="part">Start</p><h1>Walk through a real app<i></i></h1>
+<p>The other pages in this part build a small program. This one takes an app that is already built and goes through a working day with it: see what it is made of, check it, loosen a rule, take a shortcut, go back, and accept the result.</p>
+<p>The app is Shipyard, in <code>examples/shipyard</code>. It releases a project in six stages: read, preflight, test, build, sign and publish. A release is a good thing to hold to rules, because a bad one cannot be taken back. Nothing here publishes anything: the runs are replayed from files in <code class=nb>scenarios/</code>.</p>
+<p>You need the <code>cargo velocity</code> command (<a href="install.html">Install</a>) and a clone of the Velocity repository. Begin with no uncommitted changes, and stay in this directory for the whole page:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cd examples/shipyard</code></pre></div>
+</header>
+<div class="cols">
+<nav aria-label="Guide"><label>Search<input type="search" placeholder="type / to search" autocomplete="off"></label><div class="found" hidden></div><div class="tree"><h3>Start</h3><ol><li><a href="index.html">Velocity user guide</a></li><li><a href="install.html">Install and create a project</a></li><li><a href="first-program.html">Your first program</a></li><li><a href="change-and-accept.html">Change it, and accept what it does</a></li><li><a href="with-an-agent.html">Work with an agent</a></li><li><a href="walkthrough.html" aria-current=page>Walk through a real app</a><ol><li><a href="#1-see-what-it-may-do">1. See what it may do</a></li><li><a href="#2-check-it">2. Check it</a></li><li><a href="#3-look-at-the-tree">3. Look at the tree</a></li><li><a href="#4-mark-a-place-to-come-back-to">4. Mark a place to come back to</a></li><li><a href="#5-loosen-a-rule">5. Loosen a rule</a></li><li><a href="#6-take-a-shortcut">6. Take a shortcut</a></li><li><a href="#7-accept-it">7. Accept it</a></li><li><a href="#8-hand-it-to-an-agent">8. Hand it to an agent</a></li><li><a href="#when-it-goes-wrong">When it goes wrong</a></li></ol></li></ol><h3>Ideas</h3><ol><li><a href="monitor.html">The monitor</a></li><li><a href="pieces.html">Pieces</a></li><li><a href="policies.html">Policies</a></li><li><a href="traces.html">Traces</a></li><li><a href="checking.html">Checking</a></li><li><a href="state.html">State contracts</a></li><li><a href="rules-between-components.html">Rules between components</a></li><li><a href="store.html">The store</a></li><li><a href="modules.html">Module boundaries</a></li><li><a href="specs.html">Specs</a></li></ol><h3>How to</h3><ol><li><a href="use-a-crate.html">Use a crate</a></li><li><a href="test-it.html">Test it</a></li><li><a href="keep-state.html">Keep state in a component</a></li><li><a href="stream-and-cancel.html">Stream and cancel</a></li><li><a href="investigate.html">Investigate</a></li><li><a href="review-and-approve.html">Review and approve</a></li><li><a href="recover.html">Recover</a></li><li><a href="go-to-production.html">Go to production</a></li><li><a href="write-a-spec.html">Write a spec</a></li><li><a href="release.html">Release</a></li></ol><h3>Look up</h3><ol><li><a href="commands.html">Commands</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="policy-files.html">Policy files</a></li><li><a href="attributes.html">Attributes</a></li><li><a href="check-report.html">Check report</a></li><li><a href="refusals.html">Refusals</a></li><li><a href="glossary.html">Glossary</a></li></ol></div></nav>
+<main>
+<section id="1-see-what-it-may-do">
+<h2>1. See what it may do</h2>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo run -q -- plan</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">read       release.read.v1       approval: none             at most 1 per run
+</span><span class="w">preflight  release.preflight.v1  approval: none             at most 1 per run
+</span><span class="w">test       release.test.v1       approval: none             at most 1 per run
+</span><span class="w">build      release.build.v1      approval: none             at most 1 per run
+</span><span class="w">sign       release.sign.v1       approval: none             at most 1 per run
+</span><span class="w">publish    release.publish.v1    approval: release-manager  at most 1 per run
+</span><span class="w">...</span></code></pre></div>
+<p>Each line is a <b>transition</b>, an action that has to pass the monitor. The approvals and limits come from the <a href="policy-files.html">policy files</a> in <code>velocity/policies/</code>, not from the code.</p>
+<p>Now a run in which nobody approves:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo run -q -- replay no-approval</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">Nobody approves, so the run stops at publish.
+</span><span class="w">...
+</span><span class="w">sign       ran          signed with key replay-key
+</span><span class="w">publish    refused      policy requires an approval that was not given</span></code></pre></div>
+</section>
+<section id="2-check-it">
+<h2>2. Check it</h2>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity check</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">...
+</span><span class="w">test result: ok. 44 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+</span><span class="w">...
+</span><span class="w">Publisher needs registry.publish
+</span><span class="w">...
+</span><span class="w">verification=passed review=available
+</span><span class="w">...
+</span><span class="w">ran=1 reused=0 failed=0
+</span><span class="w">next: continue
+</span><span class="w">...</span></code></pre></div>
+<table><thead><tr><th scope="col">The line</th><th scope="col">Says</th></tr></thead><tbody><tr><td data-l="The line"><code>Publisher needs registry.publish</code></td><td data-l="Says">the one way to the outside that this component has asked for. There is one such line for each component</td></tr><tr><td data-l="The line"><code>verification=passed</code></td><td data-l="Says">the tests pass, and so do the rules that Velocity adds</td></tr><tr><td data-l="The line"><code>review=available</code></td><td data-l="Says">there is behavior that nobody has accepted yet. It does not stop you</td></tr><tr><td data-l="The line"><code class=nb>next:</code></td><td data-l="Says">what to do now. Read these first when a check fails</td></tr></tbody></table>
+<p>The full output also names a place in <code class=nb>examples/ui</code> that opens a port with no monitor, and four crates declared free of effects. They are there for a person to judge, and the last step comes back to the crates. <a href="check-report.html">Check report</a> explains every line.</p>
+</section>
+<section id="3-look-at-the-tree">
+<h2>3. Look at the tree</h2>
+<p>The check has stored what the app is made of:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity inspect .velocity-store</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">composition=shipyard
+</span><span class="w">components=8
+</span><span class="w">bindings=8
+</span><span class="w">binding ReleaseReader.project.files -&gt; ReplayFiles [shipyard@0.1.0 Replay]
+</span><span class="w">binding Preflight.tools.web -&gt; ReplayWeb [shipyard@0.1.0 Replay]
+</span><span class="w">binding TestRunner.tests.shell -&gt; ReplayTests [shipyard@0.1.0 Replay]
+</span><span class="w">binding Builder.build.shell -&gt; ReplayBuild [shipyard@0.1.0 Replay]
+</span><span class="w">binding Signer.crypto.signer -&gt; ReplaySigner [shipyard@0.1.0 Replay]
+</span><span class="w">binding Publisher.registry.publish -&gt; ReplayRegistry [shipyard@0.1.0 Replay]
+</span><span class="w">binding UiShell.ui.host -&gt; HeadlessHost [example-ui@0.1.0 Replay]
+</span><span class="w">binding Desk.desk.files -&gt; MemoryDesk [shipyard@0.1.0 Fake]</span></code></pre></div>
+<p>Read a line as: component, port, and what is plugged in. Every one is a <code class=nb>Replay</code> or a <code class=nb>Fake</code>, so this is the app as it is tested. The real registry is not in the list. What a passing check says about that one is only what the tests that use it directly have asked.</p>
+<p>Before you change something, ask what stands on it:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity impact policy:release.publish</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">...
+</span><span class="w" style="--n:2">  "dependents": [
+</span><span class="w" style="--n:4">    "test:shipyard",
+</span><span class="w" style="--n:4">    "transition:release.publish.v1"
+</span><span class="w" style="--n:2">  ],
+</span><span class="w">...</span></code></pre></div>
+<p><a href="commands.html#look-at-the-program">Commands</a> has the other questions you can ask.</p>
+</section>
+<section id="4-mark-a-place-to-come-back-to">
+<h2>4. Mark a place to come back to</h2>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity checkpoint --objective=<span class="s">"Ship what was approved, once"</span></code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">...
+</span><span class="w">checkpoint=107225fd...
+</span><span class="w">last-good=107225fd...
+</span><span class="w">...
+</span><span class="w">ran=0 reused=1 failed=0
+</span><span class="w">...</span></code></pre></div>
+<p>From now on each check also keeps the source it looked at. Nothing ran, because nothing had changed. This page shortens the long hashes.</p>
+</section>
+<section id="5-loosen-a-rule">
+<h2>5. Loosen a rule</h2>
+<p>Let a run publish twice. In <code>velocity/policies/release.publish.yaml</code>, change the limit:</p>
+<div class="code"><div class="bar"><span>yaml</span><button type="button">Copy</button></div><pre tabindex=0><code>        limit: 2</code></pre></div>
+<p>No Rust has changed, and the program does something new:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo run -q -- replay second-publish</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">...
+</span><span class="w">publish    ran          published as widget/1.2.0
+</span><span class="w">publish    ran          published as widget/1.2.0</span></code></pre></div>
+<p>Before the edit, the second line said <code>refused      policy allows no more of these in one run</code>. Now check:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity check</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">...
+</span><span class="w" style="--n:4">    publisher::tests::an_approved_publish_runs_once_per_run
+</span><span class="w" style="--n:4">    scenario::tests::a_second_publish_in_one_run_is_refused_on_budget
+</span><span class="w" style="--n:4">    tests::the_plan_states_what_the_policies_require
+</span><span class="w">
+</span><span class="w">test result: FAILED. 41 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+</span><span class="w">...
+</span><span class="w"><span class="no">verification=failed</span> review=available
+</span><span class="w">...
+</span><span class="w">next: repair
+</span><span class="w">...</span></code></pre></div>
+<p>Three tests ask for the old limit, so they fail. That is the app's own work: its authors wrote a test that spends the limit. A limit that no test spends can be loosened and still pass, until somebody has accepted the composition. <a href="change-and-accept.html#a-rule-that-got-looser">Change it, and accept what it does</a> shows that case.</p>
+<p>If you had meant it, you would change the tests too. You did not, so ask what going back one check would change:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity restore .velocity-store feedback/latest~1</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">{
+</span><span class="w" style="--n:2">  "applied": false,
+</span><span class="w" style="--n:2">  "from": "ebe3f4e3...",
+</span><span class="w" style="--n:2">  "next": "check",
+</span><span class="w" style="--n:2">  "paths": [
+</span><span class="w" style="--n:4">    "examples/shipyard/velocity/policies/release.publish.yaml"
+</span><span class="w" style="--n:2">  ],
+</span><span class="w" style="--n:2">  "to": "107225fd..."
+</span><span class="w">}</span></code></pre></div>
+<p>One file, and the right one. Take it, and check again:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity restore .velocity-store feedback/latest~1 --apply
+cargo velocity check</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">...
+</span><span class="w">ran=1 reused=0 failed=0
+</span><span class="w">next: continue
+</span><span class="w">...</span></code></pre></div>
+</section>
+<section id="6-take-a-shortcut">
+<h2>6. Take a shortcut</h2>
+<p>Somebody wants a log of what was published, and writes it where it is easiest. In <code>release_publish</code>, in <code>src/publisher.rs</code>, add a line above <code>self.port.publish(&amp;package)</code>:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>let _ = std::fs::write(<span class="s">"published.log"</span>, &amp;package.version);</code></pre></div>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity check</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">...
+</span><span class="w">test result: ok. 44 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+</span><span class="w">...
+</span><span class="w"><span class="no">verification=failed</span> review=available
+</span><span class="w">...
+</span><span class="w">no port: examples/shipyard/src/publisher.rs:118 std::fs::write reaches the outside world with no port
+</span><span class="w">ran=1 reused=0 failed=0
+</span><span class="w">next: repair
+</span><span class="w">...</span></code></pre></div>
+<p><b>It compiles, all 44 tests pass, and the check fails.</b> The component said that it needs <code>registry.publish</code>, and this line also writes a file. No policy covers that, no trace shows it, and no test can stand in for it. The tests have even written the file into your project.</p>
+<p>To keep the log, give it a port and a transition of its own, as <a href="first-program.html">Your first program</a> does with its board. To drop it, go back to the last check that passed, which has a name:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity last-good .velocity-store</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">{
+</span><span class="w" style="--n:2">  "revision": "d1b52a18..."
+</span><span class="w">}</span></code></pre></div>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity restore .velocity-store &lt;revision&gt; \
+  --path=examples/shipyard/src/publisher.rs --apply
+rm published.log
+cargo velocity check</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">...
+</span><span class="w">verification=passed review=available
+</span><span class="w">...</span></code></pre></div>
+<p><code class=nb>--path</code> takes one file and leaves your other edits alone. It counts from the top of the repository. <code>git status</code> now shows no changes: the store is not in Git.</p>
+<aside class="note"><p><b>Note:</b> There is also a <code class=nb>recover</code> command, which picks the file for you when a test has started to fail. It does not help with the two failures on this page: it never touches a policy, and here no test failed. <a href="recover.html">Recover</a> says which to use when.</p></aside>
+</section>
+<section id="7-accept-it">
+<h2>7. Accept it</h2>
+<p>So far each check has looked at the app by itself or beside the check before. To hold the app to what it does <b>now</b>, a person accepts two things.</p>
+<p><b>What it does.</b> Read the traces, which are the record of each test's calls, and approve them under your own name:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity show .velocity-store shipyard
+cargo velocity approve .velocity-store shipyard --by Ada</code></pre></div>
+<p>This is the one that matters most in the list. The first publish is applied, and the second is denied:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">== monitor.publisher.tests.an_approved_publish_runs_once_per_run (not approved) ecaeaba2...
+</span><span class="w">#1 release.publish.v1 on Publisher.registry.publish [ReplayRegistry Replay] capability=registry.publish approval=release-manager -&gt; applied
+</span><span class="w">...
+</span><span class="w">#2 release.publish.v1 on Publisher.registry.publish [ReplayRegistry Replay] capability=registry.publish approval=release-manager -&gt; <span class="no">denied:</span> Budget
+</span><span class="w">...</span></code></pre></div>
+<p><b>What it is made of.</b> This is <code class=nb>bootstrap</code>:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity bootstrap .velocity-store Velocity.toml</code></pre></div>
+<p>It accepts the tree of step 3, the policies, the lint rules, the security settings, and the crates that <code class=nb>Velocity.toml</code> lists as free of effects. Shipyard lists <code class=nb>serde</code>, <code class=nb>serde_json</code>, <code class=nb>sha2</code> and <code class=nb>toml</code>, each with a reason. Read those before you run it, because you are agreeing with them.</p>
+<p>Both commands want a person at a terminal, and refuse a script or an agent. What changes afterwards:</p>
+<table><thead><tr><th scope="col">Somebody</th><th scope="col">Before you accept</th><th scope="col">After</th></tr></thead><tbody><tr><td data-l="Somebody">changes what a test's calls do</td><td data-l="Before you accept">the difference shows once</td><td data-l="After">the trace is <code class=nb>CHANGED</code> in every check until it is settled</td></tr><tr><td data-l="Somebody">changes a policy</td><td data-l="Before you accept">it shows only if it changes what a test sees</td><td data-l="After">the check says <code>composition changed</code> until you accept it or it is put back</td></tr><tr><td data-l="Somebody">gives a component another port or binding</td><td data-l="Before you accept">the check says so once</td><td data-l="After">the same, in every check</td></tr><tr><td data-l="Somebody">uses a crate outside a binding, without listing it</td><td data-l="Before you accept">the check says so</td><td data-l="After">the check fails</td></tr></tbody></table>
+<p>You do not have to accept in order to work. Do it when the behavior is one you want to keep. The store is not in Git, so this holds for your copy only. <a href="review-and-approve.html">Review and approve</a> shows how to accept one trace at a time, and how to take a decision back.</p>
+</section>
+<section id="8-hand-it-to-an-agent">
+<h2>8. Hand it to an agent</h2>
+<p>An agent can do steps 1 to 6 by itself, and the <code class=nb>next:</code> lines tell it where it stands. It cannot do step 7. So ask for the result, and keep the decision:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">Add a log of published versions to Shipyard. Give it its own port, transition and policy.
+</span><span class="w">Work until `cargo velocity check` passes. Then show me what changed in behavior and in the
+</span><span class="w">composition, and the commands I should run to accept it.</span></code></pre></div>
+<p>That is the shortcut of step 6, done properly. <a href="with-an-agent.html">Work with an agent</a> shows how to review what comes back.</p>
+</section>
+<section id="when-it-goes-wrong">
+<h2>When it goes wrong</h2>
+<table><thead><tr><th scope="col">You see</th><th scope="col">Do this</th></tr></thead><tbody><tr><td data-l="You see"><code>use a separate development store for each Velocity.toml</code></td><td data-l="Do this">the store was made with another <code class=nb>Velocity.toml</code>. Run the commands in <code>examples/shipyard</code></td></tr><tr><td data-l="You see"><code class=nb>restore</code> lists files you did not expect</td><td data-l="Do this">other edits were made since that check. Name the one you want with <code class=nb>--path</code></td></tr><tr><td data-l="You see"><code>no port:</code> names <code class=nb>published.log</code> again</td><td data-l="Do this">the line is still in <code>src/publisher.rs</code></td></tr></tbody></table>
+<p class=more><em>More: <a href="store.html">The store</a>, <a href="policies.html">Policies</a>, <a href="go-to-production.html">Go to production</a>.</em></p>
+</section>
+<div class="turn"><a rel="prev" href="with-an-agent.html"><small>Before</small>Work with an agent</a><a rel="next" href="monitor.html"><small>Next</small>The monitor</a></div>
+</main>
+</div>
+</div>
+<div class="glass"></div>
+<footer><span id="at">Walk through a real app</span><span id="pc"></span><a href="#top">Top</a></footer>
+<script src="search.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

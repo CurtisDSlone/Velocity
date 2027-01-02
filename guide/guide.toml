@@ -1,0 +1,21 @@
+# The pages of this guide, in order. docs/guide-page/make.py reads it.
+title = "Velocity user guide"
+tint = "green"
+source = "https://github.com/CurtisDSlone/Velocity/blob/main"
+banner = ["VELOCITY"]
+
+[[part]]
+name = "Start"
+pages = ["README", "install", "first-program", "change-and-accept", "with-an-agent", "walkthrough"]
+
+[[part]]
+name = "Ideas"
+pages = ["monitor", "pieces", "policies", "traces", "checking", "state", "rules-between-components", "store", "modules", "specs"]
+
+[[part]]
+name = "How to"
+pages = ["use-a-crate", "test-it", "keep-state", "stream-and-cancel", "investigate", "review-and-approve", "recover", "go-to-production", "write-a-spec", "release"]
+
+[[part]]
+name = "Look up"
+pages = ["commands", "configuration", "policy-files", "attributes", "check-report", "refusals", "glossary"]

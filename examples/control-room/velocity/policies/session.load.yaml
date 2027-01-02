@@ -1,0 +1,7 @@
+version: v1
+policies:
+  - id: session.load
+    transition: session.load.v1
+    capabilities: [session.load]
+    requires:
+      approvals: []

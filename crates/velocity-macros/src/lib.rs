@@ -37,11 +37,13 @@
 //! The original body becomes the join point. It does not run unless the monitor allows it.
 //!
 //! Generated code refers to the `velocity` crate by that name, so depend on it directly.
+// file-kw: proc macro derive annotation aspect weaving code generation
 
 use proc_macro::TokenStream;
 use proc_macro2::{Span, TokenStream as TokenStream2};
 use quote::{ToTokens, format_ident, quote};
 use std::collections::BTreeMap;
+use std::sync::{Mutex, PoisonError};
 use syn::parse::Parser;
 use syn::punctuated::Punctuated;
 use syn::{
@@ -144,8 +146,8 @@ pub fn component(attribute: TokenStream, item: TokenStream) -> TokenStream {
 /// Marks a method as a governed transition. It only has meaning inside an impl block marked
 /// `#[component]`, which consumes it; see the crate documentation for the woven signature.
 ///
-/// Required keys: `id`, `port`, `policy`, `capability`. Each is a string literal or a constant
-/// of type `&'static str`, so a name is declared once. The method must return
+/// Required keys: `id` and `port`. `policy` and `capability` default to the ID without its
+/// version. Each is a string literal or a constant of type `&'static str`, so a name is declared once. The method must return
 /// `Result<Output, Error>` where `Output` is serializable and `Error` converts into
 /// `velocity::PortFailure`. Its parameters are recorded by name as the transition input, so each
 /// must be a plain `name: Type` whose type is serializable.
@@ -812,14 +814,14 @@ fn binding_impl(attribute: TokenStream2, mut item: ItemImpl) -> syn::Result<Toke
         if method.sig.asyncness.is_some() {
             let body = &method.block;
             method.block = parse_quote!({
-                ::velocity::guarded_binding(<Self as ::velocity::Binding>::PORT, #name, async move #body).await
+                ::velocity::guarded_binding::<Self, _>(#name, async move #body).await
             });
             continue;
         }
         method.block.stmts.insert(
             0,
             parse_quote! {
-                ::velocity::port_entered(<Self as ::velocity::Binding>::PORT, #name);
+                ::velocity::binding_entered::<Self>(#name);
             },
         );
     }
@@ -837,8 +839,8 @@ fn binding_impl(attribute: TokenStream2, mut item: ItemImpl) -> syn::Result<Toke
 ///
 /// `velocity::policies!()` reads `velocity/policies/` beside the crate's `Cargo.toml` when the
 /// crate compiles and embeds each `.yaml` or `.yml` file, in name order. Pass another directory,
-/// relative to the manifest, as a string literal. A file that does not compile as a policy
-/// panics when the list is built, naming the file.
+/// relative to the manifest, as a string literal. A file that is not a policy is a compile
+/// error that names the file and says what is wrong with it.
 ///
 /// Adding or removing a file does not by itself rebuild the crate. Give the crate a build
 /// script that prints `cargo:rerun-if-changed=velocity/policies`.
@@ -855,10 +857,19 @@ fn policy_files(input: TokenStream2) -> syn::Result<TokenStream2> {
     } else {
         syn::parse2::<LitStr>(input)?.value()
     };
+    let manifest = std::env::var("CARGO_MANIFEST_DIR").map_err(|_| {
+        Error::new(
+            Span::call_site(),
+            "policies! needs cargo: CARGO_MANIFEST_DIR is not set",
+        )
+    })?;
+    policies_in(std::path::Path::new(&manifest), &relative)
+}
+
+/// The policy files of one directory, given relative to the manifest's, as the list they make.
+fn policies_in(manifest: &std::path::Path, relative: &str) -> syn::Result<TokenStream2> {
     let fail = |message: String| Error::new(Span::call_site(), message);
-    let manifest = std::env::var("CARGO_MANIFEST_DIR")
-        .map_err(|_| fail("policies! needs cargo: CARGO_MANIFEST_DIR is not set".into()))?;
-    let directory = std::path::Path::new(&manifest).join(&relative);
+    let directory = manifest.join(relative);
     let entries = std::fs::read_dir(&directory).map_err(|error| {
         fail(format!(
             "policies! cannot read {}: {error}",
@@ -877,15 +888,49 @@ fn policy_files(input: TokenStream2) -> syn::Result<TokenStream2> {
         }
     }
     files.sort();
-    let entries = files.iter().map(|path| {
+    let mut entries = Vec::new();
+    let mut wrong: Option<Error> = None;
+    for path in &files {
         let name = path
             .file_name()
             .map_or_else(String::new, |name| name.to_string_lossy().into_owned());
         let absolute = path.to_string_lossy().into_owned();
+        if let Some(error) = broken_policy(path) {
+            let error = fail(format!(
+                "policy file {relative}/{name} does not compile: {error}"
+            ));
+            match &mut wrong {
+                Some(all) => all.combine(error),
+                None => wrong = Some(error),
+            }
+        }
         // `include_str!` makes cargo rebuild the crate when a policy file's content changes.
-        quote!((#name, include_str!(#absolute)))
-    });
+        entries.push(quote!((#name, include_str!(#absolute))));
+    }
+    if let Some(wrong) = wrong {
+        return Err(wrong);
+    }
     Ok(quote!(::velocity::load_policies(&[#(#entries),*])))
+}
+
+/// What is wrong with a policy file, if something is, the first time it is asked about.
+///
+/// Every `#[velocity::test]` that names no policies expands `policies!()`, so one crate asks
+/// about the same files many times. A file is parsed once for each content it has had, and its
+/// error is given once: one mistake is one compile error, not one for each test.
+fn broken_policy(path: &std::path::Path) -> Option<String> {
+    static SEEN: Mutex<BTreeMap<std::path::PathBuf, String>> = Mutex::new(BTreeMap::new());
+    let source = match std::fs::read_to_string(path) {
+        Ok(source) => source,
+        Err(error) => return Some(error.to_string()),
+    };
+    let mut seen = SEEN.lock().unwrap_or_else(PoisonError::into_inner);
+    if seen.get(path) == Some(&source) {
+        return None;
+    }
+    let error = velocity_contract::policy::compile_policy_yaml(&source).err();
+    seen.insert(path.to_owned(), source);
+    error
 }
 
 /// `key = value` attribute arguments, checked against the keys an attribute accepts. A value is
@@ -1622,6 +1667,11 @@ fn weave(
         output_type.to_token_stream().to_string().replace(' ', "")
     );
 
+    // The monitor and the invocation are this macro's two parameters, not the author's. A
+    // signature within Clippy's limit as written must not trip it once woven; one over the
+    // limit as written is still the author's to answer for.
+    let widened =
+        (method.sig.inputs.len() <= 7).then(|| quote!(#[allow(clippy::too_many_arguments)]));
     let position = usize::from(method.sig.receiver().is_some());
     method
         .sig
@@ -1692,6 +1742,7 @@ fn weave(
 
         #(#attrs)*
         #[doc = #method_doc]
+        #widened
         #vis #defaultness #sig {
             #check_contract
             let velocity_input = ::velocity::TransitionInput::new()
@@ -1821,4 +1872,51 @@ fn binding_struct(attribute: TokenStream2, item: ItemStruct) -> syn::Result<Toke
             }
         }
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::policies_in;
+
+    const GOOD: &str = "version: v1\npolicies:\n  - transition: mail.send.v1\n";
+
+    /// Two files that are no policy are both named, each once however often the directory is
+    /// read, and again when its content is another mistake. A good file beside them is not.
+    #[test]
+    fn a_policy_file_that_is_no_policy_is_a_compile_error_that_names_it_once() {
+        let root = std::env::temp_dir().join(format!("velocity-macros-{}", std::process::id()));
+        std::fs::create_dir_all(root.join("rules")).unwrap();
+        let write = |name: &str, text: &str| {
+            std::fs::write(root.join("rules").join(name), text).unwrap();
+        };
+        let errors = || match policies_in(&root, "rules") {
+            Ok(_) => Vec::new(),
+            Err(error) => error.into_iter().map(|one| one.to_string()).collect(),
+        };
+        write("good.yaml", GOOD);
+        assert_eq!(errors(), [] as [String; 0]);
+
+        write(
+            "two.yaml",
+            &format!("{GOOD}  - transition: mail.recall.v1\n"),
+        );
+        write("typo.yml", &GOOD.replace("transition", "transitoin"));
+        let said = errors();
+        assert_eq!(said.len(), 2, "{said:?}");
+        assert_eq!(
+            said[0],
+            "policy file rules/two.yaml does not compile: a policy file holds exactly one policy entry, found 2"
+        );
+        assert!(
+            said[1]
+                .starts_with("policy file rules/typo.yml does not compile: invalid policy YAML: ")
+                && said[1].contains("unknown field `transitoin`"),
+            "{said:?}"
+        );
+        assert_eq!(errors(), [] as [String; 0]);
+
+        write("two.yaml", &GOOD.replace("v1\n", "v2\n"));
+        assert_eq!(errors().len(), 1);
+        std::fs::remove_dir_all(&root).unwrap();
+    }
 }

@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 672" role="img" aria-label="The commands placed in the work: start, the loop of edit and check, a desk where a person decides, and the release. Below hang the commands that look: at the program, at the past, and at a failure.">
+<style data-kit>
+svg{--bg:#04110a;--lift:#0a2115;--ink:#8be8ab;--hot:#d4ffe0;--dim:#58a877;--line:#235a3a;--glow:#3dff8855;--bad:#ff9a7a;background:var(--bg)}
+/* The drawing kit: the classes every SVG in a guide's art/ may use. */
+.art text,svg text{font-family:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:15px;fill:var(--ink)}
+svg .h{fill:var(--hot);font-weight:700}
+svg .big{font-size:20px}
+svg .d{fill:var(--dim)}
+svg .s{font-size:13px}
+svg .x{fill:var(--bad)}
+svg .m{text-anchor:middle}
+svg .e{text-anchor:end}
+svg .inv{fill:var(--bg);font-weight:700}
+svg .box{fill:var(--lift);stroke:var(--line);stroke-width:1.5}
+svg .hot{stroke:var(--ink);stroke-width:2;filter:drop-shadow(0 0 5px var(--glow))}
+svg .bad{stroke:var(--bad)}
+svg .fill{fill:var(--ink);stroke:none}
+svg .fillbad{fill:var(--bad);stroke:none}
+svg .dash{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:6 6}
+svg .l{fill:none;stroke:var(--dim);stroke-width:2}
+svg .lh{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg .lx{fill:none;stroke:var(--bad);stroke-width:2}
+svg .tip{fill:var(--dim)}
+svg .tiph{fill:var(--ink)}
+svg .tipx{fill:var(--bad)}
+svg .dot{fill:var(--hot);filter:drop-shadow(0 0 6px var(--ink))}
+svg .flow{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 10;stroke-linecap:round;animation:flow 1.2s linear infinite}
+svg .blink{animation:blink 1.6s steps(1) infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){svg .flow,svg .blink{animation:none}}
+</style>
+<text class="h" x="30" y="62" xml:space="preserve">START</text>
+<rect class="box" x="30" y="78" width="170" height="140"/>
+<circle class="fill" cx="52" cy="103" r="5"/>
+<text x="66" y="108" xml:space="preserve">new</text>
+<circle class="fill" cx="52" cy="132" r="5"/>
+<text x="66" y="137" xml:space="preserve">add</text>
+<circle class="fill" cx="52" cy="161" r="5"/>
+<text x="66" y="166" xml:space="preserve">skill</text>
+<circle class="fill" cx="52" cy="190" r="5"/>
+<text x="66" y="195" xml:space="preserve">init</text>
+<path class="lh" d="M200 148H268"/>
+<path class="tiph" d="M260 141l13 7-13 7z"/>
+<circle class="l" cx="390" cy="178" r="104"/>
+<circle class="flow" cx="390" cy="178" r="104"/>
+<text class="m h" x="390" y="172" xml:space="preserve">every edit</text>
+<text class="m d s" x="390" y="194" xml:space="preserve">agent or you</text>
+<rect class="box" x="340.0" y="57" width="100" height="34"/>
+<text class="m" x="390" y="79" xml:space="preserve">edit</text>
+<rect class="box" x="452.0" y="161" width="84" height="34"/>
+<text class="m" x="494" y="183" xml:space="preserve">plan</text>
+<rect class="box hot" x="335.0" y="265" width="110" height="34"/>
+<text class="m h" x="390" y="287" xml:space="preserve">check</text>
+<rect class="box" x="244.0" y="161" width="84" height="34"/>
+<text class="m" x="286" y="183" xml:space="preserve">next:</text>
+<circle class="dot" r="6"><animateMotion dur="7s" begin="0s" repeatCount="indefinite" path="M390 74A104 104 0 1 1 389.9 74"/></circle>
+<path class="lh" d="M540 148H606"/>
+<path class="tiph" d="M598 141l13 7-13 7z"/>
+<text class="m s d" x="575" y="134" xml:space="preserve">passes</text>
+<text class="h x" x="612" y="62" xml:space="preserve">A PERSON DECIDES</text>
+<rect class="box bad" x="612" y="78" width="150" height="200"/>
+<rect class="fillbad" x="629" y="102" width="10" height="10"/>
+<text x="648" y="112" xml:space="preserve">bootstrap</text>
+<rect class="fillbad" x="629" y="137" width="10" height="10"/>
+<text x="648" y="147" xml:space="preserve">approve</text>
+<rect class="fillbad" x="629" y="172" width="10" height="10"/>
+<text x="648" y="182" xml:space="preserve">approvals</text>
+<rect class="fillbad" x="629" y="207" width="10" height="10"/>
+<text x="648" y="217" xml:space="preserve">rollback</text>
+<rect class="fillbad" x="629" y="242" width="10" height="10"/>
+<text x="648" y="252" xml:space="preserve">waive</text>
+<path class="lh" d="M762 148H800"/>
+<path class="tiph" d="M792 141l13 7-13 7z"/>
+<text class="h" x="806" y="62" xml:space="preserve">RELEASE</text>
+<rect class="box" x="806" y="78" width="124" height="200"/>
+<circle class="fill" cx="824" cy="115" r="5"/>
+<text x="838" y="120" xml:space="preserve">verify</text>
+<circle class="fill" cx="824" cy="157" r="5"/>
+<text x="838" y="162" xml:space="preserve">secure</text>
+<circle class="lh" cx="824" cy="199" r="4.5"/>
+<text x="838" y="204" xml:space="preserve">findings</text>
+<circle class="fill" cx="824" cy="241" r="5"/>
+<text x="838" y="246" xml:space="preserve">report</text>
+<path class="dash" d="M390 299V350M160 350H800M160 350V380M390 350V380M800 350V380"/>
+<text class="s d" x="404" y="338" xml:space="preserve">stop and look</text>
+<rect class="box" x="30" y="386" width="312" height="176"/>
+<text class="h" x="48" y="412" xml:space="preserve">What is in the program?</text>
+<circle class="lh" cx="58" cy="437" r="4.5"/>
+<text x="72" y="442" xml:space="preserve">describe</text>
+<circle class="lh" cx="192" cy="437" r="4.5"/>
+<text x="206" y="442" xml:space="preserve">graph</text>
+<circle class="lh" cx="58" cy="463" r="4.5"/>
+<text x="72" y="468" xml:space="preserve">dependencies</text>
+<circle class="lh" cx="192" cy="463" r="4.5"/>
+<text x="206" y="468" xml:space="preserve">modules</text>
+<circle class="lh" cx="58" cy="489" r="4.5"/>
+<text x="72" y="494" xml:space="preserve">impact</text>
+<circle class="lh" cx="192" cy="489" r="4.5"/>
+<text x="206" y="494" xml:space="preserve">invariants</text>
+<circle class="lh" cx="58" cy="515" r="4.5"/>
+<text x="72" y="520" xml:space="preserve">affected</text>
+<circle class="lh" cx="192" cy="515" r="4.5"/>
+<text x="206" y="520" xml:space="preserve">explore</text>
+<circle class="fill" cx="58" cy="541" r="5"/>
+<text x="72" y="546" xml:space="preserve">test</text>
+<circle class="lh" cx="192" cy="541" r="4.5"/>
+<text x="206" y="546" xml:space="preserve">counterexample</text>
+<rect class="box" x="356" y="386" width="244" height="176"/>
+<text class="h" x="374" y="412" xml:space="preserve">What happened?</text>
+<circle class="lh" cx="384" cy="437" r="4.5"/>
+<text x="398" y="442" xml:space="preserve">show</text>
+<circle class="lh" cx="480" cy="437" r="4.5"/>
+<text x="494" y="442" xml:space="preserve">history</text>
+<circle class="lh" cx="384" cy="463" r="4.5"/>
+<text x="398" y="468" xml:space="preserve">log</text>
+<circle class="lh" cx="480" cy="463" r="4.5"/>
+<text x="494" y="468" xml:space="preserve">metrics</text>
+<circle class="lh" cx="384" cy="489" r="4.5"/>
+<text x="398" y="494" xml:space="preserve">diff</text>
+<circle class="lh" cx="480" cy="489" r="4.5"/>
+<text x="494" y="494" xml:space="preserve">inspect</text>
+<text class="s d" x="374" y="526" xml:space="preserve">these read the store,</text>
+<text class="s d" x="374" y="544" xml:space="preserve">and start nothing</text>
+<rect class="box" x="614" y="386" width="316" height="176"/>
+<text class="h" x="632" y="412" xml:space="preserve">It broke, and stays broken</text>
+<circle class="fill" cx="642" cy="437" r="5"/>
+<text x="656" y="442" xml:space="preserve">checkpoint</text>
+<circle class="lh" cx="642" cy="463" r="4.5"/>
+<text x="656" y="468" xml:space="preserve">diagnose</text>
+<circle class="fill" cx="642" cy="489" r="5"/>
+<text x="656" y="494" xml:space="preserve">recover</text>
+<circle class="fill" cx="642" cy="515" r="5"/>
+<text x="656" y="520" xml:space="preserve">restore</text>
+<circle class="lh" cx="642" cy="541" r="4.5"/>
+<text x="656" y="546" xml:space="preserve">last-good</text>
+<text class="s d" x="768" y="442" xml:space="preserve">before you try</text>
+<text class="s d" x="768" y="468" xml:space="preserve">what changed?</text>
+<text class="s d" x="768" y="494" xml:space="preserve">put those files back</text>
+<text class="s d" x="768" y="520" xml:space="preserve">any earlier revision</text>
+<text class="s d" x="768" y="546" xml:space="preserve">its id</text>
+<circle class="fill" cx="40" cy="617" r="5"/>
+<text class="s" x="54" y="622" xml:space="preserve">writes files or the store</text>
+<circle class="lh" cx="290" cy="617" r="4.5"/>
+<text class="s" x="304" y="622" xml:space="preserve">only reads</text>
+<rect class="fillbad" x="425" y="612" width="10" height="10"/>
+<text class="s" x="444" y="622" xml:space="preserve">refuses to change anything without a terminal</text>
+<text class="s d" x="40" y="650" xml:space="preserve">recover and restore write only with --apply. approvals lists without a terminal.</text>
+</svg>

@@ -1,0 +1,21 @@
+[package]
+name = "velocity-release-checklist"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+# No doc comment here holds an example, so there are no doc-tests. Saying so lets
+# `cargo velocity check` build the tests once and start the test binaries itself.
+[lib]
+doctest = false
+
+[features]
+# Open a native window. Without it the app builds and tests headlessly.
+window = ["example-ui/window"]
+
+[dependencies]
+velocity = { path = "../../crates/velocity" }
+example-ui = { path = "../ui" }
+velocity-store = { path = "../../crates/velocity-store" }
+serde.workspace = true

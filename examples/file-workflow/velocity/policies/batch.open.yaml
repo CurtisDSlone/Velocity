@@ -1,0 +1,3 @@
+version: v1
+policies:
+  - transition: batch.open.v1

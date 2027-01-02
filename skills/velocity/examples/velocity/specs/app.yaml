@@ -1,0 +1,12 @@
+intent: Mail goes out only for work that has been verified.
+guards:
+  - {on: mail.send.v1, while: {Task: [Verified, Completed]}}
+always:
+  - {kind: requires, transition: mail.send.v1, prerequisite: task.verify.v1, invalidated_by: [task.edit.v1]}
+examples:
+  - name: no mail before the work is verified
+    steps:
+      - mail.send.v1: denied
+      - task.edit.v1: applied
+      - task.verify.v1: applied
+      - mail.send.v1: applied

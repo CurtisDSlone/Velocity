@@ -16,6 +16,6 @@ serde.workspace = true
 serde_json.workspace = true
 serde_yaml.workspace = true
 sha2.workspace = true
-velocity-store = { path = "../velocity-store", version = "0.1.0" }
+velocity-store = { path = "../velocity-store", version = "0.2.0" }
 ed25519-dalek.workspace = true
-velocity-contract = { path = "../velocity-contract", version = "0.1.0" }
+velocity-contract = { path = "../velocity-contract", version = "0.2.0" }

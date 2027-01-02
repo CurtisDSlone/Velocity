@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Work with an agent - Velocity user guide</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="guide.css">
+<script>try{const t=localStorage.getItem('guide-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<div class="themes" role="radiogroup" aria-label="Theme" hidden><input type="radio" name="theme" value="amber" aria-label="amber" data-name="amber" style="--is:#ffa62b"><input type="radio" name="theme" value="green" aria-label="green" data-name="green" style="--is:#3ddc7f" checked><input type="radio" name="theme" value="ice" aria-label="ice" data-name="ice" style="--is:#3dc8ff"><input type="radio" name="theme" value="plasma" aria-label="plasma" data-name="plasma" style="--is:#ff5a2a"><input type="radio" name="theme" value="mono" aria-label="mono" data-name="mono" style="--is:#d3d7de"><input type="radio" name="theme" value="dracula" aria-label="dracula" data-name="dracula" style="--is:#ff79c6"><input type="radio" name="theme" value="nord" aria-label="nord" data-name="nord" style="--is:#88c0d0"><input type="radio" name="theme" value="gruvbox" aria-label="gruvbox" data-name="gruvbox" style="--is:#fabd2f"><input type="radio" name="theme" value="tokyo-night" aria-label="tokyo-night" data-name="tokyo-night" style="--is:#7aa2f7"><input type="radio" name="theme" value="catppuccin" aria-label="catppuccin" data-name="catppuccin" style="--is:#cba6f7"><input type="radio" name="theme" value="paper" aria-label="paper" data-name="paper" style="--is:#f7f4ea"><input type="radio" name="theme" value="solarized-light" aria-label="solarized-light" data-name="solarized-light" style="--is:#eee8d5"></div>
+<div class="wrap">
+<header id="top">
+<a class="home" href="index.html" aria-label="Velocity user guide"><svg viewBox="0 0 740 120" shape-rendering="crispEdges" aria-hidden="true"><path style="fill:color-mix(in srgb,var(--line) 25%,var(--bg))" d="M10 0h20v10h-20zM60 10h10v10h-10zM20 20h20v10h-20zM40 40h10v10h-10zM20 60h20v10h-20zM70 70h10v10h-10zM30 80h20v10h-20zM70 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 50%,var(--bg))" d="M30 0h20v10h-20zM70 10h10v10h-10zM40 20h10v10h-10zM50 40h10v10h-10zM70 50h10v10h-10zM40 60h20v10h-20zM80 70h10v10h-10zM50 80h20v10h-20zM80 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 75%,var(--bg))" d="M50 0h10v10h-10zM50 20h20v10h-20zM90 30h10v10h-10zM60 40h20v10h-20zM80 50h10v10h-10zM60 60h10v10h-10zM70 80h10v10h-10zM90 90h10v10h-10z"/>
+<path style="fill:var(--line)" d="M60 0h20v10h-20zM80 10h10v10h-10zM70 20h10v10h-10zM80 40h10v10h-10zM90 50h10v10h-10zM70 60h20v10h-20zM90 70h10v10h-10zM80 80h20v10h-20zM100 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 25%,var(--line))" d="M80 0h20v10h-20zM90 10h10v10h-10zM80 20h20v10h-20zM90 40h10v10h-10zM90 60h20v10h-20zM100 70h10v10h-10zM100 80h20v10h-20zM110 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 50%,var(--line))" d="M100 0h10v10h-10zM100 10h10v10h-10zM100 20h10v10h-10zM100 30h10v10h-10zM100 40h10v10h-10zM100 50h10v10h-10zM110 60h10v10h-10zM110 70h10v10h-10zM120 80h10v10h-10zM120 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 50%,var(--dim))" d="M110 0h20v10h-20zM170 0h10v10h-10zM110 10h20v10h-20zM170 10h10v10h-10zM110 20h20v10h-20zM170 20h10v10h-10zM110 30h20v10h-20zM170 30h10v10h-10zM110 40h20v10h-20zM170 40h10v10h-10zM110 50h20v10h-20zM170 50h10v10h-10zM120 60h20v10h-20zM160 60h20v10h-20zM120 70h20v10h-20zM160 70h20v10h-20zM130 80h40v10h-40zM130 90h40v10h-40z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 75%,var(--dim))" d="M180 0h10v10h-10zM200 0h70v10h-70zM280 0h20v10h-20zM180 10h10v10h-10zM200 10h70v10h-70zM280 10h20v10h-20zM180 20h10v10h-10zM200 20h20v10h-20zM280 20h20v10h-20zM180 30h10v10h-10zM200 30h20v10h-20zM280 30h20v10h-20zM180 40h10v10h-10zM200 40h50v10h-50zM280 40h20v10h-20zM180 50h10v10h-10zM200 50h50v10h-50zM280 50h20v10h-20zM200 60h20v10h-20zM280 60h20v10h-20zM200 70h20v10h-20zM280 70h20v10h-20zM200 80h70v10h-70zM280 80h20v10h-20zM200 90h70v10h-70zM280 90h20v10h-20z"/>
+<path style="fill:var(--ink)" d="M370 0h60v10h-60zM370 10h60v10h-60zM360 20h20v10h-20zM420 20h10v10h-10zM360 30h20v10h-20zM420 30h10v10h-10zM360 40h20v10h-20zM420 40h10v10h-10zM360 50h20v10h-20zM420 50h10v10h-10zM360 60h20v10h-20zM420 60h10v10h-10zM360 70h20v10h-20zM420 70h10v10h-10zM300 80h50v10h-50zM370 80h60v10h-60zM300 90h50v10h-50zM370 90h60v10h-60z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 33%,var(--ink))" d="M460 0h60v10h-60zM530 0h20v10h-20zM460 10h60v10h-60zM530 10h20v10h-20zM430 20h10v10h-10zM450 20h20v10h-20zM530 20h20v10h-20zM430 30h10v10h-10zM450 30h20v10h-20zM530 30h20v10h-20zM430 40h10v10h-10zM450 40h20v10h-20zM530 40h20v10h-20zM430 50h10v10h-10zM450 50h20v10h-20zM530 50h20v10h-20zM430 60h10v10h-10zM450 60h20v10h-20zM530 60h20v10h-20zM430 70h10v10h-10zM450 70h20v10h-20zM530 70h20v10h-20zM460 80h60v10h-60zM530 80h20v10h-20zM460 90h60v10h-60zM530 90h20v10h-20z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 67%,var(--ink))" d="M560 0h80v10h-80zM650 0h20v10h-20zM560 10h80v10h-80zM650 10h20v10h-20zM590 20h20v10h-20zM660 20h20v10h-20zM590 30h20v10h-20zM660 30h20v10h-20zM590 40h20v10h-20zM670 40h10v10h-10zM590 50h20v10h-20zM670 50h10v10h-10zM590 60h20v10h-20zM590 70h20v10h-20zM590 80h20v10h-20zM590 90h20v10h-20z"/>
+<path style="fill:var(--hot)" d="M710 0h20v10h-20zM710 10h20v10h-20zM700 20h20v10h-20zM700 30h20v10h-20zM680 40h30v10h-30zM680 50h30v10h-30zM680 60h20v10h-20zM680 70h20v10h-20zM680 80h20v10h-20zM680 90h20v10h-20z"/>
+<path style="fill:none;stroke:color-mix(in srgb,var(--dim) 25%,var(--line));stroke-width:1.5" d="M130 6H137V20M130 14H133V20M190 6H197V20M190 14H193V20M270 6H277V20M270 14H273V20M300 6H307V20M300 14H303V20M430 6H437V20M430 14H433V20M520 6H527V20M520 14H523V20M550 6H557V20M550 14H553V20M640 6H647V20M640 14H643V20M670 6H677V20M670 14H673V20M730 6H737V20M730 14H733V20M133 20v20M137 20v20M193 20v20M197 20v20M230 26H223V40M230 34H227V40M230 26h10M230 34h10M240 26h10M240 34h10M250 26h10M250 34h10M260 26h10M260 34h10M270 34H277V20M270 26H273V20M303 20v20M307 20v20M390 26H383V40M390 34H387V40M390 26h10M390 34h10M400 26h10M400 34h10M410 26h10M410 34h10M440 26H447V40M440 34H443V40M480 26H473V40M480 34H477V40M480 26h10M480 34h10M490 26h10M490 34h10M500 26h10M500 34h10M510 26h10M510 34h10M520 34H527V20M520 26H523V20M553 20v20M557 20v20M570 34H563V20M570 26H567V20M570 26h10M570 34h10M580 26h10M580 34h10M620 26H613V40M620 34H617V40M620 26h10M620 34h10M630 26h10M630 34h10M640 34H647V20M640 26H643V20M660 34H653V20M660 26H657V20M680 26H687V40M680 34H683V40M730 26H723V40M730 34H727V40M730 34H737V20M730 26H733V20M133 40v20M137 40v20M193 40v20M197 40v20M250 46H257V60M250 54H253V60M303 40v20M307 40v20M383 40v20M387 40v20M443 40v20M447 40v20M473 40v20M477 40v20M553 40v20M557 40v20M613 40v20M617 40v20M670 54H663V40M670 46H667V40M720 46H713V60M720 54H717V60M720 54H727V40M720 46H723V40M140 66H147V80M140 74H143V80M190 66H183V80M190 74H187V80M190 74H197V60M190 66H193V60M230 66H223V80M230 74H227V80M230 66h10M230 74h10M240 66h10M240 74h10M250 74H257V60M250 66H253V60M303 60v20M307 60v20M383 60v20M387 60v20M443 60v20M447 60v20M473 60v20M477 60v20M553 60v20M557 60v20M613 60v20M617 60v20M680 74H673V60M680 66H677V60M710 66H703V80M710 74H707V80M710 74H717V60M710 66H713V60M180 86H173V100M180 94H177V100M180 94H187V80M180 86H183V80M270 86H277V100M270 94H273V100M350 86H357V100M350 94H353V100M370 94H363V80M370 86H367V80M440 86H433V100M440 94H437V100M440 94H447V80M440 86H443V80M460 94H453V80M460 86H457V80M520 86H527V100M520 94H523V100M553 80v20M557 80v20M613 80v20M617 80v20M703 80v20M707 80v20M140 114H133V100M140 106H137V100M140 106h10M140 114h10M150 106h10M150 114h10M160 106h10M160 114h10M170 114H177V100M170 106H173V100M210 114H203V100M210 106H207V100M210 106h10M210 114h10M220 106h10M220 114h10M230 106h10M230 114h10M240 106h10M240 114h10M250 106h10M250 114h10M260 106h10M260 114h10M270 114H277V100M270 106H273V100M290 114H283V100M290 106H287V100M290 106h10M290 114h10M300 106h10M300 114h10M310 106h10M310 114h10M320 106h10M320 114h10M330 106h10M330 114h10M340 106h10M340 114h10M350 114H357V100M350 106H353V100M380 114H373V100M380 106H377V100M380 106h10M380 114h10M390 106h10M390 114h10M400 106h10M400 114h10M410 106h10M410 114h10M420 106h10M420 114h10M430 114H437V100M430 106H433V100M470 114H463V100M470 106H467V100M470 106h10M470 114h10M480 106h10M480 114h10M490 106h10M490 114h10M500 106h10M500 114h10M510 106h10M510 114h10M520 114H527V100M520 106H523V100M540 114H533V100M540 106H537V100M540 106h10M540 114h10M550 114H557V100M550 106H553V100M600 114H593V100M600 106H597V100M600 106h10M600 114h10M610 114H617V100M610 106H613V100M690 114H683V100M690 106H687V100M690 106h10M690 114h10M700 114H707V100M700 106H703V100"/></svg></a><p class="part">Start</p><h1>Work with an agent<i></i></h1>
+<p>The loop you have used by hand, edit, check, read, edit, is one a coding agent can run on its own. After each edit it learns from the check what the program now does, and from <code class=nb>next</code> what to do about it. You then review a list of behaviors, not the agent's account of its own work.</p>
+<p>This page hands the notices program to an agent, follows one real change from request to approval, and says what stays yours. You need the program as <a href="change-and-accept.html">Change it, and accept what it does</a> left it.</p>
+</header>
+<div class="cols">
+<nav aria-label="Guide"><label>Search<input type="search" placeholder="type / to search" autocomplete="off"></label><div class="found" hidden></div><div class="tree"><h3>Start</h3><ol><li><a href="index.html">Velocity user guide</a></li><li><a href="install.html">Install and create a project</a></li><li><a href="first-program.html">Your first program</a></li><li><a href="change-and-accept.html">Change it, and accept what it does</a></li><li><a href="with-an-agent.html" aria-current=page>Work with an agent</a><ol><li><a href="#what-the-agent-finds">What the agent finds</a></li><li><a href="#ask-for-something-real">Ask for something real</a></li><li><a href="#review-it-in-four-looks">Review it in four looks</a></li><li><a href="#what-stays-yours">What stays yours</a></li><li><a href="#what-the-agent-reads-in-the-report">What the agent reads in the report</a></li><li><a href="#requests-that-work-well">Requests that work well</a></li></ol></li><li><a href="walkthrough.html">Walk through a real app</a></li></ol><h3>Ideas</h3><ol><li><a href="monitor.html">The monitor</a></li><li><a href="pieces.html">Pieces</a></li><li><a href="policies.html">Policies</a></li><li><a href="traces.html">Traces</a></li><li><a href="checking.html">Checking</a></li><li><a href="state.html">State contracts</a></li><li><a href="rules-between-components.html">Rules between components</a></li><li><a href="store.html">The store</a></li><li><a href="modules.html">Module boundaries</a></li><li><a href="specs.html">Specs</a></li></ol><h3>How to</h3><ol><li><a href="use-a-crate.html">Use a crate</a></li><li><a href="test-it.html">Test it</a></li><li><a href="keep-state.html">Keep state in a component</a></li><li><a href="stream-and-cancel.html">Stream and cancel</a></li><li><a href="investigate.html">Investigate</a></li><li><a href="review-and-approve.html">Review and approve</a></li><li><a href="recover.html">Recover</a></li><li><a href="go-to-production.html">Go to production</a></li><li><a href="write-a-spec.html">Write a spec</a></li><li><a href="release.html">Release</a></li></ol><h3>Look up</h3><ol><li><a href="commands.html">Commands</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="policy-files.html">Policy files</a></li><li><a href="attributes.html">Attributes</a></li><li><a href="check-report.html">Check report</a></li><li><a href="refusals.html">Refusals</a></li><li><a href="glossary.html">Glossary</a></li></ol></div></nav>
+<main>
+<section id="what-the-agent-finds">
+<h2>What the agent finds</h2>
+<p><code class=nb>new</code> put the instructions in the project, so there is nothing to paste. Two files at the top point at a skill, a set of instructions for an agent, in <code>.claude/skills/velocity/</code>:</p>
+<table><thead><tr><th scope="col">File</th><th scope="col">Who reads it</th><th scope="col">What it does</th></tr></thead><tbody><tr><td data-l="File"><code class=nb>AGENTS.md</code></td><td data-l="Who reads it">agents that look for that name</td><td data-l="What it does">says what the project is, where to look for what, and what is a person's decision</td></tr><tr><td data-l="File"><code class=nb>CLAUDE.md</code></td><td data-l="Who reads it">Claude Code</td><td data-l="What it does">one line that includes <code class=nb>AGENTS.md</code></td></tr><tr><td data-l="File"><code class=nb>SKILL.md</code></td><td data-l="Who reads it">Claude Code loads it as a skill; <code class=nb>AGENTS.md</code> sends others to it</td><td data-l="What it does">the loop, the rules, and how to write each part</td></tr><tr><td data-l="File"><code class=nb>references/</code></td><td data-l="Who reads it">the agent, when it needs one</td><td data-l="What it does">a page each on transitions, bindings, state, specs, tests, the report, refusals and security</td></tr><tr><td data-l="File"><code class=nb>examples/</code></td><td data-l="Who reads it">the agent, as a model to copy</td><td data-l="What it does">a small program with a mailer, notes and a task with states</td></tr></tbody></table>
+<p>An agent that reads neither name needs one sentence from you: "Read <code class=nb>AGENTS.md</code> first."</p>
+<p><code class=nb>AGENTS.md</code> is yours to add to. Put what is particular to your project there, and leave the skill's files alone.</p>
+<h3 id="how-it-finds-its-way">How it finds its way</h3>
+<p>The instructions tell the agent to ask before it edits. Two commands answer, and you can run them too:</p>
+<table><thead><tr><th scope="col">The agent wants to know</th><th scope="col">It runs</th></tr></thead><tbody><tr><td data-l="The agent wants to know">where the code does a thing, what uses it and what it uses</td><td data-l="It runs"><code>cargo velocity find <span class="nb">--e</span>xplain &lt;words&gt;</code></td></tr><tr><td data-l="The agent wants to know">what a rename, a removal or a new argument would break</td><td data-l="It runs"><code>cargo velocity find <span class="nb">--c</span>allers=&lt;name&gt;</code>, or <code><span class="nb">--i</span>mpact=&lt;name&gt;</code> for all that leads to it</td></tr></tbody></table>
+<p>They read the files as they are, so there is nothing to set up. They match names and ask no compiler, so they can miss a use or show one that is only possible, which starts with <code class=nb>?</code>. The check is still what says whether the change is right. <a href="commands.html#find"><code class=nb>find</code></a> has every option.</p>
+<p>If the agent keeps missing something, add the words you would use for it in a comment above the code: <code>// kw: notice board post</code>.</p>
+</section>
+<section id="ask-for-something-real">
+<h2>Ask for something real</h2>
+<p>Give the work a branch of its own, so that <code>git diff</code> shows what the agent did:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>git switch -c remove-a-notice</code></pre></div>
+<p>Open the project in your agent and say what you want to be true, not which lines to write:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">Let an editor take a notice down again, by its text. One that is not there is an error.
+</span><span class="w">Run `cargo velocity check <span class="nb">--j</span>son` after each edit until `ok` is true.
+</span><span class="w">Then tell me which traces are new and what they show.</span></code></pre></div>
+<figure><div class="art" tabindex="0" role="group" aria-label="You ask; the agent edits and checks; the check fails with three reasons; the agent repairs each and passes; an attempt to approve is refused; the agent reports; you read and approve"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" role="img" aria-label="An exchange in time order between you, an agent and the check: a request, an edit, a failed check, a repair, a pass, a refused approval, a report, and your approval">
+<path class="dash" d="M110 62V640M480 62V640M850 62V640"/>
+<path class="lh" d="M110 104H464M480 196H834M480 378H834M480 474H834"/><path class="tiph" d="M464 97l14 7-14 7zM834 189l14 7-14 7zM834 371l14 7-14 7zM834 467l14 7-14 7z"/>
+<path class="lx" d="M850 232H496M850 510H496"/><path class="tipx" d="M496 225l-14 7 14 7zM496 503l-14 7 14 7z"/>
+<path class="lh" d="M850 414H496M480 562H126"/><path class="tiph" d="M496 407l-14 7 14 7zM126 555l-14 7 14 7z"/>
+<path class="lh" d="M110 622H834"/><path class="tiph" d="M834 615l14 7-14 7z"/>
+<circle class="dot" r="7"><animateMotion dur="14s" repeatCount="indefinite" path="M110 104H480V196H850V232H480V378H850V414H480V474H850V510H480V562H110V622H850"/></circle>
+<rect class="box" x="24" y="20" width="172" height="44"/><text class="h m" x="110" y="47">YOU</text>
+<rect class="box" x="394" y="20" width="172" height="44"/><text class="h m" x="480" y="47">AGENT</text>
+<rect class="box hot" x="750" y="20" width="190" height="44"/><text class="h m" x="845" y="47">cargo velocity</text>
+<text class="s" x="124" y="92">"Let an editor take a notice down."</text>
+<rect class="box" x="372" y="128" width="216" height="48"/><text class="s m" x="480" y="148">edits src/notifier.rs:</text><text class="s m" x="480" y="166">notice.remove.v1</text>
+<text class="s" x="610" y="186">check --json</text>
+<text class="s x" x="610" y="252">"ok": false</text>
+<rect class="box bad" x="604" y="262" width="234" height="80"/><text class="s" x="616" y="284">no policy governs it</text><text class="s" x="616" y="306">no test crosses it</text><text class="s" x="616" y="328">`remove` is never used</text>
+<rect class="box" x="356" y="262" width="232" height="96"/><text class="s" x="368" y="284">notice.remove.yaml</text><text class="s" x="368" y="306">three tests</text><text class="s" x="368" y="328">--remove= in src/main.rs</text><text class="s d" x="368" y="350">one repair for each</text>
+<text class="s" x="610" y="370">check --json</text>
+<text class="s h" x="610" y="434">"ok": true, 3 new traces</text>
+<text class="s" x="610" y="466">if it tries: approve</text>
+<text class="s x" x="506" y="530">must be run by a person at a terminal</text>
+<text class="s" x="124" y="552">the traces, the policy, the command</text>
+<text class="s h" x="124" y="610">approve --by Ada</text><text class="s d" x="506" y="610">you read them first, then decide</text>
+</svg></div><figcaption>One change, top to bottom. The agent and the check talk as often as they need to. You speak twice.</figcaption></figure>
+<p>Yours will write other code than this one did. What to expect is the same.</p>
+<h3 id="the-first-edit-and-what-the-check-says">The first edit, and what the check says</h3>
+<p>The agent adds <code class=nb>remove</code> to the port and to both bindings, and a transition beside the one for posting:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code><span class="c">/// Takes one notice down, named by its text.</span>
+#[transition(id = NOTICE_REMOVE, port = PORT)]
+pub fn notice_remove(&amp;self, text: String) -&gt; Result&lt;usize, String&gt; {
+    self.notices.remove(&amp;text)
+}</code></pre></div>
+<p>It runs <code>cargo velocity check <span class="nb">--j</span>son</code>. The report is long; these are the fields that matter:</p>
+<div class="code"><div class="bar"><span>json</span><button type="button">Copy</button></div><pre tabindex=0><code>{
+  <span class="s">"ok"</span>: false,
+  <span class="s">"composition_change"</span>: [
+    <span class="s">"+ components[0].transitions[1]: \"notice.remove.v1\""</span>
+  ],
+  <span class="s">"transitions_without_policy"</span>: [<span class="s">"notice.remove.v1"</span>],
+  <span class="s">"transitions_without_evidence"</span>: [<span class="s">"notice.remove.v1"</span>],
+  <span class="s">"next"</span>: [
+    <span class="s">"repair"</span>,
+    <span class="s">"fix what the check lint reports (`cargo clippy -q -p notices --all-targets -- -D warnings`); its output is in this report"</span>,
+    <span class="s">"no policy file governs transition notice.remove.v1: put one in velocity/policies/ (`cargo velocity add transition notice.remove.v1 --port=&lt;id&gt; --capability=&lt;id&gt;` creates it), or list a policy kept elsewhere under [[policies]] in Velocity.toml and have your policies() load that file too"</span>,
+    <span class="s">"add a test that crosses transition notice.remove.v1"</span>,
+    <span class="s">"Inspect composition changes. Continue development when intended. Full verification requires a matching accepted composition."</span>
+  ]
+}</code></pre></div>
+<p>The code compiles and does what was asked, and it is not finished. It has no rules, no test has run it, and (the lint) nothing calls it. An agent that had been asked "are you done?" might well have said yes.</p>
+<h3 id="the-repair">The repair</h3>
+<p>One repair for each line of <code class=nb>next</code>. The policy comes from a command:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code><span class="c"># the agent runs this</span>
+cargo velocity add transition notice.remove.v1 --port=notice.out \
+  --capability=notice.remove --approval=editor --limit=2</code></pre></div>
+<p>Then it writes three tests, one for each way a call can end, and teaches <code class=nb>src/main.rs</code> a <code class=nb>--remove=</code> argument. The next check has <code>"ok": true</code>, no gaps, and three traces with the verdict <code class=nb>unapproved</code>, which means new.</p>
+<h3 id="what-you-get-back">What you get back</h3>
+<p>The agent's report is the traces, the policy and the command for you to run. You can see all of it for yourself:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code><span class="c"># you run these, once the agent is done</span>
+cargo velocity check
+cargo velocity show .velocity-store notices</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">...
+</span><span class="w">#1 notice.remove.v1 on Notifier.notice.out [FakeNotices Fake] capability=notice.remove approval=editor -&gt; applied
+</span><span class="w" style="--n:4">    in  {"text":"Lunch is at noon"}
+</span><span class="w" style="--n:4">    out 0
+</span><span class="w">...
+</span><span class="w">#1 notice.remove.v1 on Notifier.notice.out [FakeNotices Fake] capability=notice.remove approval=none -&gt; <span class="no">denied:</span> Approval
+</span><span class="w" style="--n:4">    in  {"text":"Lunch is at noon"}
+</span><span class="w">...
+</span><span class="w">#1 notice.remove.v1 on Notifier.notice.out [FakeNotices Fake] capability=notice.remove approval=editor -&gt; <span class="no">rejected:</span> no such notice: Free lunch
+</span><span class="w" style="--n:4">    in  {"text":"Free lunch"}</span></code></pre></div>
+<p>Those three are the request, in the program's own words: an editor can, nobody else can, and a notice that is not there is an error. The three traces from before are <code class=nb>unchanged</code>, so posting still works as you left it.</p>
+</section>
+<section id="review-it-in-four-looks">
+<h2>Review it in four looks</h2>
+<ol><li><b>The policies.</b> Read every file in <code>velocity/policies/</code> that is new or changed. Is the approval you expect there? Here the agent chose a limit of 2, because the other policy had one. Is that what you want for taking notices down? Nothing but you can say.</li><li><b>The new traces,</b> with <code class=nb>show</code>. Is this what you asked for? Is there one for each way it should be refused?</li><li><b>What changed without being asked.</b> A <code class=nb>CHANGED</code> or <code class=nb>MISSING</code> trace, a composition change you did not expect, a line gone from <code class=nb>clippy.toml</code>.</li><li><b>The real binding.</b> No test ran <code>FileNotices::remove</code>. Read it, and try it:
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code><span class="c"># with the --remove argument this agent wrote</span>
+cargo run -q -- --remove=<span class="s">"Lunch is at noon"</span> --remove=<span class="s">"Free lunch"</span>
+cat board.txt</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">took down "Lunch is at noon". On the board: 1
+</span><span class="w">refused "Free lunch": transition <span class="no">rejected:</span> no such notice: Free lunch
+</span><span class="w">Bring a chair</span></code></pre></div></li></ol>
+<aside class="note"><p><b>Note:</b> The how-to pages go on from the program without this change. To follow them, do not accept it yet: commit it on its branch, and go back with <code>git switch -</code>.</p></aside>
+<p>Then accept it, as before:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code><span class="c"># at a terminal, once you have read them</span>
+cargo velocity approve .velocity-store notices --by Ada
+cargo velocity bootstrap .velocity-store Velocity.toml</code></pre></div>
+</section>
+<section id="what-stays-yours">
+<h2>What stays yours</h2>
+<p>The agent writes the code, the tests and the first draft of a policy. It does not decide what is acceptable. These commands refuse to run unless a person is at a terminal:</p>
+<table><thead><tr><th scope="col">Command</th><th scope="col">What it decides</th></tr></thead><tbody><tr><td data-l="Command"><code class=nb>approve</code></td><td data-l="What it decides">this behavior is the one to hold to</td></tr><tr><td data-l="Command"><code class=nb>bootstrap</code>, once a composition has been accepted</td><td data-l="What it decides">these components, bindings and policies are right</td></tr><tr><td data-l="Command"><code>approvals <span class="nb">--a</span>uto=on</code> or <code class=nb>off</code></td><td data-l="What it decides">whether a passing check may set the baseline by itself</td></tr><tr><td data-l="Command"><code>approvals <span class="nb">--r</span>etire=...</code></td><td data-l="What it decides">a test and its baseline are gone on purpose</td></tr><tr><td data-l="Command"><code class=nb>rollback</code></td><td data-l="What it decides">the store's history goes back to an earlier point</td></tr><tr><td data-l="Command"><code class=nb>waive</code></td><td data-l="What it decides">a security finding can wait, for a reason and a time</td></tr></tbody></table>
+<p>An agent that tries gets a sentence it can pass on, such as:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo-velocity: retiring a baseline must be done by a person at a terminal: show them the missing trace and this command, and let them run it</span></code></pre></div>
+<p>Other decisions are lines in files, which an agent can edit as it can any file: a policy's approval or limit, an entry under <code class=nb>[[outside]]</code> that lets code reach the world with no port, a function removed from <code class=nb>clippy.toml</code>. The instructions tell it not to. And the check names such a change: a policy, a port a component gained, an <code class=nb>[[outside]]</code> or an <code>[[effect_free]]</code> entry against the composition you accepted, and a rule gone from <code class=nb>clippy.toml</code> or <code class=nb>[[checks]]</code>. That is a good reason to accept a composition before you hand the program over: until then, a raised limit passes without a word.</p>
+<p>The lists in <code class=nb>clippy.toml</code> can also be switched off from a <code class=nb>.clippy.toml</code>, a <code class=nb>[lints]</code> table in <code class=nb>Cargo.toml</code> or a file under <code class=nb>.cargo</code>. The check names that too, on every run until you accept it (<a href="https://github.com/CurtisDSlone/Velocity/blob/main/docs/check.md#forbidding-them-with-clippy">all of them</a>), but it does not fail. So read its first lines yourself, and before you commit an agent's work, look at the files that say what is checked:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>git status --short -- clippy.toml .clippy.toml Cargo.toml Velocity.toml .cargo</code></pre></div>
+<p>A file listed there that you did not ask to have changed is worth a question. And when an agent says "it builds", ask for the check: <code>cargo build</code> passes on code the check refuses.</p>
+<aside class="warning"><p><b>Warning:</b> This keeps an honest agent honest. It is not a lock. An agent with a shell runs as you, and could pretend to be a terminal or write to the store. If you cannot trust it that far, contain it with something built for that, such as a separate account or a virtual machine.</p></aside>
+</section>
+<section id="what-the-agent-reads-in-the-report">
+<h2>What the agent reads in the report</h2>
+<table><thead><tr><th scope="col">Field</th><th scope="col">What it does about it</th></tr></thead><tbody><tr><td data-l="Field"><code class=nb>ok</code></td><td data-l="What it does about it">goes on until it is <code class=nb>true</code></td></tr><tr><td data-l="Field"><code class=nb>next</code></td><td data-l="What it does about it">follows it, top line first</td></tr><tr><td data-l="Field"><code class=nb>tests[].output</code>, <code>checks[].output</code></td><td data-l="What it does about it">reads the failure and fixes the code</td></tr><tr><td data-l="Field"><code>tests[].traces[].verdict</code> and <code class=nb>diff</code></td><td data-l="What it does about it"><code class=nb>changed</code> and not meant: a regression to fix. <code class=nb>unapproved</code>: new, to tell you about</td></tr><tr><td data-l="Field"><code class=nb>behavior_diff</code></td><td data-l="What it does about it">confirms that what changed since the last check is what it meant to change</td></tr><tr><td data-l="Field"><code>transitions_<wbr>without_<wbr>policy</code>, <code>effects_<wbr>without_<wbr>port</code></td><td data-l="What it does about it">moves the effect behind a port, or writes the policy</td></tr><tr><td data-l="Field"><code>transitions_<wbr>without_<wbr>evidence</code></td><td data-l="What it does about it">writes the missing test</td></tr></tbody></table>
+<p><a href="check-report.html">The check report</a> has every field.</p>
+</section>
+<section id="requests-that-work-well">
+<h2>Requests that work well</h2>
+<ul><li><b>Ask for a behavior and its refusals.</b> "Only an editor", "at most two", "never an empty one" each become a rule and a trace.</li><li><b>One capability at a time.</b> A short list of new traces gets read.</li><li><b>Say what must not change.</b> "Posting stays as it is" can be checked in one look.</li><li><b>Settle the order of steps first.</b> When a request has steps that must follow each other, have the agent write a <a href="write-a-spec.html">spec</a> of ten lines. You agree on that, and <code>cargo velocity spec</code> then says whether the code matches it.</li><li><b>Ask for traces, not a summary.</b> "Tell me which traces are new and what they show" gets facts that you can look up.</li></ul>
+<p>If approving after each change slows you down, a store can be set so that passing checks move the baseline and you review later. You turn that on yourself; see <a href="review-and-approve.html">Review and approve</a>.</p>
+<p>Next, <a href="walkthrough.html">walk through a real app</a> from the first check to accepting it.</p>
+<p class=more><em>More: <a href="review-and-approve.html">Review and approve</a>, <a href="investigate.html">Investigate</a>, <a href="specs.html">Specs</a>.</em></p>
+</section>
+<div class="turn"><a rel="prev" href="change-and-accept.html"><small>Before</small>Change it, and accept what it does</a><a rel="next" href="walkthrough.html"><small>Next</small>Walk through a real app</a></div>
+</main>
+</div>
+</div>
+<div class="glass"></div>
+<footer><span id="at">Work with an agent</span><span id="pc"></span><a href="#top">Top</a></footer>
+<script src="search.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

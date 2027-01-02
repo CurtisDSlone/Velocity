@@ -23,6 +23,7 @@
 //! paths in code and attributes, and `name::` inside a macro's arguments. It does not see a
 //! name brought in by a glob import from another module, or one a macro of another crate
 //! writes out.
+// file-kw: architecture layering imports dependency rules boundaries lint
 
 use crate::effects::test_only;
 use serde::{Deserialize, Serialize};
@@ -82,7 +83,7 @@ impl Source {
 }
 
 /// What the check found.
-#[derive(Debug, Default, Eq, PartialEq, Serialize)]
+#[derive(Clone, Debug, Default, Deserialize, Eq, PartialEq, Serialize)]
 pub struct Findings {
     /// A module names something its entry does not list, as `file:line message`.
     pub violations: Vec<String>,
@@ -129,12 +130,32 @@ pub fn graph(
     sources: &[Source],
     crates: &BTreeSet<String>,
 ) -> BTreeMap<String, Vec<(String, usize, Named)>> {
-    let modules: BTreeSet<String> = sources.iter().map(|source| source.place().0).collect();
+    let parsed: Vec<&Option<syn::File>> = sources
+        .iter()
+        .map(|source| crate::parsed::file(&source.text))
+        .collect();
+    // A file its parent declares with `#[cfg(test)] mod name;` is test code, which is not held
+    // to the lists and is no module of the code that ships.
+    let placed: Vec<(&Path, Option<&syn::File>)> = sources
+        .iter()
+        .zip(&parsed)
+        .map(|(source, file)| (source.relative.as_path(), file.as_ref()))
+        .collect();
+    let tests = crate::effects::test_files(&placed);
+    let shipped = || {
+        sources
+            .iter()
+            .zip(&parsed)
+            .zip(&tests)
+            .filter(|(_, test)| !**test)
+            .map(|(source, _)| source)
+    };
+    let modules: BTreeSet<String> = shipped().map(|(source, _)| source.place().0).collect();
     let mut graph: BTreeMap<String, Vec<(String, usize, Named)>> = BTreeMap::new();
-    for source in sources {
+    for (source, file) in shipped() {
         let (module, depth) = source.place();
         let found = graph.entry(module.clone()).or_default();
-        let Ok(file) = syn::parse_file(&source.text) else {
+        let Some(file) = file else {
             continue;
         };
         let mut scan = Scan {
@@ -144,7 +165,7 @@ pub fn graph(
             crates,
             found: Vec::new(),
         };
-        scan.visit_file(&file);
+        scan.visit_file(file);
         scan.found.sort();
         scan.found.dedup();
         let place = source.relative.display().to_string();
@@ -516,6 +537,34 @@ mod tests {
         names.sort();
         names.dedup();
         names
+    }
+
+    #[test]
+    fn a_file_declared_as_a_test_module_is_not_a_module_and_is_not_held_to_the_lists() {
+        let mut sources = package();
+        sources[0]
+            .text
+            .insert_str(0, "#[cfg(test)]\nmod support;\n");
+        sources[1].text.push_str("#[cfg(test)]\nmod testing;\n");
+        sources.push(source(
+            "support.rs",
+            "use tempfile::tempdir;\nuse crate::net;\n",
+        ));
+        sources.push(source("support/more.rs", "use crate::types::Entry;\n"));
+        sources.push(source("app/testing.rs", "use crate::deep::inner;\n"));
+        let with = graph(&sources, &crates());
+        assert_eq!(with, graph(&package_with_declarations(), &crates()));
+        assert!(!with.contains_key("support"));
+    }
+
+    /// The package with the two `mod` lines the test above adds and none of their files.
+    fn package_with_declarations() -> Vec<Source> {
+        let mut sources = package();
+        sources[0]
+            .text
+            .insert_str(0, "#[cfg(test)]\nmod support;\n");
+        sources[1].text.push_str("#[cfg(test)]\nmod testing;\n");
+        sources
     }
 
     #[test]

@@ -2,7 +2,9 @@
 
 A state contract describes which transitions may run and where a successful
 call takes the component. Declare the states once and place the edges on the
-methods that perform the work.
+methods that perform the work. The guide introduces them for a user in
+[State](../guide/state.md) and [Rules between components](../guide/rules-between-components.md); this
+page is the contract of `velocity-contract` and of what `check` does with it.
 
 ```rust
 #[velocity::state(initial = Ready, terminal = [Completed])]
@@ -76,9 +78,21 @@ known state, `Ok(None)` for a stateless or unknown component, or
 | Applied | Advance the component and increment the monitor version. |
 | Rejected | Keep the prior state and the budget charge. |
 | Unknown, including an interrupted authorized future | Mark the component unresolved and block fresh work on it. |
+| Interrupted: the program was killed in the call, or its body panicked | Keep the prior state and the budget charge. Nothing is blocked. |
 
-There is no automated reconciliation transition yet. Investigate external
-effects before starting a reconciled ledger. Never discard the old evidence.
+`monitor.unresolved("Task")` names the transition that left a component
+unresolved: the recorded event, whose outcome is `Unknown`, and the receipt its
+caller was given. It is `None` while the state is known. It reads the ledger
+and changes nothing: the component stays unresolved, an exact retry is still
+given that same receipt, and every other call on the component is still denied,
+reads included. A denial does not always say so. Policy is checked before state,
+so a spent budget is reported as `Budget`; ask `unresolved` instead of reading
+the denial.
+
+There is no reconciliation transition yet. An applied transition on another
+component, such as a health probe, is evidence and clears nothing. Investigate
+external effects before starting a reconciled ledger. Never discard the old
+evidence.
 Reopening a persistent monitor checks the saved state against its event
 history and refuses composition drift for stateful ledgers. The application
 owns persistence of its actual workspace data.
@@ -178,6 +192,10 @@ Whether or not an invariant names them, each group of components that guards con
 for two mistakes in the wiring: a joint state nothing can leave, as when two guards wait on
 each other, and a guarded transition no reachable state allows. Either fails `check` and
 `explore`, with the path to the stuck state.
+
+Past 20,000 joint states the walk stops. A mistake it met before that still fails the run. What
+lies further on is left open: `stuck` is `bounded`, `never_allowed` is empty, `check` passes and
+says so in `next`, and `explore` exits 2.
 
 - `requires` starts unsatisfied. A prerequisite sets a bit and any transition in
   `invalidated_by` clears it. The guarded transition checks the bit before

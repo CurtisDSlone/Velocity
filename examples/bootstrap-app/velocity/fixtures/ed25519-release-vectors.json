@@ -1,0 +1,6 @@
+{
+  "id": "ed25519-release-vectors",
+  "key": "release-key",
+  "message": "artifact-a",
+  "signature": "vector-signature-a"
+}

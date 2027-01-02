@@ -12,8 +12,9 @@ keywords.workspace = true
 categories.workspace = true
 
 [dependencies]
-velocity-core = { path = "../velocity-core", version = "0.1.0" }
-velocity-store = { path = "../velocity-store", version = "0.1.0" }
+velocity-core = { path = "../velocity-core", version = "0.2.0" }
+velocity-store = { path = "../velocity-store", version = "0.2.0" }
+velocity-find = { path = "../velocity-find", version = "0.2.0" }
 serde_json.workspace = true
 serde.workspace = true
 toml.workspace = true

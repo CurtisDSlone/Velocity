@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Recover - Velocity user guide</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="guide.css">
+<script>try{const t=localStorage.getItem('guide-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<div class="themes" role="radiogroup" aria-label="Theme" hidden><input type="radio" name="theme" value="amber" aria-label="amber" data-name="amber" style="--is:#ffa62b"><input type="radio" name="theme" value="green" aria-label="green" data-name="green" style="--is:#3ddc7f" checked><input type="radio" name="theme" value="ice" aria-label="ice" data-name="ice" style="--is:#3dc8ff"><input type="radio" name="theme" value="plasma" aria-label="plasma" data-name="plasma" style="--is:#ff5a2a"><input type="radio" name="theme" value="mono" aria-label="mono" data-name="mono" style="--is:#d3d7de"><input type="radio" name="theme" value="dracula" aria-label="dracula" data-name="dracula" style="--is:#ff79c6"><input type="radio" name="theme" value="nord" aria-label="nord" data-name="nord" style="--is:#88c0d0"><input type="radio" name="theme" value="gruvbox" aria-label="gruvbox" data-name="gruvbox" style="--is:#fabd2f"><input type="radio" name="theme" value="tokyo-night" aria-label="tokyo-night" data-name="tokyo-night" style="--is:#7aa2f7"><input type="radio" name="theme" value="catppuccin" aria-label="catppuccin" data-name="catppuccin" style="--is:#cba6f7"><input type="radio" name="theme" value="paper" aria-label="paper" data-name="paper" style="--is:#f7f4ea"><input type="radio" name="theme" value="solarized-light" aria-label="solarized-light" data-name="solarized-light" style="--is:#eee8d5"></div>
+<div class="wrap">
+<header id="top">
+<a class="home" href="index.html" aria-label="Velocity user guide"><svg viewBox="0 0 740 120" shape-rendering="crispEdges" aria-hidden="true"><path style="fill:color-mix(in srgb,var(--line) 25%,var(--bg))" d="M10 0h20v10h-20zM60 10h10v10h-10zM20 20h20v10h-20zM40 40h10v10h-10zM20 60h20v10h-20zM70 70h10v10h-10zM30 80h20v10h-20zM70 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 50%,var(--bg))" d="M30 0h20v10h-20zM70 10h10v10h-10zM40 20h10v10h-10zM50 40h10v10h-10zM70 50h10v10h-10zM40 60h20v10h-20zM80 70h10v10h-10zM50 80h20v10h-20zM80 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 75%,var(--bg))" d="M50 0h10v10h-10zM50 20h20v10h-20zM90 30h10v10h-10zM60 40h20v10h-20zM80 50h10v10h-10zM60 60h10v10h-10zM70 80h10v10h-10zM90 90h10v10h-10z"/>
+<path style="fill:var(--line)" d="M60 0h20v10h-20zM80 10h10v10h-10zM70 20h10v10h-10zM80 40h10v10h-10zM90 50h10v10h-10zM70 60h20v10h-20zM90 70h10v10h-10zM80 80h20v10h-20zM100 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 25%,var(--line))" d="M80 0h20v10h-20zM90 10h10v10h-10zM80 20h20v10h-20zM90 40h10v10h-10zM90 60h20v10h-20zM100 70h10v10h-10zM100 80h20v10h-20zM110 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 50%,var(--line))" d="M100 0h10v10h-10zM100 10h10v10h-10zM100 20h10v10h-10zM100 30h10v10h-10zM100 40h10v10h-10zM100 50h10v10h-10zM110 60h10v10h-10zM110 70h10v10h-10zM120 80h10v10h-10zM120 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 50%,var(--dim))" d="M110 0h20v10h-20zM170 0h10v10h-10zM110 10h20v10h-20zM170 10h10v10h-10zM110 20h20v10h-20zM170 20h10v10h-10zM110 30h20v10h-20zM170 30h10v10h-10zM110 40h20v10h-20zM170 40h10v10h-10zM110 50h20v10h-20zM170 50h10v10h-10zM120 60h20v10h-20zM160 60h20v10h-20zM120 70h20v10h-20zM160 70h20v10h-20zM130 80h40v10h-40zM130 90h40v10h-40z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 75%,var(--dim))" d="M180 0h10v10h-10zM200 0h70v10h-70zM280 0h20v10h-20zM180 10h10v10h-10zM200 10h70v10h-70zM280 10h20v10h-20zM180 20h10v10h-10zM200 20h20v10h-20zM280 20h20v10h-20zM180 30h10v10h-10zM200 30h20v10h-20zM280 30h20v10h-20zM180 40h10v10h-10zM200 40h50v10h-50zM280 40h20v10h-20zM180 50h10v10h-10zM200 50h50v10h-50zM280 50h20v10h-20zM200 60h20v10h-20zM280 60h20v10h-20zM200 70h20v10h-20zM280 70h20v10h-20zM200 80h70v10h-70zM280 80h20v10h-20zM200 90h70v10h-70zM280 90h20v10h-20z"/>
+<path style="fill:var(--ink)" d="M370 0h60v10h-60zM370 10h60v10h-60zM360 20h20v10h-20zM420 20h10v10h-10zM360 30h20v10h-20zM420 30h10v10h-10zM360 40h20v10h-20zM420 40h10v10h-10zM360 50h20v10h-20zM420 50h10v10h-10zM360 60h20v10h-20zM420 60h10v10h-10zM360 70h20v10h-20zM420 70h10v10h-10zM300 80h50v10h-50zM370 80h60v10h-60zM300 90h50v10h-50zM370 90h60v10h-60z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 33%,var(--ink))" d="M460 0h60v10h-60zM530 0h20v10h-20zM460 10h60v10h-60zM530 10h20v10h-20zM430 20h10v10h-10zM450 20h20v10h-20zM530 20h20v10h-20zM430 30h10v10h-10zM450 30h20v10h-20zM530 30h20v10h-20zM430 40h10v10h-10zM450 40h20v10h-20zM530 40h20v10h-20zM430 50h10v10h-10zM450 50h20v10h-20zM530 50h20v10h-20zM430 60h10v10h-10zM450 60h20v10h-20zM530 60h20v10h-20zM430 70h10v10h-10zM450 70h20v10h-20zM530 70h20v10h-20zM460 80h60v10h-60zM530 80h20v10h-20zM460 90h60v10h-60zM530 90h20v10h-20z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 67%,var(--ink))" d="M560 0h80v10h-80zM650 0h20v10h-20zM560 10h80v10h-80zM650 10h20v10h-20zM590 20h20v10h-20zM660 20h20v10h-20zM590 30h20v10h-20zM660 30h20v10h-20zM590 40h20v10h-20zM670 40h10v10h-10zM590 50h20v10h-20zM670 50h10v10h-10zM590 60h20v10h-20zM590 70h20v10h-20zM590 80h20v10h-20zM590 90h20v10h-20z"/>
+<path style="fill:var(--hot)" d="M710 0h20v10h-20zM710 10h20v10h-20zM700 20h20v10h-20zM700 30h20v10h-20zM680 40h30v10h-30zM680 50h30v10h-30zM680 60h20v10h-20zM680 70h20v10h-20zM680 80h20v10h-20zM680 90h20v10h-20z"/>
+<path style="fill:none;stroke:color-mix(in srgb,var(--dim) 25%,var(--line));stroke-width:1.5" d="M130 6H137V20M130 14H133V20M190 6H197V20M190 14H193V20M270 6H277V20M270 14H273V20M300 6H307V20M300 14H303V20M430 6H437V20M430 14H433V20M520 6H527V20M520 14H523V20M550 6H557V20M550 14H553V20M640 6H647V20M640 14H643V20M670 6H677V20M670 14H673V20M730 6H737V20M730 14H733V20M133 20v20M137 20v20M193 20v20M197 20v20M230 26H223V40M230 34H227V40M230 26h10M230 34h10M240 26h10M240 34h10M250 26h10M250 34h10M260 26h10M260 34h10M270 34H277V20M270 26H273V20M303 20v20M307 20v20M390 26H383V40M390 34H387V40M390 26h10M390 34h10M400 26h10M400 34h10M410 26h10M410 34h10M440 26H447V40M440 34H443V40M480 26H473V40M480 34H477V40M480 26h10M480 34h10M490 26h10M490 34h10M500 26h10M500 34h10M510 26h10M510 34h10M520 34H527V20M520 26H523V20M553 20v20M557 20v20M570 34H563V20M570 26H567V20M570 26h10M570 34h10M580 26h10M580 34h10M620 26H613V40M620 34H617V40M620 26h10M620 34h10M630 26h10M630 34h10M640 34H647V20M640 26H643V20M660 34H653V20M660 26H657V20M680 26H687V40M680 34H683V40M730 26H723V40M730 34H727V40M730 34H737V20M730 26H733V20M133 40v20M137 40v20M193 40v20M197 40v20M250 46H257V60M250 54H253V60M303 40v20M307 40v20M383 40v20M387 40v20M443 40v20M447 40v20M473 40v20M477 40v20M553 40v20M557 40v20M613 40v20M617 40v20M670 54H663V40M670 46H667V40M720 46H713V60M720 54H717V60M720 54H727V40M720 46H723V40M140 66H147V80M140 74H143V80M190 66H183V80M190 74H187V80M190 74H197V60M190 66H193V60M230 66H223V80M230 74H227V80M230 66h10M230 74h10M240 66h10M240 74h10M250 74H257V60M250 66H253V60M303 60v20M307 60v20M383 60v20M387 60v20M443 60v20M447 60v20M473 60v20M477 60v20M553 60v20M557 60v20M613 60v20M617 60v20M680 74H673V60M680 66H677V60M710 66H703V80M710 74H707V80M710 74H717V60M710 66H713V60M180 86H173V100M180 94H177V100M180 94H187V80M180 86H183V80M270 86H277V100M270 94H273V100M350 86H357V100M350 94H353V100M370 94H363V80M370 86H367V80M440 86H433V100M440 94H437V100M440 94H447V80M440 86H443V80M460 94H453V80M460 86H457V80M520 86H527V100M520 94H523V100M553 80v20M557 80v20M613 80v20M617 80v20M703 80v20M707 80v20M140 114H133V100M140 106H137V100M140 106h10M140 114h10M150 106h10M150 114h10M160 106h10M160 114h10M170 114H177V100M170 106H173V100M210 114H203V100M210 106H207V100M210 106h10M210 114h10M220 106h10M220 114h10M230 106h10M230 114h10M240 106h10M240 114h10M250 106h10M250 114h10M260 106h10M260 114h10M270 114H277V100M270 106H273V100M290 114H283V100M290 106H287V100M290 106h10M290 114h10M300 106h10M300 114h10M310 106h10M310 114h10M320 106h10M320 114h10M330 106h10M330 114h10M340 106h10M340 114h10M350 114H357V100M350 106H353V100M380 114H373V100M380 106H377V100M380 106h10M380 114h10M390 106h10M390 114h10M400 106h10M400 114h10M410 106h10M410 114h10M420 106h10M420 114h10M430 114H437V100M430 106H433V100M470 114H463V100M470 106H467V100M470 106h10M470 114h10M480 106h10M480 114h10M490 106h10M490 114h10M500 106h10M500 114h10M510 106h10M510 114h10M520 114H527V100M520 106H523V100M540 114H533V100M540 106H537V100M540 106h10M540 114h10M550 114H557V100M550 106H553V100M600 114H593V100M600 106H597V100M600 106h10M600 114h10M610 114H617V100M610 106H613V100M690 114H683V100M690 106H687V100M690 106h10M690 114h10M700 114H707V100M700 106H703V100"/></svg></a><p class="part">How to</p><h1>Recover<i></i></h1>
+<p>It worked an hour ago. Since then there were six edits, perhaps an agent's, and now the check fails. After this page you can ask the store when it last passed and what changed since, and put back the one file that matters without losing the rest of your work.</p>
+<p>None of this needs Git, and none of it replaces Git. Commits hold what you decided to keep. The store holds the source of every check, including the ones between two commits.</p>
+<figure><div class="art" tabindex="0" role="group" aria-label="Three checks over three files: recover copies one file from the last good check and leaves the others"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-label="Three checks in time over three files. The first passes and is the last good one. Before the second, notifier.rs and main.rs were edited, and it fails. Recover copies only notifier.rs from the first check to now, keeps the edited main.rs and the policy, and the third check passes. All three stay in the history.">
+<style>
+#rec-copy{offset-path:path("M268 212C268 150 790 150 790 200");animation:rec-fly 5s ease-in-out infinite}
+@keyframes rec-fly{0%,15%{offset-distance:0%;opacity:1}65%,90%{offset-distance:100%;opacity:1}100%{offset-distance:100%;opacity:0}}
+@media(prefers-reduced-motion:reduce){#rec-copy{animation:none;opacity:0}}
+</style>
+<path class="l" d="M24 76H918"/><path class="tip" d="M916 69l14 7-14 7z"/>
+<circle class="fill" cx="268" cy="76" r="11"/><circle class="fillbad" cx="530" cy="76" r="11"/><circle class="fill" cx="790" cy="76" r="11"/>
+<text class="h m" x="268" y="44">check 1, passed</text><text class="x m" x="530" y="44">check 2, failed</text><text class="h m" x="790" y="44">check 3, passed</text>
+<text class="s d m" x="268" y="112">last-good</text><text class="s d m" x="530" y="112">an edit too many</text><text class="s d m" x="790" y="112">a new entry, not an old one</text>
+<path class="flow" d="M268 212C268 150 790 150 790 200"/><path class="tiph" d="M783 200h14l-7 13z"/>
+<text class="h" x="556" y="150">recover</text>
+<text class="s" x="24" y="246">src/notifier.rs</text><text class="s" x="24" y="314">src/main.rs</text><text class="s" x="24" y="382">velocity/policies/</text>
+<rect class="box hot" x="188" y="216" width="160" height="48"/><text class="m" x="268" y="246">as it passed</text>
+<rect class="box bad" x="450" y="216" width="160" height="48"/><text class="m x" x="530" y="246">broken</text>
+<rect class="box hot" x="710" y="216" width="160" height="48"/><text class="m" x="790" y="246">as it passed</text>
+<rect class="box" x="188" y="284" width="160" height="48"/><text class="m" x="268" y="314">old</text>
+<rect class="box" x="450" y="284" width="420" height="48"/><text class="m" x="660" y="314">your other edit, kept</text>
+<rect class="box" x="188" y="352" width="682" height="48"/><text class="m" x="530" y="382">rules are never touched</text>
+<path class="lx" d="M348 240H436"/><path class="tipx" d="M436 233l12 7-12 7z"/>
+<path class="l" d="M348 308H436"/><path class="tip" d="M436 301l12 7-12 7z"/>
+<circle id="rec-copy" class="dot" r="6"/>
+<text class="s d" x="24" y="428">whole files are copied, so a good edit in the broken file goes with the bad one</text>
+</svg></div><figcaption>Files go back. History only goes forward.</figcaption></figure>
+</header>
+<div class="cols">
+<nav aria-label="Guide"><label>Search<input type="search" placeholder="type / to search" autocomplete="off"></label><div class="found" hidden></div><div class="tree"><h3>Start</h3><ol><li><a href="index.html">Velocity user guide</a></li><li><a href="install.html">Install and create a project</a></li><li><a href="first-program.html">Your first program</a></li><li><a href="change-and-accept.html">Change it, and accept what it does</a></li><li><a href="with-an-agent.html">Work with an agent</a></li><li><a href="walkthrough.html">Walk through a real app</a></li></ol><h3>Ideas</h3><ol><li><a href="monitor.html">The monitor</a></li><li><a href="pieces.html">Pieces</a></li><li><a href="policies.html">Policies</a></li><li><a href="traces.html">Traces</a></li><li><a href="checking.html">Checking</a></li><li><a href="state.html">State contracts</a></li><li><a href="rules-between-components.html">Rules between components</a></li><li><a href="store.html">The store</a></li><li><a href="modules.html">Module boundaries</a></li><li><a href="specs.html">Specs</a></li></ol><h3>How to</h3><ol><li><a href="use-a-crate.html">Use a crate</a></li><li><a href="test-it.html">Test it</a></li><li><a href="keep-state.html">Keep state in a component</a></li><li><a href="stream-and-cancel.html">Stream and cancel</a></li><li><a href="investigate.html">Investigate</a></li><li><a href="review-and-approve.html">Review and approve</a></li><li><a href="recover.html" aria-current=page>Recover</a><ol><li><a href="#1-switch-it-on-while-it-works">1. Switch it on while it works</a></li><li><a href="#2-break-something">2. Break something</a></li><li><a href="#3-ask-what-changed-since-it-passed">3. Ask what changed since it passed</a></li><li><a href="#4-put-one-file-back">4. Put one file back</a></li><li><a href="#go-back-to-any-check">Go back to any check</a></li><li><a href="#say-why-when-you-meant-it">Say why, when you meant it</a></li><li><a href="#which-way-back">Which way back</a></li><li><a href="#when-it-goes-wrong">When it goes wrong</a></li></ol></li><li><a href="go-to-production.html">Go to production</a></li><li><a href="write-a-spec.html">Write a spec</a></li><li><a href="release.html">Release</a></li></ol><h3>Look up</h3><ol><li><a href="commands.html">Commands</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="policy-files.html">Policy files</a></li><li><a href="attributes.html">Attributes</a></li><li><a href="check-report.html">Check report</a></li><li><a href="refusals.html">Refusals</a></li><li><a href="glossary.html">Glossary</a></li></ol></div></nav>
+<main>
+<section id="1-switch-it-on-while-it-works">
+<h2>1. Switch it on while it works</h2>
+<p>A plain check records results and not source. One <code class=nb>checkpoint</code>, run once in a project, changes that for every later check:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity checkpoint --objective=<span class="s">"Post notices to the board"</span></code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">...
+</span><span class="w">verification=passed review=clear
+</span><span class="w">checkpoint=27b3e223...
+</span><span class="w">last-good=27b3e223...
+</span><span class="w">...</span></code></pre></div>
+<p>It runs a check and stores the source that was checked. Each one is a <b>checkpoint</b>, named by its revision, a long hash which this page shortens. <code class=nb>--objective</code> is a note to whoever reads the history.</p>
+<p>What is stored: files ending in <code class=nb>rs</code>, <code class=nb>toml</code>, <code class=nb>yaml</code>, <code class=nb>yml</code>, <code class=nb>json</code>, <code class=nb>lock</code>, <code class=nb>md</code>, <code class=nb>txt</code>, <code class=nb>sh</code> and <code class=nb>py</code> in the workspace. What your <code class=nb>.gitignore</code> or a <code>.velocityignore</code> names is left out, and so is anything that starts with <code class=nb>.env</code>.</p>
+<aside class="warning"><p><b>Warning:</b> A secret in one of those files goes into the store, as it would go into a commit. Put its name in <code>.velocityignore</code> before the first checkpoint.</p></aside>
+</section>
+<section id="2-break-something">
+<h2>2. Break something</h2>
+<p>These steps use the <code class=nb>notices</code> program of <a href="first-program.html">Your first program</a>, with everything committed so that <code>git diff</code> can show what happened. Make one good edit and one bad one, and check:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>sed -i <span class="s">'1i //! Posts notices to the board.'</span> src/main.rs
+sed -i <span class="s">'s/text.trim().is_empty() ||/text.is_empty() ||/'</span> src/notifier.rs
+cargo velocity check</code></pre></div>
+<p>(The first line wants GNU <code class=nb>sed</code>. On macOS, type the comment into the file yourself.)</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">...
+</span><span class="w">test notifier::tests::an_empty_notice_is_rejected ... FAILED
+</span><span class="w">...
+</span><span class="w"><span class="no">verification=failed</span> review=available
+</span><span class="w">checkpoint=8c206478...
+</span><span class="w">last-good=27b3e223...
+</span><span class="w">ran=1 reused=0 failed=1
+</span><span class="w">next: repair
+</span><span class="w">next: fix the failing test notices; its output is in this report
+</span><span class="w">...</span></code></pre></div>
+<p><code class=nb>checkpoint</code> and <code class=nb>last-good</code> have parted. The distance between them is where to look.</p>
+</section>
+<section id="3-ask-what-changed-since-it-passed">
+<h2>3. Ask what changed since it passed</h2>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity diagnose .velocity-store</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">{
+</span><span class="w" style="--n:2">  "actions": [
+</span><span class="w" style="--n:4">    "repair",
+</span><span class="w" style="--n:4">    "recover"
+</span><span class="w" style="--n:2">  ],
+</span><span class="w" style="--n:2">  "baseline": "27b3e223...",
+</span><span class="w" style="--n:2">  "candidates": [
+</span><span class="w" style="--n:4">    "src/main.rs",
+</span><span class="w" style="--n:4">    "src/notifier.rs"
+</span><span class="w" style="--n:2">  ],
+</span><span class="w" style="--n:2">  "classification": "observed_regression",
+</span><span class="w" style="--n:2">  "failures": {
+</span><span class="w" style="--n:4">    "notices": {
+</span><span class="w" style="--n:6">      ...
+</span><span class="w" style="--n:6">      "first_observed": "8c206478...",
+</span><span class="w" style="--n:6">      "preceding_pass": "27b3e223...",
+</span><span class="w" style="--n:6">      "transition": "notice.post.v1"
+</span><span class="w" style="--n:4">    }
+</span><span class="w" style="--n:2">  },
+</span><span class="w" style="--n:2">  ...</span></code></pre></div>
+<p>Read it in this order:</p>
+<ol><li><b><code class=nb>classification</code></b> says what kind of trouble it is. <code>observed_regression</code> is the plain case: the same test passed before, under the same rules.</li><li><b><code class=nb>first_observed</code></b> and <b><code class=nb>preceding_pass</code></b> are the two checks it broke between. If you checked ten times since, it is still the first failure that counts.</li><li><b><code class=nb>candidates</code></b> are the source files that changed between those two and are still different. One of them is likely to blame, and the command does not claim to know which.</li></ol>
+<table><thead><tr><th scope="col"><code class=nb>classification</code></th><th scope="col">What to do</th></tr></thead><tbody><tr><td data-l="classification"><code>observed_regression</code></td><td data-l="What to do">repair it, or go on to step 4</td></tr><tr><td data-l="classification"><code>obligations_changed</code></td><td data-l="What to do">a rule, a state contract or the composition changed, so the failure may be the new rule working. Read <code>obligation_changes</code>, and fix the code or the rule</td></tr><tr><td data-l="classification"><code>failure_<wbr>without_<wbr>baseline</code></td><td data-l="What to do">it never passed under these rules. There is nothing to go back to</td></tr><tr><td data-l="classification"><code>configuration_<wbr>failure</code></td><td data-l="What to do">the project could not be checked. Fix what the report names</td></tr><tr><td data-l="classification"><code>invariant_violation</code>, <code>invariant_<wbr>inconclusive</code></td><td data-l="What to do">an <a href="state.html">invariant</a> does not hold, or the search ran out</td></tr><tr><td data-l="classification"><code class=nb>passed</code>, <code class=nb>recovered</code></td><td data-l="What to do">nothing</td></tr></tbody></table>
+<p>Often this is all you need, and you fix the line by hand.</p>
+</section>
+<section id="4-put-one-file-back">
+<h2>4. Put one file back</h2>
+<p><code class=nb>recover</code> without <code class=nb>--apply</code> changes nothing. It prints the diagnosis again with what it would take, under <code class=nb>selected</code>:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity recover .velocity-store</code></pre></div>
+<p>With one candidate it selects that. Here there are two, so <code class=nb>selected</code> is empty and you choose. Give it the <code class=nb>revision</code> it printed, which is the failed check you have looked at:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity recover .velocity-store --from=&lt;revision&gt; --path=src/notifier.rs --apply</code></pre></div>
+<p>If another check has run since, it refuses, so that you never act on an old diagnosis. It puts the file back, checks the result and prints that report. Then see for yourself:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>git diff --stat
+cargo velocity check</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w" style="--n:1"> src/main.rs | 1 +
+</span><span class="w">...
+</span><span class="w">verification=passed review=clear
+</span><span class="w">checkpoint=a4134d98...
+</span><span class="w">last-good=a4134d98...
+</span><span class="w">ran=0 reused=1 failed=0
+</span><span class="w">...</span></code></pre></div>
+<p>The bad edit is gone and the good one is still there. Nothing ran this time, because <code class=nb>recover</code> had already checked these files.</p>
+<p>It copies whole files. A good edit in the same file goes too, though not for ever: it is in the failed checkpoint, and <code class=nb>restore</code>, in the next section, can fetch it from there.</p>
+<p>What <code class=nb>recover</code> never touches: policies, tests in a <code class=nb>tests</code> directory, fixtures, <code class=nb>build.rs</code>, and files that are new. It puts back code, and not the rules the code is held to.</p>
+</section>
+<section id="go-back-to-any-check">
+<h2>Go back to any check</h2>
+<p><code class=nb>restore</code> is the general tool. It takes any revision, needs no failure, and includes policies. Make a change to go back from, in the code and in a policy, and ask what would come back:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>sed -i <span class="s">'s/Err("[a-z]*: a notice/Err("no: a notice/'</span> src/notifier.rs
+sed -i <span class="s">'s/limit: 2/limit: 1/'</span> velocity/policies/notice.post.yaml
+cargo velocity check
+cargo velocity log .velocity-store feedback/latest
+cargo velocity restore .velocity-store feedback/latest~1</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">...
+</span><span class="w">{
+</span><span class="w" style="--n:2">  "applied": false,
+</span><span class="w" style="--n:2">  "from": "2d2451c7...",
+</span><span class="w" style="--n:2">  "next": "check",
+</span><span class="w" style="--n:2">  "paths": [
+</span><span class="w" style="--n:4">    "src/notifier.rs",
+</span><span class="w" style="--n:4">    "velocity/policies/notice.post.yaml"
+</span><span class="w" style="--n:2">  ],
+</span><span class="w" style="--n:2">  "to": "9e87a199..."
+</span><span class="w">}</span></code></pre></div>
+<p>That is a preview. <code>feedback/latest</code> is the newest check, and <code class=nb>~1</code> the one before. To take one file:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity restore .velocity-store feedback/latest~1 --path=src/notifier.rs --apply
+cargo velocity check</code></pre></div>
+<p>Leave <code class=nb>--path</code> out and it takes all it listed, including files it would delete because they did not exist then. So look at the preview first. Here the policy still has the new limit.</p>
+<p>To read what was different, ask for the two checks:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity diff .velocity-store feedback/latest~1 feedback/latest</code></pre></div>
+</section>
+<section id="say-why-when-you-meant-it">
+<h2>Say why, when you meant it</h2>
+<p>Sometimes the rule changes on purpose and the code follows. Tell the history:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity check --reason=<span class="s">"One notice a run is enough"</span></code></pre></div>
+<p>The reason is kept with that check and shows in <code>cargo velocity history .velocity-store</code>. It explains and it permits nothing: the change still waits for <a href="review-and-approve.html">a person to accept it</a>.</p>
+<p>If you followed along, <code>git restore .</code> now takes you back to the program as you committed it.</p>
+</section>
+<section id="which-way-back">
+<h2>Which way back</h2>
+<table><thead><tr><th scope="col">You want back</th><th scope="col">Use</th></tr></thead><tbody><tr><td data-l="You want back">the code before a failing check</td><td data-l="Use"><code class=nb>recover</code></td></tr><tr><td data-l="You want back">a file as it was at some check</td><td data-l="Use"><code class=nb>restore</code></td></tr><tr><td data-l="You want back">what was approved before</td><td data-l="Use"><code class=nb>rollback</code>, in <a href="review-and-approve.html#7-take-a-decision-back">Review and approve</a></td></tr><tr><td data-l="You want back">the code you committed</td><td data-l="Use">Git</td></tr><tr><td data-l="You want back">a notice that was posted, a mail that was sent</td><td data-l="Use">nothing here. What a program did outside is done</td></tr></tbody></table>
+</section>
+<section id="when-it-goes-wrong">
+<h2>When it goes wrong</h2>
+<table><thead><tr><th scope="col">You see</th><th scope="col">It means</th></tr></thead><tbody><tr><td data-l="You see"><code class=nb>last-good</code> says <code>no compatible passing source checkpoint</code></td><td data-l="It means">there was no <code class=nb>checkpoint</code> before it broke, or the rules have changed since. Use Git, or repair</td></tr><tr><td data-l="You see"><code>no unique recovery candidate. Select a listed <span class="nb">--p</span>ath or repair manually</code></td><td data-l="It means">several files changed. Name one or more with <code class=nb>--path</code></td></tr><tr><td data-l="You see"><code>expected <span class="nb">--f</span>rom=... for the current development revision</code></td><td data-l="It means">you gave <code class=nb>last-good</code>, or a check has run since. <code class=nb>--from</code> is the failed check, and the message has the right one</td></tr><tr><td data-l="You see"><code>restore conflict: src/notifier.rs changed since the latest checkpoint</code></td><td data-l="It means">the file has edits no check has seen. Run <code>cargo velocity check</code> to store them, and then restore</td></tr><tr><td data-l="You see"><code class=nb>candidates</code> is empty, and it fails</td><td data-l="It means">the change is in something <code class=nb>recover</code> leaves alone, such as a policy, a fixture or a new file. <code>cargo velocity diff</code> shows it</td></tr><tr><td data-l="You see"><code class=nb>source</code> is <code class=nb>null</code> in the history</td><td data-l="It means">that check is from before the first <code class=nb>checkpoint</code></td></tr></tbody></table>
+<aside class="agent"><p><b>Agent:</b> An agent may use <code class=nb>diagnose</code>, <code class=nb>recover</code> and <code class=nb>restore</code> by itself. They change files in the project, and nothing that a person has accepted.</p></aside>
+<p class=more><em>More: <a href="store.html">The store</a>, <a href="investigate.html">Investigate</a>, <a href="checking.html">Checking</a>.</em></p>
+</section>
+<div class="turn"><a rel="prev" href="review-and-approve.html"><small>Before</small>Review and approve</a><a rel="next" href="go-to-production.html"><small>Next</small>Go to production</a></div>
+</main>
+</div>
+</div>
+<div class="glass"></div>
+<footer><span id="at">Recover</span><span id="pc"></span><a href="#top">Top</a></footer>
+<script src="search.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 396" role="img" aria-label="The attributes in the code on the left, numbered, and the edges of the seat graph they make on the right">
+<style data-kit>
+svg{--bg:#04110a;--lift:#0a2115;--ink:#8be8ab;--hot:#d4ffe0;--dim:#58a877;--line:#235a3a;--glow:#3dff8855;--bad:#ff9a7a;background:var(--bg)}
+/* The drawing kit: the classes every SVG in a guide's art/ may use. */
+.art text,svg text{font-family:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:15px;fill:var(--ink)}
+svg .h{fill:var(--hot);font-weight:700}
+svg .big{font-size:20px}
+svg .d{fill:var(--dim)}
+svg .s{font-size:13px}
+svg .x{fill:var(--bad)}
+svg .m{text-anchor:middle}
+svg .e{text-anchor:end}
+svg .inv{fill:var(--bg);font-weight:700}
+svg .box{fill:var(--lift);stroke:var(--line);stroke-width:1.5}
+svg .hot{stroke:var(--ink);stroke-width:2;filter:drop-shadow(0 0 5px var(--glow))}
+svg .bad{stroke:var(--bad)}
+svg .fill{fill:var(--ink);stroke:none}
+svg .fillbad{fill:var(--bad);stroke:none}
+svg .dash{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:6 6}
+svg .l{fill:none;stroke:var(--dim);stroke-width:2}
+svg .lh{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg .lx{fill:none;stroke:var(--bad);stroke-width:2}
+svg .tip{fill:var(--dim)}
+svg .tiph{fill:var(--ink)}
+svg .tipx{fill:var(--bad)}
+svg .dot{fill:var(--hot);filter:drop-shadow(0 0 6px var(--ink))}
+svg .flow{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 10;stroke-linecap:round;animation:flow 1.2s linear infinite}
+svg .blink{animation:blink 1.6s steps(1) infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){svg .flow,svg .blink{animation:none}}
+</style>
+<rect class="box" x="30" y="24" width="470" height="346" rx="4"/>
+<text class="s" x="50" y="56">#[state(initial = Open, terminal = [Sold])]</text>
+<text class="s" x="50" y="78">pub enum Place { Open, Held, Sold }</text>
+<text class="s" x="50" y="120">#[component(state = Place)]</text>
+<text class="s" x="50" y="142">impl&lt;D: SeatDesk&gt; Seat&lt;D&gt; {</text>
+<circle cx="62" cy="173" r="11" fill="var(--ink)"/>
+<text class="inv m s" x="62" y="178">1</text>
+<text class="s h" x="86" y="178">id = HOLD, from = [Open], to = Held</text>
+<circle cx="62" cy="209" r="11" fill="var(--ink)"/>
+<text class="inv m s" x="62" y="214">2</text>
+<text class="s h" x="86" y="214">id = RELEASE, from = [Held], to = Open</text>
+<circle cx="62" cy="245" r="11" fill="var(--ink)"/>
+<text class="inv m s" x="62" y="250">3</text>
+<text class="s h" x="86" y="250">id = PAY, from = [Held], to = Sold</text>
+<circle cx="62" cy="281" r="11" fill="var(--ink)"/>
+<text class="inv m s" x="62" y="286">4</text>
+<text class="s h" x="86" y="286">id = SHOW, kind = "read"</text>
+<text class="s" x="50" y="322">}</text>
+<text class="s d" x="50" y="352">every number is an edge, except a read</text>
+<circle class="tip" cx="524" cy="110" r="6"/>
+<path class="l" d="M530 110H543"/>
+<path class="tip" d="M555.0 110.0L543.0 116.5L543.0 103.5z"/>
+<path class="l" d="M685 98H783"/>
+<path class="tip" d="M795.0 98.0L783.0 104.5L783.0 91.5z"/>
+<circle cx="736" cy="80" r="11" fill="var(--ink)"/>
+<text class="inv m s" x="736" y="85">1</text>
+<path class="l" d="M795 122H697"/>
+<path class="tip" d="M685.0 122.0L697.0 115.5L697.0 128.5z"/>
+<circle cx="736" cy="142" r="11" fill="var(--ink)"/>
+<text class="inv m s" x="736" y="147">2</text>
+<path class="l" d="M860 132V256"/>
+<path class="tip" d="M860.0 268.0L853.5 256.0L866.5 256.0z"/>
+<circle cx="884" cy="196" r="11" fill="var(--ink)"/>
+<text class="inv m s" x="884" y="201">3</text>
+<rect class="box" x="555" y="88" width="130" height="44" rx="10"/>
+<text class="h m" x="620" y="115">Open</text>
+<rect class="box" x="795" y="88" width="130" height="44" rx="10"/>
+<text class="h m" x="860" y="115">Held</text>
+<rect class="box" x="795" y="268" width="130" height="44" rx="10"/>
+<rect fill="none" stroke="var(--dim)" x="800" y="273" width="120" height="34" rx="6"/>
+<text class="h m" x="860" y="295">Sold</text>
+<circle cx="620" cy="290" r="11" fill="var(--ink)"/>
+<text class="inv m s" x="620" y="295">4</text>
+<text class="s d" x="640" y="284">runs in all three</text>
+<text class="s d" x="640" y="302">and moves none</text>
+<text class="s x m" x="620" y="186">seat.pay.v1 from here:</text>
+<text class="s x m" x="620" y="204">no edge, so InvalidState</text>
+<circle class="dot" r="6"><animateMotion dur="10s" repeatCount="indefinite" calcMode="linear" path="M685 98L795 98L795 122L685 122L685 98L795 98L860 132L860 268" keyPoints="0.0000;0.0000;0.1873;0.1873;0.2281;0.2281;0.4154;0.4154;0.4563;0.4563;0.6436;0.6436;0.7685;0.7685;1.0000;1.0000" keyTimes="0.0000;0.1000;0.2000;0.3000;0.3300;0.3300;0.4300;0.5000;0.5200;0.5200;0.6200;0.7000;0.7300;0.7300;0.8500;1.0000"/></circle>
+</svg>

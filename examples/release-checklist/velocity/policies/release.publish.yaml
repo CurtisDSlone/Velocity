@@ -1,0 +1,11 @@
+version: v1
+policies:
+  - id: release.publish
+    transition: release.publish.v1
+    capabilities: [release.publish]
+    requires:
+      approvals: [release-manager]
+    budgets:
+      requests:
+        limit: 1
+        window: run

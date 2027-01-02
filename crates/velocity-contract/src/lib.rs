@@ -1,6 +1,9 @@
-//! Deterministic finite state contracts shared by the monitor and graph tooling.
+//! Deterministic finite state contracts shared by the monitor and graph tooling, and the policy
+//! files the monitor and the macros both read.
+// file-kw: state machine fsm transition table reachability
 mod explore;
 mod guard;
+pub mod policy;
 pub use explore::{Assertion, Exploration, Step, Verdict};
 pub use guard::{Guard, GuardOn, Machine, Product, WhileIn, groups, validate as validate_guards};
 use serde::{Deserialize, Serialize};
@@ -98,14 +101,27 @@ impl Contract {
             .map(|r| r.to.as_str())
     }
 
+    /// The rules that leave each state, in the order declared. A joint graph has thousands of
+    /// states and a rule for most of them, too many to read them all at each.
+    pub(crate) fn leaving(&self) -> BTreeMap<&str, Vec<&Rule>> {
+        let mut leaving: BTreeMap<&str, Vec<&Rule>> = BTreeMap::new();
+        for rule in &self.rules {
+            for from in BTreeSet::from_iter(&rule.from) {
+                leaving.entry(from).or_default().push(rule);
+            }
+        }
+        leaving
+    }
+
     /// Reachability in the declared graph, independent of policy and effect outcomes.
     pub fn analyze(&self) -> Analysis {
         let mut paths = BTreeMap::from([(self.initial.clone(), Vec::new())]);
         let mut queue = VecDeque::from([self.initial.clone()]);
         let mut dead_ends = Vec::new();
+        let leaving = self.leaving();
         while let Some(state) = queue.pop_front() {
             let mut outgoing = false;
-            for rule in self.rules.iter().filter(|r| r.from.contains(&state)) {
+            for rule in leaving.get(state.as_str()).into_iter().flatten() {
                 outgoing = true;
                 if !paths.contains_key(&rule.to) {
                     let mut path = paths[&state].clone();
@@ -118,10 +134,14 @@ impl Contract {
                 dead_ends.push(state)
             }
         }
+        let mut arriving: BTreeMap<&str, Vec<&Rule>> = BTreeMap::new();
+        for rule in &self.rules {
+            arriving.entry(&rule.to).or_default().push(rule);
+        }
         let mut finish: BTreeSet<_> = self.terminal.iter().collect();
         let mut queue: VecDeque<_> = finish.iter().copied().collect();
         while let Some(to) = queue.pop_front() {
-            for r in self.rules.iter().filter(|r| &r.to == to) {
+            for r in arriving.get(to.as_str()).into_iter().flatten() {
                 for from in &r.from {
                     if finish.insert(from) {
                         queue.push_back(from)

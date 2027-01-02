@@ -1,0 +1,29 @@
+[package]
+name = "velocity-control-room"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+# No doc comment here holds an example, so there are no doc-tests. Saying so lets
+# `cargo velocity check` build the tests once and start the test binaries itself.
+[lib]
+doctest = false
+
+[features]
+# Open a native window. Without it the app builds, tests and replays headlessly.
+window = ["example-ui/window"]
+# Drive the agent with Claude through the official SDK. Needs Rust 1.94.1 or later.
+live = ["dep:anthropic", "dep:tokio"]
+# Adds the SDK's mock transport, for testing the live binding without calling the API.
+live-test = ["live", "anthropic/test-util"]
+
+[dependencies]
+velocity = { path = "../../crates/velocity" }
+example-ui = { path = "../ui" }
+ureq = "2"
+velocity-store = { path = "../../crates/velocity-store" }
+serde.workspace = true
+serde_json.workspace = true
+anthropic = { version = "0.1", optional = true }
+tokio = { version = "1", optional = true, features = ["rt"] }

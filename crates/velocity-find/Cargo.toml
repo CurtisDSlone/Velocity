@@ -1,0 +1,20 @@
+[package]
+name = "velocity-find"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "A command that finds the code that does a thing, in any language, by asking in plain words."
+rust-version.workspace = true
+authors.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+velocity-search = { path = "../velocity-search", version = "0.2.0" }
+ignore = "0.4"
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile = "3"

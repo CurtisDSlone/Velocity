@@ -1,0 +1,7 @@
+version: v1
+policies:
+  - id: session.save
+    transition: session.save.v1
+    capabilities: [session.save]
+    requires:
+      approvals: []

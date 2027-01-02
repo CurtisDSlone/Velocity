@@ -1,0 +1,5 @@
+name: Mailer
+intent: Sends one piece of mail. Keeps no state.
+ports: [mail.out]
+transitions:
+  mail.send.v1: {approval: editor, limit: 2, does: Refuses an address with no @.}

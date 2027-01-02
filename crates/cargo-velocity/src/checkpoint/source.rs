@@ -1,4 +1,5 @@
 //! Native development snapshots. A tree is a sorted manifest of file IDs and modes.
+// file-kw: source tree snapshot manifest blob working copy restore
 use super::{Result, text};
 use serde::{Deserialize, Serialize};
 use std::{

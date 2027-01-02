@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-label="Two columns of papers, the baselines on the left and the traces of this run on the right, matched by name. Equal is unchanged, different is changed, only on the right is unapproved, only on the left is missing.">
+<style data-kit>
+svg{--bg:#04110a;--lift:#0a2115;--ink:#8be8ab;--hot:#d4ffe0;--dim:#58a877;--line:#235a3a;--glow:#3dff8855;--bad:#ff9a7a;background:var(--bg)}
+/* The drawing kit: the classes every SVG in a guide's art/ may use. */
+.art text,svg text{font-family:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:15px;fill:var(--ink)}
+svg .h{fill:var(--hot);font-weight:700}
+svg .big{font-size:20px}
+svg .d{fill:var(--dim)}
+svg .s{font-size:13px}
+svg .x{fill:var(--bad)}
+svg .m{text-anchor:middle}
+svg .e{text-anchor:end}
+svg .inv{fill:var(--bg);font-weight:700}
+svg .box{fill:var(--lift);stroke:var(--line);stroke-width:1.5}
+svg .hot{stroke:var(--ink);stroke-width:2;filter:drop-shadow(0 0 5px var(--glow))}
+svg .bad{stroke:var(--bad)}
+svg .fill{fill:var(--ink);stroke:none}
+svg .fillbad{fill:var(--bad);stroke:none}
+svg .dash{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:6 6}
+svg .l{fill:none;stroke:var(--dim);stroke-width:2}
+svg .lh{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg .lx{fill:none;stroke:var(--bad);stroke-width:2}
+svg .tip{fill:var(--dim)}
+svg .tiph{fill:var(--ink)}
+svg .tipx{fill:var(--bad)}
+svg .dot{fill:var(--hot);filter:drop-shadow(0 0 6px var(--ink))}
+svg .flow{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 10;stroke-linecap:round;animation:flow 1.2s linear infinite}
+svg .blink{animation:blink 1.6s steps(1) infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){svg .flow,svg .blink{animation:none}}
+</style>
+<text class="d" x="30" y="38" xml:space="preserve">baseline: what was accepted</text>
+<text class="d" x="420" y="38" xml:space="preserve">this run</text>
+<text class="d e" x="930" y="38" xml:space="preserve">verdict</text>
+<path class="box" d="M30 58H256L280 82V136H30Z"/><path class="l" d="M256 58V82H280"/>
+<text class="s h" x="46" y="90" xml:space="preserve">without_approval_..</text>
+<text class="s" x="46" y="116" xml:space="preserve">d1d1ebb7..</text>
+<path class="box" d="M420 58H646L670 82V136H420Z"/><path class="l" d="M646 58V82H670"/>
+<text class="s h" x="436" y="90" xml:space="preserve">without_approval_..</text>
+<text class="s" x="436" y="116" xml:space="preserve">d1d1ebb7..</text>
+<path class="flow" d="M284 98H416"/>
+<circle cx="350" cy="98" r="17" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+<text class="m h" x="350" y="104" xml:space="preserve">=</text>
+<text class="e big h" x="930" y="92" xml:space="preserve">unchanged</text>
+<text class="s e d" x="930" y="116" xml:space="preserve">nothing to do</text>
+<path class="box" d="M30 158H256L280 182V236H30Z"/><path class="l" d="M256 158V182H280"/>
+<text class="s h" x="46" y="190" xml:space="preserve">every_gate</text>
+<text class="s" x="46" y="216" xml:space="preserve">856e7570..</text>
+<path class="box bad" d="M420 158H646L670 182V236H420Z"/><path class="l" d="M646 158V182H670"/>
+<text class="s h" x="436" y="190" xml:space="preserve">every_gate</text>
+<text class="s" x="436" y="216" xml:space="preserve">d8eaa965..</text>
+<path class="lx" d="M284 198H416"/>
+<circle cx="350" cy="198" r="17" fill="var(--bg)" stroke="var(--bad)" stroke-width="2"/>
+<text class="m x" x="350" y="204" xml:space="preserve">≠</text>
+<text class="e big x" x="930" y="192" xml:space="preserve">changed</text>
+<text class="s e d" x="930" y="216" xml:space="preserve">read the diff</text>
+<rect class="dash" x="30" y="258" width="250" height="78"/>
+<text class="s d m" x="155" y="302" xml:space="preserve">nothing of this name</text>
+<path class="box" d="M420 258H646L670 282V336H420Z"/><path class="l" d="M646 258V282H670"/>
+<text class="s h" x="436" y="290" xml:space="preserve">a_letter_leaves</text>
+<text class="s" x="436" y="316" xml:space="preserve">f9b6ec60..</text>
+<text class="e big h" x="930" y="292" xml:space="preserve">unapproved</text>
+<text class="s e d" x="930" y="316" xml:space="preserve">new: read it</text>
+<path class="box" d="M30 358H256L280 382V436H30Z"/><path class="l" d="M256 358V382H280"/>
+<text class="s h" x="46" y="390" xml:space="preserve">a_letter_is_sent</text>
+<text class="s" x="46" y="416" xml:space="preserve">f9b6ec60..</text>
+<rect class="dash" x="420" y="358" width="250" height="78"/>
+<text class="s d m" x="545" y="402" xml:space="preserve">nothing of this name</text>
+<text class="e big x" x="930" y="392" xml:space="preserve">missing</text>
+<text class="s e d" x="930" y="416" xml:space="preserve">the test is gone</text>
+<text class="s m" x="335" y="344" xml:space="preserve">one test,</text>
+<text class="s m" x="335" y="362" xml:space="preserve">renamed</text>
+<path class="dash" d="M335 326V304H284"/>
+<path class="dash" d="M335 372V396H416"/>
+</svg>

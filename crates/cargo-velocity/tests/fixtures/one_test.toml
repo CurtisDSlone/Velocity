@@ -1,0 +1,31 @@
+[project]
+id = "app"
+[policy]
+hash = "p"
+[[components]]
+id = "Runner"
+required_ports = ["stream"]
+transitions = ["stream.run.v1"]
+[[ports]]
+id = "stream"
+contract = "Stream"
+dispatch = "static"
+lifecycle = "transient"
+thread_safety = "local"
+[[bindings]]
+component = "Runner"
+port = "stream"
+implementation = "Tokens"
+crate_name = "app"
+crate_version = "0.1.0"
+feature_hash = "none"
+mode = "replay"
+dispatch = "static"
+lifecycle = "transient"
+thread_safety = "local"
+[[tests]]
+id = "stream"
+transition = "stream.run.v1"
+binding = "Runner.stream"
+package = "app"
+command = ["sh","test.sh"]

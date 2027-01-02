@@ -1,5 +1,6 @@
 //! The feedback ref publishes one immutable record per development check.
 //! Source trees and blobs share the same Velocity object store as verification evidence.
+// file-kw: snapshot history feedback record revision restore last good
 use super::{Report, VelocityConfig, compiled_policies, hash_bytes, put_json};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
@@ -45,9 +46,41 @@ struct Revision {
     results: BTreeMap<String, String>,
     traces: BTreeMap<String, BTreeMap<String, String>>,
     review: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    evidence_gaps: Option<Gaps>,
+    /// Present when the check ran under `[approval] mode = "auto"`. Absent means manual.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    approval_mode: Option<crate::approval::Mode>,
     /// What the check cost. Absent on revisions recorded before checks were measured.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     metrics: Option<crate::metrics::Metrics>,
+}
+
+#[derive(Serialize, Deserialize)]
+struct Gaps {
+    transitions: BTreeSet<String>,
+    tests: BTreeSet<String>,
+}
+
+#[derive(Serialize)]
+pub(super) struct GapDiff {
+    added: Gaps,
+    no_longer_listed: Gaps,
+}
+
+impl Gaps {
+    fn difference(&self, old: &Self) -> Self {
+        Self {
+            transitions: &self.transitions - &old.transitions,
+            tests: &self.tests - &old.tests,
+        }
+    }
+    fn compare(&self, old: &Self) -> GapDiff {
+        GapDiff {
+            added: self.difference(old),
+            no_longer_listed: old.difference(self),
+        }
+    }
 }
 
 fn read(store: &Store, id: &ObjectId) -> Result<Revision> {
@@ -56,6 +89,25 @@ fn read(store: &Store, id: &ObjectId) -> Result<Revision> {
         return Err("expected a development checkpoint".into());
     }
     serde_json::from_slice(&obj.payload).map_err(text)
+}
+
+/// The latest check: its revision, whether it passed, and the traces each test produced in it.
+pub(crate) struct LatestCheck {
+    pub id: ObjectId,
+    pub passed: bool,
+    pub traces: BTreeMap<String, BTreeMap<String, String>>,
+}
+
+pub(crate) fn latest(store: &Store) -> Result<Option<LatestCheck>> {
+    let Some(id) = store.read_ref(HEAD).map_err(text)? else {
+        return Ok(None);
+    };
+    let revision = read(store, &id)?;
+    Ok(Some(LatestCheck {
+        id,
+        passed: revision.passed,
+        traces: revision.traces,
+    }))
 }
 
 pub struct Capture {
@@ -178,9 +230,24 @@ pub fn record(
     {
         report.review = "available"
     }
+    let config_path = Path::new(config_path).canonicalize().map_err(text)?;
+    let gaps = Gaps {
+        transitions: report
+            .transitions_without_evidence
+            .iter()
+            .cloned()
+            .collect(),
+        tests: report.tests_without_evidence.iter().cloned().collect(),
+    };
+    report.evidence_gap_diff = previous
+        .as_ref()
+        .filter(|p| p.config == config_path)
+        .and_then(|p| p.evidence_gaps.as_ref())
+        .map(|old| gaps.compare(old));
     let revision = Revision {
         parent,
-        config: Path::new(config_path).canonicalize().map_err(text)?,
+        config: config_path,
+        evidence_gaps: Some(gaps),
         source,
         objective: objective.map(str::to_owned),
         cwd: Some(
@@ -205,8 +272,17 @@ pub fn record(
             .collect(),
         traces,
         review: report.review.into(),
+        approval_mode: Some(report.approval.mode())
+            .filter(|mode| *mode == crate::approval::Mode::Auto),
         metrics: Some(report.metrics.clone()),
     };
+    // Who may set a baseline is a person's decision, so a change in effect is never silent.
+    let was = previous
+        .as_ref()
+        .map(|p| p.approval_mode.unwrap_or_default());
+    if let Some(step) = crate::approval::mode_changed(was, report.approval.mode()) {
+        report.next.insert(0, step);
+    }
     let obligations_changed = previous.as_ref().is_some_and(|p| !p.compatible(&revision));
     if report.recovery.is_some() && obligations_changed {
         return Err("recovered files changed the declared obligations. Inspect the source and run check explicitly".into());
@@ -337,4 +413,24 @@ pub fn command(store: &Store, dir: &str, verb: &str, mut args: Vec<String>) -> R
         println!("{}", serde_json::to_string_pretty(&value).map_err(text)?)
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod gap_tests {
+    use super::*;
+    #[test]
+    fn reports_gap_changes_without_claiming_removed_tests_are_covered() {
+        let before = Gaps {
+            transitions: ["stale".into()].into(),
+            tests: ["removed".into()].into(),
+        };
+        let after = Gaps {
+            transitions: ["stale".into(), "added".into()].into(),
+            tests: ["silent".into()].into(),
+        };
+        assert_eq!(
+            json!(after.compare(&before)),
+            json!({"added":{"transitions":["added"],"tests":["silent"]},"no_longer_listed":{"transitions":[],"tests":["removed"]}})
+        );
+    }
 }

@@ -1,0 +1,13 @@
+[composition]
+package = "velocity-remediation-workflow"
+
+[[tests]]
+id = "remediation"
+transition = "service.restart.v1"
+binding = "Actuator.service.control"
+package = "velocity-remediation-workflow"
+
+[[invariants]]
+id = "settle_requires_restart"
+component = "Actuator"
+assertion = {kind="requires",transition="service.settle.v1",prerequisite="service.restart.v1"}

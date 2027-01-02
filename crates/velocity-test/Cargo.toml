@@ -12,7 +12,7 @@ keywords.workspace = true
 categories.workspace = true
 
 [dependencies]
-velocity = { path = "../velocity", version = "0.1.0" }
+velocity = { path = "../velocity", version = "0.2.0" }
 serde.workspace = true
 
 [dev-dependencies]

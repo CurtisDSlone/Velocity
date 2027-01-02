@@ -1,0 +1,11 @@
+version: v1
+policies:
+  - id: agent.think
+    transition: agent.think.v1
+    capabilities: [model.call]
+    requires:
+      approvals: []
+    budgets:
+      requests:
+        limit: 12
+        window: run

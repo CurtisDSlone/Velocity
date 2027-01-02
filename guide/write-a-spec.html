@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Write a spec - Velocity user guide</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="guide.css">
+<script>try{const t=localStorage.getItem('guide-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<div class="themes" role="radiogroup" aria-label="Theme" hidden><input type="radio" name="theme" value="amber" aria-label="amber" data-name="amber" style="--is:#ffa62b"><input type="radio" name="theme" value="green" aria-label="green" data-name="green" style="--is:#3ddc7f" checked><input type="radio" name="theme" value="ice" aria-label="ice" data-name="ice" style="--is:#3dc8ff"><input type="radio" name="theme" value="plasma" aria-label="plasma" data-name="plasma" style="--is:#ff5a2a"><input type="radio" name="theme" value="mono" aria-label="mono" data-name="mono" style="--is:#d3d7de"><input type="radio" name="theme" value="dracula" aria-label="dracula" data-name="dracula" style="--is:#ff79c6"><input type="radio" name="theme" value="nord" aria-label="nord" data-name="nord" style="--is:#88c0d0"><input type="radio" name="theme" value="gruvbox" aria-label="gruvbox" data-name="gruvbox" style="--is:#fabd2f"><input type="radio" name="theme" value="tokyo-night" aria-label="tokyo-night" data-name="tokyo-night" style="--is:#7aa2f7"><input type="radio" name="theme" value="catppuccin" aria-label="catppuccin" data-name="catppuccin" style="--is:#cba6f7"><input type="radio" name="theme" value="paper" aria-label="paper" data-name="paper" style="--is:#f7f4ea"><input type="radio" name="theme" value="solarized-light" aria-label="solarized-light" data-name="solarized-light" style="--is:#eee8d5"></div>
+<div class="wrap">
+<header id="top">
+<a class="home" href="index.html" aria-label="Velocity user guide"><svg viewBox="0 0 740 120" shape-rendering="crispEdges" aria-hidden="true"><path style="fill:color-mix(in srgb,var(--line) 25%,var(--bg))" d="M10 0h20v10h-20zM60 10h10v10h-10zM20 20h20v10h-20zM40 40h10v10h-10zM20 60h20v10h-20zM70 70h10v10h-10zM30 80h20v10h-20zM70 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 50%,var(--bg))" d="M30 0h20v10h-20zM70 10h10v10h-10zM40 20h10v10h-10zM50 40h10v10h-10zM70 50h10v10h-10zM40 60h20v10h-20zM80 70h10v10h-10zM50 80h20v10h-20zM80 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 75%,var(--bg))" d="M50 0h10v10h-10zM50 20h20v10h-20zM90 30h10v10h-10zM60 40h20v10h-20zM80 50h10v10h-10zM60 60h10v10h-10zM70 80h10v10h-10zM90 90h10v10h-10z"/>
+<path style="fill:var(--line)" d="M60 0h20v10h-20zM80 10h10v10h-10zM70 20h10v10h-10zM80 40h10v10h-10zM90 50h10v10h-10zM70 60h20v10h-20zM90 70h10v10h-10zM80 80h20v10h-20zM100 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 25%,var(--line))" d="M80 0h20v10h-20zM90 10h10v10h-10zM80 20h20v10h-20zM90 40h10v10h-10zM90 60h20v10h-20zM100 70h10v10h-10zM100 80h20v10h-20zM110 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 50%,var(--line))" d="M100 0h10v10h-10zM100 10h10v10h-10zM100 20h10v10h-10zM100 30h10v10h-10zM100 40h10v10h-10zM100 50h10v10h-10zM110 60h10v10h-10zM110 70h10v10h-10zM120 80h10v10h-10zM120 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 50%,var(--dim))" d="M110 0h20v10h-20zM170 0h10v10h-10zM110 10h20v10h-20zM170 10h10v10h-10zM110 20h20v10h-20zM170 20h10v10h-10zM110 30h20v10h-20zM170 30h10v10h-10zM110 40h20v10h-20zM170 40h10v10h-10zM110 50h20v10h-20zM170 50h10v10h-10zM120 60h20v10h-20zM160 60h20v10h-20zM120 70h20v10h-20zM160 70h20v10h-20zM130 80h40v10h-40zM130 90h40v10h-40z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 75%,var(--dim))" d="M180 0h10v10h-10zM200 0h70v10h-70zM280 0h20v10h-20zM180 10h10v10h-10zM200 10h70v10h-70zM280 10h20v10h-20zM180 20h10v10h-10zM200 20h20v10h-20zM280 20h20v10h-20zM180 30h10v10h-10zM200 30h20v10h-20zM280 30h20v10h-20zM180 40h10v10h-10zM200 40h50v10h-50zM280 40h20v10h-20zM180 50h10v10h-10zM200 50h50v10h-50zM280 50h20v10h-20zM200 60h20v10h-20zM280 60h20v10h-20zM200 70h20v10h-20zM280 70h20v10h-20zM200 80h70v10h-70zM280 80h20v10h-20zM200 90h70v10h-70zM280 90h20v10h-20z"/>
+<path style="fill:var(--ink)" d="M370 0h60v10h-60zM370 10h60v10h-60zM360 20h20v10h-20zM420 20h10v10h-10zM360 30h20v10h-20zM420 30h10v10h-10zM360 40h20v10h-20zM420 40h10v10h-10zM360 50h20v10h-20zM420 50h10v10h-10zM360 60h20v10h-20zM420 60h10v10h-10zM360 70h20v10h-20zM420 70h10v10h-10zM300 80h50v10h-50zM370 80h60v10h-60zM300 90h50v10h-50zM370 90h60v10h-60z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 33%,var(--ink))" d="M460 0h60v10h-60zM530 0h20v10h-20zM460 10h60v10h-60zM530 10h20v10h-20zM430 20h10v10h-10zM450 20h20v10h-20zM530 20h20v10h-20zM430 30h10v10h-10zM450 30h20v10h-20zM530 30h20v10h-20zM430 40h10v10h-10zM450 40h20v10h-20zM530 40h20v10h-20zM430 50h10v10h-10zM450 50h20v10h-20zM530 50h20v10h-20zM430 60h10v10h-10zM450 60h20v10h-20zM530 60h20v10h-20zM430 70h10v10h-10zM450 70h20v10h-20zM530 70h20v10h-20zM460 80h60v10h-60zM530 80h20v10h-20zM460 90h60v10h-60zM530 90h20v10h-20z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 67%,var(--ink))" d="M560 0h80v10h-80zM650 0h20v10h-20zM560 10h80v10h-80zM650 10h20v10h-20zM590 20h20v10h-20zM660 20h20v10h-20zM590 30h20v10h-20zM660 30h20v10h-20zM590 40h20v10h-20zM670 40h10v10h-10zM590 50h20v10h-20zM670 50h10v10h-10zM590 60h20v10h-20zM590 70h20v10h-20zM590 80h20v10h-20zM590 90h20v10h-20z"/>
+<path style="fill:var(--hot)" d="M710 0h20v10h-20zM710 10h20v10h-20zM700 20h20v10h-20zM700 30h20v10h-20zM680 40h30v10h-30zM680 50h30v10h-30zM680 60h20v10h-20zM680 70h20v10h-20zM680 80h20v10h-20zM680 90h20v10h-20z"/>
+<path style="fill:none;stroke:color-mix(in srgb,var(--dim) 25%,var(--line));stroke-width:1.5" d="M130 6H137V20M130 14H133V20M190 6H197V20M190 14H193V20M270 6H277V20M270 14H273V20M300 6H307V20M300 14H303V20M430 6H437V20M430 14H433V20M520 6H527V20M520 14H523V20M550 6H557V20M550 14H553V20M640 6H647V20M640 14H643V20M670 6H677V20M670 14H673V20M730 6H737V20M730 14H733V20M133 20v20M137 20v20M193 20v20M197 20v20M230 26H223V40M230 34H227V40M230 26h10M230 34h10M240 26h10M240 34h10M250 26h10M250 34h10M260 26h10M260 34h10M270 34H277V20M270 26H273V20M303 20v20M307 20v20M390 26H383V40M390 34H387V40M390 26h10M390 34h10M400 26h10M400 34h10M410 26h10M410 34h10M440 26H447V40M440 34H443V40M480 26H473V40M480 34H477V40M480 26h10M480 34h10M490 26h10M490 34h10M500 26h10M500 34h10M510 26h10M510 34h10M520 34H527V20M520 26H523V20M553 20v20M557 20v20M570 34H563V20M570 26H567V20M570 26h10M570 34h10M580 26h10M580 34h10M620 26H613V40M620 34H617V40M620 26h10M620 34h10M630 26h10M630 34h10M640 34H647V20M640 26H643V20M660 34H653V20M660 26H657V20M680 26H687V40M680 34H683V40M730 26H723V40M730 34H727V40M730 34H737V20M730 26H733V20M133 40v20M137 40v20M193 40v20M197 40v20M250 46H257V60M250 54H253V60M303 40v20M307 40v20M383 40v20M387 40v20M443 40v20M447 40v20M473 40v20M477 40v20M553 40v20M557 40v20M613 40v20M617 40v20M670 54H663V40M670 46H667V40M720 46H713V60M720 54H717V60M720 54H727V40M720 46H723V40M140 66H147V80M140 74H143V80M190 66H183V80M190 74H187V80M190 74H197V60M190 66H193V60M230 66H223V80M230 74H227V80M230 66h10M230 74h10M240 66h10M240 74h10M250 74H257V60M250 66H253V60M303 60v20M307 60v20M383 60v20M387 60v20M443 60v20M447 60v20M473 60v20M477 60v20M553 60v20M557 60v20M613 60v20M617 60v20M680 74H673V60M680 66H677V60M710 66H703V80M710 74H707V80M710 74H717V60M710 66H713V60M180 86H173V100M180 94H177V100M180 94H187V80M180 86H183V80M270 86H277V100M270 94H273V100M350 86H357V100M350 94H353V100M370 94H363V80M370 86H367V80M440 86H433V100M440 94H437V100M440 94H447V80M440 86H443V80M460 94H453V80M460 86H457V80M520 86H527V100M520 94H523V100M553 80v20M557 80v20M613 80v20M617 80v20M703 80v20M707 80v20M140 114H133V100M140 106H137V100M140 106h10M140 114h10M150 106h10M150 114h10M160 106h10M160 114h10M170 114H177V100M170 106H173V100M210 114H203V100M210 106H207V100M210 106h10M210 114h10M220 106h10M220 114h10M230 106h10M230 114h10M240 106h10M240 114h10M250 106h10M250 114h10M260 106h10M260 114h10M270 114H277V100M270 106H273V100M290 114H283V100M290 106H287V100M290 106h10M290 114h10M300 106h10M300 114h10M310 106h10M310 114h10M320 106h10M320 114h10M330 106h10M330 114h10M340 106h10M340 114h10M350 114H357V100M350 106H353V100M380 114H373V100M380 106H377V100M380 106h10M380 114h10M390 106h10M390 114h10M400 106h10M400 114h10M410 106h10M410 114h10M420 106h10M420 114h10M430 114H437V100M430 106H433V100M470 114H463V100M470 106H467V100M470 106h10M470 114h10M480 106h10M480 114h10M490 106h10M490 114h10M500 106h10M500 114h10M510 106h10M510 114h10M520 114H527V100M520 106H523V100M540 114H533V100M540 106H537V100M540 106h10M540 114h10M550 114H557V100M550 106H553V100M600 114H593V100M600 106H597V100M600 106h10M600 114h10M610 114H617V100M610 106H613V100M690 114H683V100M690 106H687V100M690 106h10M690 114h10M700 114H707V100M700 106H703V100"/></svg></a><p class="part">How to</p><h1>Write a spec<i></i></h1>
+<p>You will say what a component has to do, have the plan checked, write the code, and then see a change to the code caught by the <a href="specs.html">spec</a>. It takes one YAML file and one Rust file.</p>
+<p>The example is an order: paid once, shipped once, in that order, and only a clerk may ship it.</p>
+<figure><div class="art" tabindex="0" role="group" aria-label="The five steps of the example beside the five calls a test made, matched one by one"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 356" role="img" aria-label="Five steps of an example beside the five calls of a recorded trace, each step matching the call with the same number">
+<text class="h" x="20" y="28" xml:space="preserve">the example</text>
+<text class="d s" x="20" y="48" xml:space="preserve">in velocity/specs/Order.yaml</text>
+<text class="h" x="430" y="28" xml:space="preserve">the trace of one test</text>
+<text class="d s" x="430" y="48" xml:space="preserve">recorded by the monitor during the last check</text>
+<rect class="box" x="20" y="70" width="300" height="34" rx="6"/>
+<text class="" x="36" y="92" xml:space="preserve">order.ship.v1</text>
+<text class="x" x="222" y="92" xml:space="preserve">denied</text>
+<rect class="box" x="430" y="70" width="510" height="34" rx="6"/>
+<text class="d" x="446" y="92" xml:space="preserve">#1</text>
+<text class="" x="482" y="92" xml:space="preserve">order.ship.v1</text>
+<text class="x" x="624" y="92" xml:space="preserve">denied</text>
+<text class="d s" x="722" y="92" xml:space="preserve">InvalidState: Open</text>
+<path class="l" d="M320 87H418"/>
+<path class="tip" d="M430 87l-12 -6.5v13z"/>
+<path class="lh" d="M320 87H418"><animate attributeName="opacity" dur="9s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.06;.96"/></path>
+<rect x="346" y="75" width="44" height="24" rx="4" fill="var(--bg)"/><text class="h s m" x="368" y="92">same</text>
+<rect class="box" x="20" y="116" width="300" height="34" rx="6"/>
+<text class="" x="36" y="138" xml:space="preserve">order.pay.v1</text>
+<text class="x" x="222" y="138" xml:space="preserve">rejected</text>
+<rect class="box" x="430" y="116" width="510" height="34" rx="6"/>
+<text class="d" x="446" y="138" xml:space="preserve">#2</text>
+<text class="" x="482" y="138" xml:space="preserve">order.pay.v1</text>
+<text class="x" x="624" y="138" xml:space="preserve">rejected</text>
+<text class="d s" x="722" y="138" xml:space="preserve">nothing was paid</text>
+<path class="l" d="M320 133H418"/>
+<path class="tip" d="M430 133l-12 -6.5v13z"/>
+<path class="lh" d="M320 133H418"><animate attributeName="opacity" dur="9s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.19;.96"/></path>
+<rect x="346" y="121" width="44" height="24" rx="4" fill="var(--bg)"/><text class="h s m" x="368" y="138">same</text>
+<rect class="box" x="20" y="162" width="300" height="34" rx="6"/>
+<text class="" x="36" y="184" xml:space="preserve">order.pay.v1</text>
+<text class="" x="222" y="184" xml:space="preserve">applied</text>
+<rect class="box" x="430" y="162" width="510" height="34" rx="6"/>
+<text class="d" x="446" y="184" xml:space="preserve">#3</text>
+<text class="" x="482" y="184" xml:space="preserve">order.pay.v1</text>
+<text class="" x="624" y="184" xml:space="preserve">applied</text>
+<text class="d s" x="722" y="184" xml:space="preserve">Open → Paid</text>
+<path class="l" d="M320 179H418"/>
+<path class="tip" d="M430 179l-12 -6.5v13z"/>
+<path class="lh" d="M320 179H418"><animate attributeName="opacity" dur="9s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.32;.96"/></path>
+<rect x="346" y="167" width="44" height="24" rx="4" fill="var(--bg)"/><text class="h s m" x="368" y="184">same</text>
+<rect class="box" x="20" y="208" width="300" height="34" rx="6"/>
+<text class="" x="36" y="230" xml:space="preserve">order.ship.v1</text>
+<text class="" x="222" y="230" xml:space="preserve">applied</text>
+<rect class="box" x="430" y="208" width="510" height="34" rx="6"/>
+<text class="d" x="446" y="230" xml:space="preserve">#4</text>
+<text class="" x="482" y="230" xml:space="preserve">order.ship.v1</text>
+<text class="" x="624" y="230" xml:space="preserve">applied</text>
+<text class="d s" x="722" y="230" xml:space="preserve">Paid → Shipped</text>
+<path class="l" d="M320 225H418"/>
+<path class="tip" d="M430 225l-12 -6.5v13z"/>
+<path class="lh" d="M320 225H418"><animate attributeName="opacity" dur="9s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.45;.96"/></path>
+<rect x="346" y="213" width="44" height="24" rx="4" fill="var(--bg)"/><text class="h s m" x="368" y="230">same</text>
+<rect class="box" x="20" y="254" width="300" height="34" rx="6"/>
+<text class="" x="36" y="276" xml:space="preserve">order.ship.v1</text>
+<text class="x" x="222" y="276" xml:space="preserve">denied</text>
+<rect class="box" x="430" y="254" width="510" height="34" rx="6"/>
+<text class="d" x="446" y="276" xml:space="preserve">#5</text>
+<text class="" x="482" y="276" xml:space="preserve">order.ship.v1</text>
+<text class="x" x="624" y="276" xml:space="preserve">denied</text>
+<text class="d s" x="722" y="276" xml:space="preserve">InvalidState: Shipped</text>
+<path class="l" d="M320 271H418"/>
+<path class="tip" d="M430 271l-12 -6.5v13z"/>
+<path class="lh" d="M320 271H418"><animate attributeName="opacity" dur="9s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.58;.96"/></path>
+<rect x="346" y="259" width="44" height="24" rx="4" fill="var(--bg)"/><text class="h s m" x="368" y="276">same</text>
+<text class="s d" x="430" y="322" xml:space="preserve">The test may go on from here. Everything before this point has to</text>
+<text class="s d" x="430" y="340" xml:space="preserve">match: the calls, their order, and how each was settled.</text>
+<text class="h" x="20" y="322" xml:space="preserve">5 of 5</text>
+<text class="h" x="84" y="322" xml:space="preserve">shown</text>
+</svg></div><figcaption>Where this page ends: what the spec promised and what the monitor recorded are the same five lines.</figcaption></figure>
+<p>You need a project in which <code>cargo velocity check</code> passes. To follow along with the same files, make one as <a href="install.html">Install</a> shows, with the name <code class=nb>orders</code>.</p>
+</header>
+<div class="cols">
+<nav aria-label="Guide"><label>Search<input type="search" placeholder="type / to search" autocomplete="off"></label><div class="found" hidden></div><div class="tree"><h3>Start</h3><ol><li><a href="index.html">Velocity user guide</a></li><li><a href="install.html">Install and create a project</a></li><li><a href="first-program.html">Your first program</a></li><li><a href="change-and-accept.html">Change it, and accept what it does</a></li><li><a href="with-an-agent.html">Work with an agent</a></li><li><a href="walkthrough.html">Walk through a real app</a></li></ol><h3>Ideas</h3><ol><li><a href="monitor.html">The monitor</a></li><li><a href="pieces.html">Pieces</a></li><li><a href="policies.html">Policies</a></li><li><a href="traces.html">Traces</a></li><li><a href="checking.html">Checking</a></li><li><a href="state.html">State contracts</a></li><li><a href="rules-between-components.html">Rules between components</a></li><li><a href="store.html">The store</a></li><li><a href="modules.html">Module boundaries</a></li><li><a href="specs.html">Specs</a></li></ol><h3>How to</h3><ol><li><a href="use-a-crate.html">Use a crate</a></li><li><a href="test-it.html">Test it</a></li><li><a href="keep-state.html">Keep state in a component</a></li><li><a href="stream-and-cancel.html">Stream and cancel</a></li><li><a href="investigate.html">Investigate</a></li><li><a href="review-and-approve.html">Review and approve</a></li><li><a href="recover.html">Recover</a></li><li><a href="go-to-production.html">Go to production</a></li><li><a href="write-a-spec.html" aria-current=page>Write a spec</a><ol><li><a href="#1-write-what-should-happen">1. Write what should happen</a></li><li><a href="#2-add-an-example">2. Add an example</a></li><li><a href="#3-write-the-code">3. Write the code</a></li><li><a href="#4-compare">4. Compare</a></li><li><a href="#5-make-the-rule-permanent">5. Make the rule permanent</a></li><li><a href="#6-see-it-catch-a-change">6. See it catch a change</a></li><li><a href="#what-goes-wrong">What goes wrong</a></li><li><a href="#let-an-agent-do-the-writing">Let an agent do the writing</a></li></ol></li><li><a href="release.html">Release</a></li></ol><h3>Look up</h3><ol><li><a href="commands.html">Commands</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="policy-files.html">Policy files</a></li><li><a href="attributes.html">Attributes</a></li><li><a href="check-report.html">Check report</a></li><li><a href="refusals.html">Refusals</a></li><li><a href="glossary.html">Glossary</a></li></ol></div></nav>
+<main>
+<section id="1-write-what-should-happen">
+<h2>1. Write what should happen</h2>
+<p>Make the directory <code class=nb>velocity/specs</code> and in it <code class=nb>Order.yaml</code>. The file's name is the component's name:</p>
+<div class="code"><div class="bar"><span>yaml</span><button type="button">Copy</button></div><pre tabindex=0><code>name: Order
+intent: An order that ships once, after it is paid.
+ports: [orders.desk]
+states: {initial: Open, others: [Paid], terminal: [Shipped]}
+transitions:
+  order.pay.v1: {from: [Open], to: Paid, does: Refuses an amount of 0.}
+  order.ship.v1: {from: [Open, Paid], to: Shipped, approval: clerk}
+always:
+  - {kind: requires, transition: order.ship.v1, prerequisite: order.pay.v1}</code></pre></div>
+<p>Ask whether it holds together. There is no <code class=nb>Order</code> in the program yet, and none is needed:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity spec --design</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">problem: Order: "order.ship.v1 needs order.pay.v1 before it" does not hold: Open <span class="nb">--o</span>rder.ship.v1--&gt; Shipped
+</span><span class="w">problems. change the spec; nothing was compared with the app</span></code></pre></div>
+<p>The rule at the bottom is right and the line above it is not: shipping may start in <code class=nb>Open</code>, where nothing was paid. Change it to <code>from: [Paid]</code> and ask again:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">Order
+</span><span class="w" style="--n:2">  Open  (first)
+</span><span class="w" style="--n:4">    <span class="nb">--o</span>rder.pay.v1--&gt; Paid
+</span><span class="w" style="--n:2">  Paid
+</span><span class="w" style="--n:4">    <span class="nb">--o</span>rder.ship.v1--&gt; Shipped
+</span><span class="w" style="--n:2">  Shipped  (end)
+</span><span class="w">
+</span><span class="w">holds: Order: order.ship.v1 needs order.pay.v1 before it
+</span><span class="w">sound. the spec holds together. Without <span class="nb">--d</span>esign it is compared with the app</span></code></pre></div>
+<p>Read the drawing of it as you would read it to somebody else. Is there a way back that you forgot, such as a refund? Now is when that costs one line.</p>
+</section>
+<section id="2-add-an-example">
+<h2>2. Add an example</h2>
+<p>A rule says what must never happen. An example tells one story from start to end. Add this to the file:</p>
+<div class="code"><div class="bar"><span>yaml</span><button type="button">Copy</button></div><pre tabindex=0><code>examples:
+  - name: an order ships once, after it is paid
+    steps:
+      - order.ship.v1: denied
+      - order.pay.v1: rejected
+      - order.pay.v1: applied
+      - order.ship.v1: applied
+      - order.ship.v1: denied</code></pre></div>
+<p>Each step is a call and its end. <code class=nb>denied</code>: the monitor does not let it run. <code class=nb>rejected</code>: it runs and its own code says no, here to an amount of 0. Write down at least one thing that must be refused.</p>
+<p>Examples are checked against the spec as well. Had the last line said <code class=nb>applied</code>:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">problem: Order: example "an order ships once, after it is paid": step 5: order.ship.v1 would be denied, not applied, because Order is Shipped</span></code></pre></div>
+<p>With <code class=nb>--design</code> at <code class=nb>sound</code>, this is the file to show to whoever decides. Nothing else exists yet.</p>
+</section>
+<section id="3-write-the-code">
+<h2>3. Write the code</h2>
+<p>Ask for the files, as for <a href="first-program.html">any component</a>:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity add component Order --port=orders.desk --transition=order.ship.v1 \
+  --capability=order.ship --approval=clerk
+cargo velocity add transition order.pay.v1 --port=orders.desk --capability=order.pay</code></pre></div>
+<p>Replace all of <code class=nb>src/order.rs</code>. The attributes say what the spec says, and the test makes the calls of the example, in its order, from a new monitor:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code><span class="c">//! `Order`: an order that ships once, after it is paid.</span>
+<span class="c">// Nothing outside this file's tests uses the component yet.</span>
+#![allow(dead_code)]
+
+use velocity::{binding, component, state};
+
+pub const PORT: &amp;str = <span class="s">"orders.desk"</span>;
+pub const PAY: &amp;str = <span class="s">"order.pay.v1"</span>;
+pub const SHIP: &amp;str = <span class="s">"order.ship.v1"</span>;
+
+pub trait Desk {
+    fn write(&amp;self, line: &amp;str) -&gt; Result&lt;String, String&gt;;
+}
+
+#[binding(port = PORT, mode = <span class="s">"fake"</span>)]
+pub struct FakeDesk;
+
+#[binding]
+impl Desk for FakeDesk {
+    fn write(&amp;self, line: &amp;str) -&gt; Result&lt;String, String&gt; {
+        Ok(format!(<span class="s">"wrote {line}"</span>))
+    }
+}
+
+#[state(initial = Open, terminal = [Shipped])]
+pub enum Phase {
+    Open,
+    Paid,
+    Shipped,
+}
+
+#[component(id = <span class="s">"Order"</span>)]
+pub struct Order&lt;D&gt; {
+    #[port(PORT)]
+    pub desk: D,
+}
+
+#[component(state = Phase)]
+impl&lt;D: Desk&gt; Order&lt;D&gt; {
+    #[transition(id = PAY, port = PORT, from = [Open], to = Paid)]
+    pub fn pay(&amp;self, amount: u32) -&gt; Result&lt;String, String&gt; {
+        if amount == 0 {
+            return Err(<span class="s">"nothing was paid"</span>.into());
+        }
+        self.desk.write(&amp;format!(<span class="s">"paid {amount}"</span>))
+    }
+
+    #[transition(id = SHIP, port = PORT, from = [Paid], to = Shipped)]
+    pub fn ship(&amp;self) -&gt; Result&lt;String, String&gt; {
+        self.desk.write(<span class="s">"shipped"</span>)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use velocity::{LocalTransitionMonitor, Session};
+
+    #[velocity::test]
+    fn an_order_ships_once_after_it_is_paid(
+        monitor: &amp;mut LocalTransitionMonitor,
+        session: &amp;mut Session,
+    ) {
+        let order = Order { desk: FakeDesk };
+        let call = session.invocation(monitor, <span class="s">"early"</span>).approved_by(<span class="s">"clerk"</span>);
+        assert!(order.ship(monitor, &amp;call).is_err());
+        for (amount, paid) in [(0, false), (9, true)] {
+            let call = session.invocation(monitor, &amp;format!(<span class="s">"pay {amount}"</span>));
+            assert_eq!(order.pay(monitor, &amp;call, amount).is_ok(), paid);
+        }
+        for (name, shipped) in [(<span class="s">"ship"</span>, true), (<span class="s">"again"</span>, false)] {
+            let call = session.invocation(monitor, name).approved_by(<span class="s">"clerk"</span>);
+            assert_eq!(order.ship(monitor, &amp;call).is_ok(), shipped);
+        }
+    }
+}</code></pre></div>
+<p>Add it to the program. In <code class=nb>src/main.rs</code>, beside the other <code class=nb>mod</code> line:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>mod order;</code></pre></div>
+<p>In <code>src/composition.rs</code>, at the end of the chain in <code class=nb>composition()</code>:</p>
+<div class="code"><div class="bar"><span>rust</span><button type="button">Copy</button></div><pre tabindex=0><code>        .with::&lt;crate::order::Order&lt;crate::order::FakeDesk&gt;&gt;()</code></pre></div>
+</section>
+<section id="4-compare">
+<h2>4. Compare</h2>
+<p>The check comes first, because the comparison reads what it records:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo fmt
+cargo velocity check
+cargo velocity spec</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">...
+</span><span class="w">holds: Order: order.ship.v1 needs order.pay.v1 before it
+</span><span class="w">holds: Order: example "an order ships once, after it is paid"
+</span><span class="w">note: Order: no [[invariants]] entry says {"invalidated_by":[],"kind":"requires","prerequisite":"order.pay.v1","transition":"order.ship.v1"}, so `check` does not hold the app to it
+</span><span class="w">shown: Order: example "an order ships once, after it is paid" by orders/monitor.order.tests.an_order_ships_once_after_it_is_paid
+</span><span class="w">no spec: Greeter
+</span><span class="w">matches. the app has what the specs state. `intent` and `does` are compared with nothing</span></code></pre></div>
+<p><code>no spec: Greeter</code> is information and not a fault: the component every new project has needs none.</p>
+</section>
+<section id="5-make-the-rule-permanent">
+<h2>5. Make the rule permanent</h2>
+<p>The <code class=nb>note</code> is worth acting on. The comparison runs when you ask for it, and <code class=nb>check</code> runs all the time. At the end of <code class=nb>Velocity.toml</code>:</p>
+<div class="code"><div class="bar"><span>toml</span><button type="button">Copy</button></div><pre tabindex=0><code><span class="c"># Nothing ships unpaid.</span>
+[[invariants]]
+id = <span class="s">"paid_before_shipped"</span>
+component = <span class="s">"Order"</span>
+assertion = { kind = <span class="s">"requires"</span>, transition = <span class="s">"order.ship.v1"</span>, prerequisite = <span class="s">"order.pay.v1"</span> }</code></pre></div>
+<p>The note is gone from the next <code>cargo velocity spec</code>, and from now on <code class=nb>check</code> fails on a contract that breaks the rule, whoever changes it and whether or not they read the spec.</p>
+</section>
+<section id="6-see-it-catch-a-change">
+<h2>6. See it catch a change</h2>
+<p>Change two things, as somebody in a hurry might: <code>from = [Open, Paid]</code> on <code class=nb>ship</code> in <code class=nb>src/order.rs</code>, and <code class=nb>manager</code> in place of <code class=nb>clerk</code> in <code>velocity/policies/order.ship.yaml</code>.</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity spec</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">...
+</span><span class="w">differs: Order: order.ship.v1 from: the spec has Paid, the app has Open, Paid
+</span><span class="w">differs: Order: order.ship.v1 approval: the spec has clerk, the app has manager
+</span><span class="w">...
+</span><span class="w">differs. change the app to match the spec, or the spec if it is what is wrong</span></code></pre></div>
+<p>It does not say which of the two is wrong, and it cannot know. Decide that, then change one of them. Put both back here.</p>
+</section>
+<section id="what-goes-wrong">
+<h2>What goes wrong</h2>
+<table><thead><tr><th scope="col">You see</th><th scope="col">Because</th><th scope="col">Do</th></tr></thead><tbody><tr><td data-l="You see"><code>differs: Order: it is not in the composition yet</code></td><td data-l="Because">there is a spec and no component</td><td data-l="Do">write it, and add its line in <code>src/composition.rs</code></td></tr><tr><td data-l="You see"><code>not shown</code>, and a test makes those calls</td><td data-l="Because">the last check ran before the test was there, or the test makes another call first</td><td data-l="Do">run <code class=nb>check</code>; start the test from a new monitor with the example's first step</td></tr><tr><td data-l="You see"><code>not shown</code> after you changed a test</td><td data-l="Because">its trace no longer begins with the example</td><td data-l="Do">give the example a test of its own</td></tr><tr><td data-l="You see"><code>would be denied, not applied</code></td><td data-l="Because">the spec's own states do not allow the step</td><td data-l="Do">the message names the state. Change the step or the states</td></tr><tr><td data-l="You see"><code class=nb>shown</code> although you just broke the code</td><td data-l="Because">the traces are from before the change</td><td data-l="Do">run <code class=nb>check</code>, then <code class=nb>spec</code></td></tr></tbody></table>
+</section>
+<section id="let-an-agent-do-the-writing">
+<h2>Let an agent do the writing</h2>
+<p>Give it the spec and these two commands: <code>cargo velocity check <span class="nb">--j</span>son</code> and <code>cargo velocity spec <span class="nb">--j</span>son</code>. Both exit with 0 only when there is nothing left to do, and both say in <code class=nb>next</code> what that is. Ask it not to change the spec to end a difference.</p>
+<p class=more><em>More: <a href="specs.html">Specs</a>, for what each part is compared with. <a href="commands.html#spec"><code class=nb>spec</code></a>, for every option.</em></p>
+</section>
+<div class="turn"><a rel="prev" href="go-to-production.html"><small>Before</small>Go to production</a><a rel="next" href="release.html"><small>Next</small>Release</a></div>
+</main>
+</div>
+</div>
+<div class="glass"></div>
+<footer><span id="at">Write a spec</span><span id="pc"></span><a href="#top">Top</a></footer>
+<script src="search.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

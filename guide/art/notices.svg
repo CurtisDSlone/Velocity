@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-label="Two commands lead to the monitor with its policy, then to the Notifier component, and out to a fake board or the real file board.txt">
+<style data-kit>
+svg{--bg:#04110a;--lift:#0a2115;--ink:#8be8ab;--hot:#d4ffe0;--dim:#58a877;--line:#235a3a;--glow:#3dff8855;--bad:#ff9a7a;background:var(--bg)}
+/* The drawing kit: the classes every SVG in a guide's art/ may use. */
+.art text,svg text{font-family:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:15px;fill:var(--ink)}
+svg .h{fill:var(--hot);font-weight:700}
+svg .big{font-size:20px}
+svg .d{fill:var(--dim)}
+svg .s{font-size:13px}
+svg .x{fill:var(--bad)}
+svg .m{text-anchor:middle}
+svg .e{text-anchor:end}
+svg .inv{fill:var(--bg);font-weight:700}
+svg .box{fill:var(--lift);stroke:var(--line);stroke-width:1.5}
+svg .hot{stroke:var(--ink);stroke-width:2;filter:drop-shadow(0 0 5px var(--glow))}
+svg .bad{stroke:var(--bad)}
+svg .fill{fill:var(--ink);stroke:none}
+svg .fillbad{fill:var(--bad);stroke:none}
+svg .dash{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:6 6}
+svg .l{fill:none;stroke:var(--dim);stroke-width:2}
+svg .lh{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg .lx{fill:none;stroke:var(--bad);stroke-width:2}
+svg .tip{fill:var(--dim)}
+svg .tiph{fill:var(--ink)}
+svg .tipx{fill:var(--bad)}
+svg .dot{fill:var(--hot);filter:drop-shadow(0 0 6px var(--ink))}
+svg .flow{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 10;stroke-linecap:round;animation:flow 1.2s linear infinite}
+svg .blink{animation:blink 1.6s steps(1) infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){svg .flow,svg .blink{animation:none}}
+</style>
+<text class="d s" x="20" y="92">a dry run</text><text class="d s" x="20" y="242">a real run</text>
+<path class="l" d="M276 122H296V185H322"/><path class="lh" d="M276 272H296V205H322"/><path class="tiph" d="M322 188l12 7-12 7z"/>
+<path class="lh" d="M498 195H530"/><path class="tiph" d="M530 188l12 7-12 7z"/>
+<path class="l" d="M696 185H714V75H734"/><path class="tip" d="M734 68l12 7-12 7z"/>
+<path class="lh" d="M696 205H714V215H734"/><path class="tiph" d="M734 208l12 7-12 7z"/>
+<path class="lh" d="M845 252V296"/><path class="tiph" d="M838 296l7 12 7-12z"/>
+<path class="dash" d="M416 84V126M416 262V302"/>
+<circle class="dot" r="6"><animateMotion dur="5s" repeatCount="indefinite" path="M276 272H296V205H322V195H714V215H845V296" keyPoints="0;1;1" keyTimes="0;.8;1" calcMode="linear"/></circle>
+<circle class="tiph" r="4"><animateMotion dur="5s" begin="-2.5s" repeatCount="indefinite" path="M276 122H296V185H714V75H746" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="linear"/></circle>
+<rect class="box" x="20" y="100" width="256" height="44"/><text class="s" x="32" y="127">--dry-run "Lunch is at noon"</text>
+<rect class="box" x="20" y="250" width="256" height="44"/><text class="s" x="32" y="277">"Lunch is at noon" "Bring..."</text>
+<rect class="box" x="328" y="18" width="176" height="66"/><text class="s h m" x="416" y="42">notice.post.yaml</text><text class="s m" x="416" y="66">editor, limit: 2</text>
+<rect class="box hot" x="334" y="126" width="164" height="136"/><text class="h m big" x="416" y="168">MONITOR</text><text class="s m" x="416" y="198">an editor?</text><text class="s m" x="416" y="220">under the limit?</text><text class="s m" x="416" y="242">this binding?</text>
+<rect class="box" x="542" y="135" width="154" height="120"/><text class="h m" x="619" y="164">Notifier</text><text class="d s m" x="619" y="186">notice_post</text><text class="s m" x="619" y="216">is it one line</text><text class="s m" x="619" y="234">of text?</text>
+<rect class="box" x="746" y="42" width="198" height="66"/><text class="h m" x="845" y="70">FakeNotices</text><text class="d s m" x="845" y="92">touches nothing</text>
+<rect class="box" x="746" y="182" width="198" height="70"/><text class="h m" x="845" y="210">FileNotices</text><text class="d s m" x="845" y="233">std::fs, and only here</text>
+<path class="box hot" d="M746 308H924L944 328V418H746Z"/><text class="s d" x="760" y="332">board.txt</text><text x="760" y="362">Lunch is at noon</text><text x="760" y="388">Bring a chair</text>
+<text class="s d" x="430" y="294">what the monitor wrote down</text>
+<rect class="box" x="334" y="306" width="362" height="112"/>
+<text class="s" x="348" y="334">"Lunch is at noon"</text><text class="s" x="514" y="334">-> applied</text><text class="s" x="348" y="362">"Bring a chair"</text><text class="s" x="514" y="362">-> applied</text><text class="s x" x="348" y="390">"And a hat"</text><text class="s x" x="514" y="390">-> denied: Budget</text>
+<text class="s d" x="20" y="334">Same rules, same code, same</text><text class="s d" x="20" y="354">record. The composition picks</text><text class="s d" x="20" y="374">the binding at the end.</text>
+</svg>

@@ -1,0 +1,13 @@
+[composition]
+package = "velocity-file-workflow"
+
+[[tests]]
+id = "drivers"
+transition = "item.save.v1"
+binding = "Item.destination"
+package = "velocity-file-workflow"
+
+[[invariants]]
+id = "validation_before_save"
+component = "Item"
+assertion = { kind = "requires", transition = "item.save.v1", prerequisite = "item.validate.v1", invalidated_by = ["item.read.v1"] }

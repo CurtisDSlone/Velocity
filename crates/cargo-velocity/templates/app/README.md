@@ -17,8 +17,11 @@ cargo velocity check            # the feedback loop: run what changed, compare b
 | `velocity/policies/` | one YAML file per policy; every file here is loaded |
 | `Velocity.toml` | how `cargo velocity` reads the composition, which tests it runs, and other commands that must pass |
 | `clippy.toml` | the calls this application's code may not make outside a binding |
+| `deny.toml` | the licences `cargo velocity secure` accepts in what this project depends on. Yours to change |
+velocity:if alone
 | `AGENTS.md`, `CLAUDE.md` | what a coding agent reads first: where to look for what |
 | `.claude/skills/velocity/` | the agent skill those point at: an entry file, references, example programs |
+velocity:end alone
 
 Add a capability with `cargo velocity add component <Name> --port=… --transition=… --capability=…`.
 It creates the files and prints the two lines to add by hand.

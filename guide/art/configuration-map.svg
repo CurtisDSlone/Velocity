@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 676" role="img" aria-label="The tables of Velocity.toml on the left, each with a wire to what reads it: the check, the security gate, or the desk of a person who must accept the change.">
+<style data-kit>
+svg{--bg:#04110a;--lift:#0a2115;--ink:#8be8ab;--hot:#d4ffe0;--dim:#58a877;--line:#235a3a;--glow:#3dff8855;--bad:#ff9a7a;background:var(--bg)}
+/* The drawing kit: the classes every SVG in a guide's art/ may use. */
+.art text,svg text{font-family:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:15px;fill:var(--ink)}
+svg .h{fill:var(--hot);font-weight:700}
+svg .big{font-size:20px}
+svg .d{fill:var(--dim)}
+svg .s{font-size:13px}
+svg .x{fill:var(--bad)}
+svg .m{text-anchor:middle}
+svg .e{text-anchor:end}
+svg .inv{fill:var(--bg);font-weight:700}
+svg .box{fill:var(--lift);stroke:var(--line);stroke-width:1.5}
+svg .hot{stroke:var(--ink);stroke-width:2;filter:drop-shadow(0 0 5px var(--glow))}
+svg .bad{stroke:var(--bad)}
+svg .fill{fill:var(--ink);stroke:none}
+svg .fillbad{fill:var(--bad);stroke:none}
+svg .dash{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:6 6}
+svg .l{fill:none;stroke:var(--dim);stroke-width:2}
+svg .lh{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg .lx{fill:none;stroke:var(--bad);stroke-width:2}
+svg .tip{fill:var(--dim)}
+svg .tiph{fill:var(--ink)}
+svg .tipx{fill:var(--bad)}
+svg .dot{fill:var(--hot);filter:drop-shadow(0 0 6px var(--ink))}
+svg .flow{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 10;stroke-linecap:round;animation:flow 1.2s linear infinite}
+svg .blink{animation:blink 1.6s steps(1) infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){svg .flow,svg .blink{animation:none}}
+</style>
+<rect class="box" x="30" y="30" width="330" height="610"/>
+<rect class="box" x="30" y="30" width="330" height="34"/>
+<text class="h" x="48" y="53" xml:space="preserve">Velocity.toml</text>
+<text x="48" y="96" xml:space="preserve">[composition]</text>
+<text class="s d" x="48" y="114" xml:space="preserve">what is the program?</text>
+<text x="48" y="146" xml:space="preserve">[[tests]]</text>
+<text class="s d" x="48" y="164" xml:space="preserve">what shows that it works?</text>
+<text x="48" y="196" xml:space="preserve">[[fixtures]]</text>
+<text class="s d" x="48" y="214" xml:space="preserve">what do tests stand on?</text>
+<text x="48" y="246" xml:space="preserve">[[policies]]</text>
+<text class="s d" x="48" y="264" xml:space="preserve">a policy kept elsewhere</text>
+<text x="48" y="296" xml:space="preserve">[build]</text>
+<text class="s d" x="48" y="314" xml:space="preserve">how is it built?</text>
+<text x="48" y="346" xml:space="preserve">[[checks]]</text>
+<text class="s d" x="48" y="364" xml:space="preserve">which other commands?</text>
+<text x="48" y="396" xml:space="preserve">[[invariants]]</text>
+<text class="s d" x="48" y="414" xml:space="preserve">what must never happen?</text>
+<text x="48" y="446" xml:space="preserve">[[modules]]</text>
+<text class="s d" x="48" y="464" xml:space="preserve">who may use whom?</text>
+<text class="x" x="48" y="496" xml:space="preserve">[[outside]]</text>
+<text class="s d" x="48" y="514" xml:space="preserve">what may skip the ports?</text>
+<text class="x" x="48" y="546" xml:space="preserve">[approval]</text>
+<text class="s d" x="48" y="564" xml:space="preserve">who sets a baseline?</text>
+<text class="x" x="48" y="596" xml:space="preserve">[secure]</text>
+<text class="s d" x="48" y="614" xml:space="preserve">what stops a release?</text>
+<rect class="box" x="560" y="70" width="370" height="372"/>
+<text class="h" x="580" y="98" xml:space="preserve">cargo velocity check</text>
+<rect class="box" x="580" y="116" width="330" height="46"/>
+<text x="592" y="135" xml:space="preserve">describe</text>
+<text class="s d" x="592" y="153" xml:space="preserve">build the tests, ask for the parts</text>
+<rect class="box" x="580" y="182" width="330" height="46"/>
+<text x="592" y="201" xml:space="preserve">run</text>
+<text class="s d" x="592" y="219" xml:space="preserve">or reuse a pass whose key is equal</text>
+<rect class="box" x="580" y="248" width="330" height="46"/>
+<text x="592" y="267" xml:space="preserve">commands</text>
+<text class="s d" x="592" y="285" xml:space="preserve">beside the tests, in the background</text>
+<rect class="box" x="580" y="314" width="330" height="46"/>
+<text x="592" y="333" xml:space="preserve">explore</text>
+<text class="s d" x="592" y="351" xml:space="preserve">every path through the states</text>
+<rect class="box" x="580" y="380" width="330" height="46"/>
+<text x="592" y="399" xml:space="preserve">scan</text>
+<text class="s d" x="592" y="417" xml:space="preserve">the source, for uses and effects</text>
+<rect class="box bad" x="560" y="478" width="176" height="146"/>
+<text class="x" x="576" y="506" xml:space="preserve">a person's desk</text>
+<text class="s" x="576" y="530" xml:space="preserve">bootstrap</text>
+<text class="s" x="576" y="547" xml:space="preserve">approvals --auto</text>
+<text class="s d" x="576" y="581" xml:space="preserve">a change here waits</text>
+<text class="s d" x="576" y="598" xml:space="preserve">for a person to</text>
+<text class="s d" x="576" y="615" xml:space="preserve">accept it</text>
+<rect class="box" x="754" y="478" width="176" height="146"/>
+<text class="h" x="770" y="506" xml:space="preserve">secure</text>
+<text class="s d" x="770" y="530" xml:space="preserve">the gate before a</text>
+<text class="s d" x="770" y="547" xml:space="preserve">push or a release:</text>
+<text class="s d" x="770" y="564" xml:space="preserve">cargo velocity</text>
+<text class="s d" x="770" y="581" xml:space="preserve">secure</text>
+<path class="l" d="M360 94H500V139H576"/>
+<path class="tip" d="M568 132l13 7-13 7z"/>
+<path class="l" d="M360 144H460V294H360M360 194H460M360 244H460"/>
+<path class="l" d="M460 205H576"/>
+<path class="tip" d="M568 198l13 7-13 7z"/>
+<path class="l" d="M360 344H480V271H576"/>
+<path class="tip" d="M568 264l13 7-13 7z"/>
+<path class="l" d="M360 394H500V337H576"/>
+<path class="tip" d="M568 330l13 7-13 7z"/>
+<path class="l" d="M360 444H520V397H576"/>
+<path class="tip" d="M568 390l13 7-13 7z"/>
+<path class="lx" d="M540 494V414H576"/>
+<path class="tipx" d="M568 407l13 7-13 7z"/>
+<path class="lx" d="M360 494H556"/>
+<path class="tipx" d="M548 487l13 7-13 7z"/>
+<path class="lx" d="M360 544H556"/>
+<path class="tipx" d="M548 537l13 7-13 7z"/>
+<path class="lx" d="M360 594H556"/>
+<path class="tipx" d="M548 587l13 7-13 7z"/>
+<path class="lx" d="M540 594V640H842V634"/>
+<path class="tipx" d="M835 637l7-13 7 13z"/>
+</svg>

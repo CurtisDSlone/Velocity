@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" role="img" aria-label="A replay binding as a tape under a reading head. Each call is held against the next entry on the tape. The same call gets the recorded answer and the tape moves on. Any other call is refused as diverged.">
+<style data-kit>
+svg{--bg:#04110a;--lift:#0a2115;--ink:#8be8ab;--hot:#d4ffe0;--dim:#58a877;--line:#235a3a;--glow:#3dff8855;--bad:#ff9a7a;background:var(--bg)}
+/* The drawing kit: the classes every SVG in a guide's art/ may use. */
+.art text,svg text{font-family:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:15px;fill:var(--ink)}
+svg .h{fill:var(--hot);font-weight:700}
+svg .big{font-size:20px}
+svg .d{fill:var(--dim)}
+svg .s{font-size:13px}
+svg .x{fill:var(--bad)}
+svg .m{text-anchor:middle}
+svg .e{text-anchor:end}
+svg .inv{fill:var(--bg);font-weight:700}
+svg .box{fill:var(--lift);stroke:var(--line);stroke-width:1.5}
+svg .hot{stroke:var(--ink);stroke-width:2;filter:drop-shadow(0 0 5px var(--glow))}
+svg .bad{stroke:var(--bad)}
+svg .fill{fill:var(--ink);stroke:none}
+svg .fillbad{fill:var(--bad);stroke:none}
+svg .dash{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:6 6}
+svg .l{fill:none;stroke:var(--dim);stroke-width:2}
+svg .lh{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg .lx{fill:none;stroke:var(--bad);stroke-width:2}
+svg .tip{fill:var(--dim)}
+svg .tiph{fill:var(--ink)}
+svg .tipx{fill:var(--bad)}
+svg .dot{fill:var(--hot);filter:drop-shadow(0 0 6px var(--ink))}
+svg .flow{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 10;stroke-linecap:round;animation:flow 1.2s linear infinite}
+svg .blink{animation:blink 1.6s steps(1) infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){svg .flow,svg .blink{animation:none}}
+</style>
+<style>
+#tap-strip{animation:tap-run 8s ease-in-out infinite}
+@keyframes tap-run{0%,40%{transform:translateX(0)}50%,92%{transform:translateX(-290px)}100%{transform:translateX(0)}}
+#tap-wa,#tap-wb{animation:tap-turn 8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tap-turn{0%,40%{transform:rotate(0)}50%,92%{transform:rotate(-240deg)}100%{transform:rotate(0)}}
+@media(prefers-reduced-motion:reduce){#tap-strip,#tap-wa,#tap-wb{animation:none}}
+</style>
+<clipPath id="tap-window"><rect x="124" y="20" width="712" height="250"/></clipPath>
+<text class="d s" x="16" y="58">your code</text><text class="d s" x="16" y="76">calls</text>
+<g clip-path="url(#tap-window)"><g id="tap-strip">
+<path class="l" d="M124 118H1200M124 212H1200"/>
+<text x="150" y="58">post("Lunch is at noon")</text><text x="440" y="58">post("Bring two chairs")</text>
+<path class="lh" d="M275 70V112"/><path class="tiph" d="M268 110h14l-7 12z"/><path class="lx" d="M565 70V112"/><path class="tipx" d="M558 110h14l-7 12z"/>
+<rect class="box" x="150" y="128" width="250" height="74"/><text class="d s" x="164" y="150">.on_post(</text><text class="s" x="164" y="169">"Lunch is at noon",</text><text class="s h" x="164" y="189">Ok(7))</text>
+<rect class="box" x="440" y="128" width="250" height="74"/><text class="d s" x="454" y="150">.on_post(</text><text class="s" x="454" y="169">"Bring a chair",</text><text class="s x" x="454" y="189">Err("the board is full"))</text>
+<rect class="dash" x="730" y="128" width="250" height="74"/><text class="d s" x="744" y="169">nothing more was recorded</text>
+<text class="s" x="150" y="244">the same: answered with 7</text><text class="s x" x="440" y="244">not the same: refused</text>
+</g></g>
+<path class="lh" d="M138 142V120H160M390 120H412V142M138 188V210H160M390 210H412V188"/>
+<g id="tap-wa"><circle class="box" cx="70" cy="165" r="48"/><circle class="l" cx="70" cy="165" r="16"/><path class="l" d="M70 149v-22M84 173l19 11M56 173l-19 11"/></g>
+<g id="tap-wb"><circle class="box" cx="890" cy="165" r="48"/><circle class="l" cx="890" cy="165" r="16"/><path class="l" d="M890 149v-22M904 173l19 11M876 173l-19 11"/></g>
+<text class="h" x="30" y="302">the record</text>
+<text class="s" x="30" y="328">#1 notice.post.v1 ... [ReplayNotices Replay] ... -> applied</text>
+<text class="s" x="30" y="350">#2 notice.post.v1 ... [ReplayNotices Replay] ... -> rejected:</text>
+<text class="s x" x="30" y="370">replay diverged: recorded post {"text":"Bring a chair"}, but post {"text":"Bring two chairs"} was asked</text>
+</svg>

@@ -2,8 +2,9 @@
 //!
 //! Every move of a ref is kept by the store. Anyone may read it. Moving a ref back is a
 //! person's decision, like approving a trace, and the monitor's own chain is never moved back.
+// file-kw: log diff rollback undo revert previous version
 
-use crate::{ACCEPTED_REF, CURRENT_REF, diff_json, trace_text};
+use crate::{ACCEPTED_REF, CURRENT_REF, needs, trace_text};
 use serde_json::Value;
 use velocity_store::{ObjectId, ObjectKind, Store};
 
@@ -154,8 +155,30 @@ fn summary(store: &Store, id: &ObjectId) -> String {
             },
             value["traces"].as_object().map_or(0, |traces| traces.len())
         ),
+        ObjectKind::TraceApproval if value["auto"].is_boolean() => format!(
+            "automatic approval turned {} by {}",
+            if value["auto"] == true { "on" } else { "off" },
+            value["by"].as_str().unwrap_or("?")
+        ),
+        ObjectKind::TraceApproval if value["retired"] == true => format!(
+            "baseline retired by {}",
+            value["approver"].as_str().unwrap_or("?")
+        ),
+        ObjectKind::TraceApproval if value["automatic"] == true => format!(
+            "approved automatically from check {}",
+            value["check"].as_str().unwrap_or("?")
+        ),
         ObjectKind::TraceApproval => {
             format!("approved by {}", value["approver"].as_str().unwrap_or("?"))
+        }
+        ObjectKind::Manifest if value["kind"] == "outside" => {
+            format!("outside declarations: {} places", count("outside"))
+        }
+        ObjectKind::Manifest if value["kind"] == "effect_free" => {
+            format!("crates free of effects: {}", count("effect_free"))
+        }
+        ObjectKind::Manifest if value["kind"] == "rules" => {
+            format!("accepted rules: {}", count("rules"))
         }
         other => format!("{other:?}"),
     }
@@ -186,7 +209,7 @@ fn timestamp(seconds: u64) -> String {
     )
 }
 
-fn when(at: Option<u64>) -> String {
+pub(crate) fn when(at: Option<u64>) -> String {
     at.map_or_else(|| "before history was kept".into(), timestamp)
 }
 
@@ -236,7 +259,7 @@ pub fn diff(store: &Store, from: &str, to: &str) -> Result<Vec<String>, String> 
             "{from} is a {old_kind:?} and {to} is a {new_kind:?}; there is nothing to compare"
         ));
     }
-    Ok(diff_json("", &old, &new))
+    Ok(needs::difference(&old, &new))
 }
 
 /// Points `name` back at a value it held before: one move back, `~n`, or that value's id. The
@@ -531,7 +554,7 @@ mod tests {
         let gone = crate::rules_loosened(&config, store);
         assert_eq!(gone.len(), 1);
         assert!(
-            gone[0].ends_with("clippy.toml: \"std::fs::write\","),
+            gone[0].ends_with("clippy.toml: disallowed-methods std::fs::write"),
             "{gone:?}"
         );
         assert!(crate::rules_loosened(&config, store).is_empty());

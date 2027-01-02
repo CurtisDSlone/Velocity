@@ -1,0 +1,11 @@
+version: v1
+policies:
+  - id: release.preflight
+    transition: release.preflight.v1
+    capabilities: [web.get]
+    requires:
+      approvals: []
+    budgets:
+      requests:
+        limit: 1
+        window: run

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Install and create a project - Velocity user guide</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="guide.css">
+<script>try{const t=localStorage.getItem('guide-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<div class="themes" role="radiogroup" aria-label="Theme" hidden><input type="radio" name="theme" value="amber" aria-label="amber" data-name="amber" style="--is:#ffa62b"><input type="radio" name="theme" value="green" aria-label="green" data-name="green" style="--is:#3ddc7f" checked><input type="radio" name="theme" value="ice" aria-label="ice" data-name="ice" style="--is:#3dc8ff"><input type="radio" name="theme" value="plasma" aria-label="plasma" data-name="plasma" style="--is:#ff5a2a"><input type="radio" name="theme" value="mono" aria-label="mono" data-name="mono" style="--is:#d3d7de"><input type="radio" name="theme" value="dracula" aria-label="dracula" data-name="dracula" style="--is:#ff79c6"><input type="radio" name="theme" value="nord" aria-label="nord" data-name="nord" style="--is:#88c0d0"><input type="radio" name="theme" value="gruvbox" aria-label="gruvbox" data-name="gruvbox" style="--is:#fabd2f"><input type="radio" name="theme" value="tokyo-night" aria-label="tokyo-night" data-name="tokyo-night" style="--is:#7aa2f7"><input type="radio" name="theme" value="catppuccin" aria-label="catppuccin" data-name="catppuccin" style="--is:#cba6f7"><input type="radio" name="theme" value="paper" aria-label="paper" data-name="paper" style="--is:#f7f4ea"><input type="radio" name="theme" value="solarized-light" aria-label="solarized-light" data-name="solarized-light" style="--is:#eee8d5"></div>
+<div class="wrap">
+<header id="top">
+<a class="home" href="index.html" aria-label="Velocity user guide"><svg viewBox="0 0 740 120" shape-rendering="crispEdges" aria-hidden="true"><path style="fill:color-mix(in srgb,var(--line) 25%,var(--bg))" d="M10 0h20v10h-20zM60 10h10v10h-10zM20 20h20v10h-20zM40 40h10v10h-10zM20 60h20v10h-20zM70 70h10v10h-10zM30 80h20v10h-20zM70 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 50%,var(--bg))" d="M30 0h20v10h-20zM70 10h10v10h-10zM40 20h10v10h-10zM50 40h10v10h-10zM70 50h10v10h-10zM40 60h20v10h-20zM80 70h10v10h-10zM50 80h20v10h-20zM80 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 75%,var(--bg))" d="M50 0h10v10h-10zM50 20h20v10h-20zM90 30h10v10h-10zM60 40h20v10h-20zM80 50h10v10h-10zM60 60h10v10h-10zM70 80h10v10h-10zM90 90h10v10h-10z"/>
+<path style="fill:var(--line)" d="M60 0h20v10h-20zM80 10h10v10h-10zM70 20h10v10h-10zM80 40h10v10h-10zM90 50h10v10h-10zM70 60h20v10h-20zM90 70h10v10h-10zM80 80h20v10h-20zM100 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 25%,var(--line))" d="M80 0h20v10h-20zM90 10h10v10h-10zM80 20h20v10h-20zM90 40h10v10h-10zM90 60h20v10h-20zM100 70h10v10h-10zM100 80h20v10h-20zM110 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 50%,var(--line))" d="M100 0h10v10h-10zM100 10h10v10h-10zM100 20h10v10h-10zM100 30h10v10h-10zM100 40h10v10h-10zM100 50h10v10h-10zM110 60h10v10h-10zM110 70h10v10h-10zM120 80h10v10h-10zM120 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 50%,var(--dim))" d="M110 0h20v10h-20zM170 0h10v10h-10zM110 10h20v10h-20zM170 10h10v10h-10zM110 20h20v10h-20zM170 20h10v10h-10zM110 30h20v10h-20zM170 30h10v10h-10zM110 40h20v10h-20zM170 40h10v10h-10zM110 50h20v10h-20zM170 50h10v10h-10zM120 60h20v10h-20zM160 60h20v10h-20zM120 70h20v10h-20zM160 70h20v10h-20zM130 80h40v10h-40zM130 90h40v10h-40z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 75%,var(--dim))" d="M180 0h10v10h-10zM200 0h70v10h-70zM280 0h20v10h-20zM180 10h10v10h-10zM200 10h70v10h-70zM280 10h20v10h-20zM180 20h10v10h-10zM200 20h20v10h-20zM280 20h20v10h-20zM180 30h10v10h-10zM200 30h20v10h-20zM280 30h20v10h-20zM180 40h10v10h-10zM200 40h50v10h-50zM280 40h20v10h-20zM180 50h10v10h-10zM200 50h50v10h-50zM280 50h20v10h-20zM200 60h20v10h-20zM280 60h20v10h-20zM200 70h20v10h-20zM280 70h20v10h-20zM200 80h70v10h-70zM280 80h20v10h-20zM200 90h70v10h-70zM280 90h20v10h-20z"/>
+<path style="fill:var(--ink)" d="M370 0h60v10h-60zM370 10h60v10h-60zM360 20h20v10h-20zM420 20h10v10h-10zM360 30h20v10h-20zM420 30h10v10h-10zM360 40h20v10h-20zM420 40h10v10h-10zM360 50h20v10h-20zM420 50h10v10h-10zM360 60h20v10h-20zM420 60h10v10h-10zM360 70h20v10h-20zM420 70h10v10h-10zM300 80h50v10h-50zM370 80h60v10h-60zM300 90h50v10h-50zM370 90h60v10h-60z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 33%,var(--ink))" d="M460 0h60v10h-60zM530 0h20v10h-20zM460 10h60v10h-60zM530 10h20v10h-20zM430 20h10v10h-10zM450 20h20v10h-20zM530 20h20v10h-20zM430 30h10v10h-10zM450 30h20v10h-20zM530 30h20v10h-20zM430 40h10v10h-10zM450 40h20v10h-20zM530 40h20v10h-20zM430 50h10v10h-10zM450 50h20v10h-20zM530 50h20v10h-20zM430 60h10v10h-10zM450 60h20v10h-20zM530 60h20v10h-20zM430 70h10v10h-10zM450 70h20v10h-20zM530 70h20v10h-20zM460 80h60v10h-60zM530 80h20v10h-20zM460 90h60v10h-60zM530 90h20v10h-20z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 67%,var(--ink))" d="M560 0h80v10h-80zM650 0h20v10h-20zM560 10h80v10h-80zM650 10h20v10h-20zM590 20h20v10h-20zM660 20h20v10h-20zM590 30h20v10h-20zM660 30h20v10h-20zM590 40h20v10h-20zM670 40h10v10h-10zM590 50h20v10h-20zM670 50h10v10h-10zM590 60h20v10h-20zM590 70h20v10h-20zM590 80h20v10h-20zM590 90h20v10h-20z"/>
+<path style="fill:var(--hot)" d="M710 0h20v10h-20zM710 10h20v10h-20zM700 20h20v10h-20zM700 30h20v10h-20zM680 40h30v10h-30zM680 50h30v10h-30zM680 60h20v10h-20zM680 70h20v10h-20zM680 80h20v10h-20zM680 90h20v10h-20z"/>
+<path style="fill:none;stroke:color-mix(in srgb,var(--dim) 25%,var(--line));stroke-width:1.5" d="M130 6H137V20M130 14H133V20M190 6H197V20M190 14H193V20M270 6H277V20M270 14H273V20M300 6H307V20M300 14H303V20M430 6H437V20M430 14H433V20M520 6H527V20M520 14H523V20M550 6H557V20M550 14H553V20M640 6H647V20M640 14H643V20M670 6H677V20M670 14H673V20M730 6H737V20M730 14H733V20M133 20v20M137 20v20M193 20v20M197 20v20M230 26H223V40M230 34H227V40M230 26h10M230 34h10M240 26h10M240 34h10M250 26h10M250 34h10M260 26h10M260 34h10M270 34H277V20M270 26H273V20M303 20v20M307 20v20M390 26H383V40M390 34H387V40M390 26h10M390 34h10M400 26h10M400 34h10M410 26h10M410 34h10M440 26H447V40M440 34H443V40M480 26H473V40M480 34H477V40M480 26h10M480 34h10M490 26h10M490 34h10M500 26h10M500 34h10M510 26h10M510 34h10M520 34H527V20M520 26H523V20M553 20v20M557 20v20M570 34H563V20M570 26H567V20M570 26h10M570 34h10M580 26h10M580 34h10M620 26H613V40M620 34H617V40M620 26h10M620 34h10M630 26h10M630 34h10M640 34H647V20M640 26H643V20M660 34H653V20M660 26H657V20M680 26H687V40M680 34H683V40M730 26H723V40M730 34H727V40M730 34H737V20M730 26H733V20M133 40v20M137 40v20M193 40v20M197 40v20M250 46H257V60M250 54H253V60M303 40v20M307 40v20M383 40v20M387 40v20M443 40v20M447 40v20M473 40v20M477 40v20M553 40v20M557 40v20M613 40v20M617 40v20M670 54H663V40M670 46H667V40M720 46H713V60M720 54H717V60M720 54H727V40M720 46H723V40M140 66H147V80M140 74H143V80M190 66H183V80M190 74H187V80M190 74H197V60M190 66H193V60M230 66H223V80M230 74H227V80M230 66h10M230 74h10M240 66h10M240 74h10M250 74H257V60M250 66H253V60M303 60v20M307 60v20M383 60v20M387 60v20M443 60v20M447 60v20M473 60v20M477 60v20M553 60v20M557 60v20M613 60v20M617 60v20M680 74H673V60M680 66H677V60M710 66H703V80M710 74H707V80M710 74H717V60M710 66H713V60M180 86H173V100M180 94H177V100M180 94H187V80M180 86H183V80M270 86H277V100M270 94H273V100M350 86H357V100M350 94H353V100M370 94H363V80M370 86H367V80M440 86H433V100M440 94H437V100M440 94H447V80M440 86H443V80M460 94H453V80M460 86H457V80M520 86H527V100M520 94H523V100M553 80v20M557 80v20M613 80v20M617 80v20M703 80v20M707 80v20M140 114H133V100M140 106H137V100M140 106h10M140 114h10M150 106h10M150 114h10M160 106h10M160 114h10M170 114H177V100M170 106H173V100M210 114H203V100M210 106H207V100M210 106h10M210 114h10M220 106h10M220 114h10M230 106h10M230 114h10M240 106h10M240 114h10M250 106h10M250 114h10M260 106h10M260 114h10M270 114H277V100M270 106H273V100M290 114H283V100M290 106H287V100M290 106h10M290 114h10M300 106h10M300 114h10M310 106h10M310 114h10M320 106h10M320 114h10M330 106h10M330 114h10M340 106h10M340 114h10M350 114H357V100M350 106H353V100M380 114H373V100M380 106H377V100M380 106h10M380 114h10M390 106h10M390 114h10M400 106h10M400 114h10M410 106h10M410 114h10M420 106h10M420 114h10M430 114H437V100M430 106H433V100M470 114H463V100M470 106H467V100M470 106h10M470 114h10M480 106h10M480 114h10M490 106h10M490 114h10M500 106h10M500 114h10M510 106h10M510 114h10M520 114H527V100M520 106H523V100M540 114H533V100M540 106H537V100M540 106h10M540 114h10M550 114H557V100M550 106H553V100M600 114H593V100M600 106H597V100M600 106h10M600 114h10M610 114H617V100M610 106H613V100M690 114H683V100M690 106H687V100M690 106h10M690 114h10M700 114H707V100M700 106H703V100"/></svg></a><p class="part">Start</p><h1>Install and create a project<i></i></h1>
+<p>After this page you have the <code>cargo velocity</code> command and a small project that builds, passes its tests and passes its first check.</p>
+</header>
+<div class="cols">
+<nav aria-label="Guide"><label>Search<input type="search" placeholder="type / to search" autocomplete="off"></label><div class="found" hidden></div><div class="tree"><h3>Start</h3><ol><li><a href="index.html">Velocity user guide</a></li><li><a href="install.html" aria-current=page>Install and create a project</a><ol><li><a href="#what-you-need">What you need</a></li><li><a href="#install-the-command">Install the command</a></li><li><a href="#create-a-project">Create a project</a></li><li><a href="#what-new-made">What <code class=nb>new</code> made</a></li><li><a href="#run-the-first-check">Run the first check</a></li><li><a href="#in-a-project-you-already-have">In a project you already have</a></li><li><a href="#when-it-goes-wrong">When it goes wrong</a></li></ol></li><li><a href="first-program.html">Your first program</a></li><li><a href="change-and-accept.html">Change it, and accept what it does</a></li><li><a href="with-an-agent.html">Work with an agent</a></li><li><a href="walkthrough.html">Walk through a real app</a></li></ol><h3>Ideas</h3><ol><li><a href="monitor.html">The monitor</a></li><li><a href="pieces.html">Pieces</a></li><li><a href="policies.html">Policies</a></li><li><a href="traces.html">Traces</a></li><li><a href="checking.html">Checking</a></li><li><a href="state.html">State contracts</a></li><li><a href="rules-between-components.html">Rules between components</a></li><li><a href="store.html">The store</a></li><li><a href="modules.html">Module boundaries</a></li><li><a href="specs.html">Specs</a></li></ol><h3>How to</h3><ol><li><a href="use-a-crate.html">Use a crate</a></li><li><a href="test-it.html">Test it</a></li><li><a href="keep-state.html">Keep state in a component</a></li><li><a href="stream-and-cancel.html">Stream and cancel</a></li><li><a href="investigate.html">Investigate</a></li><li><a href="review-and-approve.html">Review and approve</a></li><li><a href="recover.html">Recover</a></li><li><a href="go-to-production.html">Go to production</a></li><li><a href="write-a-spec.html">Write a spec</a></li><li><a href="release.html">Release</a></li></ol><h3>Look up</h3><ol><li><a href="commands.html">Commands</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="policy-files.html">Policy files</a></li><li><a href="attributes.html">Attributes</a></li><li><a href="check-report.html">Check report</a></li><li><a href="refusals.html">Refusals</a></li><li><a href="glossary.html">Glossary</a></li></ol></div></nav>
+<main>
+<section id="what-you-need">
+<h2>What you need</h2>
+<ul><li><b>Rust 1.92 or later,</b> with <code class=nb>rustfmt</code> and <code class=nb>clippy</code>. <code>rustc <span class="nb">--v</span>ersion</code> says which you have. Both come with a default <code class=nb>rustup</code> install; <code>rustup component add rustfmt clippy</code> adds them to one that lacks them.</li><li><b>Nothing else.</b> There is no server, no account and no second build system. Velocity runs <code class=nb>cargo</code> and keeps what it learns in a directory of your project.</li></ul>
+<p><code class=nb>cargo-deny</code> is optional. It adds the licence and vulnerability part of the <a href="release.html">security gate</a>.</p>
+</section>
+<section id="install-the-command">
+<h2>Install the command</h2>
+<p>Velocity is installed from its repository on GitHub. It is not on crates.io. On Linux x86_64:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>curl -fsSL https://github.com/CurtisDSlone/Velocity/releases/latest/download/install.sh | sh</code></pre></div>
+<p>The script downloads the program of the latest release, checks it against its checksum, and puts <code class=nb>cargo-velocity</code> in cargo's <code class=nb>bin</code> directory, which makes <code>cargo velocity</code> work anywhere. It needs glibc 2.28 or later (Debian 10, Ubuntu 20.04, RHEL 8 and newer have it) and no root. <code>cargo velocity <span class="nb">--v</span>ersion</code> says which version you have, and <code>cargo velocity</code> alone lists every command.</p>
+<p>There are two other ways, with the same result:</p>
+<ul><li><b>Build it yourself,</b> on any processor Rust runs on:
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo install --locked --git https://github.com/CurtisDSlone/Velocity --tag v0.2.0 cargo-velocity</code></pre></div></li><li><b>Download it yourself.</b> The <a href="https://github.com/CurtisDSlone/Velocity/releases">releases page</a> has the archive and its checksum:
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>sha256sum -c cargo-velocity-v0.2.0-x86_64-linux.tar.gz.sha256
+tar -xzf cargo-velocity-v0.2.0-x86_64-linux.tar.gz
+cp cargo-velocity-v0.2.0-x86_64-linux/cargo-velocity ~/.cargo/bin/</code></pre></div></li></ul>
+</section>
+<section id="create-a-project">
+<h2>Create a project</h2>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity new notices
+cd notices
+cargo fmt</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">created ./notices/Cargo.toml
+</span><span class="w">created ./notices/build.rs
+</span><span class="w">created ./notices/clippy.toml
+</span><span class="w">...
+</span><span class="w">next: cd ./notices
+</span><span class="w">next: cargo fmt (names change line lengths, so generated files may need it)
+</span><span class="w">next: cargo velocity check</span></code></pre></div>
+<p><code class=nb>new</code> writes files and does nothing else. The project depends on the <code class=nb>velocity</code> crate from the same repository, at the tag of the command you installed, so the two agree. Cargo fetches it at the first build.</p>
+<aside class="note"><p><b>Note:</b> To use a checkout of Velocity instead, name the crate in it: <code>cargo velocity new notices <span class="nb">--v</span>elocity=&lt;checkout&gt;/crates/velocity</code>. To install the command from one, run <code>cargo install <span class="nb">--l</span>ocked <span class="nb">--p</span>ath crates/cargo-velocity</code> there.</p></aside>
+<p>Names are lower-case letters, digits, <code class=nb>_</code> and <code class=nb>-</code>. If the directory exists, nothing is written.</p>
+</section>
+<section id="what-new-made">
+<h2>What <code class=nb>new</code> made</h2>
+<figure><div class="art" tabindex="0" role="group" aria-label="The files of a new project in four groups, with lines to who reads each: cargo, the check, you, a coding agent"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-label="The files of a new project, grouped by who reads them: the compiler, the check, a person, a coding agent">
+<text class="h" x="24" y="34">notices/</text>
+<path class="l" d="M32 46V494M32 72H50M32 232H50M32 358H50M32 494H50"/>
+<rect class="box" x="50" y="46" width="470" height="134"/>
+<text x="66" y="74">src/main.rs</text><text class="s d" x="280" y="74">where it starts</text>
+<text x="66" y="100">src/composition.rs</text><text class="s d" x="280" y="100">what is plugged in where</text>
+<text x="66" y="126">src/greeter.rs</text><text class="s d" x="280" y="126">a sample: port, fake, tests</text>
+<text x="66" y="152">Cargo.toml  build.rs</text><text class="s d" x="280" y="152">the crate and its build</text>
+<rect class="box hot" x="50" y="196" width="470" height="62"/>
+<text x="66" y="220">velocity/policies/</text><text class="s d" x="280" y="220">the rules, one file each</text><text class="s" x="84" y="244">greeting.send.yaml</text>
+<rect class="box" x="50" y="274" width="470" height="92"/>
+<text x="66" y="302">Velocity.toml</text><text class="s d" x="280" y="302">what the check runs</text>
+<text x="66" y="328">clippy.toml</text><text class="s d" x="280" y="328">calls code may not make</text><text class="s d" x="280" y="348">outside a binding</text>
+<rect class="box" x="50" y="382" width="470" height="92"/>
+<text x="66" y="410">AGENTS.md  CLAUDE.md</text><text class="s d" x="280" y="410">where to look for what</text>
+<text x="66" y="436">.claude/skills/</text><text x="84" y="458">velocity/</text><text class="s d" x="280" y="436">how to work here, with</text><text class="s d" x="280" y="456">references and examples</text>
+<rect class="dash" x="50" y="488" width="470" height="48"/>
+<text class="d" x="66" y="518">.velocity-store/</text><text class="s d" x="280" y="518">made by the first check</text>
+<rect class="box" x="720" y="74" width="216" height="76"/><text class="h m" x="828" y="104">cargo and rustc</text><text class="s d m" x="828" y="128">build an ordinary binary</text>
+<rect class="box hot" x="720" y="196" width="216" height="98"/><text class="h m" x="828" y="226">the check</text><text class="s m" x="828" y="250">cargo velocity check</text><text class="s d m" x="828" y="274">runs, compares, records</text>
+<rect class="box" x="720" y="330" width="216" height="62"/><text class="h m" x="828" y="356">you</text><text class="s d m" x="828" y="378">review rules and records</text>
+<rect class="box" x="720" y="428" width="216" height="62"/><text class="h m" x="828" y="454">a coding agent</text><text class="s d m" x="828" y="476">reads before it edits</text>
+<path class="lh" d="M520 112H706"/><path class="tiph" d="M706 105l12 7-12 7z"/>
+<path class="lh" d="M520 218H706"/><path class="tiph" d="M706 211l12 7-12 7z"/>
+<path class="lh" d="M520 310H610V240H706"/><path class="tiph" d="M706 233l12 7-12 7z"/>
+<path class="l" d="M520 236H640V350H706"/><path class="tip" d="M706 343l12 7-12 7z"/>
+<path class="lh" d="M520 440H706"/><path class="tiph" d="M706 433l12 7-12 7z"/>
+<path class="flow" d="M720 270H676V504H534"/><path class="tiph" d="M534 497l-12 7 12 7z"/>
+<path class="l" d="M520 522H690V376H706"/><path class="tip" d="M706 369l12 7-12 7z"/>
+</svg></div><figcaption>Four groups of files, four readers. The policies go to two of them: the check applies what you review.</figcaption></figure>
+<table><thead><tr><th scope="col">File</th><th scope="col">What it holds</th><th scope="col">You will</th></tr></thead><tbody><tr><td data-l="File"><code class=nb>src/main.rs</code></td><td data-l="What it holds">the program. It builds a monitor and makes one call</td><td data-l="You will">rewrite it</td></tr><tr><td data-l="File"><code>src/composition.rs</code></td><td data-l="What it holds">the <b>composition</b>: each component, and what its ports are connected to</td><td data-l="You will">add a line for each component</td></tr><tr><td data-l="File"><code class=nb>src/greeter.rs</code></td><td data-l="What it holds">a sample component, <code class=nb>Greeter</code>: a port, a fake, one transition, two tests</td><td data-l="You will">read it, then delete it</td></tr><tr><td data-l="File"><code>velocity/policies/</code></td><td data-l="What it holds">one <b>policy</b> for each transition. Every <code class=nb>.yaml</code> file here counts</td><td data-l="You will">review it whenever it changes</td></tr><tr><td data-l="File"><code class=nb>Velocity.toml</code></td><td data-l="What it holds">what the check runs: groups of tests, and commands such as clippy</td><td data-l="You will">add to it rarely</td></tr><tr><td data-l="File"><code class=nb>clippy.toml</code></td><td data-l="What it holds">functions your code may not call outside a binding, such as <code class=nb>std::fs::write</code></td><td data-l="You will">add the crates that reach outside</td></tr><tr><td data-l="File"><code class=nb>deny.toml</code></td><td data-l="What it holds">the licences your dependencies may have, for the <a href="release.html">security gate</a></td><td data-l="You will">read it, and change it to what you may distribute</td></tr><tr><td data-l="File"><code class=nb>build.rs</code></td><td data-l="What it holds">one line, so that a changed policy rebuilds the program</td><td data-l="You will">leave it</td></tr><tr><td data-l="File"><code class=nb>Cargo.toml</code></td><td data-l="What it holds">an ordinary manifest with one dependency</td><td data-l="You will">use <code>cargo add</code> as always</td></tr><tr><td data-l="File"><code class=nb>AGENTS.md</code>, <code class=nb>CLAUDE.md</code></td><td data-l="What it holds">where a coding agent should look for what</td><td data-l="You will">add your project's own notes</td></tr><tr><td data-l="File"><code>.claude/<wbr>skills/<wbr>velocity/</code></td><td data-l="What it holds">the <a href="with-an-agent.html">skill</a>: how to work in this kind of project</td><td data-l="You will">leave it</td></tr><tr><td data-l="File"><code class=nb>README.md</code>, <code class=nb>.gitignore</code></td><td data-l="What it holds">a page about the project; <code class=nb>target/</code> and <code>.velocity-store/</code> ignored</td><td data-l="You will">edit as you like</td></tr></tbody></table>
+<p>Try the program. It greets with a fake, so nothing leaves it:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo run -q</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">fake:world</span></code></pre></div>
+</section>
+<section id="run-the-first-check">
+<h2>Run the first check</h2>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity check</code></pre></div>
+<p>The first one builds the tests too, which takes some seconds (5 on one laptop), and ends like this:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">running 3 tests
+</span><span class="w">test composition::velocity_composition ... ok
+</span><span class="w">test greeter::tests::greeting_send_runs_through_the_monitor ... ok
+</span><span class="w">test greeter::tests::greeting_send_is_refused_once_its_budget_is_spent ... ok
+</span><span class="w">...
+</span><span class="w">check lint: passed
+</span><span class="w">Greeter needs greeting.out
+</span><span class="w">verification=passed review=available
+</span><span class="w">ran=1 reused=0 failed=0
+</span><span class="w">next: continue
+</span><span class="w">next: Review new behavior with `cargo velocity show .velocity-store notices`. No approval is needed to continue development.</span></code></pre></div>
+<table><thead><tr><th scope="col">Line</th><th scope="col">Says</th></tr></thead><tbody><tr><td data-l="Line"><code>check lint: passed</code></td><td data-l="Says">clippy found nothing. <code class=nb>lint</code> is an entry in <code class=nb>Velocity.toml</code></td></tr><tr><td data-l="Line"><code>verification=passed</code></td><td data-l="Says">the tests and the other commands passed, and no rule was broken</td></tr><tr><td data-l="Line"><code>review=available</code></td><td data-l="Says">there is behavior here that was not there before</td></tr><tr><td data-l="Line"><code>ran=1 reused=0</code></td><td data-l="Says">one group of tests ran; none could be skipped</td></tr><tr><td data-l="Line"><code>next: continue</code></td><td data-l="Says">nothing to repair. <code class=nb>next</code> always says what to do</td></tr></tbody></table>
+<p>It also made <code>.velocity-store/</code>, where results and records are kept. Leave it alone: <code class=nb>git</code> ignores it and nothing in it is meant to be edited.</p>
+<p>Run it again. Nothing has changed, so there is nothing to do, and it says so:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">...
+</span><span class="w">check lint: reused
+</span><span class="w">Greeter needs greeting.out
+</span><span class="w">verification=passed review=clear
+</span><span class="w">ran=0 reused=1 failed=0
+</span><span class="w">next: continue
+</span><span class="w">...</span></code></pre></div>
+<p>That took a tenth of a second on the same laptop. It is meant to be run after every edit.</p>
+<aside class="note"><p><b>Note:</b> If you check a new project before anything has built it, the second check runs the tests once more, because the first one created <code class=nb>Cargo.lock</code>.</p></aside>
+<p>Next, <a href="first-program.html">build something of your own</a>.</p>
+</section>
+<section id="in-a-project-you-already-have">
+<h2>In a project you already have</h2>
+<ul><li><b>Inside a cargo workspace,</b> <code class=nb>new</code> prints the member to add and the check to run from the root. The agent's skill, <code class=nb>AGENTS.md</code> and <code class=nb>CLAUDE.md</code> go to the workspace's root, once for all its projects. If the workspace has an <code class=nb>AGENTS.md</code> of its own, <code class=nb>new</code> leaves it and says what to add.
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">next: add "notices" to `members` in .../Cargo.toml
+</span><span class="w">next: cargo velocity check <span class="nb">--c</span>onfig=notices/Velocity.toml (from the workspace root)</span></code></pre></div></li><li><b>In a crate that is there already,</b> <code>cargo velocity init</code> writes a <code class=nb>Velocity.toml</code> with its parts explained, and <code>cargo velocity skill</code> adds the agent's skill. Both refuse to write over a file. The code is yours to bring over, one effect at a time; <a href="use-a-crate.html">Use a crate</a> shows the shape.</li></ul>
+</section>
+<section id="when-it-goes-wrong">
+<h2>When it goes wrong</h2>
+<table><thead><tr><th scope="col">You see</th><th scope="col">Do this</th></tr></thead><tbody><tr><td data-l="You see"><code>no such command</code>, from cargo</td><td data-l="Do this">cargo's <code class=nb>bin</code> directory, usually <code class=nb>~/.cargo/bin</code>, is not on your <code class=nb>PATH</code></td></tr><tr><td data-l="You see"><code>check lint: failed</code>, and cargo says clippy is not installed</td><td data-l="Do this"><code>rustup component add clippy</code></td></tr><tr><td data-l="You see"><code>... already exists; nothing was written</code></td><td data-l="Do this">pick another name, or remove the directory</td></tr><tr><td data-l="You see">the first build cannot fetch <code class=nb>velocity</code></td><td data-l="Do this">cargo needs to reach GitHub once. Without a network, create the project with <code><span class="nb">--v</span>elocity=&lt;checkout&gt;/crates/velocity</code></td></tr></tbody></table>
+</section>
+<div class="turn"><a rel="prev" href="index.html"><small>Before</small>Velocity user guide</a><a rel="next" href="first-program.html"><small>Next</small>Your first program</a></div>
+</main>
+</div>
+</div>
+<div class="glass"></div>
+<footer><span id="at">Install and create a project</span><span id="pc"></span><a href="#top">Top</a></footer>
+<script src="search.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

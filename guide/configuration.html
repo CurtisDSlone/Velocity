@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Configuration - Velocity user guide</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="guide.css">
+<script>try{const t=localStorage.getItem('guide-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<div class="themes" role="radiogroup" aria-label="Theme" hidden><input type="radio" name="theme" value="amber" aria-label="amber" data-name="amber" style="--is:#ffa62b"><input type="radio" name="theme" value="green" aria-label="green" data-name="green" style="--is:#3ddc7f" checked><input type="radio" name="theme" value="ice" aria-label="ice" data-name="ice" style="--is:#3dc8ff"><input type="radio" name="theme" value="plasma" aria-label="plasma" data-name="plasma" style="--is:#ff5a2a"><input type="radio" name="theme" value="mono" aria-label="mono" data-name="mono" style="--is:#d3d7de"><input type="radio" name="theme" value="dracula" aria-label="dracula" data-name="dracula" style="--is:#ff79c6"><input type="radio" name="theme" value="nord" aria-label="nord" data-name="nord" style="--is:#88c0d0"><input type="radio" name="theme" value="gruvbox" aria-label="gruvbox" data-name="gruvbox" style="--is:#fabd2f"><input type="radio" name="theme" value="tokyo-night" aria-label="tokyo-night" data-name="tokyo-night" style="--is:#7aa2f7"><input type="radio" name="theme" value="catppuccin" aria-label="catppuccin" data-name="catppuccin" style="--is:#cba6f7"><input type="radio" name="theme" value="paper" aria-label="paper" data-name="paper" style="--is:#f7f4ea"><input type="radio" name="theme" value="solarized-light" aria-label="solarized-light" data-name="solarized-light" style="--is:#eee8d5"></div>
+<div class="wrap">
+<header id="top">
+<a class="home" href="index.html" aria-label="Velocity user guide"><svg viewBox="0 0 740 120" shape-rendering="crispEdges" aria-hidden="true"><path style="fill:color-mix(in srgb,var(--line) 25%,var(--bg))" d="M10 0h20v10h-20zM60 10h10v10h-10zM20 20h20v10h-20zM40 40h10v10h-10zM20 60h20v10h-20zM70 70h10v10h-10zM30 80h20v10h-20zM70 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 50%,var(--bg))" d="M30 0h20v10h-20zM70 10h10v10h-10zM40 20h10v10h-10zM50 40h10v10h-10zM70 50h10v10h-10zM40 60h20v10h-20zM80 70h10v10h-10zM50 80h20v10h-20zM80 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 75%,var(--bg))" d="M50 0h10v10h-10zM50 20h20v10h-20zM90 30h10v10h-10zM60 40h20v10h-20zM80 50h10v10h-10zM60 60h10v10h-10zM70 80h10v10h-10zM90 90h10v10h-10z"/>
+<path style="fill:var(--line)" d="M60 0h20v10h-20zM80 10h10v10h-10zM70 20h10v10h-10zM80 40h10v10h-10zM90 50h10v10h-10zM70 60h20v10h-20zM90 70h10v10h-10zM80 80h20v10h-20zM100 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 25%,var(--line))" d="M80 0h20v10h-20zM90 10h10v10h-10zM80 20h20v10h-20zM90 40h10v10h-10zM90 60h20v10h-20zM100 70h10v10h-10zM100 80h20v10h-20zM110 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 50%,var(--line))" d="M100 0h10v10h-10zM100 10h10v10h-10zM100 20h10v10h-10zM100 30h10v10h-10zM100 40h10v10h-10zM100 50h10v10h-10zM110 60h10v10h-10zM110 70h10v10h-10zM120 80h10v10h-10zM120 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 50%,var(--dim))" d="M110 0h20v10h-20zM170 0h10v10h-10zM110 10h20v10h-20zM170 10h10v10h-10zM110 20h20v10h-20zM170 20h10v10h-10zM110 30h20v10h-20zM170 30h10v10h-10zM110 40h20v10h-20zM170 40h10v10h-10zM110 50h20v10h-20zM170 50h10v10h-10zM120 60h20v10h-20zM160 60h20v10h-20zM120 70h20v10h-20zM160 70h20v10h-20zM130 80h40v10h-40zM130 90h40v10h-40z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 75%,var(--dim))" d="M180 0h10v10h-10zM200 0h70v10h-70zM280 0h20v10h-20zM180 10h10v10h-10zM200 10h70v10h-70zM280 10h20v10h-20zM180 20h10v10h-10zM200 20h20v10h-20zM280 20h20v10h-20zM180 30h10v10h-10zM200 30h20v10h-20zM280 30h20v10h-20zM180 40h10v10h-10zM200 40h50v10h-50zM280 40h20v10h-20zM180 50h10v10h-10zM200 50h50v10h-50zM280 50h20v10h-20zM200 60h20v10h-20zM280 60h20v10h-20zM200 70h20v10h-20zM280 70h20v10h-20zM200 80h70v10h-70zM280 80h20v10h-20zM200 90h70v10h-70zM280 90h20v10h-20z"/>
+<path style="fill:var(--ink)" d="M370 0h60v10h-60zM370 10h60v10h-60zM360 20h20v10h-20zM420 20h10v10h-10zM360 30h20v10h-20zM420 30h10v10h-10zM360 40h20v10h-20zM420 40h10v10h-10zM360 50h20v10h-20zM420 50h10v10h-10zM360 60h20v10h-20zM420 60h10v10h-10zM360 70h20v10h-20zM420 70h10v10h-10zM300 80h50v10h-50zM370 80h60v10h-60zM300 90h50v10h-50zM370 90h60v10h-60z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 33%,var(--ink))" d="M460 0h60v10h-60zM530 0h20v10h-20zM460 10h60v10h-60zM530 10h20v10h-20zM430 20h10v10h-10zM450 20h20v10h-20zM530 20h20v10h-20zM430 30h10v10h-10zM450 30h20v10h-20zM530 30h20v10h-20zM430 40h10v10h-10zM450 40h20v10h-20zM530 40h20v10h-20zM430 50h10v10h-10zM450 50h20v10h-20zM530 50h20v10h-20zM430 60h10v10h-10zM450 60h20v10h-20zM530 60h20v10h-20zM430 70h10v10h-10zM450 70h20v10h-20zM530 70h20v10h-20zM460 80h60v10h-60zM530 80h20v10h-20zM460 90h60v10h-60zM530 90h20v10h-20z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 67%,var(--ink))" d="M560 0h80v10h-80zM650 0h20v10h-20zM560 10h80v10h-80zM650 10h20v10h-20zM590 20h20v10h-20zM660 20h20v10h-20zM590 30h20v10h-20zM660 30h20v10h-20zM590 40h20v10h-20zM670 40h10v10h-10zM590 50h20v10h-20zM670 50h10v10h-10zM590 60h20v10h-20zM590 70h20v10h-20zM590 80h20v10h-20zM590 90h20v10h-20z"/>
+<path style="fill:var(--hot)" d="M710 0h20v10h-20zM710 10h20v10h-20zM700 20h20v10h-20zM700 30h20v10h-20zM680 40h30v10h-30zM680 50h30v10h-30zM680 60h20v10h-20zM680 70h20v10h-20zM680 80h20v10h-20zM680 90h20v10h-20z"/>
+<path style="fill:none;stroke:color-mix(in srgb,var(--dim) 25%,var(--line));stroke-width:1.5" d="M130 6H137V20M130 14H133V20M190 6H197V20M190 14H193V20M270 6H277V20M270 14H273V20M300 6H307V20M300 14H303V20M430 6H437V20M430 14H433V20M520 6H527V20M520 14H523V20M550 6H557V20M550 14H553V20M640 6H647V20M640 14H643V20M670 6H677V20M670 14H673V20M730 6H737V20M730 14H733V20M133 20v20M137 20v20M193 20v20M197 20v20M230 26H223V40M230 34H227V40M230 26h10M230 34h10M240 26h10M240 34h10M250 26h10M250 34h10M260 26h10M260 34h10M270 34H277V20M270 26H273V20M303 20v20M307 20v20M390 26H383V40M390 34H387V40M390 26h10M390 34h10M400 26h10M400 34h10M410 26h10M410 34h10M440 26H447V40M440 34H443V40M480 26H473V40M480 34H477V40M480 26h10M480 34h10M490 26h10M490 34h10M500 26h10M500 34h10M510 26h10M510 34h10M520 34H527V20M520 26H523V20M553 20v20M557 20v20M570 34H563V20M570 26H567V20M570 26h10M570 34h10M580 26h10M580 34h10M620 26H613V40M620 34H617V40M620 26h10M620 34h10M630 26h10M630 34h10M640 34H647V20M640 26H643V20M660 34H653V20M660 26H657V20M680 26H687V40M680 34H683V40M730 26H723V40M730 34H727V40M730 34H737V20M730 26H733V20M133 40v20M137 40v20M193 40v20M197 40v20M250 46H257V60M250 54H253V60M303 40v20M307 40v20M383 40v20M387 40v20M443 40v20M447 40v20M473 40v20M477 40v20M553 40v20M557 40v20M613 40v20M617 40v20M670 54H663V40M670 46H667V40M720 46H713V60M720 54H717V60M720 54H727V40M720 46H723V40M140 66H147V80M140 74H143V80M190 66H183V80M190 74H187V80M190 74H197V60M190 66H193V60M230 66H223V80M230 74H227V80M230 66h10M230 74h10M240 66h10M240 74h10M250 74H257V60M250 66H253V60M303 60v20M307 60v20M383 60v20M387 60v20M443 60v20M447 60v20M473 60v20M477 60v20M553 60v20M557 60v20M613 60v20M617 60v20M680 74H673V60M680 66H677V60M710 66H703V80M710 74H707V80M710 74H717V60M710 66H713V60M180 86H173V100M180 94H177V100M180 94H187V80M180 86H183V80M270 86H277V100M270 94H273V100M350 86H357V100M350 94H353V100M370 94H363V80M370 86H367V80M440 86H433V100M440 94H437V100M440 94H447V80M440 86H443V80M460 94H453V80M460 86H457V80M520 86H527V100M520 94H523V100M553 80v20M557 80v20M613 80v20M617 80v20M703 80v20M707 80v20M140 114H133V100M140 106H137V100M140 106h10M140 114h10M150 106h10M150 114h10M160 106h10M160 114h10M170 114H177V100M170 106H173V100M210 114H203V100M210 106H207V100M210 106h10M210 114h10M220 106h10M220 114h10M230 106h10M230 114h10M240 106h10M240 114h10M250 106h10M250 114h10M260 106h10M260 114h10M270 114H277V100M270 106H273V100M290 114H283V100M290 106H287V100M290 106h10M290 114h10M300 106h10M300 114h10M310 106h10M310 114h10M320 106h10M320 114h10M330 106h10M330 114h10M340 106h10M340 114h10M350 114H357V100M350 106H353V100M380 114H373V100M380 106H377V100M380 106h10M380 114h10M390 106h10M390 114h10M400 106h10M400 114h10M410 106h10M410 114h10M420 106h10M420 114h10M430 114H437V100M430 106H433V100M470 114H463V100M470 106H467V100M470 106h10M470 114h10M480 106h10M480 114h10M490 106h10M490 114h10M500 106h10M500 114h10M510 106h10M510 114h10M520 114H527V100M520 106H523V100M540 114H533V100M540 106H537V100M540 106h10M540 114h10M550 114H557V100M550 106H553V100M600 114H593V100M600 106H597V100M600 106h10M600 114h10M610 114H617V100M610 106H613V100M690 114H683V100M690 106H687V100M690 106h10M690 114h10M700 114H707V100M700 106H703V100"/></svg></a><p class="part">Look up</p><h1>Configuration<i></i></h1>
+<p><code class=nb>Velocity.toml</code> tells <code>cargo velocity</code> what your program is, what shows that it works, and which rules it is held to. It sits beside the program's <code class=nb>Cargo.toml</code>. This page has every table and every key, with the default, an example and the message you get when it is wrong.</p>
+<figure><div class="art" tabindex="0" role="group" aria-label="The tables of Velocity.toml on the left, each with a wire to what reads it: the check, the security gate, or the desk of a person who must accept the change"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 676" role="img" aria-label="The tables of Velocity.toml on the left, each with a wire to what reads it: the check, the security gate, or the desk of a person who must accept the change.">
+<rect class="box" x="30" y="30" width="330" height="610"/>
+<rect class="box" x="30" y="30" width="330" height="34"/>
+<text class="h" x="48" y="53" xml:space="preserve">Velocity.toml</text>
+<text x="48" y="96" xml:space="preserve">[composition]</text>
+<text class="s d" x="48" y="114" xml:space="preserve">what is the program?</text>
+<text x="48" y="146" xml:space="preserve">[[tests]]</text>
+<text class="s d" x="48" y="164" xml:space="preserve">what shows that it works?</text>
+<text x="48" y="196" xml:space="preserve">[[fixtures]]</text>
+<text class="s d" x="48" y="214" xml:space="preserve">what do tests stand on?</text>
+<text x="48" y="246" xml:space="preserve">[[policies]]</text>
+<text class="s d" x="48" y="264" xml:space="preserve">a policy kept elsewhere</text>
+<text x="48" y="296" xml:space="preserve">[build]</text>
+<text class="s d" x="48" y="314" xml:space="preserve">how is it built?</text>
+<text x="48" y="346" xml:space="preserve">[[checks]]</text>
+<text class="s d" x="48" y="364" xml:space="preserve">which other commands?</text>
+<text x="48" y="396" xml:space="preserve">[[invariants]]</text>
+<text class="s d" x="48" y="414" xml:space="preserve">what must never happen?</text>
+<text x="48" y="446" xml:space="preserve">[[modules]]</text>
+<text class="s d" x="48" y="464" xml:space="preserve">who may use whom?</text>
+<text class="x" x="48" y="496" xml:space="preserve">[[outside]]</text>
+<text class="s d" x="48" y="514" xml:space="preserve">what may skip the ports?</text>
+<text class="x" x="48" y="546" xml:space="preserve">[approval]</text>
+<text class="s d" x="48" y="564" xml:space="preserve">who sets a baseline?</text>
+<text class="x" x="48" y="596" xml:space="preserve">[secure]</text>
+<text class="s d" x="48" y="614" xml:space="preserve">what stops a release?</text>
+<rect class="box" x="560" y="70" width="370" height="372"/>
+<text class="h" x="580" y="98" xml:space="preserve">cargo velocity check</text>
+<rect class="box" x="580" y="116" width="330" height="46"/>
+<text x="592" y="135" xml:space="preserve">describe</text>
+<text class="s d" x="592" y="153" xml:space="preserve">build the tests, ask for the parts</text>
+<rect class="box" x="580" y="182" width="330" height="46"/>
+<text x="592" y="201" xml:space="preserve">run</text>
+<text class="s d" x="592" y="219" xml:space="preserve">or reuse a pass whose key is equal</text>
+<rect class="box" x="580" y="248" width="330" height="46"/>
+<text x="592" y="267" xml:space="preserve">commands</text>
+<text class="s d" x="592" y="285" xml:space="preserve">beside the tests, in the background</text>
+<rect class="box" x="580" y="314" width="330" height="46"/>
+<text x="592" y="333" xml:space="preserve">explore</text>
+<text class="s d" x="592" y="351" xml:space="preserve">every path through the states</text>
+<rect class="box" x="580" y="380" width="330" height="46"/>
+<text x="592" y="399" xml:space="preserve">scan</text>
+<text class="s d" x="592" y="417" xml:space="preserve">the source, for uses and effects</text>
+<rect class="box bad" x="560" y="478" width="176" height="146"/>
+<text class="x" x="576" y="506" xml:space="preserve">a person's desk</text>
+<text class="s" x="576" y="530" xml:space="preserve">bootstrap</text>
+<text class="s" x="576" y="547" xml:space="preserve">approvals --auto</text>
+<text class="s d" x="576" y="581" xml:space="preserve">a change here waits</text>
+<text class="s d" x="576" y="598" xml:space="preserve">for a person to</text>
+<text class="s d" x="576" y="615" xml:space="preserve">accept it</text>
+<rect class="box" x="754" y="478" width="176" height="146"/>
+<text class="h" x="770" y="506" xml:space="preserve">secure</text>
+<text class="s d" x="770" y="530" xml:space="preserve">the gate before a</text>
+<text class="s d" x="770" y="547" xml:space="preserve">push or a release:</text>
+<text class="s d" x="770" y="564" xml:space="preserve">cargo velocity</text>
+<text class="s d" x="770" y="581" xml:space="preserve">secure</text>
+<path class="l" d="M360 94H500V139H576"/>
+<path class="tip" d="M568 132l13 7-13 7z"/>
+<path class="l" d="M360 144H460V294H360M360 194H460M360 244H460"/>
+<path class="l" d="M460 205H576"/>
+<path class="tip" d="M568 198l13 7-13 7z"/>
+<path class="l" d="M360 344H480V271H576"/>
+<path class="tip" d="M568 264l13 7-13 7z"/>
+<path class="l" d="M360 394H500V337H576"/>
+<path class="tip" d="M568 330l13 7-13 7z"/>
+<path class="l" d="M360 444H520V397H576"/>
+<path class="tip" d="M568 390l13 7-13 7z"/>
+<path class="lx" d="M540 494V414H576"/>
+<path class="tipx" d="M568 407l13 7-13 7z"/>
+<path class="lx" d="M360 494H556"/>
+<path class="tipx" d="M548 487l13 7-13 7z"/>
+<path class="lx" d="M360 544H556"/>
+<path class="tipx" d="M548 537l13 7-13 7z"/>
+<path class="lx" d="M360 594H556"/>
+<path class="tipx" d="M548 587l13 7-13 7z"/>
+<path class="lx" d="M540 594V640H842V634"/>
+<path class="tipx" d="M835 637l7-13 7 13z"/>
+</svg></div><figcaption>Green tables are yours to edit. The three in the other colour are settings a person accepts.</figcaption></figure>
+</header>
+<div class="cols">
+<nav aria-label="Guide"><label>Search<input type="search" placeholder="type / to search" autocomplete="off"></label><div class="found" hidden></div><div class="tree"><h3>Start</h3><ol><li><a href="index.html">Velocity user guide</a></li><li><a href="install.html">Install and create a project</a></li><li><a href="first-program.html">Your first program</a></li><li><a href="change-and-accept.html">Change it, and accept what it does</a></li><li><a href="with-an-agent.html">Work with an agent</a></li><li><a href="walkthrough.html">Walk through a real app</a></li></ol><h3>Ideas</h3><ol><li><a href="monitor.html">The monitor</a></li><li><a href="pieces.html">Pieces</a></li><li><a href="policies.html">Policies</a></li><li><a href="traces.html">Traces</a></li><li><a href="checking.html">Checking</a></li><li><a href="state.html">State contracts</a></li><li><a href="rules-between-components.html">Rules between components</a></li><li><a href="store.html">The store</a></li><li><a href="modules.html">Module boundaries</a></li><li><a href="specs.html">Specs</a></li></ol><h3>How to</h3><ol><li><a href="use-a-crate.html">Use a crate</a></li><li><a href="test-it.html">Test it</a></li><li><a href="keep-state.html">Keep state in a component</a></li><li><a href="stream-and-cancel.html">Stream and cancel</a></li><li><a href="investigate.html">Investigate</a></li><li><a href="review-and-approve.html">Review and approve</a></li><li><a href="recover.html">Recover</a></li><li><a href="go-to-production.html">Go to production</a></li><li><a href="write-a-spec.html">Write a spec</a></li><li><a href="release.html">Release</a></li></ol><h3>Look up</h3><ol><li><a href="commands.html">Commands</a></li><li><a href="configuration.html" aria-current=page>Configuration</a><ol><li><a href="#a-whole-file">A whole file</a></li><li><a href="#where-paths-start">Where paths start</a></li><li><a href="#composition">[composition]</a></li><li><a href="#tests">[[tests]]</a></li><li><a href="#fixtures">[[fixtures]]</a></li><li><a href="#checks">[[checks]]</a></li><li><a href="#policies">[[policies]]</a></li><li><a href="#invariants">[[invariants]]</a></li><li><a href="#modules">[[modules]]</a></li><li><a href="#build">[build]</a></li><li><a href="#outside">[[outside]]</a></li><li><a href="#effect_free">[[effect_free]]</a></li><li><a href="#approval">[approval]</a></li><li><a href="#secure">[secure]</a></li><li><a href="#the-composition-written-by-hand">The composition written by hand</a></li></ol></li><li><a href="policy-files.html">Policy files</a></li><li><a href="attributes.html">Attributes</a></li><li><a href="check-report.html">Check report</a></li><li><a href="refusals.html">Refusals</a></li><li><a href="glossary.html">Glossary</a></li></ol></div></nav>
+<main>
+<section id="a-whole-file">
+<h2>A whole file</h2>
+<p>A new project starts with the first three tables. This one, from a program called <code class=nb>mailroom</code>, has most of what the file can hold:</p>
+<div class="code"><div class="bar"><span>toml</span><button type="button">Copy</button></div><pre tabindex=0><code>[composition]
+package = <span class="s">"mailroom"</span>
+
+[[tests]]
+id = <span class="s">"mailroom"</span>
+transition = <span class="s">"greeting.send.v1"</span>
+binding = <span class="s">"Greeter.greeting.out"</span>
+package = <span class="s">"mailroom"</span>
+inputs = [<span class="s">"docs/"</span>]
+fixture = <span class="s">"letters"</span>
+
+[[fixtures]]
+id = <span class="s">"letters"</span>
+path = <span class="s">"fixtures/letters.json"</span>
+kind = <span class="s">"json"</span>
+
+[[checks]]
+id = <span class="s">"lint"</span>
+command = [<span class="s">"cargo"</span>, <span class="s">"clippy"</span>, <span class="s">"-q"</span>, <span class="s">"-p"</span>, <span class="s">"mailroom"</span>, <span class="s">"--all-targets"</span>, <span class="s">"--"</span>, <span class="s">"-D"</span>, <span class="s">"warnings"</span>]
+
+[[checks]]
+id = <span class="s">"has-title"</span>
+command = [<span class="s">"grep"</span>, <span class="s">"-q"</span>, <span class="s">"^# "</span>, <span class="s">"docs/a.md"</span>]
+inputs = [<span class="s">"docs/a.md"</span>]
+
+[[invariants]]
+id = <span class="s">"fresh_verification"</span>
+component = <span class="s">"Task"</span>
+assertion = { kind = <span class="s">"requires"</span>, transition = <span class="s">"task.complete.v1"</span>, prerequisite = <span class="s">"task.verify.v1"</span>, invalidated_by = [<span class="s">"task.edit.v1"</span>] }
+
+[[modules]]
+name = <span class="s">"crate"</span>
+uses = [<span class="s">"composition"</span>, <span class="s">"greeter"</span>]
+
+[[modules]]
+name = <span class="s">"composition"</span>
+uses = [<span class="s">"greeter"</span>, <span class="s">"mailer"</span>, <span class="s">"task"</span>]
+
+[[modules]]
+name = <span class="s">"greeter"</span>
+
+[[modules]]
+name = <span class="s">"mailer"</span>
+
+[[modules]]
+name = <span class="s">"task"</span>
+
+[[modules]]
+name = <span class="s">"host"</span>
+
+[build]
+profile = <span class="s">"test"</span>
+features = []
+
+[[outside]]
+path = <span class="s">"src/host.rs"</span>
+reason = <span class="s">"reads the clock for the status line"</span>
+
+[[effect_free]]
+crate = <span class="s">"serde_json"</span>
+reason = <span class="s">"turns values into text and back"</span>
+
+[approval]
+mode = <span class="s">"manual"</span>
+
+[secure]
+fail_on = <span class="s">"high"</span></code></pre></div>
+<p>Double brackets mean the table may appear many times. Order does not matter.</p>
+<p>A name that is not known is an error, whether it is a table or a key in one:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">cargo-velocity: Velocity.toml: TOML parse error at line 29, column 2
+</span><span class="w" style="--n:3">   |
+</span><span class="w">29 | [secuer]
+</span><span class="w" style="--n:3">   |  ^^^^^^
+</span><span class="w">unknown field `secuer`, expected one of `invariants`, `composition`, ...</span></code></pre></div>
+</section>
+<section id="where-paths-start">
+<h2>Where paths start</h2>
+<p>Not every path starts in the same place. It makes no difference while you run <code>cargo velocity</code> in the directory of <code class=nb>Velocity.toml</code>. From a workspace root, with <code><span class="nb">--c</span>onfig=apps/mailroom/Velocity.toml</code>, it does:</p>
+<table><thead><tr><th scope="col">Path</th><th scope="col">Starts from</th></tr></thead><tbody><tr><td data-l="Path"><code class=nb>inputs</code> of <code class=nb>[[tests]]</code> and <code class=nb>[[checks]]</code>, <code class=nb>path</code> of <code class=nb>[[fixtures]]</code> and <code class=nb>[[policies]]</code></td><td data-l="Starts from">the directory you run the command in</td></tr><tr><td data-l="Path"><code class=nb>path</code> of <code class=nb>[[outside]]</code>, <code class=nb>binaries</code> of <code class=nb>[secure]</code>, the <code>velocity/policies/</code> directory</td><td data-l="Starts from">the directory of <code class=nb>Velocity.toml</code></td></tr></tbody></table>
+</section>
+<section id="composition">
+<h2>[composition]</h2>
+<p>Where the list of the program's parts comes from. Give one key, not both.</p>
+<table><thead><tr><th scope="col">Key</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td data-l="Key"><code class=nb>package</code></td><td data-l="Type">text</td><td data-l="Default">none</td><td data-l="Meaning">the cargo package with the function marked <a href="attributes.html#composition"><code><span class="nb">#[</span>velocity::composition]</code></a></td></tr><tr><td data-l="Key"><code class=nb>command</code></td><td data-l="Type">list of text</td><td data-l="Default">none</td><td data-l="Meaning">a command that prints the composition as JSON, for a program whose tests cannot</td></tr></tbody></table>
+<table><thead><tr><th scope="col">When it is wrong</th><th scope="col">You see</th></tr></thead><tbody><tr><td data-l="When it is wrong">no table at all</td><td data-l="You see"><code>no composition: add [composition] command = [...]</code>...</td></tr><tr><td data-l="When it is wrong">both keys, or neither</td><td data-l="You see"><code>[composition] needs either `package` or `command`, not both</code></td></tr><tr><td data-l="When it is wrong">a package that is not there</td><td data-l="You see"><code>no package "mailrom" in this workspace; it has: mailroom, velocity, ...</code></td></tr><tr><td data-l="When it is wrong">no marked function</td><td data-l="You see"><code>package mailroom did not describe a composition; mark the function that builds it with <span class="nb">#[</span>velocity::composition]</code></td></tr><tr><td data-l="When it is wrong">the command fails, or prints something else</td><td data-l="You see"><code>composition command `false` failed (exit status: 1)</code>, <code>composition command `echo hi` did not print a composition</code>...</td></tr></tbody></table>
+<p>A file with only <code class=nb>[[checks]]</code>, and no composition, is allowed. <code class=nb>check</code> then runs those commands and nothing else: a gate, with no traces and no revisions.</p>
+</section>
+<section id="tests">
+<h2>[[tests]]</h2>
+<p>One entry for each group of tests. A group is one command; <code class=nb>check</code> runs it, or reuses its last pass.</p>
+<table><thead><tr><th scope="col">Key</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td data-l="Key"><code class=nb>id</code></td><td data-l="Type">text</td><td data-l="Default">required</td><td data-l="Meaning">the group's name, used in reports and by <code class=nb>show</code> and <code class=nb>approve</code></td></tr><tr><td data-l="Key"><code class=nb>transition</code></td><td data-l="Type">text</td><td data-l="Default">required</td><td data-l="Meaning">an action the group is about, such as <code>greeting.send.v1</code></td></tr><tr><td data-l="Key"><code class=nb>binding</code></td><td data-l="Type">text</td><td data-l="Default">required</td><td data-l="Meaning"><code>&lt;Component&gt;.&lt;port&gt;</code>, such as <code>Greeter.greeting.out</code></td></tr><tr><td data-l="Key"><code class=nb>package</code></td><td data-l="Type">text</td><td data-l="Default">read from <code class=nb>-p</code> in <code class=nb>command</code></td><td data-l="Meaning">the cargo package the tests are in</td></tr><tr><td data-l="Key"><code class=nb>command</code></td><td data-l="Type">list of text</td><td data-l="Default"><code>cargo test -p &lt;package&gt;</code></td><td data-l="Meaning">what to run instead</td></tr><tr><td data-l="Key"><code class=nb>inputs</code></td><td data-l="Type">list of paths</td><td data-l="Default">none</td><td data-l="Meaning">files and directories the tests read while they run</td></tr><tr><td data-l="Key"><code class=nb>fixture</code></td><td data-l="Type">text</td><td data-l="Default">none</td><td data-l="Meaning">the <code class=nb>id</code> of a <a href="#fixtures"><code class=nb>[[fixtures]]</code></a> entry</td></tr></tbody></table>
+<p><code class=nb>transition</code> and <code class=nb>binding</code> decide which group a change selects for <a href="commands.html#test"><code>test <span class="nb">--a</span>ffected</code></a>. They do not limit what the tests may call.</p>
+<p>A pass is reused until something it was built from changes. A file a test opens while it runs is not one of those, so list it under <code class=nb>inputs</code>. With a <code class=nb>command</code> of its own, or for a library with doc-tests, a group <a href="checking.html#why-only-some-tests-run">depends on more</a>. A group with no package and no <code class=nb>inputs</code> runs every time.</p>
+<table><thead><tr><th scope="col">When it is wrong</th><th scope="col">You see</th></tr></thead><tbody><tr><td data-l="When it is wrong">a transition, binding or fixture nobody declares</td><td data-l="You see"><code>test mailroom names transition:greeting.sent.v1, which is not declared</code>...</td></tr><tr><td data-l="When it is wrong">two entries with one <code class=nb>id</code></td><td data-l="You see"><code>test mailroom is declared twice</code></td></tr><tr><td data-l="When it is wrong">no package and no command</td><td data-l="You see"><code>test t2 needs a `package` or a `command`</code></td></tr><tr><td data-l="When it is wrong">an input that is not there</td><td data-l="You see"><code>test t2 input nope/: No such file or directory (os error 2)</code></td></tr></tbody></table>
+<p class=more><em>More: <a href="test-it.html">Test it</a>.</em></p>
+</section>
+<section id="fixtures">
+<h2>[[fixtures]]</h2>
+<p>A file that tests stand on. When it changes, the groups that name it run again.</p>
+<table><thead><tr><th scope="col">Key</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td data-l="Key"><code class=nb>id</code></td><td data-l="Type">text</td><td data-l="Default">required</td><td data-l="Meaning">what <code class=nb>[[tests]]</code> calls it</td></tr><tr><td data-l="Key"><code class=nb>path</code></td><td data-l="Type">path</td><td data-l="Default">required</td><td data-l="Meaning">one file</td></tr><tr><td data-l="Key"><code class=nb>kind</code></td><td data-l="Type">text</td><td data-l="Default">required</td><td data-l="Meaning">a word of your own for what it is: <code class=nb>json</code>, <code class=nb>vectors</code></td></tr></tbody></table>
+<p>A missing file stops the check: <code>fixtures/nope.json: No such file or directory (os error 2)</code>.</p>
+</section>
+<section id="checks">
+<h2>[[checks]]</h2>
+<p>A command that must succeed and is not a test: a linter, a formatter, a link checker. It runs beside the tests and leaves no trace.</p>
+<table><thead><tr><th scope="col">Key</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td data-l="Key"><code class=nb>id</code></td><td data-l="Type">text</td><td data-l="Default">required</td><td data-l="Meaning">its name in the report</td></tr><tr><td data-l="Key"><code class=nb>command</code></td><td data-l="Type">list of text</td><td data-l="Default">required</td><td data-l="Meaning">the program and its arguments. There is no shell, so no <code class=nb>&amp;&amp;</code> and no <code class=nb>*</code></td></tr><tr><td data-l="Key"><code class=nb>package</code></td><td data-l="Type">text</td><td data-l="Default">read from <code class=nb>-p</code> in a cargo command</td><td data-l="Meaning">its directory, and those of the workspace packages it depends on, are what the pass depends on</td></tr><tr><td data-l="Key"><code class=nb>inputs</code></td><td data-l="Type">list of paths</td><td data-l="Default">none</td><td data-l="Meaning">more files the result depends on</td></tr><tr><td data-l="Key"><code class=nb>shared_target</code></td><td data-l="Type">true or false</td><td data-l="Default"><code class=nb>false</code></td><td data-l="Meaning">build a cargo command in the workspace's own build directory</td></tr></tbody></table>
+<ul><li>Any file in the package counts, a document too. That differs from most test groups, which depend only on what they were built from (<a href="checking.html#why-only-some-tests-run">Checking</a>).</li><li>With no package and no <code class=nb>inputs</code>, the command runs every time.</li><li>By default a cargo command builds in <code>velocity-checks</code> under the build directory, so it need not wait for the tests. That takes disk space; <code>shared_target = true</code> saves the space and waits.</li></ul>
+<p>A command that is not installed fails the check. A command you remove is reported under <a href="check-report.html#rules-that-changed"><code class=nb>rules_loosened</code></a>, and one you add under <code class=nb>checks_added</code>, so that neither happens quietly.</p>
+</section>
+<section id="policies">
+<h2>[[policies]]</h2>
+<p>A policy file kept somewhere other than <code>velocity/policies/</code>. Files in that directory are found without being listed.</p>
+<table><thead><tr><th scope="col">Key</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td data-l="Key"><code class=nb>id</code></td><td data-l="Type">text</td><td data-l="Default">required</td><td data-l="Meaning">the policy's name</td></tr><tr><td data-l="Key"><code class=nb>path</code></td><td data-l="Type">path</td><td data-l="Default">required</td><td data-l="Meaning">the YAML file</td></tr></tbody></table>
+<aside class="warning"><p><b>Warning:</b> This tells <code>cargo velocity</code> about the file. It does not tell your program. The <code class=nb>policies()</code> function of the program has to load the same file, or its monitor refuses the transition.</p></aside>
+<table><thead><tr><th scope="col">When it is wrong</th><th scope="col">You see</th></tr></thead><tbody><tr><td data-l="When it is wrong">no such file</td><td data-l="You see"><code>policy shared: nope.yaml: No such file or directory (os error 2)</code></td></tr><tr><td data-l="When it is wrong">the file is in <code>velocity/policies/</code> too</td><td data-l="You see"><code>policy mail.send is listed in Velocity.toml and also found in velocity/policies</code></td></tr></tbody></table>
+<p class=more><em>More: what goes in the file, in <a href="policy-files.html">Policy files</a>; a component with its policy from another project, in <a href="use-a-crate.html#take-a-component-from-another-velocity-project">Use a crate</a>.</em></p>
+</section>
+<section id="invariants">
+<h2>[[invariants]]</h2>
+<p>A rule that must hold on every path through a component's states. <code class=nb>check</code> follows the paths; no test is needed.</p>
+<table><thead><tr><th scope="col">Key</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td data-l="Key"><code class=nb>id</code></td><td data-l="Type">text</td><td data-l="Default">required</td><td data-l="Meaning">the rule's name</td></tr><tr><td data-l="Key"><code class=nb>component</code></td><td data-l="Type">text</td><td data-l="Default">one of the two</td><td data-l="Meaning">the component it is about</td></tr><tr><td data-l="Key"><code class=nb>components</code></td><td data-l="Type">list of text</td><td data-l="Default">one of the two</td><td data-l="Meaning">several, for a rule about their states together</td></tr><tr><td data-l="Key"><code class=nb>assertion</code></td><td data-l="Type">table</td><td data-l="Default">required</td><td data-l="Meaning">the rule, below</td></tr></tbody></table>
+<table><thead><tr><th scope="col"><code class=nb>kind</code></th><th scope="col">Other keys</th><th scope="col">Holds when</th></tr></thead><tbody><tr><td data-l="kind"><code class=nb>requires</code></td><td data-l="Other keys"><code class=nb>transition</code>, <code class=nb>prerequisite</code>, <code class=nb>invalidated_by</code> (a list)</td><td data-l="Holds when"><code class=nb>transition</code> never happens without <code class=nb>prerequisite</code> before it, and nothing in <code class=nb>invalidated_by</code> in between</td></tr><tr><td data-l="kind"><code class=nb>forbid_state</code></td><td data-l="Other keys"><code class=nb>state</code></td><td data-l="Holds when">that state cannot be reached. For several components: <code>"Turn=Cleared, Recipe=Ready"</code></td></tr><tr><td data-l="kind"><code class=nb>no_dead_ends</code></td><td data-l="Other keys">none</td><td data-l="Holds when">no state is a trap: each can be left, or is an end</td></tr><tr><td data-l="kind"><code class=nb>can_finish</code></td><td data-l="Other keys">none</td><td data-l="Holds when">an end can be reached from every state</td></tr></tbody></table>
+<table><thead><tr><th scope="col">When it is wrong</th><th scope="col">You see</th></tr></thead><tbody><tr><td data-l="When it is wrong">a component with no states</td><td data-l="You see"><code>i2: missing component contract for Mailer</code></td></tr><tr><td data-l="When it is wrong">a state that does not exist</td><td data-l="You see"><code>i2: unknown state Lost</code></td></tr><tr><td data-l="When it is wrong">an unknown kind</td><td data-l="You see"><code>unknown variant `never`, expected one of `requires`, `forbid_state`, `no_dead_ends`, `can_finish`</code></td></tr><tr><td data-l="When it is wrong">both <code class=nb>component</code> and <code class=nb>components</code></td><td data-l="You see"><code>i2: name one `component`, or several as `components = [..]`, not both</code></td></tr><tr><td data-l="When it is wrong">the same <code class=nb>id</code> twice</td><td data-l="You see"><code>empty or duplicate invariant id "fresh_verification"</code></td></tr></tbody></table>
+<p class=more><em>More: <a href="state.html">State</a>, and <a href="rules-between-components.html">Rules between components</a>.</em></p>
+</section>
+<section id="modules">
+<h2>[[modules]]</h2>
+<p>Which module may use which. With no entry, nothing is checked. With one, every module needs one.</p>
+<table><thead><tr><th scope="col">Key</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td data-l="Key"><code class=nb>name</code></td><td data-l="Type">text</td><td data-l="Default">required</td><td data-l="Meaning">a file or directory right under <code class=nb>src/</code>. <code class=nb>crate</code> is <code class=nb>main.rs</code> or <code class=nb>lib.rs</code>. <code class=nb>*</code> holds what every module may use</td></tr><tr><td data-l="Key"><code class=nb>uses</code></td><td data-l="Type">list of text</td><td data-l="Default">none</td><td data-l="Meaning">other modules it may name</td></tr><tr><td data-l="Key"><code class=nb>crates</code></td><td data-l="Type">list of text</td><td data-l="Default">none</td><td data-l="Meaning">crates it may name, spelled as in Rust. <code class=nb>std</code>, <code class=nb>core</code>, <code class=nb>alloc</code> and <code class=nb>velocity</code> need no listing</td></tr></tbody></table>
+<p><a href="commands.html#modules"><code>cargo velocity modules</code></a> prints entries that fit the code as it is.</p>
+<table><thead><tr><th scope="col">When it is wrong</th><th scope="col">You see</th></tr></thead><tbody><tr><td data-l="When it is wrong">the code uses more than its entry allows</td><td data-l="You see"><code>mailroom/src/main.rs:26 crate names the module greeter, which its `uses` does not list</code></td></tr><tr><td data-l="When it is wrong">a module with no entry</td><td data-l="You see"><code>no [[modules]] entry for: host</code></td></tr><tr><td data-l="When it is wrong">a name that is not a module, or not a dependency</td><td data-l="You see"><code>[[modules]] crate uses store, which is not a module</code>, <code>[[modules]] crate lists the crate reqwest, which Cargo.toml does not depend on</code></td></tr></tbody></table>
+<p class=more><em>More: <a href="modules.html">Modules</a>.</em></p>
+</section>
+<section id="build">
+<h2>[build]</h2>
+<p>How the program is built, for the record. Nothing here changes a build. The values are part of what a pass depends on, so a change runs everything again.</p>
+<table><thead><tr><th scope="col">Key</th><th scope="col">Type</th><th scope="col">Default</th></tr></thead><tbody><tr><td data-l="Key"><code class=nb>profile</code></td><td data-l="Type">text</td><td data-l="Default">none</td></tr><tr><td data-l="Key"><code class=nb>target</code></td><td data-l="Type">text</td><td data-l="Default">none</td></tr><tr><td data-l="Key"><code class=nb>features</code></td><td data-l="Type">list of text</td><td data-l="Default">none</td></tr><tr><td data-l="Key"><code class=nb>rustflags</code></td><td data-l="Type">list of text</td><td data-l="Default">none</td></tr></tbody></table>
+</section>
+<section id="outside">
+<h2>[[outside]]</h2>
+<p>A file or directory that reaches the outside world with no <a href="pieces.html">port</a>, on purpose: the module that draws on the screen, or code that runs before a monitor can exist. Without an entry such code fails the check.</p>
+<table><thead><tr><th scope="col">Key</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td data-l="Key"><code class=nb>path</code></td><td data-l="Type">path</td><td data-l="Default">required</td><td data-l="Meaning">a file or a directory</td></tr><tr><td data-l="Key"><code class=nb>reason</code></td><td data-l="Type">text</td><td data-l="Default">required</td><td data-l="Meaning">why, for the person who reads the report</td></tr></tbody></table>
+<aside class="agent"><p><b>Agent:</b> This is a person's decision. Move the effect behind a port, or name the place to the person. Adding an entry yourself only moves the finding: the check then names it in <code class=nb>next</code>, every time, until a person accepts it.</p></aside>
+<p>A person accepts the list with <a href="commands.html#bootstrap"><code class=nb>bootstrap</code></a>. The entry does not silence clippy, which has its own list in <code class=nb>clippy.toml</code>; the function there still needs <code><span class="nb">#[</span>allow(clippy::disallowed_methods)]</code>, which the check accepts in a declared file only.</p>
+<p>An entry that matches nothing is reported, so that the list does not outlive its reasons. One with an empty reason stops the command: <code>[[outside]] src/host.rs needs a reason a person can read</code>.</p>
+</section>
+<section id="effect_free">
+<h2>[[effect_free]]</h2>
+<p>A crate you may use outside a <a href="pieces.html">binding</a>, because all it does is compute. The check cannot know what a crate does inside itself, so it names each one that ordinary code uses until somebody answers.</p>
+<table><thead><tr><th scope="col">Key</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td data-l="Key"><code class=nb>crate</code></td><td data-l="Type">text</td><td data-l="Default">required</td><td data-l="Meaning">the crate's own name, also when <code class=nb>Cargo.toml</code> renames it</td></tr><tr><td data-l="Key"><code class=nb>reason</code></td><td data-l="Type">text</td><td data-l="Default">required</td><td data-l="Meaning">why it has no effects, for the person who accepts it</td></tr></tbody></table>
+<p>A crate that only bindings use needs no entry. Nor does a package of your own in the same workspace: the check reads its code like the rest.</p>
+<aside class="agent"><p><b>Agent:</b> You may propose an entry. Give a true reason and name it to the person. It counts once they accept it, and the check names every change to the list until they do.</p></aside>
+<p>A person accepts the list with <a href="commands.html#bootstrap"><code class=nb>bootstrap</code></a>, and an empty list counts. Before that an unlisted crate is only reported. After it, one that ordinary code uses fails the check. An entry for a crate that is not a dependency is reported. One with an empty reason stops the command.</p>
+</section>
+<section id="approval">
+<h2>[approval]</h2>
+<p>Who sets a <a href="traces.html">baseline</a>, the trace a later one is compared with.</p>
+<table><thead><tr><th scope="col">Key</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td data-l="Key"><code class=nb>mode</code></td><td data-l="Type"><code class=nb>"manual"</code> or <code class=nb>"auto"</code></td><td data-l="Default"><code class=nb>"manual"</code></td><td data-l="Meaning"><code class=nb>auto</code> lets a passing check set the baselines no person has approved</td></tr></tbody></table>
+<p>The file alone does not switch it on. A person must also run <a href="commands.html#approvals"><code>approvals <span class="nb">--a</span>uto=on</code></a> for the store. Until then the check runs as <code class=nb>manual</code> and says so. A baseline a person approved is never moved by a check.</p>
+<p>Anything else is refused: <code>unknown variant `automatic`, expected `manual` or `auto`</code>.</p>
+</section>
+<section id="secure">
+<h2>[secure]</h2>
+<p>What <a href="commands.html#secure"><code>cargo velocity secure</code></a> runs and what fails it.</p>
+<table><thead><tr><th scope="col">Key</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td data-l="Key"><code class=nb>fail_on</code></td><td data-l="Type"><code class=nb>critical</code>, <code class=nb>high</code>, <code class=nb>medium</code> or <code class=nb>low</code></td><td data-l="Default"><code class=nb>high</code></td><td data-l="Meaning">the lowest severity that fails the gate</td></tr><tr><td data-l="Key"><code class=nb>ssdf</code></td><td data-l="Type">text</td><td data-l="Default"><code class=nb>"1.1"</code></td><td data-l="Meaning">the version of the practice table. There is one</td></tr><tr><td data-l="Key"><code class=nb>binaries</code></td><td data-l="Type">list of paths</td><td data-l="Default">none</td><td data-l="Meaning">built files to hash</td></tr></tbody></table>
+<p><code>[secure.severity]</code> changes how serious one finding of one scanner is:</p>
+<div class="code"><div class="bar"><span>toml</span><button type="button">Copy</button></div><pre tabindex=0><code>[secure.severity]
+<span class="s">"profile/overflow-checks"</span> = <span class="s">"medium"</span></code></pre></div>
+<p><code>[[secure.tools]]</code> adds a scanner of your own. It is started in the directory of <code class=nb>Velocity.toml</code>, with your account and your environment:</p>
+<div class="code"><div class="bar"><span>toml</span><button type="button">Copy</button></div><pre tabindex=0><code>[[secure.tools]]
+id = <span class="s">"audit"</span>
+command = [<span class="s">"cargo"</span>, <span class="s">"audit"</span>, <span class="s">"--format"</span>, <span class="s">"sarif"</span>]
+format = <span class="s">"sarif"</span></code></pre></div>
+<table><thead><tr><th scope="col">Key</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td data-l="Key"><code class=nb>id</code></td><td data-l="Type">text</td><td data-l="Default">required</td><td data-l="Meaning">letters, digits, <code class=nb>-</code> and <code class=nb>_</code>. Not the name of a built-in scanner</td></tr><tr><td data-l="Key"><code class=nb>command</code></td><td data-l="Type">list of text</td><td data-l="Default">required</td><td data-l="Meaning">the program and its arguments. <code class=nb>{out}</code> becomes a file the report is read from</td></tr><tr><td data-l="Key"><code class=nb>format</code></td><td data-l="Type"><code class=nb>"sarif"</code> or <code class=nb>"jsonl"</code></td><td data-l="Default">required</td><td data-l="Meaning">how it reports</td></tr><tr><td data-l="Key"><code class=nb>ssdf</code></td><td data-l="Type">list of text</td><td data-l="Default">none</td><td data-l="Meaning">the practices its findings speak to, such as <code class=nb>"PW.4.4"</code></td></tr><tr><td data-l="Key"><code class=nb>severity</code></td><td data-l="Type">text, or a table of rule to severity</td><td data-l="Default">the tool's own</td><td data-l="Meaning">one severity for all its results, or one for each rule</td></tr><tr><td data-l="Key"><code class=nb>timeout_secs</code></td><td data-l="Type">number above 0</td><td data-l="Default">300</td><td data-l="Meaning">when to stop waiting</td></tr><tr><td data-l="Key"><code class=nb>ran_exit</code></td><td data-l="Type">list of numbers</td><td data-l="Default"><code>[0, 1]</code></td><td data-l="Meaning">exit codes that mean it ran</td></tr><tr><td data-l="Key"><code class=nb>inputs</code></td><td data-l="Type">list of paths</td><td data-l="Default">none</td><td data-l="Meaning">read and not used yet: a tool runs every time</td></tr><tr><td data-l="Key"><code class=nb>offline</code></td><td data-l="Type">list of text</td><td data-l="Default">none</td><td data-l="Meaning">arguments to add under <code class=nb>--offline</code>. Without them the tool is left out then</td></tr></tbody></table>
+<p>Everything here waits for a person, who accepts it with <code class=nb>bootstrap</code>. Until then a new or changed tool is not started, and a looser threshold is not followed. A stricter one is.</p>
+<table><thead><tr><th scope="col">When it is wrong</th><th scope="col">You see</th></tr></thead><tbody><tr><td data-l="When it is wrong">a threshold of <code class=nb>info</code></td><td data-l="You see"><code>[secure] fail_on = "info": expected critical, high, medium or low</code></td></tr><tr><td data-l="When it is wrong">a rule with no scanner</td><td data-l="You see"><code>[secure.severity] "overflow-checks": a rule is written &lt;scanner&gt;/&lt;rule&gt;</code></td></tr><tr><td data-l="When it is wrong">a taken name</td><td data-l="You see"><code>[[secure.tools]] id = "sbom" is the name of a built-in scanner</code>, or <code>is declared twice</code></td></tr><tr><td data-l="When it is wrong">a name with other characters</td><td data-l="You see"><code>[[secure.tools]] id = "my tool": an id is letters, digits, - and _</code></td></tr><tr><td data-l="When it is wrong">an empty command</td><td data-l="You see"><code>[[secure.tools]] x: `command` names no program</code></td></tr><tr><td data-l="When it is wrong">no time at all</td><td data-l="You see"><code>[[secure.tools]] x: timeout_secs must be above 0</code></td></tr><tr><td data-l="When it is wrong">an unknown format</td><td data-l="You see"><code>[[secure.tools]] x: format = "xml": expected sarif or jsonl</code></td></tr><tr><td data-l="When it is wrong">an unknown practice</td><td data-l="You see"><code>[[secure.tools]] x: ssdf names "PW.99", which is not a task of SSDF 1.1</code></td></tr></tbody></table>
+</section>
+<section id="the-composition-written-by-hand">
+<h2>The composition written by hand</h2>
+<p>For a program that has no function to describe itself, leave <code class=nb>[composition]</code> out and write the parts here. Few programs need this, and nothing then compares the list with the code.</p>
+<table><thead><tr><th scope="col">Table</th><th scope="col">Keys</th></tr></thead><tbody><tr><td data-l="Table"><code class=nb>[project]</code></td><td data-l="Keys"><code class=nb>id</code></td></tr><tr><td data-l="Table"><code class=nb>[policy]</code></td><td data-l="Keys"><code class=nb>hash</code></td></tr><tr><td data-l="Table"><code class=nb>[[components]]</code></td><td data-l="Keys"><code class=nb>id</code>, <code class=nb>required_ports</code>, <code class=nb>transitions</code>; optional <code class=nb>reads</code>, <code class=nb>contract</code></td></tr><tr><td data-l="Table"><code class=nb>[[ports]]</code></td><td data-l="Keys"><code class=nb>id</code>, <code class=nb>contract</code>, <code class=nb>dispatch</code>, <code class=nb>lifecycle</code>, <code class=nb>thread_safety</code></td></tr><tr><td data-l="Table"><code class=nb>[[bindings]]</code></td><td data-l="Keys"><code class=nb>component</code>, <code class=nb>port</code>, <code class=nb>implementation</code>, <code class=nb>crate_name</code>, <code class=nb>crate_version</code>, <code class=nb>feature_hash</code>, <code class=nb>mode</code>, <code class=nb>dispatch</code>, <code class=nb>lifecycle</code>, <code class=nb>thread_safety</code></td></tr></tbody></table>
+<p>The values are those of <a href="attributes.html#binding"><code class=nb>#[binding]</code></a>. With <code class=nb>[composition]</code> present these tables are refused:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">[composition] reads the composition from the application, so remove [project], [policy], [[components]], [[ports]] and [[bindings]]</span></code></pre></div>
+<p class=more><em>More: <a href="commands.html">Commands</a>, <a href="policy-files.html">Policy files</a>, <a href="refusals.html">Refusals</a>.</em></p>
+</section>
+<div class="turn"><a rel="prev" href="commands.html"><small>Before</small>Commands</a><a rel="next" href="policy-files.html"><small>Next</small>Policy files</a></div>
+</main>
+</div>
+</div>
+<div class="glass"></div>
+<footer><span id="at">Configuration</span><span id="pc"></span><a href="#top">Top</a></footer>
+<script src="search.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+
+# The function marked #[velocity::composition] in src/main.rs describes the app. `check` reads it
+# from the test binary, so the tests and the composition come from one build.
+[composition]
+package = "velocity-bootstrap-app"
+
+[build]
+profile = "test"
+features = ["known-vectors"]
+
+# This policy is shared at the workspace root, so it is listed; an app's own policies go in
+# velocity/policies/ and need no entry.
+[[policies]]
+id = "release.sign"
+path = "policies/release.sign.yaml"
+
+[[fixtures]]
+id = "ed25519-release-vectors"
+path = "examples/bootstrap-app/velocity/fixtures/ed25519-release-vectors.json"
+kind = "known-vector"
+
+[[tests]]
+id = "release-sign-known-vectors"
+transition = "release.sign.v1"
+binding = "ReleaseService.crypto.signer"
+fixture = "ed25519-release-vectors"
+package = "velocity-bootstrap-app"

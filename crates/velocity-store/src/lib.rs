@@ -1,9 +1,10 @@
 //! Immutable content-addressed objects and atomic mutable refs for Velocity.
+// file-kw: blob storage cas database persistence sha256 git objects
 
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::fs::{self, File, OpenOptions};
-use std::io::{Read, Write};
+use std::io::{Read, Seek, SeekFrom, Write};
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicU64, Ordering};
 
@@ -134,6 +135,43 @@ pub struct Store {
     root: PathBuf,
 }
 
+/// A hold on a store, until dropped. The system keeps it, and lets go when the process ends in
+/// any way, so a killed writer leaves nothing that stops the next one.
+///
+/// Its holder can leave a note in it, which stays when the process ends before it is cleared,
+/// so the next holder knows what this one was in the middle of.
+pub struct Hold(File);
+
+impl Hold {
+    /// The note the last holder left, or `None` when it left nothing.
+    pub fn noted(&mut self) -> Result<Option<Vec<u8>>, StoreError> {
+        let mut note = Vec::new();
+        self.0.seek(SeekFrom::Start(0))?;
+        self.0.read_to_end(&mut note)?;
+        Ok(Some(note).filter(|note| !note.is_empty()))
+    }
+
+    /// Leaves `note` in place of any there is. It outlives the process, and not a power cut:
+    /// waiting for the disk here would be paid for by every holder.
+    pub fn note(&mut self, note: &[u8]) -> Result<(), StoreError> {
+        self.clear()?;
+        self.0.seek(SeekFrom::Start(0))?;
+        Ok(self.0.write_all(note)?)
+    }
+
+    pub fn clear(&mut self) -> Result<(), StoreError> {
+        Ok(self.0.set_len(0)?)
+    }
+}
+
+impl Drop for Hold {
+    fn drop(&mut self) {
+        // Closing the file would not do: a command another thread is starting shares it until
+        // that command runs, and the hold would outlive this one by as long.
+        let _ = self.0.unlock();
+    }
+}
+
 /// One move of a ref: what it pointed at before, what it was given, and when (seconds since
 /// the Unix epoch).
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -151,6 +189,7 @@ impl Store {
         Ok(Self { root })
     }
 
+    // kw: write save blob
     pub fn put(&self, object: &Object) -> Result<ObjectId, StoreError> {
         let bytes = encode(object);
         if bytes.len() > MAX_OBJECT_BYTES {
@@ -197,6 +236,7 @@ impl Store {
         }
     }
 
+    // kw: read load blob
     pub fn get(&self, id: &ObjectId) -> Result<Object, StoreError> {
         let path = self.object_path(id)?;
         let mut bytes = Vec::new();
@@ -235,6 +275,7 @@ impl Store {
         Ok(())
     }
 
+    // kw: cas optimistic concurrency atomic update conflict
     pub fn compare_and_swap_ref(
         &self,
         name: &str,
@@ -245,14 +286,11 @@ impl Store {
         let path = self.ref_path(name)?;
         let parent = path.parent().expect("ref path has parent");
         fs::create_dir_all(parent)?;
-        let lock = self.lock_path(name)?;
-        let _lock = OpenOptions::new()
-            .write(true)
-            .create_new(true)
-            .open(&lock)?;
+        let file = self.hold_file("refs")?;
+        file.lock()?;
+        let _hold = Hold(file);
         let actual = self.read_ref(name)?;
         if actual.as_ref() != expected {
-            let _ = fs::remove_file(lock);
             return Err(StoreError::Conflict {
                 expected: expected.cloned(),
                 actual,
@@ -260,20 +298,56 @@ impl Store {
         }
         let temporary = parent.join(format!(".tmp-ref-{}", std::process::id()));
         {
-            let mut file = OpenOptions::new()
-                .write(true)
-                .create_new(true)
-                .open(&temporary)?;
+            // Only the holder writes one, so a file that is there was left by a killed process
+            // that had this process's ID.
+            let mut file = File::create(&temporary)?;
             file.write_all(next.as_str().as_bytes())?;
             file.write_all(b"\n")?;
             file.sync_all()?;
         }
         fs::rename(temporary, path)?;
-        let logged = self.log_change(name, actual.as_ref(), next);
-        let _ = fs::remove_file(lock);
-        logged
+        self.log_change(name, actual.as_ref(), next)
     }
 
+    // kw: mutex exclusive single writer flock
+    /// Takes the hold called `name` on this store, or `None` while another process, or another
+    /// `Store` in this one, has it. Each name is a hold of its own. `refs` is the store's.
+    pub fn try_hold(&self, name: &str) -> Result<Option<Hold>, StoreError> {
+        let file = self.hold_file(name)?;
+        match file.try_lock() {
+            Ok(()) => Ok(Some(Hold(file))),
+            Err(fs::TryLockError::WouldBlock) => Ok(None),
+            Err(fs::TryLockError::Error(error)) => Err(StoreError::Io(error)),
+        }
+    }
+
+    /// Whether there is a note in the hold called `name`: its holder's, or one that a holder
+    /// left when it ended. Only [`Self::try_hold`] tells which.
+    pub fn has_note(&self, name: &str) -> Result<bool, StoreError> {
+        match fs::metadata(self.hold_path(name)?) {
+            Ok(file) => Ok(file.len() > 0),
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(false),
+            Err(error) => Err(StoreError::Io(error)),
+        }
+    }
+
+    fn hold_path(&self, name: &str) -> Result<PathBuf, StoreError> {
+        validate_ref_name(name)?;
+        Ok(self.root.join(format!("{name}.lock")))
+    }
+
+    /// The file a hold is taken on. It stays: removing it while another process waits for it
+    /// would let two in.
+    fn hold_file(&self, name: &str) -> Result<File, StoreError> {
+        Ok(OpenOptions::new()
+            .read(true)
+            .write(true)
+            .create(true)
+            .truncate(false)
+            .open(self.hold_path(name)?)?)
+    }
+
+    // kw: reflog moves versions
     /// Every value `name` has been given since history was kept, oldest first. A ref that was
     /// last moved before then has a value and no history.
     pub fn history(&self, name: &str) -> Result<Vec<RefChange>, StoreError> {
@@ -341,12 +415,6 @@ impl Store {
         Ok(self.root.join("refs").join(name))
     }
 
-    fn lock_path(&self, name: &str) -> Result<PathBuf, StoreError> {
-        let mut path = self.ref_path(name)?;
-        path.set_extension("lock");
-        Ok(path)
-    }
-
     fn collect_refs(
         &self,
         directory: &PathBuf,
@@ -356,7 +424,8 @@ impl Store {
         for entry in fs::read_dir(directory)? {
             let entry = entry?;
             let name = entry.file_name().to_string_lossy().into_owned();
-            if name.ends_with(".lock") {
+            // An earlier Velocity locked a ref with a file beside it, and could leave it there.
+            if name.ends_with(".lock") || name.starts_with(".tmp-ref-") {
                 continue;
             }
             let rel = if prefix.is_empty() {
@@ -525,6 +594,98 @@ mod tests {
             store.read_ref("monitor-head").expect("read advanced ref"),
             Some(second)
         );
+        fs::remove_dir_all(root).expect("remove temporary store");
+    }
+
+    #[test]
+    fn what_a_killed_writer_left_does_not_stop_the_next() {
+        let (root, store) = temp_store("leftover");
+        let put = |text: &[u8]| {
+            let (kind, payload) = (ObjectKind::State, text.to_vec());
+            store.put(&Object { kind, payload }).expect("object")
+        };
+        let (first, second) = (put(b"one"), put(b"two"));
+        store
+            .compare_and_swap_ref("head", None, &first)
+            .expect("first");
+        // The lock an earlier Velocity left beside a ref, and a ref half written by a process
+        // with the ID of this one.
+        let refs = root.join("refs");
+        fs::write(refs.join("head.lock"), "").expect("lock");
+        let half = refs.join(format!(".tmp-ref-{}", std::process::id()));
+        fs::write(half, "123").expect("half a ref");
+        assert_eq!(store.refs().expect("refs").len(), 1);
+        store
+            .compare_and_swap_ref("head", Some(&first), &second)
+            .expect("moves");
+        assert_eq!(store.read_ref("head").expect("read"), Some(second));
+        fs::remove_dir_all(root).expect("remove temporary store");
+    }
+
+    #[test]
+    fn a_hold_keeps_others_out_until_it_is_dropped() {
+        let (root, store) = temp_store("hold");
+        let other = Store::open(&root).expect("the same store");
+        let held = store.try_hold("ledger").expect("try").expect("free");
+        assert!(other.try_hold("ledger").expect("try").is_none());
+        // Another name is another hold, and refs can still move.
+        assert!(other.try_hold("else").expect("try").is_some());
+        // As a command that is being started has it, for a moment, when this lets go.
+        let shared = held.0.try_clone().expect("share");
+        drop(held);
+        assert!(other.try_hold("ledger").expect("try").is_some());
+        drop(shared);
+        fs::remove_dir_all(root).expect("remove temporary store");
+    }
+
+    #[test]
+    fn a_note_outlives_the_hold_it_was_left_in() {
+        let (root, store) = temp_store("note");
+        assert!(!store.has_note("ledger").expect("never held"));
+        let mut held = store.try_hold("ledger").expect("try").expect("free");
+        assert_eq!(held.noted().expect("read"), None);
+        held.note(b"a longer note").expect("write");
+        held.note(b"short").expect("write");
+        assert!(store.has_note("ledger").expect("look"));
+        drop(held);
+        let mut held = store.try_hold("ledger").expect("try").expect("free");
+        assert_eq!(held.noted().expect("read").as_deref(), Some(&b"short"[..]));
+        held.clear().expect("clear");
+        assert_eq!(held.noted().expect("read"), None);
+        assert!(!store.has_note("ledger").expect("look"));
+        fs::remove_dir_all(root).expect("remove temporary store");
+    }
+
+    #[test]
+    fn writers_of_one_ref_at_the_same_time_lose_no_move() {
+        let (root, _) = temp_store("writers");
+        let moved = |writer: u8| {
+            let store = Store::open(&root).expect("open");
+            for turn in 0..20u8 {
+                let (kind, payload) = (ObjectKind::State, vec![writer, turn]);
+                let next = store.put(&Object { kind, payload }).expect("object");
+                loop {
+                    let held = store.read_ref("head").expect("read");
+                    match store.compare_and_swap_ref("head", held.as_ref(), &next) {
+                        Ok(()) => break,
+                        Err(StoreError::Conflict { .. }) => (),
+                        Err(error) => panic!("{error}"),
+                    }
+                }
+            }
+        };
+        std::thread::scope(|scope| {
+            for writer in 0..4 {
+                scope.spawn(move || moved(writer));
+            }
+        });
+        let history = Store::open(&root).unwrap().history("head").expect("log");
+        assert_eq!(history.len(), 80);
+        let mut before = None;
+        for change in history {
+            assert_eq!(change.previous, before);
+            before = Some(change.next);
+        }
         fs::remove_dir_all(root).expect("remove temporary store");
     }
 

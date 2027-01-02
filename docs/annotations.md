@@ -18,6 +18,9 @@ from the `velocity` crate. Each generates ordinary Rust that you can read with `
 A value that names a port, transition, policy or capability may be a string literal or a
 `&'static str` constant. Declare each name once as a `const` and a misspelt one does not compile.
 
+This page is the contract of `velocity-macros`: every argument and what it generates. The
+guide's [Attributes](../guide/attributes.md) is the short table for a user.
+
 ## A whole component
 
 ```rust
@@ -92,12 +95,16 @@ pub fn mail_send(&self, to: String) -> Result<String, String> { ... }
 | `policy` | no | the policy that governs it. Defaults to the ID without its version: `mail.send` |
 | `capability` | no | the capability it asks for. Same default |
 | `from`, `to` | in a stateful component | the states it may start in, and the one it ends in |
-| `kind = "read"` | no | a transition that only reads. See [contracts](contracts.md#transitions-that-only-read) |
+| `kind` | no | `"change"`, the default, or `"read"` for a transition that only reads. See [contracts](contracts.md#transitions-that-only-read) |
 
 The method must return `Result<Output, Error>` written out in full, with a serializable
 `Output` and an `Error` that converts into `velocity::PortFailure` (a `String` does). Each
 parameter must be a plain `name: Type` with a serializable type, because the parameters are
 recorded by name as the transition's input. The method may be `async`.
+
+A transition of seven parameters or fewer as written, `self` included, does not trip Clippy's
+`too_many_arguments` once the monitor and the invocation are woven in. One over the limit as
+written is still reported.
 
 The method callers see is not the one you wrote. It takes the monitor and an invocation first
 and returns a receipt:
@@ -115,7 +122,7 @@ Your body becomes the closure the monitor runs once it has checked the policy, a
 budget and whether this request was already answered. If any check fails the body never runs.
 
 An `async` transition holds `&mut monitor` until it settles. Dropping it while it is pending
-records the outcome as unknown and blocks that component, so cancel by letting the body return
+records the outcome as unknown, and blocks a component that has a state contract, so cancel by letting the body return
 what it has.
 
 ### Calling a transition by its ID
@@ -191,8 +198,11 @@ On the **struct**, with arguments:
 |---|---|---|
 | `port` | yes | the port it implements |
 | `mode` | yes | `production`, `fake`, `known-vector`, `replay` or `fault-injecting` |
-| `crate_name`, `crate_version` | no | the third-party crate it adapts. Defaults to the crate declaring the struct |
-| `features`, `dispatch`, `lifecycle`, `thread_safety` | no | recorded in the descriptor; defaults are empty, `static`, `transient`, `send-sync` |
+| `crate_name`, `crate_version` | no | the third-party crate it adapts, both or neither. Defaults to the crate declaring the struct |
+| `features` | no | the crate features it relies on. Recorded in the descriptor, as the three below are |
+| `dispatch` | no | `static`, the default, or `dynamic` |
+| `lifecycle` | no | `transient`, the default, or `singleton` |
+| `thread_safety` | no | `send-sync`, the default, `send` or `local`. `#[velocity::fake]` records `local` |
 
 On the **impl of the port trait**, bare. This makes every method stop with a panic unless the
 monitor is running a transition declared on that port, on that thread. A binding whose impl is
@@ -226,10 +236,11 @@ test named `velocity_composition` that fails when the composition is not valid a
 package = "mailroom"
 ```
 
-So `check` builds only the test binary, and reuses the composition it read last time while the
-package's sources are unchanged. The older form, `[composition] command = [...]` naming a
-command that prints `composition().to_json()`, still works and builds the application binary
-too. Giving both is an error.
+So `check` builds only the test binary, once, starts it for the composition and again for the
+tests, and reuses the composition it read last time while the files that binary was built from
+are unchanged. The older form, `[composition] command = [...]` naming a command that prints
+`composition().to_json()`, still works. It is a second build, and the command runs on every
+check. Giving both is an error.
 
 ## test
 
@@ -247,6 +258,10 @@ fn a_letter_is_sent(monitor: &mut LocalTransitionMonitor, session: &mut Session)
   reference or by value. Any other parameter is a compile error.
 - The monitor is built from `crate::composition::composition()` and `velocity::policies!()`.
   Name others with `#[velocity::test(composition = other(), policies = some_policies())]`.
+  Without `policies`, each test embeds every policy file in its own body, so one policy edit
+  makes the compiler check and generate every test again. An application with many tests or
+  many policy files gives every test the one function that already holds them:
+  `#[velocity::test(policies = crate::composition::policies())]`.
 - The session's ID is the test's name, so requests are the same on every run.
 - For an `async fn`, put the runtime's attribute below: `#[velocity::test]` then
   `#[tokio::test]`.
@@ -313,9 +328,12 @@ answers.
 
 ## policies
 
-`velocity::policies!()` reads `velocity/policies/` beside the crate's `Cargo.toml` at compile
+`velocity::policies!()` reads every `.yaml` and `.yml` file in `velocity/policies/` beside the crate's `Cargo.toml` at compile
 time and returns a `Vec<velocity::Policy>`, in file-name order. `cargo velocity` discovers the
 same directory, so the two cannot disagree. Pass another directory as a string literal.
+
+Each file is parsed while the macro expands. One that is no policy is a compile error that names
+the file and says what is wrong, once for each file however many tests read it.
 
 Adding or removing a file does not by itself rebuild the crate. Give the crate a build script
 that prints `cargo:rerun-if-changed=velocity/policies`.

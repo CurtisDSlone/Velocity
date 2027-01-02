@@ -59,10 +59,15 @@ jobs:
       - name: Install cargo-velocity
         run: cargo install --locked --path crates/cargo-velocity
 
-      # The programs the agent skill points at. A store is not in git, so the check starts
-      # from an empty one: every test runs, and the exit code is the verdict.
-      - name: Check the skill's examples
-        run: cargo velocity check --config=skills/velocity/examples/Velocity.toml
+      # The programs the agent skill points at, and every example. A store is not in git, so each
+      # check starts from an empty one: every test runs, and the exit code is the verdict.
+      - name: Check the skill's examples and the applications
+        run: |
+          for config in skills/velocity/examples/Velocity.toml examples/*/Velocity.toml; do
+            echo "::group::$config"
+            cargo velocity check --config="$config"
+            echo "::endgroup::"
+          done
 
       # What a newcomer does first, outside this workspace. A project passes its check as
       # generated; `add component` is left out because its last steps are edits by hand.
@@ -73,6 +78,14 @@ jobs:
           cd mailroom
           cargo fmt
           cargo velocity check
+
+  # The guide's HTML is written from its Markdown before a commit, not here.
+  guide:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: The HTML is current and every link goes somewhere
+        run: python3 docs/guide-page/make.py --check
 
   # The repository's own gate: the root Velocity.toml holds only `[[checks]]`, which run
   # `cargo deny` for licences, banned crates, sources and known vulnerabilities.

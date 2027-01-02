@@ -18,6 +18,7 @@ fn a_letter_is_sent(monitor: &mut LocalTransitionMonitor, session: &mut Session)
 
 - Ask for either parameter, both, or neither, in any order, by reference or by value (`mut monitor: LocalTransitionMonitor`).
 - The monitor is built from `crate::composition::composition()` and the policy files in `velocity/policies/`. Name others with `#[velocity::test(composition = other(), policies = some_policies())]`.
+- In an application with many tests or many policy files, give every test the one function that already holds them: `#[velocity::test(policies = crate::composition::policies())]`. Without it each test embeds every policy file in its own body, so one policy edit makes the compiler check and generate every test again.
 - The session's ID is the test's name, so requests are the same on every run.
 - For an `async fn`, put the runtime's attribute below it: `#[velocity::test]` then `#[tokio::test]`.
 - A test that needs two monitors, or a store-backed one, builds them itself with `#[test]`.
@@ -37,6 +38,7 @@ Traces are compared byte for byte, so anything that varies between runs shows up
 - No timestamps, random values, process IDs or temporary paths in a transition's inputs or outputs. Take a clock or a random source through a port and answer it from a replay.
 - One line per error.
 - A test of a binding itself, with no monitor in front of it, wraps the call in `velocity::outside_monitor(PORT, || { ... })`. That is what `outside_monitor` is for.
+- A host that keeps a record of its own beside the monitor's, such as a front end's clicks and views, writes it with `velocity::export_record(name, payload)`, which does nothing when no check is running. `check` stores and compares it like any trace.
 
 ## The generated suite
 
@@ -72,7 +74,7 @@ async fn generated_task_contract() {
 
 ## What a pass does and does not show
 
-- It shows that each test passed and that the monitor recorded the same decisions as the approved run.
+- It shows that each test passed. Only `unchanged` shows that the monitor recorded the same decisions as the baseline; a pass with `changed` or `unapproved` traces shows new behavior that you still have to read.
 - It does not check the production bindings. A replay binding can pass every test while the real one is wrong, so say so when you have changed a production binding and nothing has exercised it.
-- It does not prove nothing reaches the outside world without a port. `effects_without_port` lists direct uses of the standard library, and `clippy.toml` forbids the calls it names; an effect made inside a dependency, or through a crate nobody listed, is not seen.
+- It does not prove nothing reaches the outside world without a port. A pass shows that the code outside bindings and tests makes none of the calls `check` reads for (`std::fs`, `std::net`, `std::process::Command`, their `tokio` equivalents, `Instant::now`, `SystemTime::now`, `RandomState`, and outside `main.rs` environment variables and standard input: any of them fails the check) and none `clippy.toml` names. A crate used outside a binding is named under `crates.unclassified`, which fails the check only once a person has accepted an `[[effect_free]]` list, and one a person declared free of effects is taken at their word. A method called on a value built elsewhere (`path.exists()`), what is printed, the order threads run in, or what a dependency does inside itself is not seen.
 - A port used outside a transition is caught when it runs, so only code a test runs is covered.

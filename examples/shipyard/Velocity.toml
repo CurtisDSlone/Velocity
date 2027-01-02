@@ -1,0 +1,38 @@
+# Run from the workspace root:
+#   cargo run -q -p cargo-velocity -- check --json --config=examples/shipyard/Velocity.toml
+
+# The function marked #[velocity::composition] in src/composition.rs describes the app. `check` reads it
+# from the test binary, so the tests and the composition come from one build.
+[composition]
+package = "shipyard"
+
+[build]
+profile = "test"
+
+# Policies are every YAML file in velocity/policies/. Nothing lists them here.
+
+[[tests]]
+id = "shipyard"
+transition = "release.publish.v1"
+binding = "Publisher.registry.publish"
+package = "shipyard"
+
+# Crates that may be used outside a binding. All they do there is compute. An entry here is a proposal:
+# what counts is the list a person accepted at a terminal with `cargo velocity bootstrap`, and the check
+# says where this one differs. Once a list is accepted, a crate that is used outside a binding and
+# is not in it fails the check.
+[[effect_free]]
+crate = "serde"
+reason = "derives how a type is written and read; it opens nothing itself"
+
+[[effect_free]]
+crate = "serde_json"
+reason = "turns values into JSON text and back, in memory; no reader or writer of its is used outside a binding"
+
+[[effect_free]]
+crate = "sha2"
+reason = "hashes bytes that are in memory"
+
+[[effect_free]]
+crate = "toml"
+reason = "turns TOML text that was already read into values, in memory"

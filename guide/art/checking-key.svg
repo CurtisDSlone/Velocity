@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-label="Two keys with nine teeth. Each tooth is the fingerprint of one thing a pass depends on. The stored key and the key made now differ in one tooth, the source files, so the tests run again.">
+<style data-kit>
+svg{--bg:#04110a;--lift:#0a2115;--ink:#8be8ab;--hot:#d4ffe0;--dim:#58a877;--line:#235a3a;--glow:#3dff8855;--bad:#ff9a7a;background:var(--bg)}
+/* The drawing kit: the classes every SVG in a guide's art/ may use. */
+.art text,svg text{font-family:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:15px;fill:var(--ink)}
+svg .h{fill:var(--hot);font-weight:700}
+svg .big{font-size:20px}
+svg .d{fill:var(--dim)}
+svg .s{font-size:13px}
+svg .x{fill:var(--bad)}
+svg .m{text-anchor:middle}
+svg .e{text-anchor:end}
+svg .inv{fill:var(--bg);font-weight:700}
+svg .box{fill:var(--lift);stroke:var(--line);stroke-width:1.5}
+svg .hot{stroke:var(--ink);stroke-width:2;filter:drop-shadow(0 0 5px var(--glow))}
+svg .bad{stroke:var(--bad)}
+svg .fill{fill:var(--ink);stroke:none}
+svg .fillbad{fill:var(--bad);stroke:none}
+svg .dash{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:6 6}
+svg .l{fill:none;stroke:var(--dim);stroke-width:2}
+svg .lh{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg .lx{fill:none;stroke:var(--bad);stroke-width:2}
+svg .tip{fill:var(--dim)}
+svg .tiph{fill:var(--ink)}
+svg .tipx{fill:var(--bad)}
+svg .dot{fill:var(--hot);filter:drop-shadow(0 0 6px var(--ink))}
+svg .flow{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 10;stroke-linecap:round;animation:flow 1.2s linear infinite}
+svg .blink{animation:blink 1.6s steps(1) infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){svg .flow,svg .blink{animation:none}}
+</style>
+<circle cx="214" cy="55" r="44" fill="var(--lift)" stroke="var(--ink)" stroke-width="2.5"/><circle cx="200" cy="55" r="12" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+<path d="M250 40H850L866 55L850 70H826V102H782V70H762V90H718V70H698V108H654V70H634V98H590V70H570V114H526V70H506V86H462V70H442V104H398V70H378V92H334V70H314V110H270V70H250Z" fill="var(--lift)" stroke="var(--ink)" stroke-width="2.5"/>
+<text class="h" x="30" y="44" xml:space="preserve">stored</text>
+<text class="s d" x="30" y="64" xml:space="preserve">with the</text>
+<text class="s d" x="30" y="82" xml:space="preserve">last pass</text>
+<circle cx="214" cy="175" r="44" fill="var(--lift)" stroke="var(--ink)" stroke-width="2.5"/><circle cx="200" cy="175" r="12" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+<path d="M250 160H850L866 175L850 190H826V222H782V190H762V210H718V190H698V228H654V190H634V218H590V190H570V234H526V190H506V206H462V190H442V224H398V190H378V212H334V190H314V206H270V190H250Z" fill="var(--lift)" stroke="var(--ink)" stroke-width="2.5"/>
+<path class="blink" d="M266 188V210H318V188" fill="none" stroke="var(--bad)" stroke-width="4"/>
+<text class="h" x="30" y="164" xml:space="preserve">now</text>
+<text class="s d" x="30" y="184" xml:space="preserve">made by</text>
+<text class="s d" x="30" y="202" xml:space="preserve">this check</text>
+<path class="lx" d="M292 212V262"/>
+<path class="dash" d="M356 218V262"/>
+<path class="dash" d="M420 230V262"/>
+<path class="dash" d="M484 212V262"/>
+<path class="dash" d="M548 240V262"/>
+<path class="dash" d="M612 224V262"/>
+<path class="dash" d="M676 234V262"/>
+<path class="dash" d="M740 216V262"/>
+<path class="dash" d="M804 228V262"/>
+<text class="s m x" x="292" y="290" xml:space="preserve">source files</text>
+<text class="s m " x="356" y="312" xml:space="preserve">policies</text>
+<path class="dash" d="M356 262V298"/>
+<text class="s m " x="420" y="334" xml:space="preserve">inputs you list</text>
+<path class="dash" d="M420 262V320"/>
+<text class="s m " x="484" y="290" xml:space="preserve">binding</text>
+<text class="s m " x="548" y="312" xml:space="preserve">states</text>
+<path class="dash" d="M548 262V298"/>
+<text class="s m " x="612" y="334" xml:space="preserve">command</text>
+<path class="dash" d="M612 262V320"/>
+<text class="s m " x="676" y="290" xml:space="preserve">toolchain</text>
+<text class="s m " x="740" y="312" xml:space="preserve">Cargo.lock</text>
+<path class="dash" d="M740 262V298"/>
+<text class="s m " x="804" y="334" xml:space="preserve">[build]</text>
+<path class="dash" d="M804 262V320"/>
+<rect class="box bad" x="30" y="360" width="440" height="84"/>
+<text class="h" x="48" y="388" xml:space="preserve">one tooth differs: run the tests again</text>
+<text class="s x" x="48" y="414" xml:space="preserve">changed: src/mailer.rs</text>
+<text class="s" x="48" y="432" xml:space="preserve">ran=1 reused=0 failed=0</text>
+<rect class="box" x="490" y="360" width="440" height="84"/>
+<text class="h" x="508" y="388" xml:space="preserve">not a tooth</text>
+<text class="s" x="508" y="412" xml:space="preserve">README.md, a file no module names, a date,</text>
+<text class="s x" x="508" y="430" xml:space="preserve">a file a test opens that nobody listed</text>
+</svg>

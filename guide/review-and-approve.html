@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Review and approve - Velocity user guide</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="guide.css">
+<script>try{const t=localStorage.getItem('guide-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<div class="themes" role="radiogroup" aria-label="Theme" hidden><input type="radio" name="theme" value="amber" aria-label="amber" data-name="amber" style="--is:#ffa62b"><input type="radio" name="theme" value="green" aria-label="green" data-name="green" style="--is:#3ddc7f" checked><input type="radio" name="theme" value="ice" aria-label="ice" data-name="ice" style="--is:#3dc8ff"><input type="radio" name="theme" value="plasma" aria-label="plasma" data-name="plasma" style="--is:#ff5a2a"><input type="radio" name="theme" value="mono" aria-label="mono" data-name="mono" style="--is:#d3d7de"><input type="radio" name="theme" value="dracula" aria-label="dracula" data-name="dracula" style="--is:#ff79c6"><input type="radio" name="theme" value="nord" aria-label="nord" data-name="nord" style="--is:#88c0d0"><input type="radio" name="theme" value="gruvbox" aria-label="gruvbox" data-name="gruvbox" style="--is:#fabd2f"><input type="radio" name="theme" value="tokyo-night" aria-label="tokyo-night" data-name="tokyo-night" style="--is:#7aa2f7"><input type="radio" name="theme" value="catppuccin" aria-label="catppuccin" data-name="catppuccin" style="--is:#cba6f7"><input type="radio" name="theme" value="paper" aria-label="paper" data-name="paper" style="--is:#f7f4ea"><input type="radio" name="theme" value="solarized-light" aria-label="solarized-light" data-name="solarized-light" style="--is:#eee8d5"></div>
+<div class="wrap">
+<header id="top">
+<a class="home" href="index.html" aria-label="Velocity user guide"><svg viewBox="0 0 740 120" shape-rendering="crispEdges" aria-hidden="true"><path style="fill:color-mix(in srgb,var(--line) 25%,var(--bg))" d="M10 0h20v10h-20zM60 10h10v10h-10zM20 20h20v10h-20zM40 40h10v10h-10zM20 60h20v10h-20zM70 70h10v10h-10zM30 80h20v10h-20zM70 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 50%,var(--bg))" d="M30 0h20v10h-20zM70 10h10v10h-10zM40 20h10v10h-10zM50 40h10v10h-10zM70 50h10v10h-10zM40 60h20v10h-20zM80 70h10v10h-10zM50 80h20v10h-20zM80 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--line) 75%,var(--bg))" d="M50 0h10v10h-10zM50 20h20v10h-20zM90 30h10v10h-10zM60 40h20v10h-20zM80 50h10v10h-10zM60 60h10v10h-10zM70 80h10v10h-10zM90 90h10v10h-10z"/>
+<path style="fill:var(--line)" d="M60 0h20v10h-20zM80 10h10v10h-10zM70 20h10v10h-10zM80 40h10v10h-10zM90 50h10v10h-10zM70 60h20v10h-20zM90 70h10v10h-10zM80 80h20v10h-20zM100 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 25%,var(--line))" d="M80 0h20v10h-20zM90 10h10v10h-10zM80 20h20v10h-20zM90 40h10v10h-10zM90 60h20v10h-20zM100 70h10v10h-10zM100 80h20v10h-20zM110 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--dim) 50%,var(--line))" d="M100 0h10v10h-10zM100 10h10v10h-10zM100 20h10v10h-10zM100 30h10v10h-10zM100 40h10v10h-10zM100 50h10v10h-10zM110 60h10v10h-10zM110 70h10v10h-10zM120 80h10v10h-10zM120 90h10v10h-10z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 50%,var(--dim))" d="M110 0h20v10h-20zM170 0h10v10h-10zM110 10h20v10h-20zM170 10h10v10h-10zM110 20h20v10h-20zM170 20h10v10h-10zM110 30h20v10h-20zM170 30h10v10h-10zM110 40h20v10h-20zM170 40h10v10h-10zM110 50h20v10h-20zM170 50h10v10h-10zM120 60h20v10h-20zM160 60h20v10h-20zM120 70h20v10h-20zM160 70h20v10h-20zM130 80h40v10h-40zM130 90h40v10h-40z"/>
+<path style="fill:color-mix(in srgb,var(--ink) 75%,var(--dim))" d="M180 0h10v10h-10zM200 0h70v10h-70zM280 0h20v10h-20zM180 10h10v10h-10zM200 10h70v10h-70zM280 10h20v10h-20zM180 20h10v10h-10zM200 20h20v10h-20zM280 20h20v10h-20zM180 30h10v10h-10zM200 30h20v10h-20zM280 30h20v10h-20zM180 40h10v10h-10zM200 40h50v10h-50zM280 40h20v10h-20zM180 50h10v10h-10zM200 50h50v10h-50zM280 50h20v10h-20zM200 60h20v10h-20zM280 60h20v10h-20zM200 70h20v10h-20zM280 70h20v10h-20zM200 80h70v10h-70zM280 80h20v10h-20zM200 90h70v10h-70zM280 90h20v10h-20z"/>
+<path style="fill:var(--ink)" d="M370 0h60v10h-60zM370 10h60v10h-60zM360 20h20v10h-20zM420 20h10v10h-10zM360 30h20v10h-20zM420 30h10v10h-10zM360 40h20v10h-20zM420 40h10v10h-10zM360 50h20v10h-20zM420 50h10v10h-10zM360 60h20v10h-20zM420 60h10v10h-10zM360 70h20v10h-20zM420 70h10v10h-10zM300 80h50v10h-50zM370 80h60v10h-60zM300 90h50v10h-50zM370 90h60v10h-60z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 33%,var(--ink))" d="M460 0h60v10h-60zM530 0h20v10h-20zM460 10h60v10h-60zM530 10h20v10h-20zM430 20h10v10h-10zM450 20h20v10h-20zM530 20h20v10h-20zM430 30h10v10h-10zM450 30h20v10h-20zM530 30h20v10h-20zM430 40h10v10h-10zM450 40h20v10h-20zM530 40h20v10h-20zM430 50h10v10h-10zM450 50h20v10h-20zM530 50h20v10h-20zM430 60h10v10h-10zM450 60h20v10h-20zM530 60h20v10h-20zM430 70h10v10h-10zM450 70h20v10h-20zM530 70h20v10h-20zM460 80h60v10h-60zM530 80h20v10h-20zM460 90h60v10h-60zM530 90h20v10h-20z"/>
+<path style="fill:color-mix(in srgb,var(--hot) 67%,var(--ink))" d="M560 0h80v10h-80zM650 0h20v10h-20zM560 10h80v10h-80zM650 10h20v10h-20zM590 20h20v10h-20zM660 20h20v10h-20zM590 30h20v10h-20zM660 30h20v10h-20zM590 40h20v10h-20zM670 40h10v10h-10zM590 50h20v10h-20zM670 50h10v10h-10zM590 60h20v10h-20zM590 70h20v10h-20zM590 80h20v10h-20zM590 90h20v10h-20z"/>
+<path style="fill:var(--hot)" d="M710 0h20v10h-20zM710 10h20v10h-20zM700 20h20v10h-20zM700 30h20v10h-20zM680 40h30v10h-30zM680 50h30v10h-30zM680 60h20v10h-20zM680 70h20v10h-20zM680 80h20v10h-20zM680 90h20v10h-20z"/>
+<path style="fill:none;stroke:color-mix(in srgb,var(--dim) 25%,var(--line));stroke-width:1.5" d="M130 6H137V20M130 14H133V20M190 6H197V20M190 14H193V20M270 6H277V20M270 14H273V20M300 6H307V20M300 14H303V20M430 6H437V20M430 14H433V20M520 6H527V20M520 14H523V20M550 6H557V20M550 14H553V20M640 6H647V20M640 14H643V20M670 6H677V20M670 14H673V20M730 6H737V20M730 14H733V20M133 20v20M137 20v20M193 20v20M197 20v20M230 26H223V40M230 34H227V40M230 26h10M230 34h10M240 26h10M240 34h10M250 26h10M250 34h10M260 26h10M260 34h10M270 34H277V20M270 26H273V20M303 20v20M307 20v20M390 26H383V40M390 34H387V40M390 26h10M390 34h10M400 26h10M400 34h10M410 26h10M410 34h10M440 26H447V40M440 34H443V40M480 26H473V40M480 34H477V40M480 26h10M480 34h10M490 26h10M490 34h10M500 26h10M500 34h10M510 26h10M510 34h10M520 34H527V20M520 26H523V20M553 20v20M557 20v20M570 34H563V20M570 26H567V20M570 26h10M570 34h10M580 26h10M580 34h10M620 26H613V40M620 34H617V40M620 26h10M620 34h10M630 26h10M630 34h10M640 34H647V20M640 26H643V20M660 34H653V20M660 26H657V20M680 26H687V40M680 34H683V40M730 26H723V40M730 34H727V40M730 34H737V20M730 26H733V20M133 40v20M137 40v20M193 40v20M197 40v20M250 46H257V60M250 54H253V60M303 40v20M307 40v20M383 40v20M387 40v20M443 40v20M447 40v20M473 40v20M477 40v20M553 40v20M557 40v20M613 40v20M617 40v20M670 54H663V40M670 46H667V40M720 46H713V60M720 54H717V60M720 54H727V40M720 46H723V40M140 66H147V80M140 74H143V80M190 66H183V80M190 74H187V80M190 74H197V60M190 66H193V60M230 66H223V80M230 74H227V80M230 66h10M230 74h10M240 66h10M240 74h10M250 74H257V60M250 66H253V60M303 60v20M307 60v20M383 60v20M387 60v20M443 60v20M447 60v20M473 60v20M477 60v20M553 60v20M557 60v20M613 60v20M617 60v20M680 74H673V60M680 66H677V60M710 66H703V80M710 74H707V80M710 74H717V60M710 66H713V60M180 86H173V100M180 94H177V100M180 94H187V80M180 86H183V80M270 86H277V100M270 94H273V100M350 86H357V100M350 94H353V100M370 94H363V80M370 86H367V80M440 86H433V100M440 94H437V100M440 94H447V80M440 86H443V80M460 94H453V80M460 86H457V80M520 86H527V100M520 94H523V100M553 80v20M557 80v20M613 80v20M617 80v20M703 80v20M707 80v20M140 114H133V100M140 106H137V100M140 106h10M140 114h10M150 106h10M150 114h10M160 106h10M160 114h10M170 114H177V100M170 106H173V100M210 114H203V100M210 106H207V100M210 106h10M210 114h10M220 106h10M220 114h10M230 106h10M230 114h10M240 106h10M240 114h10M250 106h10M250 114h10M260 106h10M260 114h10M270 114H277V100M270 106H273V100M290 114H283V100M290 106H287V100M290 106h10M290 114h10M300 106h10M300 114h10M310 106h10M310 114h10M320 106h10M320 114h10M330 106h10M330 114h10M340 106h10M340 114h10M350 114H357V100M350 106H353V100M380 114H373V100M380 106H377V100M380 106h10M380 114h10M390 106h10M390 114h10M400 106h10M400 114h10M410 106h10M410 114h10M420 106h10M420 114h10M430 114H437V100M430 106H433V100M470 114H463V100M470 106H467V100M470 106h10M470 114h10M480 106h10M480 114h10M490 106h10M490 114h10M500 106h10M500 114h10M510 106h10M510 114h10M520 114H527V100M520 106H523V100M540 114H533V100M540 106H537V100M540 106h10M540 114h10M550 114H557V100M550 106H553V100M600 114H593V100M600 106H597V100M600 106h10M600 114h10M610 114H617V100M610 106H613V100M690 114H683V100M690 106H687V100M690 106h10M690 114h10M700 114H707V100M700 106H703V100"/></svg></a><p class="part">How to</p><h1>Review and approve<i></i></h1>
+<p>A change is finished, its check passes, and the report says <code>review=available</code>. Now a person decides whether the new behavior is the one they want. After this page you can review a change from its report, settle each difference with one command, take a decision back, and choose how much of this you want to do by hand.</p>
+<p>Two things can be accepted, and they catch different changes:</p>
+<ul><li>a <b>baseline</b>, for one trace: what a test makes the program do;</li><li>the accepted <b>composition</b>, for the whole application: which parts it has, what is plugged into each, and what the rules say.</li></ul>
+<p><a href="change-and-accept.html">Change it, and accept what it does</a> makes the first ones. This page starts from there: the <code class=nb>notices</code> program with all three traces approved and its composition accepted.</p>
+<figure><div class="art" tabindex="0" role="group" aria-label="Four kinds of difference, each settled by a person&#x27;s command when it was meant and sent back to the code when it was not"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-label="Four kinds of difference in a check report, each running to a switch. When it was meant, a person settles it with approve, retire or bootstrap. When it was not meant, all four lead back to the code and to another check.">
+<style>
+.rvd-a{animation:rvd-go 8s linear infinite;opacity:0}
+@keyframes rvd-go{0%{transform:translateX(0);opacity:1}22%{transform:translateX(196px);opacity:1}25%,100%{transform:translateX(196px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.rvd-a{animation:none}}
+</style>
+<text class="h" x="24" y="32">the check says</text><text class="h m" x="436" y="32">meant?</text><text class="h" x="556" y="32">a person, at a terminal</text>
+<rect class="box" x="24" y="50" width="282" height="56"/><text class="h" x="40" y="74">CHANGED from ...</text><text class="s d" x="40" y="95">a test does something else</text>
+<path class="lh" d="M306 78H542"/><path class="tiph" d="M540 71l14 7-14 7z"/>
+<path class="lx" d="M436 78Q478 78 478 110"/>
+<circle class="box hot" cx="436" cy="78" r="9"/>
+<rect class="box hot" x="556" y="50" width="380" height="56"/><text class="h" x="572" y="74">approve ... &lt;trace&gt;</text><text class="s d" x="572" y="95">this is what it does now</text>
+<circle class="dot rvd-a" style="animation-delay:0s" cx="330" cy="78" r="5"/>
+<rect class="box" x="24" y="128" width="282" height="56"/><text class="h" x="40" y="152">not approved yet</text><text class="s d" x="40" y="173">a new test, or a new name</text>
+<path class="lh" d="M306 156H542"/><path class="tiph" d="M540 149l14 7-14 7z"/>
+<path class="lx" d="M436 156Q478 156 478 188"/>
+<circle class="box hot" cx="436" cy="156" r="9"/>
+<rect class="box hot" x="556" y="128" width="380" height="56"/><text class="h" x="572" y="152">approve ... &lt;trace&gt;</text><text class="s d" x="572" y="173">hold it to this</text>
+<circle class="dot rvd-a" style="animation-delay:2s" cx="330" cy="156" r="5"/>
+<rect class="box" x="24" y="206" width="282" height="56"/><text class="h" x="40" y="230">MISSING</text><text class="s d" x="40" y="251">a test is gone, or renamed</text>
+<path class="lh" d="M306 234H542"/><path class="tiph" d="M540 227l14 7-14 7z"/>
+<path class="lx" d="M436 234Q478 234 478 266"/>
+<circle class="box hot" cx="436" cy="234" r="9"/>
+<rect class="box hot" x="556" y="206" width="380" height="56"/><text class="h" x="572" y="230">approvals ... --retire=&lt;trace&gt;</text><text class="s d" x="572" y="251">nothing should do it any more</text>
+<circle class="dot rvd-a" style="animation-delay:4s" cx="330" cy="234" r="5"/>
+<rect class="box" x="24" y="284" width="282" height="56"/><text class="h" x="40" y="308">composition changed</text><text class="s d" x="40" y="329">a rule, binding or part</text>
+<path class="lh" d="M306 312H542"/><path class="tiph" d="M540 305l14 7-14 7z"/>
+<path class="lx" d="M436 312Q478 312 478 344"/>
+<circle class="box hot" cx="436" cy="312" r="9"/>
+<rect class="box hot" x="556" y="284" width="380" height="56"/><text class="h" x="572" y="308">bootstrap ...</text><text class="s d" x="572" y="329">the application is built so</text>
+<circle class="dot rvd-a" style="animation-delay:6s" cx="330" cy="312" r="5"/>
+<path class="lx" d="M478 110V398H176V354"/><path class="tipx" d="M169 356h14l-7-14z"/>
+<text class="x" x="200" y="424">not meant: repair it, and check again</text>
+</svg></div><figcaption>One question, four times.</figcaption></figure>
+</header>
+<div class="cols">
+<nav aria-label="Guide"><label>Search<input type="search" placeholder="type / to search" autocomplete="off"></label><div class="found" hidden></div><div class="tree"><h3>Start</h3><ol><li><a href="index.html">Velocity user guide</a></li><li><a href="install.html">Install and create a project</a></li><li><a href="first-program.html">Your first program</a></li><li><a href="change-and-accept.html">Change it, and accept what it does</a></li><li><a href="with-an-agent.html">Work with an agent</a></li><li><a href="walkthrough.html">Walk through a real app</a></li></ol><h3>Ideas</h3><ol><li><a href="monitor.html">The monitor</a></li><li><a href="pieces.html">Pieces</a></li><li><a href="policies.html">Policies</a></li><li><a href="traces.html">Traces</a></li><li><a href="checking.html">Checking</a></li><li><a href="state.html">State contracts</a></li><li><a href="rules-between-components.html">Rules between components</a></li><li><a href="store.html">The store</a></li><li><a href="modules.html">Module boundaries</a></li><li><a href="specs.html">Specs</a></li></ol><h3>How to</h3><ol><li><a href="use-a-crate.html">Use a crate</a></li><li><a href="test-it.html">Test it</a></li><li><a href="keep-state.html">Keep state in a component</a></li><li><a href="stream-and-cancel.html">Stream and cancel</a></li><li><a href="investigate.html">Investigate</a></li><li><a href="review-and-approve.html" aria-current=page>Review and approve</a><ol><li><a href="#1-get-the-change">1. Get the change</a></li><li><a href="#2-read-the-report">2. Read the report</a></li><li><a href="#3-read-before-you-approve">3. Read before you approve</a></li><li><a href="#4-approve-by-name">4. Approve, by name</a></li><li><a href="#5-retire-what-is-gone">5. Retire what is gone</a></li><li><a href="#6-accept-a-changed-composition">6. Accept a changed composition</a></li><li><a href="#7-take-a-decision-back">7. Take a decision back</a></li><li><a href="#see-everything-that-is-accepted">See everything that is accepted</a></li><li><a href="#let-a-passing-check-approve">Let a passing check approve</a></li><li><a href="#when-it-goes-wrong">When it goes wrong</a></li></ol></li><li><a href="recover.html">Recover</a></li><li><a href="go-to-production.html">Go to production</a></li><li><a href="write-a-spec.html">Write a spec</a></li><li><a href="release.html">Release</a></li></ol><h3>Look up</h3><ol><li><a href="commands.html">Commands</a></li><li><a href="configuration.html">Configuration</a></li><li><a href="policy-files.html">Policy files</a></li><li><a href="attributes.html">Attributes</a></li><li><a href="check-report.html">Check report</a></li><li><a href="refusals.html">Refusals</a></li><li><a href="glossary.html">Glossary</a></li></ol></div></nav>
+<main>
+<section id="1-get-the-change">
+<h2>1. Get the change</h2>
+<p>To follow along, have everything committed, as that page ends, and play the author. Reword the refusal, rename a test, and raise the limit:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>sed -i <span class="s">'s/a notice is one line, and not empty/a notice is one line with text on it/'</span> \
+  src/notifier.rs
+sed -i <span class="s">'s/fn nobody_else_does/fn without_an_editor_nothing_is_posted/'</span> \
+  src/notifier.rs
+sed -i <span class="s">'s/limit: 2/limit: 5/'</span> velocity/policies/notice.post.yaml
+cargo velocity check</code></pre></div>
+<p>On macOS write <code>sed -i ''</code>. The author tells you: "I reworded the message and gave a test a better name."</p>
+</section>
+<section id="2-read-the-report">
+<h2>2. Read the report</h2>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">...
+</span><span class="w" style="--n:2">  trace monitor.notifier.tests.an_editor_posts_a_notice: unchanged (0b41b917...)
+</span><span class="w" style="--n:2">  trace monitor.notifier.tests.an_empty_notice_is_rejected: CHANGED from e5871505... (approved by Ada) to 184f18ab...
+</span><span class="w" style="--n:4">    outline:
+</span><span class="w" style="--n:6">      - #1 notice.post.v1 on Notifier.notice.out [FakeNotices Fake] capability=notice.post approval=editor -&gt; <span class="no">rejected:</span> refused: a notice is one line, and not empty
+</span><span class="w" style="--n:6">      + #1 notice.post.v1 on Notifier.notice.out [FakeNotices Fake] capability=notice.post approval=editor -&gt; <span class="no">rejected:</span> refused: a notice is one line with text on it
+</span><span class="w" style="--n:2">  trace monitor.notifier.tests.nobody_else_does: MISSING; approved but not produced
+</span><span class="w" style="--n:2">  trace monitor.notifier.tests.without_an_editor_nothing_is_posted: not approved yet (17686a09...)
+</span><span class="w">check lint: passed
+</span><span class="w">Notifier needs notice.out
+</span><span class="w">verification=passed review=available
+</span><span class="w">composition changed, not accepted yet:
+</span><span class="w" style="--n:2">  policy_hash: "f36df39b..." -&gt; "e6d194a1..."
+</span><span class="w">...</span></code></pre></div>
+<p>(Hashes are shortened here.) Hold each line against what the author said:</p>
+<table><thead><tr><th scope="col">The report says</th><th scope="col">Said?</th></tr></thead><tbody><tr><td data-l="The report says"><code class=nb>CHANGED</code>, and the two lines differ in the message only</td><td data-l="Said?">yes</td></tr><tr><td data-l="The report says"><code class=nb>MISSING</code>, and a <code>not approved yet</code> with the same hash the missing one had</td><td data-l="Said?">yes: the same behavior under a new name</td></tr><tr><td data-l="The report says"><code>composition changed</code>, <code class=nb>policy_hash</code></td><td data-l="Said?">no</td></tr></tbody></table>
+<p>The last one is the find. No trace shows it, because no test posts more than two notices. The report says that a rule changed and not which, so ask Git:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>git diff velocity/policies</code></pre></div>
+<p>Nobody meant to raise the limit. Put it back and check again:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>git restore velocity/policies
+cargo velocity check</code></pre></div>
+<p>The <code>composition changed</code> lines are gone. What is left is what the author told you about.</p>
+<aside class="note"><p><b>Note:</b> This also shows a missing test. <a href="test-it.html#2-spend-the-budget">Spend the budget</a> has it, and with that test the raised limit fails the check.</p></aside>
+</section>
+<section id="3-read-before-you-approve">
+<h2>3. Read before you approve</h2>
+<p>A new trace has nothing to be compared with, so its difference says nothing. Read it whole:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity show .velocity-store notices \
+  monitor.notifier.tests.without_an_editor_nothing_is_posted</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">== monitor.notifier.tests.without_an_editor_nothing_is_posted (not approved) 17686a09...
+</span><span class="w">#1 notice.post.v1 on Notifier.notice.out [FakeNotices Fake] capability=notice.post approval=none -&gt; <span class="no">denied:</span> Approval
+</span><span class="w" style="--n:4">    in  {"text":"Free lunch"}</span></code></pre></div>
+<p>Ask: is that what the test's name promises? Is the ending right, and the reason after it? Is there an <code class=nb>out</code> that should not be there?</p>
+</section>
+<section id="4-approve-by-name">
+<h2>4. Approve, by name</h2>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity approve .velocity-store notices --by Ada \
+  monitor.notifier.tests.an_empty_notice_is_rejected \
+  monitor.notifier.tests.without_an_editor_nothing_is_posted</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">monitor.notifier.tests.an_empty_notice_is_rejected: approved 184f18ab... by Ada (approval=09a7c9c6..., from result edab1288...)
+</span><span class="w">monitor.notifier.tests.without_an_editor_nothing_is_posted: approved 17686a09... by Ada (approval=a4777169..., from result edab1288...)</span></code></pre></div>
+<p>Use your own name. Without trace names the command approves every trace of <code class=nb>notices</code>, which is right when you have read them all. It approves what the latest check stored, so check first.</p>
+<p><code class=nb>approve</code> and the other commands on this page that change what is accepted ask for a terminal. A script or an agent gets a refusal that says what to show you instead.</p>
+</section>
+<section id="5-retire-what-is-gone">
+<h2>5. Retire what is gone</h2>
+<p><code>nobody_else_does</code> is still approved and no test produces it. If you meant to remove a test, or renamed it, retire its baseline:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity approvals .velocity-store --by=Ada \
+  --retire=notices/monitor.notifier.tests.nobody_else_does</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">notices/monitor.notifier.tests.nobody_else_does: retired by Ada; it held 17686a09... (approved by Ada). `cargo velocity rollback .velocity-store approved-trace/notices/monitor.notifier.tests.nobody_else_does` brings it back</span></code></pre></div>
+<p>A missing trace that nobody mentioned deserves a question. Deleting a test is the easiest way to make it stop failing. This is why the check keeps saying <code class=nb>MISSING</code> until a person answers.</p>
+</section>
+<section id="6-accept-a-changed-composition">
+<h2>6. Accept a changed composition</h2>
+<p>Had the limit been meant, or had the change added a component or swapped a binding, this is the command:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity bootstrap .velocity-store Velocity.toml</code></pre></div>
+<p>Then ask for the strict answer:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity verify .velocity-store --full</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">...
+</span><span class="w">verification=passed review=clear
+</span><span class="w">ran=1 reused=0 failed=0</span></code></pre></div>
+<p><code class=nb>check</code> is for working: it passes while differences wait. <code>verify <span class="nb">--f</span>ull</code> is for deciding: it runs every test again, reuses nothing, and fails if a trace differs from its baseline or the composition is not the accepted one. Run it before you merge or release. Here it passes, so the change can go in:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo fmt
+git commit -am <span class="s">"A clearer refusal, and a better test name"</span></code></pre></div>
+</section>
+<section id="7-take-a-decision-back">
+<h2>7. Take a decision back</h2>
+<p>An approval erases nothing. The one before it is still there, and its history is a ref like any other:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity log .velocity-store \
+  approved-trace/notices/monitor.notifier.tests.an_empty_notice_is_rejected</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">...an_empty_notice_is_rejected~0  2027-01-01 06:08:19Z  09a7c9c6...  approved by Ada
+</span><span class="w">...an_empty_notice_is_rejected~1  2027-01-01 06:05:57Z  d44b843d...  approved by Ada</span></code></pre></div>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity rollback .velocity-store \
+  approved-trace/notices/monitor.notifier.tests.an_empty_notice_is_rejected <span class="s">'~1'</span></code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">approved-trace/notices/monitor.notifier.tests.an_empty_notice_is_rejected: 09a7c9c6... -&gt; d44b843d...  (approved by Ada)</span></code></pre></div>
+<p>The old wording is the baseline again and the next check says <code class=nb>CHANGED</code>. Nothing was erased: the log now has three lines, and the same command once more returns to the new wording. Do that now if you follow along. Rollback moves what was accepted and not your source, for which see <a href="recover.html">Recover</a>.</p>
+</section>
+<section id="see-everything-that-is-accepted">
+<h2>See everything that is accepted</h2>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity approvals .velocity-store</code></pre></div>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">automatic approval: off for this store; a person turns it on at a terminal with `cargo velocity approvals .velocity-store <span class="nb">--a</span>uto=on <span class="nb">--b</span>y=&lt;name&gt;`
+</span><span class="w">approved automatically, not confirmed by a person: 0
+</span><span class="w">approved by a person: 3
+</span><span class="w" style="--n:2">  notices/monitor.notifier.tests.an_editor_posts_a_notice  2027-01-01 06:05:57Z  by Ada
+</span><span class="w" style="--n:2">  notices/monitor.notifier.tests.an_empty_notice_is_rejected  2027-01-01 06:08:19Z  by Ada
+</span><span class="w" style="--n:2">  notices/monitor.notifier.tests.without_an_editor_nothing_is_posted  2027-01-01 06:08:19Z  by Ada
+</span><span class="w">retired by a person: 1
+</span><span class="w" style="--n:2">  notices/monitor.notifier.tests.nobody_else_does  2027-01-01 06:08:19Z  by Ada
+</span><span class="w" style="--n:4">    restore: cargo velocity rollback .velocity-store approved-trace/notices/monitor.notifier.tests.nobody_else_does</span></code></pre></div>
+<p>The store is on your machine, and a new project's <code class=nb>.gitignore</code> leaves it out of Git. A fresh clone starts with nothing accepted.</p>
+</section>
+<section id="let-a-passing-check-approve">
+<h2>Let a passing check approve</h2>
+<p>When an agent writes most of the tests, approving each new trace by hand gets old. Automatic approval lets a passing check set baselines that no person has set. You read them later, and until then a further change to them is at least reported.</p>
+<p>It takes two yeses. One is in <code class=nb>Velocity.toml</code>, where a reviewer of the project can see it. A new project has these lines as a comment:</p>
+<div class="code"><div class="bar"><span>toml</span><button type="button">Copy</button></div><pre tabindex=0><code>[approval]
+mode = <span class="s">"auto"</span></code></pre></div>
+<p>The other is a person's, for this store:</p>
+<div class="code"><div class="bar"><span>sh</span><button type="button">Copy</button></div><pre tabindex=0><code>cargo velocity approvals .velocity-store --auto=on --by=Ada</code></pre></div>
+<p>After a new test and a check:</p>
+<div class="code"><div class="bar"><span></span><button type="button">Copy</button></div><pre class=t><code><span class="w">verification=passed review=available
+</span><span class="w">approval=auto requested=auto auto-approved=1 unreviewed=1
+</span><span class="w">auto-approved: notices: 1 new, 0 moved to changed behavior</span></code></pre></div>
+<figure><div class="art" tabindex="0" role="group" aria-label="A baseline starts as none, becomes automatic or a person&#x27;s, and only a person&#x27;s command moves it from there"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" role="img" aria-label="The life of a baseline. A trace starts with none. A person's approve makes it theirs. In auto mode a passing check makes an automatic one, which later passing checks may move, until a person confirms it. A baseline a person set moves only when a person approves or rolls back, and is retired by a person once its test is gone.">
+<rect class="dash" x="12" y="14" width="936" height="128"/><text class="d s" x="26" y="36">a passing check may move these, and only in auto mode</text>
+<rect class="box" x="40" y="58" width="200" height="60"/><text class="h m" x="140" y="84">none</text><text class="s d m" x="140" y="105">not approved yet</text>
+<rect class="box" x="470" y="58" width="226" height="60"/><text class="h m" x="583" y="84">automatic</text><text class="s d m" x="583" y="105">awaits a person</text>
+<path class="l" d="M240 88H456"/><path class="tip" d="M455 81l14 7-14 7z"/><text class="s d m" x="348" y="78">first passing check</text>
+<path class="l" d="M696 76H734V100H712"/><path class="tip" d="M713 93l-14 7 14 7z"/><text class="s d" x="746" y="84">behavior changed,</text><text class="s d" x="746" y="102">and still passes</text>
+<rect class="box hot" x="470" y="230" width="226" height="68"/><text class="h m" x="583" y="259">a person's</text><text class="s m" x="583" y="281">approved by Ada</text>
+<path class="lh" d="M583 118V216"/><path class="tiph" d="M576 215h14l-7 14z"/><text class="h" x="600" y="172">approve</text><text class="s d" x="600" y="191">confirms it</text>
+<path class="lh" d="M140 118V264H456"/><path class="tiph" d="M455 257l14 7-14 7z"/><text class="h" x="160" y="254">approve</text><text class="s d" x="160" y="284">after reading the trace</text>
+<path class="lh" d="M696 250H734V278H712"/><path class="tiph" d="M713 271l-14 7 14 7z"/><text class="h" x="746" y="260">approve</text><text class="h" x="746" y="282">rollback</text>
+<rect class="box" x="40" y="318" width="200" height="56"/><text class="h m" x="140" y="342">retired</text><text class="s d m" x="140" y="362">its test is gone</text>
+<path class="l" d="M530 298V336H254"/><path class="tip" d="M255 329l-14 7 14 7z"/><text class="h" x="290" y="326">--retire</text>
+<path class="dash" d="M240 360H630V312"/><path class="tip" d="M623 313h14l-7-14z"/><text class="h" x="290" y="380">rollback</text>
+<text class="s d" x="660" y="342">below the box, every arrow</text><text class="s d" x="660" y="360">is a person's command</text>
+</svg></div><figcaption>Auto mode works inside the dashed box and nowhere else.</figcaption></figure>
+<p><code class=nb>approvals</code> lists what waits, with a <code class=nb>read:</code> and a <code class=nb>confirm:</code> command for each. To confirm is to approve by name, as in step 4. <code class=nb>--auto=off</code> turns it off again. Take the two lines out of <code class=nb>Velocity.toml</code> as well, or each check says that they ask for something nobody turned on.</p>
+<p>Be clear about what it gives up. An automatic baseline records what the program did and not that anybody wanted it, and a passing check may move it. The composition is never accepted automatically.</p>
+</section>
+<section id="when-it-goes-wrong">
+<h2>When it goes wrong</h2>
+<table><thead><tr><th scope="col">You see</th><th scope="col">Do this</th></tr></thead><tbody><tr><td data-l="You see"><code>approve must be run by a person at a terminal</code></td><td data-l="Do this">run it yourself, in a terminal and not from a script or an agent</td></tr><tr><td data-l="You see"><code>`auto` is the name automatic approvals carry; approve under your own</code></td><td data-l="Do this">pass your name to <code class=nb>--by</code></td></tr><tr><td data-l="You see"><code class=nb>CHANGED</code> on every check, differently each time</td><td data-l="Do this">the test does not repeat. See <a href="test-it.html#5-keep-the-trace-still">Keep the trace still</a>, and do not approve it</td></tr><tr><td data-l="You see"><code>... is not missing: the latest check (...) produced it</code></td><td data-l="Do this">only the baseline of a test that is gone can be retired. To accept new behavior, approve it</td></tr><tr><td data-l="You see"><code>Velocity.toml does not describe the composition selected in this store</code></td><td data-l="Do this"><code>verify <span class="nb">--f</span>ull</code> found a composition nobody accepted. Step 6</td></tr><tr><td data-l="You see"><code>bootstrap would replace the composition a person accepted</code></td><td data-l="Do this">as with <code class=nb>approve</code>: a person, at a terminal</td></tr><tr><td data-l="You see"><code>approval=manual requested=auto</code></td><td data-l="Do this">one of the two yeses is missing. The <code class=nb>next:</code> line has the command</td></tr></tbody></table>
+<aside class="agent"><p><b>Agent:</b> An agent makes the change, runs the check and tells you what differs. All commands that settle a difference are yours. A good request is: "show me each CHANGED trace and say whether you meant it."</p></aside>
+<p class=more><em>More: <a href="traces.html">Traces</a>, <a href="checking.html">Checking</a>, <a href="policies.html">Policies</a>.</em></p>
+</section>
+<div class="turn"><a rel="prev" href="investigate.html"><small>Before</small>Investigate</a><a rel="next" href="recover.html"><small>Next</small>Recover</a></div>
+</main>
+</div>
+</div>
+<div class="glass"></div>
+<footer><span id="at">Review and approve</span><span id="pc"></span><a href="#top">Top</a></footer>
+<script src="search.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

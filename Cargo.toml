@@ -3,10 +3,21 @@ members = [
     "crates/velocity-contract",
     "crates/velocity-core",
     "crates/velocity-store",
+    "crates/velocity-search",
+    "crates/velocity-find",
     "crates/velocity",
+    "examples/ui",
+    "examples/release-checklist",
+    "examples/control-room",
+    "examples/fetcher",
+    "examples/streaming",
+    "examples/shipyard",
+    "examples/file-workflow",
+    "examples/remediation-workflow",
     "crates/velocity-test",
     "crates/velocity-macros",
     "crates/cargo-velocity",
+    "examples/bootstrap-app",
     "skills/velocity/examples",
 ]
 resolver = "2"
@@ -14,7 +25,7 @@ resolver = "2"
 [workspace.package]
 edition = "2024"
 license = "MIT"
-version = "0.1.0"
+version = "0.2.0"
 # The toolchain everything here is built and tested on. Nothing older has been tried.
 rust-version = "1.92"
 authors = ["Curtis Slone"]

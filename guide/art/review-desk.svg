@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-label="Four kinds of difference in a check report, each running to a switch. When it was meant, a person settles it with approve, retire or bootstrap. When it was not meant, all four lead back to the code and to another check.">
+<style data-kit>
+svg{--bg:#04110a;--lift:#0a2115;--ink:#8be8ab;--hot:#d4ffe0;--dim:#58a877;--line:#235a3a;--glow:#3dff8855;--bad:#ff9a7a;background:var(--bg)}
+/* The drawing kit: the classes every SVG in a guide's art/ may use. */
+.art text,svg text{font-family:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:15px;fill:var(--ink)}
+svg .h{fill:var(--hot);font-weight:700}
+svg .big{font-size:20px}
+svg .d{fill:var(--dim)}
+svg .s{font-size:13px}
+svg .x{fill:var(--bad)}
+svg .m{text-anchor:middle}
+svg .e{text-anchor:end}
+svg .inv{fill:var(--bg);font-weight:700}
+svg .box{fill:var(--lift);stroke:var(--line);stroke-width:1.5}
+svg .hot{stroke:var(--ink);stroke-width:2;filter:drop-shadow(0 0 5px var(--glow))}
+svg .bad{stroke:var(--bad)}
+svg .fill{fill:var(--ink);stroke:none}
+svg .fillbad{fill:var(--bad);stroke:none}
+svg .dash{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:6 6}
+svg .l{fill:none;stroke:var(--dim);stroke-width:2}
+svg .lh{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg .lx{fill:none;stroke:var(--bad);stroke-width:2}
+svg .tip{fill:var(--dim)}
+svg .tiph{fill:var(--ink)}
+svg .tipx{fill:var(--bad)}
+svg .dot{fill:var(--hot);filter:drop-shadow(0 0 6px var(--ink))}
+svg .flow{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 10;stroke-linecap:round;animation:flow 1.2s linear infinite}
+svg .blink{animation:blink 1.6s steps(1) infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){svg .flow,svg .blink{animation:none}}
+</style>
+<style>
+.rvd-a{animation:rvd-go 8s linear infinite;opacity:0}
+@keyframes rvd-go{0%{transform:translateX(0);opacity:1}22%{transform:translateX(196px);opacity:1}25%,100%{transform:translateX(196px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.rvd-a{animation:none}}
+</style>
+<text class="h" x="24" y="32">the check says</text><text class="h m" x="436" y="32">meant?</text><text class="h" x="556" y="32">a person, at a terminal</text>
+<rect class="box" x="24" y="50" width="282" height="56"/><text class="h" x="40" y="74">CHANGED from ...</text><text class="s d" x="40" y="95">a test does something else</text>
+<path class="lh" d="M306 78H542"/><path class="tiph" d="M540 71l14 7-14 7z"/>
+<path class="lx" d="M436 78Q478 78 478 110"/>
+<circle class="box hot" cx="436" cy="78" r="9"/>
+<rect class="box hot" x="556" y="50" width="380" height="56"/><text class="h" x="572" y="74">approve ... &lt;trace&gt;</text><text class="s d" x="572" y="95">this is what it does now</text>
+<circle class="dot rvd-a" style="animation-delay:0s" cx="330" cy="78" r="5"/>
+<rect class="box" x="24" y="128" width="282" height="56"/><text class="h" x="40" y="152">not approved yet</text><text class="s d" x="40" y="173">a new test, or a new name</text>
+<path class="lh" d="M306 156H542"/><path class="tiph" d="M540 149l14 7-14 7z"/>
+<path class="lx" d="M436 156Q478 156 478 188"/>
+<circle class="box hot" cx="436" cy="156" r="9"/>
+<rect class="box hot" x="556" y="128" width="380" height="56"/><text class="h" x="572" y="152">approve ... &lt;trace&gt;</text><text class="s d" x="572" y="173">hold it to this</text>
+<circle class="dot rvd-a" style="animation-delay:2s" cx="330" cy="156" r="5"/>
+<rect class="box" x="24" y="206" width="282" height="56"/><text class="h" x="40" y="230">MISSING</text><text class="s d" x="40" y="251">a test is gone, or renamed</text>
+<path class="lh" d="M306 234H542"/><path class="tiph" d="M540 227l14 7-14 7z"/>
+<path class="lx" d="M436 234Q478 234 478 266"/>
+<circle class="box hot" cx="436" cy="234" r="9"/>
+<rect class="box hot" x="556" y="206" width="380" height="56"/><text class="h" x="572" y="230">approvals ... --retire=&lt;trace&gt;</text><text class="s d" x="572" y="251">nothing should do it any more</text>
+<circle class="dot rvd-a" style="animation-delay:4s" cx="330" cy="234" r="5"/>
+<rect class="box" x="24" y="284" width="282" height="56"/><text class="h" x="40" y="308">composition changed</text><text class="s d" x="40" y="329">a rule, binding or part</text>
+<path class="lh" d="M306 312H542"/><path class="tiph" d="M540 305l14 7-14 7z"/>
+<path class="lx" d="M436 312Q478 312 478 344"/>
+<circle class="box hot" cx="436" cy="312" r="9"/>
+<rect class="box hot" x="556" y="284" width="380" height="56"/><text class="h" x="572" y="308">bootstrap ...</text><text class="s d" x="572" y="329">the application is built so</text>
+<circle class="dot rvd-a" style="animation-delay:6s" cx="330" cy="312" r="5"/>
+<path class="lx" d="M478 110V398H176V354"/><path class="tipx" d="M169 356h14l-7-14z"/>
+<text class="x" x="200" y="424">not meant: repair it, and check again</text>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-label="Seven moments in time. Before approval each check is compared with the one before it. After approval every check is compared with the approved trace">
+<style data-kit>
+svg{--bg:#04110a;--lift:#0a2115;--ink:#8be8ab;--hot:#d4ffe0;--dim:#58a877;--line:#235a3a;--glow:#3dff8855;--bad:#ff9a7a;background:var(--bg)}
+/* The drawing kit: the classes every SVG in a guide's art/ may use. */
+.art text,svg text{font-family:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:15px;fill:var(--ink)}
+svg .h{fill:var(--hot);font-weight:700}
+svg .big{font-size:20px}
+svg .d{fill:var(--dim)}
+svg .s{font-size:13px}
+svg .x{fill:var(--bad)}
+svg .m{text-anchor:middle}
+svg .e{text-anchor:end}
+svg .inv{fill:var(--bg);font-weight:700}
+svg .box{fill:var(--lift);stroke:var(--line);stroke-width:1.5}
+svg .hot{stroke:var(--ink);stroke-width:2;filter:drop-shadow(0 0 5px var(--glow))}
+svg .bad{stroke:var(--bad)}
+svg .fill{fill:var(--ink);stroke:none}
+svg .fillbad{fill:var(--bad);stroke:none}
+svg .dash{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:6 6}
+svg .l{fill:none;stroke:var(--dim);stroke-width:2}
+svg .lh{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg .lx{fill:none;stroke:var(--bad);stroke-width:2}
+svg .tip{fill:var(--dim)}
+svg .tiph{fill:var(--ink)}
+svg .tipx{fill:var(--bad)}
+svg .dot{fill:var(--hot);filter:drop-shadow(0 0 6px var(--ink))}
+svg .flow{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 10;stroke-linecap:round;animation:flow 1.2s linear infinite}
+svg .blink{animation:blink 1.6s steps(1) infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){svg .flow,svg .blink{animation:none}}
+</style>
+<text class="h" x="24" y="34">before</text><text class="s" x="24" y="56">compared with the last check:</text><text class="s" x="24" y="74">a difference shows once</text>
+<text class="h" x="510" y="34">after</text><text class="s" x="510" y="56">compared with what you approved:</text><text class="s" x="510" y="74">a difference stays until settled</text>
+<path class="l" d="M30 260H930"/>
+<path class="l" d="M214 242C205 190 105 190 90 238"/><path class="tip" d="M83 232l6 14 9-13z"/>
+<path class="l" d="M350 242C340 190 240 190 226 238"/><path class="tip" d="M219 232l6 14 9-13z"/>
+<path class="lh" d="M620 242C612 200 520 200 502 226"/><path class="lh" d="M756 242C745 156 540 150 502 212"/><path class="lh" d="M892 242C880 108 545 100 502 198"/>
+<path class="tiph" d="M500 236l3-15 11 9z"/>
+<path class="lh" d="M484 290V176"/><path class="fill" d="M484 176h-52l12 15-12 15h52z"/><text class="s inv" x="449" y="196">Ada</text>
+<circle class="tip" cx="84" cy="260" r="9"/><circle class="tipx" cx="220" cy="260" r="9"/><circle class="tip" cx="356" cy="260" r="9"/>
+<circle class="tiph" cx="484" cy="260" r="11"/>
+<circle class="tipx" cx="624" cy="260" r="9"/><circle class="tipx" cx="760" cy="260" r="9"/><circle class="tiph" cx="896" cy="260" r="9"/>
+<circle class="dot" r="6"><animateMotion dur="9s" repeatCount="indefinite" path="M84 260H896" keyPoints="0;.167;.167;.335;.335;.493;.493;.665;.665;.833;.833;1;1" keyTimes="0;.1;.16;.26;.32;.42;.5;.6;.66;.76;.82;.92;1" calcMode="linear"/></circle>
+<text class="s h m" x="84" y="300">first check</text><text class="s d m" x="84" y="322">new</text>
+<text class="s h m" x="220" y="300">you edit</text><text class="s x m" x="220" y="322">- malformed: ..</text><text class="s m" x="220" y="342">+ refused: ..</text>
+<text class="s h m" x="356" y="300">check again</text><text class="s d m" x="356" y="322">no difference</text><text class="s d m" x="356" y="342">to the last one</text>
+<text class="s h m" x="484" y="314">approve</text><text class="s m" x="484" y="336">the baseline</text>
+<text class="s h m" x="624" y="300">an edit</text><text class="s x m" x="624" y="322">CHANGED</text>
+<text class="s h m" x="760" y="300">more edits</text><text class="s x m" x="760" y="322">still CHANGED</text>
+<text class="s h m" x="880" y="300">put it back</text><text class="s m" x="880" y="322">unchanged</text>
+<path class="dash" d="M484 20V166M484 352V424"/>
+<text class="s d" x="24" y="400">read a diff when it appears: the next check</text><text class="s d" x="24" y="418">has nothing to say about it</text>
+<text class="s d" x="510" y="400">twenty edits later, by you or an agent,</text><text class="s d" x="510" y="418">the check still knows what you agreed to</text>
+</svg>

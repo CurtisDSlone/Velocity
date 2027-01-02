@@ -1,5 +1,6 @@
 //! Compare recorded observations. A failure boundary identifies candidates,
 //! never a proof that a particular file caused the failure.
+// file-kw: regression bisect diagnose undo revert restore broken
 use super::{HEAD, Result, Revision, Trees, read, text};
 use crate::{StoredResult, changed, compiled_policies, diff_json, hash_bytes};
 use serde::{Deserialize, Serialize};
@@ -330,6 +331,8 @@ pub fn command(store: &Store, dir: &str, verb: &str, args: Vec<String>) -> Resul
         return Err("recovery head changed".into());
     }
     let restored = trees.restore(store, from, to, true, &paths)?;
+    // The composition was read from a build of the files that failed.
+    crate::built::sources_changed();
     // A Rust file may itself declare a contract. Undo just the selected paths if
     // composing the proposed repair fails or would change the requirements.
     if let Err(error) = validate() {

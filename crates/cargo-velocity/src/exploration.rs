@@ -1,3 +1,5 @@
+// file-kw: model checking explore states counterexample depth command
+
 use crate::{CompositionDescriptor, DEFAULT_CONFIG, VelocityConfig, load_config, option};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -18,7 +20,7 @@ pub struct Invariant {
     component: String,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     components: Vec<String>,
-    assertion: Assertion,
+    pub assertion: Assertion,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -192,6 +194,12 @@ pub fn describe_guards(finding: &GuardFinding) -> Vec<String> {
             finding.guards.join("; ")
         ));
     }
+    if finding.stuck.verdict == Verdict::Bounded {
+        lines.push(format!(
+            "{group}: these guards join more joint states than are walked, and the first {} have no mistake. Whether one further on is stuck is not known, and this fails nothing. To have it settled, join fewer components with guards, or give them fewer states",
+            finding.stuck.visited
+        ));
+    }
     lines
 }
 
@@ -262,7 +270,11 @@ pub fn run(command: &str, args: &[String]) -> Result<i32, String> {
         || guards.iter().any(|finding| !finding.ok())
     {
         ("violated", 1)
-    } else if verified(&results) {
+    } else if verified(&results)
+        && guards
+            .iter()
+            .all(|finding| finding.stuck.verdict == Verdict::Verified)
+    {
         ("verified", 0)
     } else {
         ("inconclusive", 2)
@@ -295,4 +307,32 @@ pub fn run(command: &str, args: &[String]) -> Result<i32, String> {
         }
     }
     Ok(code)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_walk_cut_short_fails_nothing_and_says_what_it_leaves_open() {
+        let finding = |verdict: &str| -> GuardFinding {
+            serde_json::from_value(serde_json::json!({
+                "components": ["A", "B"],
+                "guards": ["go while A in [Ready]"],
+                "stuck": {
+                    "verdict": verdict, "depth_limit": null, "visited": 20000,
+                    "edges_checked": 1, "max_depth": 1, "counterexample": null, "reason": null
+                },
+                "never_allowed": []
+            }))
+            .unwrap()
+        };
+        let cut = finding("bounded");
+        assert!(cut.ok());
+        let said = describe_guards(&cut).join("\n");
+        assert!(said.contains("the first 20000 have no mistake"), "{said}");
+        assert!(said.contains("is not known"), "{said}");
+        assert_eq!(describe_guards(&finding("verified")), Vec::<String>::new());
+        assert!(!finding("violated").ok());
+    }
 }

@@ -1,5 +1,6 @@
 //! Generate real method calls from the declared graph. Each case starts with
 //! fresh bindings and a fresh monitor so earlier cases cannot spend its budget.
+// file-kw: property based generated tests fuzz coverage state machine
 use serde::Serialize;
 use velocity::{
     BindingMode, CompositionDescriptor, Denial, Invocation, LocalTransitionMonitor, Outcome,

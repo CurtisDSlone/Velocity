@@ -1,0 +1,92 @@
+{
+  "about": "Publishing is asked for twice; the second is over the policy's budget.",
+  "approval": "release-manager",
+  "publish_attempts": 2,
+  "index": "https://index.example.test",
+  "files": {
+    "shipyard.toml": "name = \"widget\"\nversion = \"1.2.0\"\ntest = \"sh test.sh\"\nbuild = \"sh build.sh\"\nartifact = \"dist/widget.txt\"\n",
+    "CHANGELOG.md": "# Changes\n\n## 1.2.0\n\n- Adds a lid.\n\n## 1.1.0\n\n- First widget.\n"
+  },
+  "web": [
+    {
+      "input": "https://index.example.test/wi/dg/widget",
+      "result": {
+        "Ok": {
+          "status": 200,
+          "body": "{\"name\":\"widget\",\"vers\":\"1.1.0\"}\n",
+          "truncated": false
+        }
+      }
+    }
+  ],
+  "test": [
+    {
+      "input": "sh test.sh",
+      "result": {
+        "Ok": {
+          "exit": 0,
+          "output": "4 of 4 passed\n"
+        }
+      }
+    }
+  ],
+  "build": [
+    {
+      "input": {
+        "command": "sh build.sh",
+        "artifact": "dist/widget.txt"
+      },
+      "result": {
+        "Ok": {
+          "digest": "sha256:4ea32abd8c0b5e2633f6c9dda15e40e5c5fbc87a1af99c3669c35369feea2a30",
+          "bytes": 13
+        }
+      }
+    }
+  ],
+  "sign": [
+    {
+      "input": "sha256:4ea32abd8c0b5e2633f6c9dda15e40e5c5fbc87a1af99c3669c35369feea2a30",
+      "result": {
+        "Ok": {
+          "public_key": "replay-key",
+          "signature": "replay-signature"
+        }
+      }
+    }
+  ],
+  "publish": [
+    {
+      "input": {
+        "name": "widget",
+        "version": "1.2.0",
+        "changelog": "- Adds a lid.",
+        "artifact": "dist/widget.txt",
+        "digest": "sha256:4ea32abd8c0b5e2633f6c9dda15e40e5c5fbc87a1af99c3669c35369feea2a30",
+        "signature": {
+          "public_key": "replay-key",
+          "signature": "replay-signature"
+        }
+      },
+      "result": {
+        "Ok": "widget/1.2.0"
+      }
+    },
+    {
+      "input": {
+        "name": "widget",
+        "version": "1.2.0",
+        "changelog": "- Adds a lid.",
+        "artifact": "dist/widget.txt",
+        "digest": "sha256:4ea32abd8c0b5e2633f6c9dda15e40e5c5fbc87a1af99c3669c35369feea2a30",
+        "signature": {
+          "public_key": "replay-key",
+          "signature": "replay-signature"
+        }
+      },
+      "result": {
+        "Ok": "widget/1.2.0"
+      }
+    }
+  ]
+}

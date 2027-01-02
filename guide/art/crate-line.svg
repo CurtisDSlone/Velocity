@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-label="One post to a web service as a line in time. Before the first byte is sent every failure is Rejected. After it, silence and nonsense are Unknown, and only an answer settles it.">
+<style data-kit>
+svg{--bg:#04110a;--lift:#0a2115;--ink:#8be8ab;--hot:#d4ffe0;--dim:#58a877;--line:#235a3a;--glow:#3dff8855;--bad:#ff9a7a;background:var(--bg)}
+/* The drawing kit: the classes every SVG in a guide's art/ may use. */
+.art text,svg text{font-family:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:15px;fill:var(--ink)}
+svg .h{fill:var(--hot);font-weight:700}
+svg .big{font-size:20px}
+svg .d{fill:var(--dim)}
+svg .s{font-size:13px}
+svg .x{fill:var(--bad)}
+svg .m{text-anchor:middle}
+svg .e{text-anchor:end}
+svg .inv{fill:var(--bg);font-weight:700}
+svg .box{fill:var(--lift);stroke:var(--line);stroke-width:1.5}
+svg .hot{stroke:var(--ink);stroke-width:2;filter:drop-shadow(0 0 5px var(--glow))}
+svg .bad{stroke:var(--bad)}
+svg .fill{fill:var(--ink);stroke:none}
+svg .fillbad{fill:var(--bad);stroke:none}
+svg .dash{fill:none;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:6 6}
+svg .l{fill:none;stroke:var(--dim);stroke-width:2}
+svg .lh{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg .lx{fill:none;stroke:var(--bad);stroke-width:2}
+svg .tip{fill:var(--dim)}
+svg .tiph{fill:var(--ink)}
+svg .tipx{fill:var(--bad)}
+svg .dot{fill:var(--hot);filter:drop-shadow(0 0 6px var(--ink))}
+svg .flow{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 10;stroke-linecap:round;animation:flow 1.2s linear infinite}
+svg .blink{animation:blink 1.6s steps(1) infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){svg .flow,svg .blink{animation:none}}
+</style>
+<style>
+#crl-after{fill:var(--bad);opacity:.08}
+#crl-before{fill:var(--ink);opacity:.06}
+</style>
+<rect id="crl-before" x="30" y="62" width="300" height="314"/>
+<rect id="crl-after" x="330" y="62" width="600" height="314"/>
+<text class="h" x="44" y="40">nothing has left yet</text>
+<text class="h" x="344" y="40">the notice is out of your hands</text>
+<path class="lh" d="M330 30V394"/>
+<text class="s m" x="330" y="416">the first byte is sent</text>
+<path class="l" d="M44 140H916"/><path class="tip" d="M916 132l14 8-14 8z"/>
+<circle class="tiph" cx="110" cy="140" r="7"/><circle class="tiph" cx="250" cy="140" r="7"/><circle class="tiph" cx="400" cy="140" r="7"/>
+<circle class="tiph" cx="550" cy="140" r="7"/><circle class="tiph" cx="700" cy="140" r="7"/><circle class="tiph" cx="850" cy="140" r="7"/>
+<text class="h m" x="110" y="102">address</text><text class="d s m" x="110" y="122">https only</text>
+<text class="h m" x="250" y="102">connect</text>
+<text class="h m" x="400" y="102">send</text>
+<text class="h m" x="550" y="102">wait</text>
+<text class="h m" x="700" y="102">read</text><text class="d s m" x="700" y="122">at most 20 bytes</text>
+<text class="h m" x="850" y="102">a number</text>
+<path class="l" d="M200 86v-10h130M552 76h200v10"/><path class="l" d="M334 76h72"/><text class="d s m" x="478" y="80">5 seconds in all</text>
+<path class="lx" d="M110 150V188M250 150V222"/><path class="tipx" d="M103 188h14l-7 12zM243 222h14l-7 12z"/>
+<text class="s x" x="44" y="218">must start with https://</text>
+<text class="s x" x="120" y="252">could not reach the board</text>
+<path class="lx" d="M400 150V188M550 150V188M700 150V256"/><path class="tipx" d="M393 188h14l-7 12zM543 188h14l-7 12zM693 256h14l-7 12z"/>
+<text class="s x m" x="475" y="218">the board stopped answering</text>
+<text class="s x m" x="690" y="286">the answer is no number</text>
+<path class="l" d="M600 150V222"/><path class="tip" d="M593 222h14l-7 12z"/>
+<text class="s m" x="540" y="252">403: it said no, so Rejected</text>
+<path class="lh" d="M850 150V300"/><path class="tiph" d="M843 300h14l-7 12z"/>
+<rect class="box bad" x="44" y="314" width="272" height="48"/><text class="x h" x="58" y="344">Rejected</text><text class="s" x="140" y="344">safe to try again</text>
+<rect class="box bad" x="346" y="314" width="430" height="48"/><text class="x h" x="360" y="344">Unknown</text><text class="s" x="434" y="344">perhaps posted: look at the board first</text>
+<rect class="box hot" x="794" y="314" width="112" height="48"/><text class="h m" x="850" y="344">applied</text>
+<circle class="dot" r="6"><animateMotion dur="5s" repeatCount="indefinite" path="M44 140H850V300"/></circle>
+</svg>
