@@ -386,7 +386,7 @@ dependencies = [
  "proc-macro2",
  "serde",
  "serde_json",
- "sha2 0.10.9",
+ "sha2 0.11.3",
  "syn 2.0.119",
  "tempfile",
  "toml",
@@ -1012,7 +1012,7 @@ dependencies = [
  "egui",
  "serde",
  "serde_json",
- "sha2 0.10.9",
+ "sha2 0.11.3",
  "velocity",
  "velocity-store",
 ]
@@ -3065,7 +3065,7 @@ dependencies = [
  "example-ui",
  "serde",
  "serde_json",
- "sha2 0.10.9",
+ "sha2 0.11.3",
  "toml",
  "ureq",
  "velocity",
@@ -3788,7 +3788,7 @@ dependencies = [
  "serde",
  "serde_json",
  "serde_yaml",
- "sha2 0.10.9",
+ "sha2 0.11.3",
  "velocity-contract",
  "velocity-store",
 ]
@@ -3863,7 +3863,7 @@ name = "velocity-store"
 version = "0.2.0"
 dependencies = [
  "serde",
- "sha2 0.10.9",
+ "sha2 0.11.3",
 ]
 
 [[package]]
