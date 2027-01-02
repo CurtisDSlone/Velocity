@@ -31,7 +31,7 @@ jobs:
         # Keep the first in step with `rust-version` in Cargo.toml.
         toolchain: ["1.92", stable]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install Rust ${{ matrix.toolchain }}
         run: |
@@ -83,7 +83,7 @@ jobs:
   guide:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: The HTML is current and every link goes somewhere
         run: python3 docs/guide-page/make.py --check
 
@@ -92,7 +92,7 @@ jobs:
   supply-chain:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install Rust
         run: |
