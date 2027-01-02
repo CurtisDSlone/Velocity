@@ -387,7 +387,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2 0.10.9",
- "syn 2.0.119",
+ "syn 3.0.12",
  "tempfile",
  "toml",
  "velocity-core",
@@ -3825,7 +3825,7 @@ version = "0.2.0"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 2.0.119",
+ "syn 3.0.12",
  "velocity-contract",
 ]
 
