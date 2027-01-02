@@ -629,18 +629,28 @@ fn dep_info_files(message: &serde_json::Value) -> Option<Vec<PathBuf>> {
     (!found.is_empty()).then(|| found.into_iter().collect())
 }
 
-/// The file under `deps`, or beside it, that this one is a link to or a copy of: what the
-/// compiler wrote, under the name it wrote it. None when there is not exactly one.
+/// The file that this one is a link to or a copy of: what the compiler wrote, under the name it
+/// wrote it. It is under `deps` or beside this one, and with cargo 1.101 in
+/// `build/<package>/<hash>/out`. None when there is not exactly one.
 fn compiled_as(file: &Path) -> Option<PathBuf> {
     let (directory, name) = (file.parent()?, file.file_name()?.to_str()?);
-    // The compiler writes `-` in a crate's name as `_`, and puts a hash after it.
+    // The compiler writes `-` in a crate's name as `_`, and most often puts a hash after it.
     let stem = name.split_once('.').map_or(name, |(stem, _)| stem);
-    let stem = format!("{}-", stem.replace('-', "_"));
+    let stem = stem.replace('-', "_");
     let mut same = Vec::new();
-    for place in [directory.join("deps"), directory.to_path_buf()] {
+    let mut places = vec![directory.join("deps"), directory.to_path_buf()];
+    let inside = |directory: PathBuf| fs::read_dir(directory).into_iter().flatten().flatten();
+    for package in inside(directory.join("build")) {
+        places.extend(inside(package.path()).map(|unit| unit.path().join("out")));
+    }
+    for place in places {
         for entry in fs::read_dir(place).into_iter().flatten().flatten() {
             let path = entry.path();
-            if entry.file_name().to_string_lossy().starts_with(&stem)
+            let written = entry.file_name();
+            let written = written.to_string_lossy();
+            let after = written.strip_prefix(&stem);
+            if after.is_some_and(|after| after.is_empty() || after.starts_with('-'))
+                && path != file
                 && path.is_file()
                 && same_file(file, &path)
             {
@@ -652,6 +662,15 @@ fn compiled_as(file: &Path) -> Option<PathBuf> {
         [one] => Some(one.clone()),
         _ => None,
     }
+}
+
+/// What a build script printed, by the directory it was given to write in: `output` beside that
+/// one, and with cargo 1.101 `run/stdout`.
+fn build_script_said(out_dir: &Path) -> Option<String> {
+    let unit = out_dir.parent()?;
+    ["output", "run/stdout"]
+        .iter()
+        .find_map(|name| fs::read_to_string(unit.join(name)).ok())
 }
 
 /// Whether two paths hold the same bytes: one file under two names, or a copy.
@@ -731,10 +750,7 @@ fn read_by(messages: &[serde_json::Value], package: &str) -> Option<Vec<Input>> 
                 );
             }
         } else if message["reason"] == "build-script-executed" {
-            let said = Path::new(message["out_dir"].as_str()?)
-                .parent()?
-                .join("output");
-            let said = fs::read_to_string(said).ok()?;
+            let said = build_script_said(Path::new(message["out_dir"].as_str()?))?;
             let mut watches = false;
             for line in said.lines() {
                 let Some(line) = line
@@ -800,6 +816,43 @@ mod tests {
         paths.dedup();
         assert_eq!(paths, ["/abs/notes.md", "src/a b.rs", "src/main.rs"]);
         assert_eq!(variables, ["CARGO_PKG_NAME", "UNSET"]);
+    }
+
+    /// Cargo 1.101 moved what it builds. Both places are looked in, whichever cargo runs this.
+    #[test]
+    fn what_a_build_read_is_found_where_each_cargo_keeps_it() {
+        for (compiled, out_dir, printed) in [
+            (
+                "debug/deps/the_app-1",
+                "debug/build/app-2/out",
+                "debug/build/app-2/output",
+            ),
+            (
+                "debug/build/app/1/out/the_app",
+                "debug/build/app/2/out",
+                "debug/build/app/2/run/stdout",
+            ),
+        ] {
+            let target = tempfile::tempdir().expect("a directory");
+            let at = |name: &str| target.path().join(name);
+            let write = |name: &str, text: &str| {
+                fs::create_dir_all(at(name).parent().expect("a parent")).expect("create");
+                fs::write(at(name), text).expect("write");
+            };
+            write(compiled, "a program");
+            write(&format!("{compiled}.d"), "the_app-1: src/main.rs\n");
+            write(printed, "cargo:rerun-if-changed=policies\n");
+            fs::create_dir_all(at(out_dir)).expect("create");
+            fs::hard_link(at(compiled), at("debug/the-app")).expect("link");
+
+            let message = serde_json::json!({ "filenames": [at("debug/the-app")] });
+            assert_eq!(
+                dep_info_files(&message),
+                Some(vec![at(&format!("{compiled}.d"))])
+            );
+            let said = build_script_said(&at(out_dir));
+            assert_eq!(said.as_deref(), Some("cargo:rerun-if-changed=policies\n"));
+        }
     }
 
     #[test]

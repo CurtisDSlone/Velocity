@@ -210,4 +210,4 @@ A read is taken at its word. The monitor does not know whether its body changes 
   [Rules between components](rules-between-components.md).
 - Change the contract of a program that already has a ledger: [Go to production](go-to-production.md#4-decide-what-happens-when-the-rules-change).
 
-*More: [contracts.md](../docs/contracts.md), the page for people who change Velocity itself.*
+*More: [contracts.md](../contracts.md), the page for people who change Velocity itself.*

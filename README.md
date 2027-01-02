@@ -1,6 +1,6 @@
 # Velocity
 
-**[Read the guide](guide/README.md)** · [Install](guide/install.md) · [Your first program](guide/first-program.md) · [Commands](guide/commands.md) · [What changed](CHANGELOG.md)
+**[Read the guide](docs/guide/README.md)** · [Install](docs/guide/install.md) · [Your first program](docs/guide/first-program.md) · [Commands](docs/guide/commands.md) · [What changed](CHANGELOG.md)
 
 Velocity is an agent-first framework for building Rust programs. AI writes the code. Velocity gets
 it to software you can trust, faster.
@@ -156,7 +156,7 @@ cargo install --locked --git https://github.com/CurtisDSlone/Velocity --tag v0.2
 The project depends on the `velocity` crate from this repository at the same tag.
 
 The first check builds the project; later ones reuse what has not changed.
-The [user guide](guide/README.md) goes on from here: one program built step by step, then the
+The [user guide](docs/guide/README.md) goes on from here: one program built step by step, then the
 ideas, how to do each thing, and every command.
 
 `new` creates a project that builds, passes its tests and passes `check`. It also copies in the
@@ -169,7 +169,7 @@ it.
 
 | Read | For |
 |---|---|
-| [the user guide](guide/README.md) | start here: a first program, the ideas behind it, how-tos, and pages to look things up in |
+| [the user guide](docs/guide/README.md) | start here: a first program, the ideas behind it, how-tos, and pages to look things up in |
 | [skills/velocity/](skills/velocity/SKILL.md) | instructions for coding agents, with references and example programs |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | changing Velocity itself: a map of the crates, the checks, what a change needs |
 | [AGENTS.md](AGENTS.md) | where a coding agent working in this repository should look for what. `CLAUDE.md` includes it |

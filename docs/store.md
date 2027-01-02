@@ -3,7 +3,7 @@
 Velocity keeps what it records in a directory of its own: objects that never change, and small
 names that point at them. This page is for someone changing `velocity-store` or a crate that
 writes to it. For what the store means to a person using Velocity see the guide's
-[The store](../guide/store.md), and for the commands that read one see
+[The store](guide/store.md), and for the commands that read one see
 [check.md](check.md#history-and-metrics).
 
 The model is Git's, objects and refs. The store is not a Git repository, runs no `git`, and

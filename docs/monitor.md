@@ -5,7 +5,7 @@ runs it, and records what happened. This page covers what it checks, the policy 
 govern it, the two monitors, and what to do when a ledger's rules change under it. The pipeline
 is in `crates/velocity-core/src/lib.rs`, and the reader of policy files in
 `crates/velocity-contract/src/policy.rs`. The guide tells the same story for a user:
-[The monitor](../guide/monitor.md) and [Policies](../guide/policies.md).
+[The monitor](guide/monitor.md) and [Policies](guide/policies.md).
 
 ## What the monitor does with a call
 

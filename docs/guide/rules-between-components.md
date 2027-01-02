@@ -15,7 +15,7 @@ item lets the batch report.*
 
 ## Write a guard
 
-The drawing is [`examples/file-workflow`](../examples/file-workflow/README.md), a program that
+The drawing is [`examples/file-workflow`](../../examples/file-workflow/README.md), a program that
 works through a batch of files. Its composition, the function that lists the components, has both
 guards:
 
@@ -171,9 +171,9 @@ fn an_approved_letter_is_sent(monitor: &mut LocalTransitionMonitor, session: &mu
 }
 ```
 
-[`mailer.rs`](../skills/velocity/examples/src/mailer.rs) has both kinds whole.
+[`mailer.rs`](../../skills/velocity/examples/src/mailer.rs) has both kinds whole.
 
 > **Agent:** A guard is a rule a person set. When one is in the way, call the transitions that
 > lead to the state it names. Do not widen it to get a pass.
 
-*More: [contracts.md](../docs/contracts.md), the page for people who change Velocity itself.*
+*More: [contracts.md](../contracts.md), the page for people who change Velocity itself.*

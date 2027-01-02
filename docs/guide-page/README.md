@@ -1,13 +1,13 @@
 # Writing the guides
 
-Two guides use this directory: [Velocity](../../guide/README.md)'s, and Terminal Velocity's where that
+Two guides use this directory: [Velocity](../guide/README.md)'s, and Terminal Velocity's where that
 is checked out at `examples/terminal-velocity/`. Each is a directory of Markdown pages, read on their own or as the HTML that `make.py` writes beside them.
 
 ```sh
 python3 docs/guide-page/make.py          # write the HTML
 python3 docs/guide-page/make.py --check  # is it current, and does every link go somewhere?
 python3 docs/guide-page/shot.py lint     # does any text overflow or overlap? needs Chromium
-python3 docs/guide-page/shot.py png guide/monitor.html /tmp/monitor.png
+python3 docs/guide-page/shot.py png docs/guide/monitor.html /tmp/monitor.png
 ```
 
 ## Pages
@@ -39,7 +39,7 @@ Terminal Velocity has the same list in its `src/themes.rs`, and its tests fail w
 ground, and look at a page and a drawing in it:
 
 ```sh
-python3 docs/guide-page/shot.py png guide/monitor.html /tmp/monitor.png --theme=paper
+python3 docs/guide-page/shot.py png docs/guide/monitor.html /tmp/monitor.png --theme=paper
 ```
 
 ## Words

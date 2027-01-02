@@ -167,7 +167,7 @@ task waits for the gate:
 
 | Field | Meaning | Do |
 |---|---|---|
-| `rules_loosened` | lines gone from `clippy.toml` or `[[checks]]`, and what [switches the lists off](../docs/check.md#forbidding-them-with-clippy) from another file | put them back unless you were asked to remove them |
+| `rules_loosened` | lines gone from `clippy.toml` or `[[checks]]`, and what [switches the lists off](../check.md#forbidding-them-with-clippy) from another file | put them back unless you were asked to remove them |
 | `rules_accepted` | whether anybody has accepted the rules | |
 | `checks_added` | commands new in `[[checks]]`. They ran | name them to the person |
 

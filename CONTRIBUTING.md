@@ -33,7 +33,7 @@ document covers which crate.
 | `skills/velocity/` | what a coding agent reads to work in a Velocity application, with its example programs |
 | `examples/` | applications, each with its own `Velocity.toml` and check |
 | `docs/` | these documents, for people who change the framework |
-| `guide/`, `docs/guide-page/` | the user guide, and what makes its HTML |
+| `docs/guide/`, `docs/guide-page/` | the user guide, and what makes its HTML |
 
 ## Building and testing
 
@@ -72,7 +72,7 @@ request.
   own on purpose: a capability from the ecosystem is bound to a port by the application.
 - Nothing shaped like one application inside `crates/`.
 - A line under **Unreleased** in [CHANGELOG.md](CHANGELOG.md) when behaviour changes.
-- The user guide in [guide/](guide/README.md) changed too, when what a person types or
+- The user guide in [docs/guide/](docs/guide/README.md) changed too, when what a person types or
   reads changes, and its HTML made again with `python3 docs/guide-page/make.py`.
   [docs/guide-page/README.md](docs/guide-page/README.md) says how a page is written.
 - The agent skill in [skills/velocity/](skills/velocity/SKILL.md) changed in the same commit, when

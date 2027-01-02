@@ -134,4 +134,4 @@ note: Order: no [[invariants]] entry says {...}, so `check` does not hold the ap
   [the last part of Write a spec](write-a-spec.md).
 - Every option: [`spec`](commands.md#spec).
 
-*More: [specs.md](../docs/specs.md), the page for people who change Velocity itself.*
+*More: [specs.md](../specs.md), the page for people who change Velocity itself.*

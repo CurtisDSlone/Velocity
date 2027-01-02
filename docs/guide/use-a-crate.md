@@ -412,4 +412,4 @@ the check and the program.
 For a crate that answers bit by bit, see [Stream and cancel](stream-and-cancel.md). Before the
 program runs somewhere that matters, read [Go to production](go-to-production.md).
 
-*More: [Test it](test-it.md), [The pieces](pieces.md), [the example `fetcher`](../examples/fetcher/README.md).*
+*More: [Test it](test-it.md), [The pieces](pieces.md), [the example `fetcher`](../../examples/fetcher/README.md).*

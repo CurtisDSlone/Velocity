@@ -160,4 +160,4 @@ state-head  State  (4 earlier, last moved 2027-01-01 05:43:22Z)
 Keep the two apart. [Go to production](go-to-production.md) sets one up, and
 [Stream and cancel](stream-and-cancel.md) has a program that needs it.
 
-*More: [store.md](../docs/store.md), the page for people who change Velocity itself.*
+*More: [store.md](../store.md), the page for people who change Velocity itself.*

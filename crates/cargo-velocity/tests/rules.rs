@@ -282,18 +282,23 @@ fn settings_that_leave_the_lists_in_force_are_not_named() {
 /// the one the check runs, and looks for it.
 #[test]
 fn the_build_directory_of_a_check_is_there_when_its_command_starts() {
-    use std::os::unix::fs::PermissionsExt;
     let root = project();
     let root = root.path();
     let lint = LINT.replace("\"true\"", "\"cargo\"");
     put(root, "Velocity.toml", &format!("{CONFIG}{lint}"));
     put(
         root,
-        "bin/cargo",
+        "bin/cargo.text",
         "#!/bin/sh\nif [ \"$1\" = clippy ]; then\n  ls \"$CARGO_TARGET_DIR\" \"$CARGO_TARGET_DIR/../CACHEDIR.TAG\"\nelse\n  exec \"$REAL_CARGO\" \"$@\"\nfi\n",
     );
-    let stand_in = root.join("bin/cargo");
-    fs::set_permissions(&stand_in, fs::Permissions::from_mode(0o755)).unwrap();
+    // Another process makes the file that is started. One open for writing here would be open in
+    // whatever another test starts at that moment too, and could not be started.
+    let made = Command::new("install")
+        .current_dir(root.join("bin"))
+        .args(["-m", "755", "cargo.text", "cargo"])
+        .status()
+        .unwrap();
+    assert!(made.success());
     let path = format!(
         "{}:{}",
         root.join("bin").display(),

@@ -114,4 +114,4 @@ the same crates and the same `cargo`, and the result is an ordinary binary.
 Until 1.0 a new minor version of Velocity may change anything. It is tested on Linux.
 
 *More: [Shipyard](walkthrough.md), a whole program built this way, and the other
-[examples](../README.md#examples).*
+[examples](../../README.md#examples).*

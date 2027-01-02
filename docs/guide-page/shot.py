@@ -78,7 +78,7 @@ def main():
     if args[:1] == ["lint"]:
         files = [Path(a).resolve() for a in args[1:]]
         if not files:
-            for guide in ("guide", "examples/terminal-velocity/docs"):
+            for guide in ("docs/guide", "examples/terminal-velocity/docs"):
                 files += sorted((ROOT / guide).glob("art/*.svg")) + sorted((ROOT / guide).glob("*.html"))
         bad = 0
         for file in files:

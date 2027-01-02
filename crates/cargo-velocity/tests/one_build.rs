@@ -10,9 +10,9 @@ use serde_json::Value;
 use std::{
     collections::BTreeSet,
     fs,
-    os::unix::fs::PermissionsExt,
     path::{Path, PathBuf},
     process::{Command, Output},
+    sync::Once,
 };
 
 fn workspace() -> PathBuf {
@@ -20,6 +20,34 @@ fn workspace() -> PathBuf {
         .join("../..")
         .canonicalize()
         .unwrap()
+}
+
+/// Downloads what the lock file names and this machine does not have, once. `cargo metadata` wants
+/// every crate, and a build fetches only those for the system it runs on.
+fn every_crate_is_here() {
+    static FETCHED: Once = Once::new();
+    FETCHED.call_once(|| {
+        let fetched = Command::new("cargo")
+            .current_dir(workspace())
+            .args(["fetch", "--locked"])
+            .output()
+            .unwrap();
+        assert!(fetched.status.success(), "{fetched:?}");
+    });
+}
+
+/// Writes a script that can be started at once. Another process makes the file that is started: one
+/// open for writing here is open in whatever another test starts at that moment too, and a program
+/// that is open for writing cannot be started ("Text file busy").
+fn write_program(path: &Path, text: &str) {
+    let written = path.with_extension("text");
+    fs::write(&written, text).unwrap();
+    let made = Command::new("install")
+        .args(["-m", "755"])
+        .args([&written, path])
+        .status()
+        .unwrap();
+    assert!(made.success());
 }
 
 /// An application, and a `cargo` in front of the real one that writes down how it was called.
@@ -45,8 +73,9 @@ impl Project {
             .output()
             .unwrap();
         assert!(made.status.success(), "{made:?}");
-        // The workspace's lock file names every crate the application needs, so nothing is
-        // looked up.
+        // The workspace's lock file names every crate the application needs, so with those here
+        // nothing is looked up.
+        every_crate_is_here();
         fs::copy(workspace().join("Cargo.lock"), project.at("Cargo.lock")).unwrap();
         // The linter is not what is tested here, and it would build everything a second time.
         project.edit("Velocity.toml", |text| {
@@ -59,16 +88,14 @@ impl Project {
             .unwrap();
         let bin = project.root.path().join("bin");
         fs::create_dir_all(&bin).unwrap();
-        fs::write(
-            bin.join("cargo"),
-            format!(
+        write_program(
+            &bin.join("cargo"),
+            &format!(
                 "#!/bin/sh\necho \"$*\" >> '{}'\nexec '{}' \"$@\"\n",
                 project.log().display(),
                 real.display()
             ),
-        )
-        .unwrap();
-        fs::set_permissions(bin.join("cargo"), fs::Permissions::from_mode(0o755)).unwrap();
+        );
         prepare(&project);
         // One build before any check, so that the lock file is as cargo leaves it.
         let built = project.cargo(&["test", "-q", "-p", "app", "--no-run"]);
@@ -123,7 +150,9 @@ impl Project {
             .current_dir(self.at(""))
             .env("PATH", std::env::join_paths(path).unwrap())
             .env("CARGO_TARGET_DIR", workspace().join("target/one-build"))
-            .env("CARGO_NET_OFFLINE", "true");
+            .env("CARGO_NET_OFFLINE", "true")
+            // What cargo says is compared here, and a CI asks for it in colour.
+            .env_remove("CARGO_TERM_COLOR");
         command
     }
 
@@ -302,6 +331,17 @@ fn a_failing_test_fails_the_check_with_its_output_and_so_does_a_build_that_fails
     // A step is one line.
     let next = said["next"][0].as_str().unwrap();
     assert!(!next.contains('\n') && next.contains("`error`"), "{next}");
+
+    // The report has the same words where cargo writes in colour, as it does in many a CI.
+    let coloured = project
+        .command(env!("CARGO_BIN_EXE_cargo-velocity"))
+        .env("CARGO_TERM_COLOR", "always")
+        .args(["check", "--json"])
+        .output()
+        .unwrap();
+    assert!(String::from_utf8_lossy(&coloured.stderr).contains("\x1b["));
+    let coloured: Value = serde_json::from_slice(&coloured.stdout).unwrap();
+    assert_eq!(coloured["error"], said["error"]);
 }
 
 /// Nothing failed when no entry is selected, and nothing was shown to pass.
@@ -867,16 +907,14 @@ fn an_example_that_names_its_package_for_the_composition_is_built_once() {
         .unwrap();
     let (bin, log) = (scratch.path().join("bin"), scratch.path().join("calls"));
     fs::create_dir_all(&bin).unwrap();
-    fs::write(
-        bin.join("cargo"),
-        format!(
+    write_program(
+        &bin.join("cargo"),
+        &format!(
             "#!/bin/sh\necho \"$*\" >> '{}'\nexec '{}' \"$@\"\n",
             log.display(),
             real.display()
         ),
-    )
-    .unwrap();
-    fs::set_permissions(bin.join("cargo"), fs::Permissions::from_mode(0o755)).unwrap();
+    );
     let mut path = vec![bin];
     path.extend(std::env::split_paths(&std::env::var_os("PATH").unwrap()));
     let checked = Command::new(env!("CARGO_BIN_EXE_cargo-velocity"))

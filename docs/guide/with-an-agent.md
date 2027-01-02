@@ -205,7 +205,7 @@ you hand the program over: until then, a raised limit passes without a word.
 
 The lists in `clippy.toml` can also be switched off from a `.clippy.toml`, a `[lints]` table in
 `Cargo.toml` or a file under `.cargo`. The check names that too, on every run until you accept it
-([all of them](../docs/check.md#forbidding-them-with-clippy)), but it does not fail. So read its first lines
+([all of them](../check.md#forbidding-them-with-clippy)), but it does not fail. So read its first lines
 yourself, and before you commit an agent's work, look at the files that say what is checked:
 
 ```sh

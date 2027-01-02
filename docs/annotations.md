@@ -19,7 +19,7 @@ A value that names a port, transition, policy or capability may be a string lite
 `&'static str` constant. Declare each name once as a `const` and a misspelt one does not compile.
 
 This page is the contract of `velocity-macros`: every argument and what it generates. The
-guide's [Attributes](../guide/attributes.md) is the short table for a user.
+guide's [Attributes](guide/attributes.md) is the short table for a user.
 
 ## A whole component
 

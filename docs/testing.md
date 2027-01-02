@@ -1,7 +1,7 @@
 # Testing
 
 *The crate is `velocity-test`. For writing tests step by step see the guide's
-[Test it](../guide/test-it.md).*
+[Test it](guide/test-it.md).*
 
 Tests run against a local monitor with fake or replay bindings, so they need no network, no
 credentials and no clock. Each leaves a trace that `cargo velocity check` compares with the

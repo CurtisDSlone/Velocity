@@ -944,8 +944,23 @@ fn heard(command: &mut Command) -> std::io::Result<std::process::Output> {
 /// What the compiler said was wrong, to follow a sentence that says the build failed. Nothing
 /// when that was shown and not kept.
 fn compiler_said(said: &[u8]) -> String {
-    compiler_errors(&String::from_utf8_lossy(said))
+    compiler_errors(&uncoloured(&String::from_utf8_lossy(said)))
         .map_or_else(String::new, |errors| format!(":\n{errors}"))
+}
+
+/// The text without the colours a terminal shows it in. Cargo writes them to a pipe too where
+/// `CARGO_TERM_COLOR` is `always`, as it often is in CI.
+fn uncoloured(text: &str) -> String {
+    let mut plain = String::new();
+    let mut rest = text;
+    while let Some((before, after)) = rest.split_once("\x1b[") {
+        plain.push_str(before);
+        // The sequence ends with its first letter.
+        let end = after.find(|c: char| ('@'..='~').contains(&c));
+        rest = end.map_or("", |end| &after[end + 1..]);
+    }
+    plain.push_str(rest);
+    plain
 }
 
 /// The compiler's errors, from the first one on. What comes before is progress and warnings.

@@ -43,7 +43,7 @@ they are. These can stop a project that passed:
 - **A built program for Linux x86_64** with each release, and [install.sh](install.sh), which downloads it,
   checks its checksum and installs it. Building it with `cargo install` works as before.
 - **`cargo velocity --version`** prints the version.
-- **A user guide,** [guide/](guide/README.md): a first program, the ideas with drawings, how to do each
+- **A user guide,** [docs/guide/](docs/guide/README.md): a first program, the ideas with drawings, how to do each
   thing, and every command, attribute, policy key and refusal. Each page is Markdown and HTML.
 - **`cargo velocity find`** finds the code that does a thing, in any language, from plain words. Its code
   map says what uses a name and what a change to it may reach: `--callers`, `--uses`, `--impact`,
@@ -91,6 +91,9 @@ they are. These can stop a project that passed:
 
 ### Fixed
 
+- **With cargo 1.101, a stored pass depended on the whole package,** so any edit ran every test again, and
+  `unlisted_reads` was empty. That cargo keeps what it builds in other places, which are now looked in.
+- **`check --json` left out what the compiler said** where `CARGO_TERM_COLOR` is `always`, as in many a CI.
 - A lock left by a killed program no longer stops a store, and a ledger whose program was killed between
   the moves of its heads opens.
 - A new project's first check failed now and then in `lint`, with `No such file or directory`.

@@ -24,7 +24,7 @@ from logo import banner
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-GUIDES = ["guide", "examples/terminal-velocity/docs"]
+GUIDES = ["docs/guide", "examples/terminal-velocity/docs"]
 THEMES = tomllib.loads((HERE / "themes.toml").read_text())["theme"]
 
 

@@ -8,7 +8,7 @@ down, and `cargo velocity check` fails on the line that breaks it.
 After this page you can turn it on for a project, and read what it says.
 
 ![A table of which module may name which, with one place where the code names a module the table does not allow](art/modules-matrix.svg)
-*The project from the [examples](../skills/velocity/examples/src/main.rs). The tests all pass.
+*The project from the [examples](../../skills/velocity/examples/src/main.rs). The tests all pass.
 The check fails, because the mailer now knows about the notes.*
 
 ## Turn it on
@@ -111,4 +111,4 @@ next: a module names something [[modules]] in Velocity.toml does not list for it
   network or the clock is the business of [ports](pieces.md) and of
   [the check](checking.md).
 
-*More: [check.md](../docs/check.md#module-dependencies), the page for people who change Velocity itself.*
+*More: [check.md](../check.md#module-dependencies), the page for people who change Velocity itself.*

@@ -663,7 +663,7 @@ Prefer asking the work to stop: the binding then gets to say what it knows.
 ## Next
 
 - A larger program that streams from a provider and retries:
-  [`examples/streaming`](../examples/streaming/README.md).
+  [`examples/streaming`](../../examples/streaming/README.md).
 - What states are and what the check finds in them: [State contracts](state.md).
 - Where the ledger should live, and how it goes on when the rules change:
   [Go to production](go-to-production.md).

@@ -2,7 +2,7 @@
 
 `check` keeps a history of every run. With source capture switched on, each entry also holds
 the source it ran against, so a failing change can be traced to the files that caused it and
-those files put back. Nothing here needs git. The guide's [Recover](../guide/recover.md) walks
+those files put back. Nothing here needs git. The guide's [Recover](guide/recover.md) walks
 through it with a broken change.
 
 | Section | What it covers |

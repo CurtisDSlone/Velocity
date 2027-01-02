@@ -12,7 +12,7 @@ rest, compares each trace with its baseline (the one a person approved, or under
 From a workspace root, point at an application with `--config=<path>/Velocity.toml`.
 
 This page is the contract of the command for someone changing `cargo-velocity`. A person using
-it starts at the guide's [Checking](../guide/checking.md).
+it starts at the guide's [Checking](guide/checking.md).
 
 | Section | What it covers |
 |---|---|

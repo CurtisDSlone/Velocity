@@ -3,7 +3,7 @@
 A state contract describes which transitions may run and where a successful
 call takes the component. Declare the states once and place the edges on the
 methods that perform the work. The guide introduces them for a user in
-[State](../guide/state.md) and [Rules between components](../guide/rules-between-components.md); this
+[State](guide/state.md) and [Rules between components](guide/rules-between-components.md); this
 page is the contract of `velocity-contract` and of what `check` does with it.
 
 ```rust
