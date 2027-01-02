@@ -42,7 +42,7 @@ serde_json = "1"
 ed25519-dalek = "2"
 quote = "1"
 proc-macro2 = "1"
-syn = { version = "2", features = ["full", "visit", "visit-mut"] }
+syn = { version = "3", features = ["full", "visit", "visit-mut"] }
 serde_yaml = "0.9"
 toml = "0.8"
 sha2 = "0.10"
